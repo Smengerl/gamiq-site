@@ -154,6 +154,25 @@ nav .links a:hover {
   margin: -18px 0;
 }
 
+.dd-t::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.dd:hover .dd-t::after,
+.dd:focus-within .dd-t::after,
+.dd.open .dd-t::after {
+  margin-bottom: -2px;
+  transform: rotate(225deg);
+}
+
 .dd-m {
   display: none;
   position: absolute;
