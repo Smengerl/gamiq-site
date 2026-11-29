@@ -7,8 +7,8 @@
      phone(n, alt) phone screenshot in the phone frame, src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
    Hero: headline, call to action, three panel pictures (t.hero.cap_*), chips of the other game types. -#}
 {%- import "frames.njk" as f -%}
-{%- macro pnl(n, alt) %}{{ f.gamiq("../assets/" + L.lang + "/panels/" + n + ".webp", alt) }}{% endmacro -%}
-{%- macro phone(n, alt) %}{{ f.phone("../assets/" + L.lang + "/phone/" + n + ".png", alt, 585, 900) }}{% endmacro -%}
+{%- macro pnl(n, alt) %}{{ f.panel("../assets/", L.lang, n, alt) }}{% endmacro -%}
+{%- macro phone(n, alt) %}{{ f.screen("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {{ f.defs() }}<header class="hero">{% include "court.njk" %}<div class="wrap">
  <div><div class="eyebrow">{{ t.hero.eyebrow }}</div>
  <h1>{{ t.hero.h1 }}</h1>
@@ -30,23 +30,16 @@
 <section class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.core.eyebrow }}</div><h2>{{ t.core.title }}</h2>{% if t.core.sub %}<p class="sub">{{ t.core.sub }}</p>{% endif %}
  <div class="grid">{% for i in t.core.items %}<div class="card"><div class="ic">{{ loop.index }}</div><b>{{ i.t }}</b><p>{{ i.d }}</p></div>{% endfor %}</div><p style="margin-top:var(--sp-6)"><a class="btn s" href="features/">{{ t.core.more }}</a></p></div></section>
-{# Chapter Game types (#spielarten): t.types, one card per game type with a pair of panel pictures (see pairs), plus a card for game types in preparation. #}
+{# Chapter Game types (#spielarten): t.types and games.js, one clickable card per game type (link to its page) with a pair of panel pictures, plus a card for game types in preparation. #}
 <section id="spielarten"><div class="wrap">
  <div class="eyebrow">{{ t.types.eyebrow }}</div><h2>{{ t.types.title }}</h2><p class="sub">{{ t.types.sub }}</p>
  <div class="gt">
-  {#- Panel pictures per game type: basketball, circuit training, stopwatch, interval timer; same order as t.types.items. #}
-  {%- set pairs = [["shot_run","clock_run"],["cc1","cc3"],["tb_timer","tb_countdown"],["iv_work_combi","iv_rest_combi"]] %}
-  {% for i in t.types.items %}<div class="card"><b>{{ i.t }}</b><div class="pair">{{ pnl(pairs[loop.index0][0], "") }}{{ pnl(pairs[loop.index0][1], "") }}</div><p>{{ i.d }}</p></div>{% endfor %}
+  {% for i in t.types.items %}{% set g = games[loop.index0] %}<div class="card go"><b><a class="more" href="{{ g.slug }}/">{{ i.t }}</a></b><div class="pair">{{ pnl(g.pair[0], "") }}{{ pnl(g.pair[1], "") }}</div><p>{{ i.d }}</p><span class="to">{{ t.types.more }}</span></div>{% endfor %}
   <div class="card soon"><b>{{ t.types.soon_t }}</b><p>{{ t.types.soon_d }}</p><div class="chips">{% for c in t.types.soon_chips %}<span class="chip">{{ c }}</span>{% endfor %}</div><p style="margin-top:auto">{{ t.types.soon_ask }} <a href="#kontakt">{{ t.types.soon_link }}</a></p></div>
  </div></div></section>
-{# Chapter Full build (#ausbau): t.build; Mini and Midi rows of units with tablet (t.build.configs), Maxi with five units, network symbol and the phone pages of the three officials. #}
+{# Chapter Full build (#ausbau): t.build; the Maxi set-up with five units, network symbol and the phone pages of the three officials; smaller set-ups are on the game type pages. #}
 <section id="ausbau" class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.build.eyebrow }}</div><h2>{{ t.build.title }}</h2><p class="sub">{{ t.build.sub }}</p>
- {% for c in t.build.configs %}{% set u = c.units | length %}{% set n = u + 2 %}<div class="max cfg"><div class="ch"><h3>{{ c.name }}</h3><span class="claim">{{ c.claim }}</span></div><p>{{ c.d }}</p>
-  <div class="flat" style="--u:{{ u }}">
-   <div class="imgs">{% for x in c.units %}<div class="cell">{{ pnl(x.p, "") }}</div>{% endfor %}<div class="hub"><div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div></div><div class="cell tab">{{ f.tablet("../assets/" + L.lang + "/phone/tablet_" + (c.name | lower) + ".png", c.tablet, 615, 360 if c.name == 'Midi' else 265) }}</div></div>
-   <div class="caps">{% for x in c.units %}<b>{{ x.t }}</b>{% endfor %}<span></span><b>{{ c.tablet }}</b></div>
-  </div></div>{% endfor %}
  <div class="max">
   <div class="ch"><h3>{{ t.build.maxi.name }}</h3><span class="claim">{{ t.build.maxi.claim }}</span></div>
   {#- Panel picture per unit of the Maxi configuration; same order as t.build.units. #}
@@ -60,21 +53,14 @@
   {%- set ph = ["shot","game","score"] %}
   <div class="p5"><div></div>{% for o in t.build.officials %}<figure>{{ phone(ph[loop.index0], "") }}<figcaption><b>{{ o }}</b></figcaption></figure>{% endfor %}<div></div></div>
   <p class="foot">{{ t.build.foot }}</p>
- </div></div></section>
-{# Chapter Roles (#rollen): t.roles; one box per game type with a table of role, phone page and panel pictures (see rows). #}
+ </div>
+ <p style="margin-top:var(--sp-6)"><a class="btn s" href="basketball/#setups">{{ t.build.more }}</a></p></div></section>
+{# Chapter Roles (#rollen): t.roles; short version, one box per game type with its role names and a link to the game type page (the role tables are there). #}
 <section id="rollen"><div class="wrap">
  <div class="eyebrow">{{ t.roles.eyebrow }}</div><h2>{{ t.roles.title }}</h2><p class="sub">{{ t.roles.sub }}</p>
- {#- Phone page (w) and panel pictures (p) per table row: outer list = t.roles.boxes, inner list = rows of a box. #}
- {%- set rows = [
-   [{"w":"shot","p":["shot_ready","shot_run","shot_expired"]},{"w":"game","p":["clock_ready","clock_run","clock_last","clock_end","clock_ot"]},{"w":"score","p":["score","home","guest","score_rise"]}],
-   [{"w":"cc","p":["cc1","cc3","cc2","cc_big"]}],
-   [{"w":"tb","p":["tb_timer","tb_timer_pause","tb_timer_done"]},{"w":"tb","p":["tb_countdown","tb_countdown_alarm","tb_countdown_done"]}],
-   [{"w":"iv","p":["iv_prep_combi","iv_work_combi","iv_rest_combi"]},{"w":"iv","p":["iv_work_time","iv_rest_time"]},{"w":"iv","p":["iv_work_rounds","iv_rest_rounds"]}] ] %}
- {% for b in t.roles.boxes %}{% set bi = loop.index0 %}
- <div class="rolebox card"><h3>{{ b.t }}</h3><p>{{ b.d }}</p>
-  <table class="rl"><thead><tr>{% for h in t.roles.th %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
-  {% for r in b.rows %}{% set m = rows[bi][loop.index0] %}<tr><td>{% if b.rows | length > 1 %}<b>{{ r.t }}</b>{% endif %}<span>{{ r.d }}</span></td><td class="ui">{{ phone(m.w, r.t) }}</td><td><div class="sx w">{% for p in m.p %}{{ pnl(p, "") }}{% endfor %}</div></td></tr>{% endfor %}
-  </tbody></table></div>{% endfor %}
+ {% for b in t.roles.boxes %}{% set g = games[loop.index0] %}
+ <div class="rolebox card go"><h3><a class="more" href="{{ g.slug }}/#roles">{{ b.t }}</a></h3><p>{{ b.d }}</p>
+  <div class="chips">{% for r in b.rows %}<span class="chip">{{ r.t }}</span>{% endfor %}</div><span class="to">{{ t.roles.more }}</span></div>{% endfor %}
 </div></section>
 {# Chapter Operation (#bedienung): t.operate; three phone screenshots (pairing, roles, score). #}
 <section id="bedienung" class="alt"><div class="wrap">

@@ -21,10 +21,10 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 |---|---|---|
 | `src/home.njk`, `src/page.njk` | Page generators: the landing page and the sub pages, one page per language (and slug) | yes |
 | `src/index.html` | Redirect from `/` to `/de/` or `/en/` by browser language | yes |
-| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk`, `frames.njk` (device frames around the screen pictures: GAMiq housing, phone, tablet), `home-blocks.njk` (all chapters of the landing page) | yes |
-| `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) | yes |
+| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk`, `frames.njk` (device frames around the screen pictures: GAMiq housing, phone, tablet), `setup.njk` (schematic of one example set-up), `home-blocks.njk` (all chapters of the landing page) | yes |
+| `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) and `game.njk` for all game type pages | yes |
 | `src/_data/i18n/<lang>.json` | All texts, one file per language; the list of files is the list of languages | yes |
-| `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `build.js` (cache-busting stamp) | yes |
+| `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `games.js` (the game types: slug, panel pictures, roles, set-ups; **a new game type is a new entry here plus its texts**), `build.js` (cache-busting stamp) | yes |
 | `src/css/site.css` | Styles of the site, sections in page order | yes |
 | `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
 | `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (pictures with text, one folder per language), `photos/`, `untranslated.json` (pictures that still show German on other languages) from the gamiq repository; `<lang>/phone/tablet_*.png` stay in this repository (see `scripts/sync-media.mjs`) | no, synced |
@@ -42,6 +42,7 @@ Every `.njk` file starts with a comment that names its task, its inputs and wher
 
 ## Notes
 
+- New game type: add an entry to `src/_data/games.js` (slug, pictures) and, in every language file, one item each in `types.items` and `roles.boxes` (same position) and the texts `pg_<slug>`; the page, the card on the landing page and the entry of the drop-down follow from the data.
 - `src/css/tokens.css` and `src/assets/` are synced, never edited here.
 - `src/css/site.css` format: one selector and one declaration per line, a blank line between rules, no line above 120 characters;
   sections in page order, each with a header comment naming the area and the template that uses it; a media query stands directly after the rules it changes.
