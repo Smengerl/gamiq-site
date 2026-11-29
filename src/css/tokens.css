@@ -1,6 +1,7 @@
-/* Synced from gamiq platform/frontend/tokens.css at 7b61e28 by scripts/sync-tokens.mjs. Do not edit. */
+/* Synced from gamiq platform/frontend/tokens.css at dc4b710 by scripts/sync-tokens.mjs. Do not edit. */
 :root {
-  --bg: #000000; --surface: #141414; --raised: #1f1f1f; --line: #5c5c5c;
+  --bg: #000000; --surface: #141414; --raised: #0e0e0e; --line: #5a3d12;   /* the LED look (#517): near black, the outline of a key a dark amber */
+  --panel: #0a0a0a; --panel-line: #2a1c08; --rule: 3px; --dot: #1c1c1c;   /* the operating panel, its edge, the accent line above it, the dots of the ground */
   --text: #ffffff; --muted: #d0d0d0; --accent: #ff9a1a; --on-accent: #000000;
   --danger: #ff6b6b;
   --guide: #b48cff; --on-guide: #000000;   /* the guide's highlights (#128): nothing violet is a real control */
@@ -9,9 +10,10 @@
   --font-ui: system-ui, sans-serif;   /* the draft's Atkinson for the UI would not fit the 14 KB page */
   --font-num: "Atkinson Hyperlegible", system-ui, sans-serif;
   --num-slant: normal;
-  --radius: 12px; --stroke: 1.5px; --label-case: none;
-  /* the status word of a game (Bereit, Läuft, Pause ...): bigger than a caption, in the digits' font, white, so it stands out from the captions */
-  --status-size: var(--fs-24); --status-weight: 600; --status-tracking: 0.02em; --status-color: var(--text); --status-font: var(--font-num);
+  --radius: 6px; --stroke: 2px; --label-case: uppercase;
+  --glow: 0 0 22px #ffffff55, 0 0 3px #fff; --glow-accent: 0 0 26px #ff9a1a55; --glow-label: 0 0 12px #ff9a1a88;   /* the light of the digits, of the primary key, of the status words */
+  /* the status word of a game (Bereit, Läuft, Pause ...): upper case, spaced, in the accent colour and the digits' font */
+  --status-size: var(--fs-18); --status-weight: 700; --status-tracking: 0.2em; --status-color: var(--accent); --status-font: var(--font-num);
   /* fixed scale, the same for every look */
   --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-15: 15px; --fs-16: 16px; --fs-18: 18px; --fs-24: 24px; --fs-28: 28px;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
