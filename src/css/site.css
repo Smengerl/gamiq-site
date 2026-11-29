@@ -272,11 +272,6 @@ h1 {
   align-items: center;
 }
 
-.set .bub {
-  padding: var(--sp-2);
-  background: #050505;
-}
-
 @media(max-width: 560px) {
   .set {
     grid-template-columns: 1fr 1fr;
@@ -332,17 +327,6 @@ h1 {
   gap: var(--sp-6);
 }
 
-.panels .bub {
-  padding: var(--sp-3);
-  background: #050505;
-}
-
-.pnl {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 8px;
-}
-
 .cap {
   font-size: var(--fs-13);
   color: var(--muted);
@@ -351,17 +335,8 @@ h1 {
   letter-spacing: .04em;
 }
 
-.phone {
-  width: 100%;
-  border: 3px solid #333;
-  border-radius: 26px;
-  overflow: hidden;
-  filter: var(--bubble-shadow);
-  background: #000;
-}
-
 @media(max-width: 560px) {
-  .phone {
+  .ph3 .dev {
     max-width: 240px;
     margin: 0 auto;
   }
@@ -374,16 +349,100 @@ h1 {
   max-width: 760px;
 }
 
-.phc {
-  border: var(--stroke) solid #333;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #000;
+/* ======================================================================
+ * Device frames
+ * Simplified line drawings around every screen picture: GAMiq housing (front view), generic phone and tablet.
+ * Markup comes from the macros in frames.njk; the housing is one SVG symbol, phone and tablet are drawn with borders.
+ * Used by: home-blocks.njk (via frames.njk).
+ * ====================================================================== */
+
+/* GAMiq housing: square front view with four corner covers; the matrix picture sits in the opening (6.5 % margin, 87 % wide) */
+.gq {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.gq-f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gq .pnl {
+  position: absolute;
+  left: 6.5%;
+  top: 6.5%;
+  width: 87%;
+  height: 87%;
+}
+
+.set .gq {
   filter: var(--bubble-shadow);
 }
 
-.phc img {
+/* Phone and tablet: the outer element is the size container, so the bezel (cqw) scales with the picture;
+   --ry is the vertical corner radius that keeps the corners round (set per picture by frames.njk) */
+.dev {
+  container-type: inline-size;
+  position: relative;
+  border: 1.25px solid var(--muted);
+  border-radius: 11% / var(--ry);
+  background: var(--raised);
+  filter: var(--bubble-shadow);
+}
+
+.dev-in {
+  padding: 6cqw 4cqw 9cqw;
+}
+
+.dev-in img {
+  display: block;
   width: 100%;
+  border-radius: 1.5cqw;
+}
+
+/* speaker slit at the top and home bar at the bottom of the phone */
+.phc::before,
+.phc::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--muted);
+}
+
+.phc::before {
+  top: 2.6cqw;
+  width: 16cqw;
+  height: max(2px, 1cqw);
+}
+
+.phc::after {
+  bottom: 3.6cqw;
+  width: 26cqw;
+  height: max(2px, 1.2cqw);
+}
+
+/* tablet: even bezel, camera dot on the left edge */
+.tabc {
+  border-radius: 4.5% / var(--ry);
+}
+
+.tabc .dev-in {
+  padding: 3.5cqw;
+}
+
+.tabc::before {
+  content: "";
+  position: absolute;
+  left: 1.5cqw;
+  top: 50%;
+  width: max(2px, 0.9cqw);
+  height: max(2px, 0.9cqw);
+  border-radius: 50%;
+  background: var(--muted);
 }
 
 /* ======================================================================
@@ -661,18 +720,6 @@ ul.tick li:before {
   gap: var(--sp-2);
 }
 
-.gt .pair .bub,
-.gt .pair img {
-  border-radius: 10px;
-}
-
-.gt .pair .bub {
-  padding: 4px;
-  background: #050505;
-  filter: none;
-  border-radius: 10px;
-}
-
 .gt .soon {
   border-style: dashed;
 }
@@ -938,23 +985,6 @@ ul.tick li:before {
   overflow-wrap: anywhere;
 }
 
-/* corner radii follow the picture size, so small pictures do not get oversized corners */
-.max .bub {
-  border-radius: clamp(6px, 3.4vw, 20px);
-}
-
-.max .pnl {
-  border-radius: clamp(3px, 1.2vw, 8px);
-}
-
-.max .phc {
-  border-radius: clamp(6px, 2.6vw, 18px);
-}
-
-.flat .tabc {
-  border-radius: clamp(5px, 1.6vw, 12px);
-}
-
 .p5 figcaption .d {
   display: block;
 }
@@ -1078,18 +1108,9 @@ table.rl td span {
   flex-wrap: wrap;
 }
 
-.sx .bub {
+.sx .gq {
   width: 90px;
-  padding: 3px;
-  background: #050505;
-  filter: none;
-  border-radius: 10px;
   flex: none;
-}
-
-.sx img {
-  border-radius: 6px;
-  width: 100%;
 }
 
 table.rl td:first-child {
@@ -1145,7 +1166,7 @@ table.rl td.ui .phc {
     margin-bottom: var(--sp-1);
   }
 
-  .sx .bub {
+  .sx .gq {
     width: calc((100% - 4*var(--sp-2))/5);
     max-width: 90px;
   }

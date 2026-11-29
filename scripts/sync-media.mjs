@@ -9,7 +9,7 @@ import sharp from "sharp";
 const repo = resolve(process.env.GAMIQ_REPO || "../gamiq");
 const out = "src/assets";
 // Panel pictures: every pixel of the 64 x 64 matrix becomes a round dot in a cell of CELL px, DOT is the dot diameter relative to the cell.
-const CELL = 8, DOT = 1, UNLIT = 14, LIMIT_KB = 40;
+const CELL = 8, DOT = 7 / 8, UNLIT = 14, LIMIT_KB = 40;
 const langs = readdirSync("src/_data/i18n").filter(f => f.endsWith(".json")).map(f => JSON.parse(readFileSync(`src/_data/i18n/${f}`, "utf8")).meta.lang).sort();
 const bb = "games/basketball/golden/red-{lang}", cc = "games/colourcycle/golden/red-{lang}", tb = "games/timebar/golden/red-{lang}", iv = "games/intervaltimer/golden/red-{lang}";
 const panels = {

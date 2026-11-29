@@ -21,7 +21,7 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 |---|---|---|
 | `src/home.njk`, `src/page.njk` | Page generators: the landing page and the sub pages, one page per language (and slug) | yes |
 | `src/index.html` | Redirect from `/` to `/de/` or `/en/` by browser language | yes |
-| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk`, `home-blocks.njk` (all chapters of the landing page) | yes |
+| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk`, `frames.njk` (device frames around the screen pictures: GAMiq housing, phone, tablet), `home-blocks.njk` (all chapters of the landing page) | yes |
 | `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) | yes |
 | `src/_data/i18n/<lang>.json` | All texts, one file per language; the list of files is the list of languages | yes |
 | `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `build.js` (cache-busting stamp) | yes |
