@@ -265,7 +265,8 @@
       "Customisable with your club's logo"
     ],
     "alt": "Two stacked GAMiq units",
-    "more": "Learn more →"
+    "more": "Learn more →",
+    "clip_hero": "Turnable rendering of a GAMiq unit"
   },
   "open": {
     "eyebrow": "Downloads",
@@ -348,7 +349,36 @@
     ],
     "open_title": "Build it yourself",
     "open_text": "The print files and the bill of materials are open. How to get them is in the chapter Downloads on the home page.",
-    "open_btn": "To the downloads →"
+    "open_btn": "To the downloads →",
+    "clips_title": "Animated renderings",
+    "clips_sub": "How the unit is built, stacked and hung. The animations are still to come; placeholders stand in until then.",
+    "clips": [
+      {
+        "n": "stack",
+        "t": "Stacking",
+        "d": "The units are stacked, the corners fit into each other."
+      },
+      {
+        "n": "mount",
+        "t": "Attaching and standing it up",
+        "d": "Hanging on the side hooks, standing, mounting on the wall."
+      },
+      {
+        "n": "build",
+        "t": "Built from simple parts",
+        "d": "Frame, corners, back cover and rubber feet."
+      },
+      {
+        "n": "feet-corners",
+        "t": "Rubber feet and corners",
+        "d": "Close-up of the robust spots."
+      },
+      {
+        "n": "hall",
+        "t": "Units in the hall",
+        "d": "The units are placed around the court."
+      }
+    ]
   },
   "pg_imprint": {
     "eyebrow": "Legal",
@@ -828,5 +858,8 @@
         ]
       }
     ]
+  },
+  "clip": {
+    "soon": "Rendering to follow"
   }
 }

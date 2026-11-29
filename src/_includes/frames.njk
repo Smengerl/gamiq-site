@@ -6,6 +6,8 @@
    tablet(src, alt, w, h)  generic tablet outline (rounded, camera dot) around a screenshot of w x h px.
    panel(base, lang, n, alt)   panel picture src/assets/<lang>/panels/<n>.webp in the GAMiq frame; base is the path to the assets folder (../assets/ or ../../assets/).
    screen(base, lang, n, alt)  phone screenshot src/assets/<lang>/phone/<n>.png (top part, 585 x 900) in the phone frame.
+   clip(name, label, soon)  placeholder for the rendering clip <name> (#15): 16:9 box with the caption; to be replaced by the video player
+                           (name.mp4/.webm/.webp in src/assets/renderings/, see docs/renderings.md) once the clip exists.
    defs()                  the SVG symbol of the GAMiq housing; call once per page, before the first picture.
    Styled by the section "Device frames" in src/css/site.css. Lines use the design-system greys (--muted, --raised).
    Inputs: none (src is the full path of the picture, built by the caller).
@@ -21,3 +23,4 @@
 {%- macro tablet(src, alt, w, h) %}{% set ratio = (93 * h / w + 7) / 100 %}<div class="dev tabc" style="--ry:{{ (4.5 / ratio) | round(1) }}%"><div class="dev-in"><img src="{{ src }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}" loading="lazy"></div></div>{% endmacro -%}
 {%- macro panel(base, lang, n, alt) %}{{ gamiq(base + lang + "/panels/" + n + ".webp", alt) }}{% endmacro -%}
 {%- macro screen(base, lang, n, alt) %}{{ phone(base + lang + "/phone/" + n + ".png", alt, 585, 900) }}{% endmacro -%}
+{%- macro clip(name, label, soon) %}<figure class="clip" data-clip="{{ name }}" role="img" aria-label="{{ label }} ({{ soon }})"><span>{{ soon }}</span><figcaption>{{ label }}</figcaption></figure>{% endmacro -%}
