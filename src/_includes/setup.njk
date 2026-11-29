@@ -2,11 +2,27 @@
    (tablet or phone) at the end; captions below. Used for the example set-ups of the game type pages.
    setup(c, ctl, lang)  c = one entry of pg_<slug>.setups (name, d, claim, device, units: t + p),
                         ctl = the matching entry of games.js (ctl.kind "tablet" or "phone", ctl.n picture name), lang = L.lang.
-   Sub pages only: the paths of the pictures start with ../../assets/. Styled by .max, .cfg and .flat in site.css.
-   Included from: pages/game.njk (import). -#}
+   maxi(t, lang, base, name, claim, desc)  the Maxi set-up of basketball: five units with their roles, network lines and Wi-Fi symbol, the three phone pages of the officials below
+                        (texts t.build.units, t.build.officials, t.build.wifi, t.build.foot); base = path to the assets folder (../assets/ or ../../assets/), desc optional.
+   Sub pages only (setup): the paths of the pictures start with ../../assets/. Styled by .max, .cfg and .flat in site.css.
+   Included from: pages/game.njk (setup, maxi), home-blocks.njk (maxi). -#}
 {%- import "frames.njk" as f -%}
 {%- macro setup(c, ctl, lang) %}{% set u = c.units | length %}<div class="max cfg"><div class="ch"><h3>{{ c.name }}</h3><span class="claim">{{ c.claim }}</span></div><p>{{ c.d }}</p>
   <div class="flat" style="--u:{{ u }}">
    <div class="imgs">{% for x in c.units %}<div class="cell">{{ f.panel("../../assets/", lang, x.p, "") }}</div>{% endfor %}<div class="hub"><div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div></div><div class="cell tab {{ 'ph' if ctl.kind == 'phone' }}">{% if ctl.kind == "tablet" %}{{ f.tablet("../../assets/" + lang + "/phone/" + ctl.n + ".png", c.device, ctl.w, ctl.h) }}{% else %}{{ f.screen("../../assets/", lang, ctl.n, c.device) }}{% endif %}</div></div>
    <div class="caps">{% for x in c.units %}<b>{{ x.t }}</b>{% endfor %}<span></span><b>{{ c.device }}</b></div>
   </div></div>{% endmacro -%}
+{%- macro maxi(t, lang, base, name, claim, desc) %}<div class="max">
+  <div class="ch"><h3>{{ name }}</h3><span class="claim">{{ claim }}</span></div>{% if desc %}<p>{{ desc }}</p>{% endif %}
+  {#- Panel picture per unit; same order as t.build.units. #}
+  {%- set ps = ["shot_run","home","clock_run","guest","shot_run"] %}
+  <div class="p5">{% for u in t.build.units %}<figure>{{ f.panel(base, lang, ps[loop.index0], "") }}<figcaption><b>{{ u.t }}</b><span class="d">{{ u.d }}</span></figcaption></figure>{% endfor %}</div>
+  <div class="net"><svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
+   <line x1="9.3" y1="0" x2="9.3" y2="24"/><line x1="29.65" y1="0" x2="29.65" y2="24"/><line x1="50" y1="0" x2="50" y2="24"/><line x1="70.35" y1="0" x2="70.35" y2="24"/><line x1="90.7" y1="0" x2="90.7" y2="24"/>
+   <line x1="9.3" y1="24" x2="90.7" y2="24"/><line x1="50" y1="24" x2="50" y2="52"/><line x1="50" y1="116" x2="50" y2="150"/><path d="M50 116 L30 150"/><path d="M50 116 L70 150"/></svg>
+   <div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div><div class="wl">{{ t.build.wifi }}</div></div>
+  {#- Phone page per official; same order as t.build.officials. #}
+  {%- set ph = ["shot","game","score"] %}
+  <div class="p5"><div></div>{% for o in t.build.officials %}<figure>{{ f.screen(base, lang, ph[loop.index0], "") }}<figcaption><b>{{ o }}</b></figcaption></figure>{% endfor %}<div></div></div>
+  <p class="foot">{{ t.build.foot }}</p>
+ </div>{% endmacro -%}

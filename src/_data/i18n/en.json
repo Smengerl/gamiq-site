@@ -706,29 +706,7 @@
         "name": "Maxi",
         "d": "Five units: shot clock at each basket, score for home and guest, game time in the centre. The table crew operates with up to three phones.",
         "claim": "5 GAMiq + 3 phones",
-        "device": "Phones",
-        "units": [
-          {
-            "t": "Shot clock · Left basket",
-            "p": "shot_run"
-          },
-          {
-            "t": "Score home · Home team",
-            "p": "home"
-          },
-          {
-            "t": "Game time + possession · Centre",
-            "p": "clock_run"
-          },
-          {
-            "t": "Score guest · Guest team",
-            "p": "guest"
-          },
-          {
-            "t": "Shot clock · Right basket",
-            "p": "shot_run"
-          }
-        ]
+        "device": "Phones"
       }
     ]
   },
@@ -741,10 +719,10 @@
     ],
     "setups": [
       {
-        "name": "Two stations",
-        "d": "Blue and red change places at every step. The coach runs the circuit from one phone.",
+        "name": "Mini",
         "claim": "2 GAMiq + 1 phone",
         "device": "Phone",
+        "d": "Blue and red change places at every step. The coach runs the circuit from one phone.",
         "units": [
           {
             "t": "Station 1 · blue",
@@ -758,9 +736,9 @@
       },
       {
         "name": "Three stations",
-        "d": "Cyan joins; the order of the colours stays fixed: blue, red, cyan, violet, grey.",
         "claim": "3 GAMiq + 1 phone",
         "device": "Phone",
+        "d": "Cyan joins; the order of the colours stays fixed: blue, red, cyan, violet, grey.",
         "units": [
           {
             "t": "Station 1 · blue",
@@ -775,6 +753,58 @@
             "p": "cc3"
           }
         ]
+      },
+      {
+        "name": "Four stations",
+        "claim": "4 GAMiq + 1 phone",
+        "device": "Phone",
+        "d": "Violet joins. Every station has its colour, so the athletes find their place at a glance.",
+        "units": [
+          {
+            "t": "Station 1 · blue",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · red",
+            "p": "cc2"
+          },
+          {
+            "t": "Station 3 · cyan",
+            "p": "cc3"
+          },
+          {
+            "t": "Station 4 · violet",
+            "p": "cc4"
+          }
+        ]
+      },
+      {
+        "name": "Five stations",
+        "claim": "5 GAMiq + 1 phone",
+        "device": "Phone",
+        "d": "The full circuit with all five colours, still run from one phone.",
+        "units": [
+          {
+            "t": "Station 1 · blue",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · red",
+            "p": "cc2"
+          },
+          {
+            "t": "Station 3 · cyan",
+            "p": "cc3"
+          },
+          {
+            "t": "Station 4 · violet",
+            "p": "cc4"
+          },
+          {
+            "t": "Station 5 · grey",
+            "p": "cc5"
+          }
+        ]
       }
     ]
   },
@@ -787,7 +817,7 @@
     ],
     "setups": [
       {
-        "name": "One display",
+        "name": "Mini",
         "d": "One GAMiq on the wall, operated from the phone.",
         "claim": "1 GAMiq + 1 phone",
         "device": "Phone",
@@ -813,6 +843,26 @@
             "p": "tb_countdown"
           }
         ]
+      },
+      {
+        "name": "Three displays",
+        "claim": "3 GAMiq + 1 phone",
+        "device": "Phone",
+        "d": "The elapsed time three times, in three places of the hall, so it is visible from everywhere.",
+        "units": [
+          {
+            "t": "Elapsed time",
+            "p": "tb_timer"
+          },
+          {
+            "t": "Elapsed time",
+            "p": "tb_timer"
+          },
+          {
+            "t": "Elapsed time",
+            "p": "tb_timer"
+          }
+        ]
       }
     ]
   },
@@ -825,10 +875,10 @@
     ],
     "setups": [
       {
-        "name": "One display",
-        "d": "One GAMiq with time, round and ring, operated from the phone.",
+        "name": "Mini",
         "claim": "1 GAMiq + 1 phone",
         "device": "Phone",
+        "d": "One GAMiq with time, round and ring, operated from the phone.",
         "units": [
           {
             "t": "Combined",
@@ -837,14 +887,54 @@
         ]
       },
       {
+        "name": "Two displays",
+        "claim": "2 GAMiq + 1 phone",
+        "device": "Phone",
+        "d": "The time on one display, the round on the other, each hung separately.",
+        "units": [
+          {
+            "t": "Time",
+            "p": "iv_work_time"
+          },
+          {
+            "t": "Rounds",
+            "p": "iv_work_rounds"
+          }
+        ]
+      },
+      {
         "name": "Three displays",
-        "d": "The coach sees the combined display, the far end of the hall the time, the round counter hangs where everyone can see it.",
         "claim": "3 GAMiq + 1 phone",
         "device": "Phone",
+        "d": "The combined display three times, spread around the hall, so every group sees time, round and ring.",
         "units": [
           {
             "t": "Combined",
             "p": "iv_work_combi"
+          },
+          {
+            "t": "Combined",
+            "p": "iv_work_combi"
+          },
+          {
+            "t": "Combined",
+            "p": "iv_work_combi"
+          }
+        ]
+      },
+      {
+        "name": "Four displays",
+        "claim": "4 GAMiq + 1 phone",
+        "device": "Phone",
+        "d": "Two pairs of time and round, apart on two sides of the hall.",
+        "units": [
+          {
+            "t": "Time",
+            "p": "iv_work_time"
+          },
+          {
+            "t": "Rounds",
+            "p": "iv_work_rounds"
           },
           {
             "t": "Time",
