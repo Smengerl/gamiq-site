@@ -4,15 +4,18 @@
    Included from: base.njk and base-sub.njk.
 -#}
 <nav><div class="wrap"><a class="logo" href="{{ up or "./" }}"><i></i>GAMiq</a>
-<div class="links"><a href="{{ up }}features/">{{ t.nav.features }}</a><div class="dd"><a class="dd-t" href="{{ up }}#spielarten" aria-haspopup="true">{{ t.nav.types }}</a><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/">{{ t.types.items[loop.index0].t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}#ausbau">{{ t.nav.build }}</a><a href="{{ up }}hardware/">{{ t.nav.hardware }}</a><a href="{{ up }}#downloads">{{ t.nav.open }}</a><a href="{{ up }}faq/">{{ t.nav.faq }}</a></div>
+<div class="links"><a href="{{ up }}features/">{{ t.nav.features }}</a><div class="dd"><a class="dd-t" href="{{ up }}#spielarten" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</a><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/">{{ t.types.items[loop.index0].t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}#ausbau">{{ t.nav.build }}</a><a href="{{ up }}hardware/">{{ t.nav.hardware }}</a><a href="{{ up }}#downloads">{{ t.nav.open }}</a><a href="{{ up }}faq/">{{ t.nav.faq }}</a></div>
 <a class="lang" href="{{ langhref }}">{{ t.nav.other_lang }}</a><a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>
 <script>
 // Touch screens have no hover: the first tap on "Game types" opens the menu, the second follows the link.
 document.querySelectorAll(".dd").forEach(function (d) {
   var a = d.firstElementChild;
   a.addEventListener("click", function (e) {
-    if (matchMedia("(hover: none)").matches && !d.classList.contains("open")) { e.preventDefault(); d.classList.add("open"); }
+    if (matchMedia("(hover: none)").matches && !d.classList.contains("open")) { e.preventDefault(); d.classList.add("open"); show(); }
   });
-  document.addEventListener("click", function (e) { if (!d.contains(e.target)) d.classList.remove("open"); });
+  document.addEventListener("click", function (e) { if (!d.contains(e.target)) { d.classList.remove("open"); a.setAttribute("aria-expanded", "false"); } });
+  var show = function () { a.setAttribute("aria-expanded", "true"); }, hide = function () { a.setAttribute("aria-expanded", String(d.classList.contains("open"))); };
+  d.addEventListener("mouseenter", show); d.addEventListener("focusin", show);
+  d.addEventListener("mouseleave", hide); d.addEventListener("focusout", hide);
 });
 </script>
