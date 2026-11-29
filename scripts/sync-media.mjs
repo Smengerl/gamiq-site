@@ -17,7 +17,7 @@ const panels = {
   clock_ready: `${bb}/clock_ready.png`, clock_run: `${bb}/clock_running_home.png`, clock_last: `${bb}/clock_last_5s.png`,
   clock_end: `${bb}/clock_period_end.png`, clock_ot: `${bb}/clock_overtime.png`,
   score: `${bb}/score_game.png`, score_rise: `${bb}/score_rise.png`, home: `${bb}/score_single_home.png`, guest: `${bb}/score_single_guest.png`,
-  cc1: `${cc}/cc_five_lane1.png`, cc2: `${cc}/cc_five_lane2.png`, cc3: `${cc}/cc_five_lane3.png`, cc_big: `${cc}/cc_run_big.png`,
+  cc1: `${cc}/cc_five_lane1.png`, cc2: `${cc}/cc_five_lane2.png`, cc3: `${cc}/cc_five_lane3.png`, cc4: `${cc}/cc_five_lane4.png`, cc5: `${cc}/cc_five_lane5.png`, cc_big: `${cc}/cc_run_big.png`,
   tb_timer: `${tb}/tb_timer_run.png`, tb_timer_pause: `${tb}/tb_timer_pause.png`, tb_timer_done: `${tb}/tb_timer_done.png`,
   tb_countdown: `${tb}/tb_countdown_run.png`, tb_countdown_alarm: `${tb}/tb_countdown_alarm.png`, tb_countdown_done: `${tb}/tb_countdown_done.png`,
   iv_prep_combi: `${iv}/iv_prep_combi.png`, iv_work_combi: `${iv}/iv_work_combi.png`, iv_rest_combi: `${iv}/iv_rest_combi.png`,

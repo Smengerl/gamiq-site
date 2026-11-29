@@ -7,6 +7,7 @@
      phone(n, alt) phone screenshot in the phone frame, src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
    Hero: headline, call to action, three panel pictures (t.hero.cap_*), chips of the other game types. -#}
 {%- import "frames.njk" as f -%}
+{%- import "setup.njk" as s -%}
 {%- macro pnl(n, alt) %}{{ f.panel("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {%- macro phone(n, alt) %}{{ f.screen("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {{ f.defs() }}<header class="hero">{% include "court.njk" %}<div class="wrap">
@@ -40,20 +41,7 @@
 {# Chapter Full build (#ausbau): t.build; the Maxi set-up with five units, network symbol and the phone pages of the three officials; smaller set-ups are on the game type pages. #}
 <section id="ausbau" class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.build.eyebrow }}</div><h2>{{ t.build.title }}</h2><p class="sub">{{ t.build.sub }}</p>
- <div class="max">
-  <div class="ch"><h3>{{ t.build.maxi.name }}</h3><span class="claim">{{ t.build.maxi.claim }}</span></div>
-  {#- Panel picture per unit of the Maxi configuration; same order as t.build.units. #}
-  {%- set ps = ["shot_run","home","clock_run","guest","shot_run"] %}
-  <div class="p5">{% for u in t.build.units %}<figure>{{ pnl(ps[loop.index0], "") }}<figcaption><b>{{ u.t }}</b><span class="d">{{ u.d }}</span></figcaption></figure>{% endfor %}</div>
-  <div class="net"><svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">
-   <line x1="9.3" y1="0" x2="9.3" y2="24"/><line x1="29.65" y1="0" x2="29.65" y2="24"/><line x1="50" y1="0" x2="50" y2="24"/><line x1="70.35" y1="0" x2="70.35" y2="24"/><line x1="90.7" y1="0" x2="90.7" y2="24"/>
-   <line x1="9.3" y1="24" x2="90.7" y2="24"/><line x1="50" y1="24" x2="50" y2="52"/><line x1="50" y1="116" x2="50" y2="150"/><path d="M50 116 L30 150"/><path d="M50 116 L70 150"/></svg>
-   <div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div><div class="wl">{{ t.build.wifi }}</div></div>
-  {#- Phone page per official; same order as t.build.officials. #}
-  {%- set ph = ["shot","game","score"] %}
-  <div class="p5"><div></div>{% for o in t.build.officials %}<figure>{{ phone(ph[loop.index0], "") }}<figcaption><b>{{ o }}</b></figcaption></figure>{% endfor %}<div></div></div>
-  <p class="foot">{{ t.build.foot }}</p>
- </div>
+ {{ s.maxi(t, L.lang, "../assets/", t.build.maxi.name, t.build.maxi.claim, "") }}
  <p style="margin-top:var(--sp-6)"><a class="btn s" href="basketball/#setups">{{ t.build.more }}</a></p></div></section>
 {# Chapter Roles (#rollen): t.roles; short version, one box per game type with its role names and a link to the game type page (the role tables are there). #}
 <section id="rollen"><div class="wrap">

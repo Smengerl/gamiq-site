@@ -5,7 +5,7 @@
 {% set g = games[P.gi] %}{% set gp = t.gamepage %}{% set box = t.roles.boxes[P.gi] %}{% set lang = P.L.lang %}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p>{% for x in pg.how %}<p class="sub">{{ x }}</p>{% endfor %}</div></header>
 <section id="setups" class="alt"><div class="wrap"><h2>{{ gp.setups_title }}</h2><p class="sub">{{ gp.setups_sub }}</p>
-{% for c in pg.setups %}{{ s.setup(c, g.setups[loop.index0].ctl, lang) }}{% endfor %}</div></section>
+{% for c in pg.setups %}{% set ctl = g.setups[loop.index0].ctl %}{% if ctl.kind == "phones" %}{{ s.maxi(t, lang, "../../assets/", c.name, c.claim, c.d) }}{% else %}{{ s.setup(c, ctl, lang) }}{% endif %}{% endfor %}</div></section>
 <section id="roles"><div class="wrap"><h2>{{ gp.roles_title }}</h2><p class="sub">{{ gp.roles_sub }}</p>
  <div class="rolebox card"><h3>{{ box.t }}</h3><p>{{ box.d }}</p>
   <table class="rl"><thead><tr>{% for h in t.roles.th %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>

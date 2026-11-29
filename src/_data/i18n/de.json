@@ -706,29 +706,7 @@
         "name": "Maxi",
         "d": "Fünf Einheiten: Wurfuhr an jedem Korb, Punkte für Heim und Gast, Spielzeit in der Mitte. Das Kampfgericht bedient mit bis zu drei Handys.",
         "claim": "5 GAMiq + 3 Handys",
-        "device": "Handys",
-        "units": [
-          {
-            "t": "Wurfuhr · Korb links",
-            "p": "shot_run"
-          },
-          {
-            "t": "Punkte Heim · Heimteam",
-            "p": "home"
-          },
-          {
-            "t": "Spielzeit + Ballbesitz · Mitte",
-            "p": "clock_run"
-          },
-          {
-            "t": "Punkte Gast · Gastteam",
-            "p": "guest"
-          },
-          {
-            "t": "Wurfuhr · Korb rechts",
-            "p": "shot_run"
-          }
-        ]
+        "device": "Handys"
       }
     ]
   },
@@ -741,10 +719,10 @@
     ],
     "setups": [
       {
-        "name": "Zwei Stationen",
-        "d": "Blau und Rot tauschen bei jedem Schritt die Plätze. Der Trainer steuert den Zirkel mit einem Handy.",
+        "name": "Mini",
         "claim": "2 GAMiq + 1 Handy",
         "device": "Handy",
+        "d": "Blau und Rot tauschen bei jedem Schritt die Plätze. Der Trainer steuert den Zirkel mit einem Handy.",
         "units": [
           {
             "t": "Station 1 · Blau",
@@ -758,9 +736,9 @@
       },
       {
         "name": "Drei Stationen",
-        "d": "Türkis kommt dazu; die Reihenfolge der Farben bleibt fest: Blau, Rot, Türkis, Violett, Grau.",
         "claim": "3 GAMiq + 1 Handy",
         "device": "Handy",
+        "d": "Türkis kommt dazu; die Reihenfolge der Farben bleibt fest: Blau, Rot, Türkis, Violett, Grau.",
         "units": [
           {
             "t": "Station 1 · Blau",
@@ -775,6 +753,58 @@
             "p": "cc3"
           }
         ]
+      },
+      {
+        "name": "Vier Stationen",
+        "claim": "4 GAMiq + 1 Handy",
+        "device": "Handy",
+        "d": "Violett kommt dazu. Jede Station hat ihre Farbe, die Sportler finden ihren Platz auf einen Blick.",
+        "units": [
+          {
+            "t": "Station 1 · Blau",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · Rot",
+            "p": "cc2"
+          },
+          {
+            "t": "Station 3 · Türkis",
+            "p": "cc3"
+          },
+          {
+            "t": "Station 4 · Violett",
+            "p": "cc4"
+          }
+        ]
+      },
+      {
+        "name": "Fünf Stationen",
+        "claim": "5 GAMiq + 1 Handy",
+        "device": "Handy",
+        "d": "Der volle Zirkel mit allen fünf Farben, weiter mit einem Handy bedient.",
+        "units": [
+          {
+            "t": "Station 1 · Blau",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · Rot",
+            "p": "cc2"
+          },
+          {
+            "t": "Station 3 · Türkis",
+            "p": "cc3"
+          },
+          {
+            "t": "Station 4 · Violett",
+            "p": "cc4"
+          },
+          {
+            "t": "Station 5 · Grau",
+            "p": "cc5"
+          }
+        ]
       }
     ]
   },
@@ -787,7 +817,7 @@
     ],
     "setups": [
       {
-        "name": "Eine Anzeige",
+        "name": "Mini",
         "d": "Ein GAMiq an der Wand, bedient vom Handy.",
         "claim": "1 GAMiq + 1 Handy",
         "device": "Handy",
@@ -813,6 +843,26 @@
             "p": "tb_countdown"
           }
         ]
+      },
+      {
+        "name": "Drei Anzeigen",
+        "claim": "3 GAMiq + 1 Handy",
+        "device": "Handy",
+        "d": "Dreimal die abgelaufene Zeit, an drei Stellen der Halle, damit sie von überall zu sehen ist.",
+        "units": [
+          {
+            "t": "Abgelaufene Zeit",
+            "p": "tb_timer"
+          },
+          {
+            "t": "Abgelaufene Zeit",
+            "p": "tb_timer"
+          },
+          {
+            "t": "Abgelaufene Zeit",
+            "p": "tb_timer"
+          }
+        ]
       }
     ]
   },
@@ -825,10 +875,10 @@
     ],
     "setups": [
       {
-        "name": "Eine Anzeige",
-        "d": "Ein GAMiq mit Zeit, Runde und Ring, bedient vom Handy.",
+        "name": "Mini",
         "claim": "1 GAMiq + 1 Handy",
         "device": "Handy",
+        "d": "Ein GAMiq mit Zeit, Runde und Ring, bedient vom Handy.",
         "units": [
           {
             "t": "Kombiniert",
@@ -837,14 +887,54 @@
         ]
       },
       {
+        "name": "Zwei Anzeigen",
+        "claim": "2 GAMiq + 1 Handy",
+        "device": "Handy",
+        "d": "Die Zeit auf der einen, die Runde auf der anderen Anzeige, jede getrennt aufgehängt.",
+        "units": [
+          {
+            "t": "Zeit",
+            "p": "iv_work_time"
+          },
+          {
+            "t": "Runden",
+            "p": "iv_work_rounds"
+          }
+        ]
+      },
+      {
         "name": "Drei Anzeigen",
-        "d": "Der Trainer sieht die kombinierte Anzeige, das andere Hallenende die Zeit, der Rundenzähler hängt dort, wo ihn alle sehen.",
         "claim": "3 GAMiq + 1 Handy",
         "device": "Handy",
+        "d": "Dreimal die kombinierte Anzeige, verteilt in der Halle, damit jede Gruppe Zeit, Runde und Ring sieht.",
         "units": [
           {
             "t": "Kombiniert",
             "p": "iv_work_combi"
+          },
+          {
+            "t": "Kombiniert",
+            "p": "iv_work_combi"
+          },
+          {
+            "t": "Kombiniert",
+            "p": "iv_work_combi"
+          }
+        ]
+      },
+      {
+        "name": "Vier Anzeigen",
+        "claim": "4 GAMiq + 1 Handy",
+        "device": "Handy",
+        "d": "Zwei Paare aus Zeit und Runde, getrennt auf zwei Seiten der Halle.",
+        "units": [
+          {
+            "t": "Zeit",
+            "p": "iv_work_time"
+          },
+          {
+            "t": "Runden",
+            "p": "iv_work_rounds"
           },
           {
             "t": "Zeit",
