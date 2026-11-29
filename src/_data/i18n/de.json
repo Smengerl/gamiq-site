@@ -265,7 +265,8 @@
       "Mit dem Logo Ihres Vereins personalisierbar"
     ],
     "alt": "Zwei gestapelte GAMiq-Einheiten",
-    "more": "Mehr erfahren →"
+    "more": "Mehr erfahren →",
+    "clip_hero": "Drehbares Rendering einer GAMiq-Einheit"
   },
   "open": {
     "eyebrow": "Downloads",
@@ -348,7 +349,36 @@
     ],
     "open_title": "Selbst bauen",
     "open_text": "Druckdateien und Stückliste sind offen. Wie Sie sie bekommen, steht im Kapitel Downloads auf der Startseite.",
-    "open_btn": "Zu den Downloads →"
+    "open_btn": "Zu den Downloads →",
+    "clips_title": "Animierte Renderings",
+    "clips_sub": "Wie die Einheit gebaut, gestapelt und aufgehängt wird. Die Animationen folgen, bis dahin stehen hier Platzhalter.",
+    "clips": [
+      {
+        "n": "stack",
+        "t": "Stapeln",
+        "d": "Die Einheiten werden gestapelt, die Ecken greifen ineinander."
+      },
+      {
+        "n": "mount",
+        "t": "Befestigen und aufstellen",
+        "d": "Aufhängen an den Seitenhaken, Aufstellen, Montage an der Wand."
+      },
+      {
+        "n": "build",
+        "t": "Aus einfachen Teilen gebaut",
+        "d": "Rahmen, Ecken, Rückwand und Gummifüße."
+      },
+      {
+        "n": "feet-corners",
+        "t": "Gummifüße und Ecken",
+        "d": "Nahaufnahme der robusten Stellen."
+      },
+      {
+        "n": "hall",
+        "t": "Einheiten in der Halle",
+        "d": "Die Einheiten werden am Spielfeld platziert."
+      }
+    ]
   },
   "pg_imprint": {
     "eyebrow": "Rechtliches",
@@ -828,5 +858,8 @@
         ]
       }
     ]
+  },
+  "clip": {
+    "soon": "Rendering folgt"
   }
 }
