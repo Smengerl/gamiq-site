@@ -1,3 +1,7 @@
+{#- Title bar: logo, links to the chapters and sub pages, language switch, contact button.
+   Inputs: t (texts of the page language), up (path to the language root: empty on the landing page, ../ on sub pages), langhref (the same page in the other language).
+   Included from: base.njk and base-sub.njk.
+-#}
 <nav><div class="wrap"><a class="logo" href="{{ up or "./" }}"><i></i>GAMiq</a>
 <div class="links"><a href="{{ up }}features/">{{ t.nav.features }}</a><a href="{{ up }}#spielarten">{{ t.nav.types }}</a><a href="{{ up }}#ausbau">{{ t.nav.build }}</a><a href="{{ up }}hardware/">{{ t.nav.hardware }}</a><a href="{{ up }}#downloads">{{ t.nav.open }}</a><a href="{{ up }}faq/">{{ t.nav.faq }}</a></div>
 <a class="lang" href="{{ langhref }}">{{ t.nav.other_lang }}</a><a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>

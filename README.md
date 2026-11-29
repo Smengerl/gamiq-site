@@ -15,6 +15,33 @@ npm run serve    # local preview
 npm run check    # i18n parity, build, links, one h1 per page, size budget
 ```
 
+## Repository layout
+
+| Path | Contents | Edited by hand? |
+|---|---|---|
+| `src/home.njk`, `src/page.njk` | Page generators: the landing page and the sub pages, one page per language (and slug) | yes |
+| `src/index.html` | Redirect from `/` to `/de/` or `/en/` by browser language | yes |
+| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk`, `home-blocks.njk` (all chapters of the landing page) | yes |
+| `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) | yes |
+| `src/_data/i18n/<lang>.json` | All texts, one file per language; the list of files is the list of languages | yes |
+| `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `build.js` (cache-busting stamp) | yes |
+| `src/css/site.css` | Styles of the site, sections in page order | yes |
+| `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
+| `src/assets/` | Panel pictures, phone screenshots and photos from the gamiq repository; `phone/tablet_*.png` stay in this repository (see `scripts/sync-media.mjs`) | no, synced |
+| `scripts/` | `sync-tokens.mjs` and `sync-media.mjs` (copy from `../gamiq`), `check-i18n.mjs` and `check-site.mjs` (checks of `npm run check`) | yes |
+| `.github/` | Workflows `check.yml` (checks on every push) and `pages.yml` (deployment to GitHub Pages), `dependabot.yml` | yes |
+| `eleventy.config.js` | Eleventy settings: input `src`, output `_site`, `src/assets` and `src/css` copied as they are | yes |
+| `package.json`, `package-lock.json` | Dependencies (Eleventy, sharp) and scripts; see below | `package-lock.json` never |
+| `_site/`, `node_modules/` | Build output and installed packages, not in git | no, generated |
+| `LICENSE`, `LICENSE-pictures` | Licence of the code and of the pictures | yes |
+
+**How a page is built:** a language file (`src/_data/i18n/<lang>.json`) is loaded by `src/_data/languages.js`. `src/home.njk` renders `home-blocks.njk` once per language, `src/page.njk` renders one `pages/<slug>.njk` per language and slug of `pagelist.js`. The templates read their texts as `t.<chapter>.<key>`, wrap them in `base.njk` or `base-sub.njk` and write them to `_site/<lang>/...`.
+Every `.njk` file starts with a comment that names its task, its inputs and where it is included from; `npm run check` fails for a template without it.
+
+**`package-lock.json` is committed on purpose.** It pins the exact version of every dependency and its integrity hash. `npm ci` in the workflows needs it and fails without it, so the checks and the Pages build use the same versions as a local build (Eleventy, and `sharp` with its binary packages). Without it a new minor version could change the output or break the build without any change here. It is not edited by hand and changes only through `npm install` or `npm update`; Dependabot proposes the updates (`.github/dependabot.yml`), package and lock file together.
+
+## Notes
+
 - `src/css/tokens.css` and `src/assets/` are synced, never edited here.
 - `src/css/site.css` format: one selector and one declaration per line, a blank line between rules, no line above 120 characters;
   sections in page order, each with a header comment naming the area and the template that uses it; a media query stands directly after the rules it changes.

@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # package.json and package-lock.json are updated together (see "Repository layout" in the README)
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

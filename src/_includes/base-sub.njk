@@ -1,3 +1,7 @@
+{#- Page shell of the sub pages: <head> (title, noindex for stub pages, hreflang links, stylesheets), title bar, page content, footer.
+   Inputs: P (page entry of pagelist.js: L, slug), title and noindex (computed in src/page.njk), languages, build, content.
+   Included from: used as layout by src/page.njk.
+-#}
 <!doctype html>
 <html lang="{{ P.L.lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ title }} – GAMiq</title>{% if noindex %}<meta name="robots" content="noindex">{% endif %}

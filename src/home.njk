@@ -6,5 +6,9 @@ pagination:
 permalink: "/{{ L.lang }}/index.html"
 layout: base.njk
 ---
+{#- Landing page: one page per language at /<lang>/ (pagination over languages.js), content in home-blocks.njk.
+   Inputs: L (language entry), t (its texts).
+   Included from: Eleventy builds it directly; layout base.njk.
+-#}
 {% set t = L.t %}
 {% include "home-blocks.njk" %}
