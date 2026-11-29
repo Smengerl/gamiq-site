@@ -1,11 +1,15 @@
 // Copies panel renders and phone screenshots from the gamiq repository and makes web photos. Originals stay there.
-// tablet_mini.png and tablet_midi.png in src/assets/phone are not copied from there: they are the real page at 820 px width (all parts side by side), cropped, kept in this repository.
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+// Pictures that show text are made per language: src/assets/<lang>/panels and src/assets/<lang>/phone; the languages are the files in src/_data/i18n/.
+// Panel renders: golden/red-<lang> of the game; the folder must exist for every language, else the sync fails.
+// Phone screenshots: gamiq renders the web UI in German only, so every language gets the same file for now (listed in src/assets/untranslated.json).
+// tablet_mini.png and tablet_midi.png in src/assets/<lang>/phone are not copied from there: they are the real page at 820 px width (all parts side by side), cropped, kept in this repository (German texts).
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
 const repo = resolve(process.env.GAMIQ_REPO || "../gamiq");
 const out = "src/assets";
-const bb = "games/basketball/golden/red-de", cc = "games/colourcycle/golden/red-de", tb = "games/timebar/golden/red-de", iv = "games/intervaltimer/golden/red-de";
+const langs = readdirSync("src/_data/i18n").filter(f => f.endsWith(".json")).map(f => JSON.parse(readFileSync(`src/_data/i18n/${f}`, "utf8")).meta.lang).sort();
+const bb = "games/basketball/golden/red-{lang}", cc = "games/colourcycle/golden/red-{lang}", tb = "games/timebar/golden/red-{lang}", iv = "games/intervaltimer/golden/red-{lang}";
 const panels = {
   shot_ready: `${bb}/run_24.png`, shot_run: `${bb}/run_13.png`, shot_expired: `${bb}/expired_lit.png`,
   clock_ready: `${bb}/clock_ready.png`, clock_run: `${bb}/clock_running_home.png`, clock_last: `${bb}/clock_last_5s.png`,
@@ -23,15 +27,21 @@ const phone = {
   tb: "games/timebar/docs/ui/web-timebar-bar-running.png", iv: "games/intervaltimer/docs/ui/web-intervaltimer-session-work.png", pair: "docs/design/target-ui/web-pairing.png", roles: "docs/design/target-ui/web-games-job.png",
 };
 const photo = "print/photos/fully_assembled_stacked.png";
-const missing = [...Object.values(panels), ...Object.values(phone), photo].filter(path => !existsSync(`${repo}/${path}`));
+const want = (path, lang) => `${repo}/${path.replace("{lang}", lang)}`;
+const missing = langs.flatMap(lang => [...Object.values(panels).map(p => p.replace("{lang}", lang)), ...Object.values(phone), photo]).filter((path, i, all) => all.indexOf(path) === i).filter(path => !existsSync(`${repo}/${path}`));
 if (missing.length) {
   console.error(`Cannot sync media: missing files in ${repo}:\n${missing.map(path => `  ${path}`).join("\n")}\nCheck out the complete gamiq repository at ../gamiq or set GAMIQ_REPO to its path.`);
   process.exit(1);
 }
-mkdirSync(`${out}/panels`, { recursive: true });
-mkdirSync(`${out}/phone`, { recursive: true });
 mkdirSync(`${out}/photos`, { recursive: true });
-for (const [n, p] of Object.entries(panels)) copyFileSync(`${repo}/${p}`, `${out}/panels/${n}.png`);
-for (const [n, p] of Object.entries(phone)) copyFileSync(`${repo}/${p}`, `${out}/phone/${n}.png`);
+for (const lang of langs) {
+  mkdirSync(`${out}/${lang}/panels`, { recursive: true });
+  mkdirSync(`${out}/${lang}/phone`, { recursive: true });
+  for (const [n, p] of Object.entries(panels)) copyFileSync(want(p, lang), `${out}/${lang}/panels/${n}.png`);
+  for (const [n, p] of Object.entries(phone)) copyFileSync(want(p, lang), `${out}/${lang}/phone/${n}.png`);
+}
+// Pictures that show text in German on pages of another language: listed for the check (npm run check prints them).
+const german = [...Object.keys(phone), "tablet_mini", "tablet_midi"].map(n => `phone/${n}.png`);
+writeFileSync(`${out}/untranslated.json`, JSON.stringify(Object.fromEntries(langs.filter(l => l !== "de").map(l => [l, german])), null, 2) + "\n");
 await sharp(`${repo}/${photo}`).resize(1200).jpeg({ quality: 78 }).toFile(`${out}/photos/stacked.jpg`);
-console.log("media synced");
+console.log(`media synced for ${langs.join(", ")}`);

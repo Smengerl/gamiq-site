@@ -29,5 +29,9 @@ for (const p of njk) {
   const body = readFileSync(p, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
   if (!/^\{#-?\s/.test(body)) err(`${p}: no header comment ({# task, inputs, included from #})`);
 }
+// Pictures that show text but exist only in German: listed, not an error (see scripts/sync-media.mjs).
+if (existsSync("src/assets/untranslated.json")) {
+  for (const [lang, files] of Object.entries(JSON.parse(readFileSync("src/assets/untranslated.json", "utf8")))) console.log(`note: ${files.length} pictures on the ${lang} pages show German texts: ${files.join(", ")}`);
+}
 console.log(bad ? `site: ${bad} problem(s)` : `site: ${pages.length} pages ok`);
 process.exit(bad ? 1 : 0);

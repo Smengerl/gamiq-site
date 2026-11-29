@@ -1,13 +1,13 @@
 {#- Landing page content, top to bottom: hero, then one <section> per chapter (a comment marks each one), then the contact form script.
    Texts come from the chapter keys of the language file (t.<chapter>), the chapter ids are the anchors of the title bar.
-   Inputs: t (texts of the page language).
+   Inputs: t (texts of the page language), L (language entry; L.lang selects the picture folder).
    Included from: src/home.njk.
    Macros:
-     pnl(n, alt)   panel picture src/assets/panels/<n>.png (64 x 64 matrix of a display); n is a key of the panels list in scripts/sync-media.mjs, alt "" for decorative pictures.
-     phone(n, alt) phone screenshot src/assets/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
+     pnl(n, alt)   panel picture src/assets/<lang>/panels/<n>.png (64 x 64 matrix of a display); n is a key of the panels list in scripts/sync-media.mjs, alt "" for decorative pictures.
+     phone(n, alt) phone screenshot src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
    Hero: headline, call to action, three panel pictures (t.hero.cap_*), chips of the other game types. -#}
-{%- macro pnl(n, alt) %}<div class="bub"><img class="pnl" src="../assets/panels/{{ n }}.png" alt="{{ alt }}" width="64" height="64" loading="lazy"></div>{% endmacro -%}
-{%- macro phone(n, alt) %}<div class="phc"><img src="../assets/phone/{{ n }}.png" alt="{{ alt }}" width="585" height="900" style="aspect-ratio:585/900;object-fit:cover;object-position:top" loading="lazy"></div>{% endmacro -%}
+{%- macro pnl(n, alt) %}<div class="bub"><img class="pnl" src="../assets/{{ L.lang }}/panels/{{ n }}.png" alt="{{ alt }}" width="64" height="64" loading="lazy"></div>{% endmacro -%}
+{%- macro phone(n, alt) %}<div class="phc"><img src="../assets/{{ L.lang }}/phone/{{ n }}.png" alt="{{ alt }}" width="585" height="900" style="aspect-ratio:585/900;object-fit:cover;object-position:top" loading="lazy"></div>{% endmacro -%}
 <header class="hero">{% include "court.njk" %}<div class="wrap">
  <div><div class="eyebrow">{{ t.hero.eyebrow }}</div>
  <h1>{{ t.hero.h1 }}</h1>
@@ -43,7 +43,7 @@
  <div class="eyebrow">{{ t.build.eyebrow }}</div><h2>{{ t.build.title }}</h2><p class="sub">{{ t.build.sub }}</p>
  {% for c in t.build.configs %}{% set u = c.units | length %}{% set n = u + 2 %}<div class="max cfg"><div class="ch"><h3>{{ c.name }}</h3><span class="claim">{{ c.claim }}</span></div><p>{{ c.d }}</p>
   <div class="flat" style="--u:{{ u }}">
-   <div class="imgs">{% for x in c.units %}<div class="cell">{{ pnl(x.p, "") }}</div>{% endfor %}<div class="hub"><div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div></div><div class="cell tab"><div class="phc tabc"><img src="../assets/phone/tablet_{{ c.name | lower }}.png" alt="{{ c.tablet }}" width="615" height="{{ 360 if c.name == 'Midi' else 265 }}" loading="lazy"></div></div></div>
+   <div class="imgs">{% for x in c.units %}<div class="cell">{{ pnl(x.p, "") }}</div>{% endfor %}<div class="hub"><div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div></div><div class="cell tab"><div class="phc tabc"><img src="../assets/{{ L.lang }}/phone/tablet_{{ c.name | lower }}.png" alt="{{ c.tablet }}" width="615" height="{{ 360 if c.name == 'Midi' else 265 }}" loading="lazy"></div></div></div>
    <div class="caps">{% for x in c.units %}<b>{{ x.t }}</b>{% endfor %}<span></span><b>{{ c.tablet }}</b></div>
   </div></div>{% endfor %}
  <div class="max">
@@ -79,7 +79,7 @@
 <section id="bedienung" class="alt"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.operate.eyebrow }}</div><h2>{{ t.operate.title }}</h2>
   <ul class="tick">{% for i in t.operate.ticks %}<li>{{ i }}</li>{% endfor %}</ul></div>
-  <div class="ph3"><div class="phone"><img src="../assets/phone/pair.png" alt="" width="585" height="1266" loading="lazy"></div><div class="phone"><img src="../assets/phone/roles.png" alt="" width="585" height="1266" loading="lazy"></div><div class="phone"><img src="../assets/phone/score.png" alt="" width="585" height="1266" loading="lazy"></div></div></div>
+  <div class="ph3"><div class="phone"><img src="../assets/{{ L.lang }}/phone/pair.png" alt="" width="585" height="1266" loading="lazy"></div><div class="phone"><img src="../assets/{{ L.lang }}/phone/roles.png" alt="" width="585" height="1266" loading="lazy"></div><div class="phone"><img src="../assets/{{ L.lang }}/phone/score.png" alt="" width="585" height="1266" loading="lazy"></div></div></div>
 </div></section>
 {# Chapter Hardware (#hardware): t.hardware; photo of stacked units, link to the hardware page. #}
 <section id="hardware"><div class="wrap">
