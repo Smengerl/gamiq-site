@@ -338,7 +338,6 @@ h1 {
 }
 
 .pnl {
-  image-rendering: pixelated;
   width: 100%;
   aspect-ratio: 1;
   border-radius: 8px;
@@ -1091,7 +1090,6 @@ table.rl td span {
 .sx img {
   border-radius: 6px;
   width: 100%;
-  image-rendering: pixelated;
 }
 
 table.rl td:first-child {

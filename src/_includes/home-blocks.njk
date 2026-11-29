@@ -3,10 +3,10 @@
    Inputs: t (texts of the page language), L (language entry; L.lang selects the picture folder).
    Included from: src/home.njk.
    Macros:
-     pnl(n, alt)   panel picture src/assets/<lang>/panels/<n>.png (64 x 64 matrix of a display); n is a key of the panels list in scripts/sync-media.mjs, alt "" for decorative pictures.
+     pnl(n, alt)   panel picture src/assets/<lang>/panels/<n>.webp (round-dot picture of the 64 x 64 matrix of a display, 512 x 512); n is a key of the panels list in scripts/sync-media.mjs, alt "" for decorative pictures.
      phone(n, alt) phone screenshot src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
    Hero: headline, call to action, three panel pictures (t.hero.cap_*), chips of the other game types. -#}
-{%- macro pnl(n, alt) %}<div class="bub"><img class="pnl" src="../assets/{{ L.lang }}/panels/{{ n }}.png" alt="{{ alt }}" width="64" height="64" loading="lazy"></div>{% endmacro -%}
+{%- macro pnl(n, alt) %}<div class="bub"><img class="pnl" src="../assets/{{ L.lang }}/panels/{{ n }}.webp" alt="{{ alt }}" width="512" height="512" loading="lazy"></div>{% endmacro -%}
 {%- macro phone(n, alt) %}<div class="phc"><img src="../assets/{{ L.lang }}/phone/{{ n }}.png" alt="{{ alt }}" width="585" height="900" style="aspect-ratio:585/900;object-fit:cover;object-position:top" loading="lazy"></div>{% endmacro -%}
 <header class="hero">{% include "court.njk" %}<div class="wrap">
  <div><div class="eyebrow">{{ t.hero.eyebrow }}</div>

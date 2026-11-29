@@ -27,7 +27,7 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 | `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `build.js` (cache-busting stamp) | yes |
 | `src/css/site.css` | Styles of the site, sections in page order | yes |
 | `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
-| `src/assets/` | `<lang>/panels` and `<lang>/phone` (pictures with text, one folder per language), `photos/`, `untranslated.json` (pictures that still show German on other languages) from the gamiq repository; `<lang>/phone/tablet_*.png` stay in this repository (see `scripts/sync-media.mjs`) | no, synced |
+| `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (pictures with text, one folder per language), `photos/`, `untranslated.json` (pictures that still show German on other languages) from the gamiq repository; `<lang>/phone/tablet_*.png` stay in this repository (see `scripts/sync-media.mjs`) | no, synced |
 | `scripts/` | `sync-tokens.mjs` and `sync-media.mjs` (copy from `../gamiq`), `check-i18n.mjs` and `check-site.mjs` (checks of `npm run check`) | yes |
 | `.github/` | Workflows `check.yml` (checks on every push) and `pages.yml` (deployment to GitHub Pages), `dependabot.yml` | yes |
 | `eleventy.config.js` | Eleventy settings: input `src`, output `_site`, `src/assets` and `src/css` copied as they are | yes |
