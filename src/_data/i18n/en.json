@@ -127,12 +127,13 @@
       "Football"
     ],
     "soon_ask": "A particular sport in your club?",
-    "soon_link": "Tell us."
+    "soon_link": "Tell us.",
+    "more": "Set-ups and roles →"
   },
   "build": {
     "eyebrow": "From a first set to the full build · example basketball",
     "title": "For every hall size: from Mini to Maxi",
-    "sub": "Three example setups for basketball, from the first set to the full build. All units and devices sit on the same Wi-Fi and stay in sync over it. The roles are freely set, and a display can be added at any time.",
+    "sub": "The full build for basketball: all units and devices sit on the same Wi-Fi and stay in sync over it. Smaller set-ups, from the first set with one tablet, and the set-ups of the other game types are on the pages of the game types.",
     "wifi": "Wi-Fi · all in sync",
     "units": [
       {
@@ -162,52 +163,11 @@
       "Official 3"
     ],
     "foot": "* A table crew can also operate all units at once from one tablet.",
-    "configs": [
-      {
-        "name": "Mini",
-        "d": "One tablet runs game time with possession and the score for home and guest.",
-        "tablet": "Tablet",
-        "units": [
-          {
-            "t": "Game time + possession",
-            "p": "clock_run"
-          },
-          {
-            "t": "Score",
-            "p": "score"
-          }
-        ],
-        "claim": "2 GAMiq + 1 tablet"
-      },
-      {
-        "name": "Midi",
-        "d": "One tablet, plus a shot clock each for home and guest.",
-        "tablet": "Tablet",
-        "units": [
-          {
-            "t": "Shot clock home",
-            "p": "shot_run"
-          },
-          {
-            "t": "Score",
-            "p": "score"
-          },
-          {
-            "t": "Game time + possession",
-            "p": "clock_run"
-          },
-          {
-            "t": "Shot clock guest",
-            "p": "shot_run"
-          }
-        ],
-        "claim": "4 GAMiq + 1 tablet"
-      }
-    ],
     "maxi": {
       "name": "Maxi",
       "claim": "5 GAMiq + 3 phones"
-    }
+    },
+    "more": "More set-ups for every game type"
   },
   "roles": {
     "eyebrow": "Roles",
@@ -279,7 +239,8 @@
           }
         ]
       }
-    ]
+    ],
+    "more": "Set-ups, roles and operation →"
   },
   "operate": {
     "eyebrow": "Operation",
@@ -651,5 +612,221 @@
       }
     ],
     "contact": "To the contact form →"
+  },
+  "gamepage": {
+    "eyebrow": "Game type",
+    "how_title": "How GAMiq supports the game",
+    "setups_title": "Example set-ups",
+    "setups_sub": "All units and devices sit on the same Wi-Fi and stay in sync over it. The roles are freely set, and a display can be added at any time.",
+    "roles_title": "Roles and operation",
+    "roles_sub": "Every unit takes one role. The phone page of the role shows what the person at the table operates.",
+    "cta_title": "Planning a set-up for your hall?",
+    "cta_text": "Tell us the sport, the hall and how many displays you have in mind. We work out the set-up together.",
+    "cta_btn": "Get in touch",
+    "all": "All game types"
+  },
+  "pg_basketball": {
+    "title": "Basketball",
+    "sub": "Shot clock, game time with possession arrow and score from identical units, operated by the table crew from a phone or tablet.",
+    "how": [
+      "Every GAMiq takes one role in the game: the shot clock with 24 s and 14 s after an offensive rebound, the game time with the current period and the possession arrow, or the score for home and guest.",
+      "The table crew controls the units over Wi-Fi from a tablet or up to three phones at once. No app and no server are needed, the control page opens by QR code."
+    ],
+    "setups": [
+      {
+        "name": "Mini",
+        "d": "One tablet runs game time with possession and the score for home and guest.",
+        "claim": "2 GAMiq + 1 tablet",
+        "device": "Tablet",
+        "units": [
+          {
+            "t": "Game time + possession",
+            "p": "clock_run"
+          },
+          {
+            "t": "Score",
+            "p": "score"
+          }
+        ]
+      },
+      {
+        "name": "Midi",
+        "d": "One tablet, plus a shot clock each for home and guest.",
+        "claim": "4 GAMiq + 1 tablet",
+        "device": "Tablet",
+        "units": [
+          {
+            "t": "Shot clock home",
+            "p": "shot_run"
+          },
+          {
+            "t": "Score",
+            "p": "score"
+          },
+          {
+            "t": "Game time + possession",
+            "p": "clock_run"
+          },
+          {
+            "t": "Shot clock guest",
+            "p": "shot_run"
+          }
+        ]
+      },
+      {
+        "name": "Maxi",
+        "d": "Five units: shot clock at each basket, score for home and guest, game time in the centre. The table crew operates with up to three phones.",
+        "claim": "5 GAMiq + 3 phones",
+        "device": "Phones",
+        "units": [
+          {
+            "t": "Shot clock · Left basket",
+            "p": "shot_run"
+          },
+          {
+            "t": "Score home · Home team",
+            "p": "home"
+          },
+          {
+            "t": "Game time + possession · Centre",
+            "p": "clock_run"
+          },
+          {
+            "t": "Score guest · Guest team",
+            "p": "guest"
+          },
+          {
+            "t": "Shot clock · Right basket",
+            "p": "shot_run"
+          }
+        ]
+      }
+    ]
+  },
+  "pg_circuit-training": {
+    "title": "Circuit training",
+    "sub": "One colour per station, one countdown for all: when it runs out the colours move on and the group moves with them.",
+    "how": [
+      "Place one GAMiq at each station, from one to five. Every display shows one colour with its name and the time to the next change. At zero the colours move one display on.",
+      "On the coach's phone a colour wheel shows which station has which colour now. One tap on the round key moves on to the next station right away."
+    ],
+    "setups": [
+      {
+        "name": "Two stations",
+        "d": "Blue and red change places at every step. The coach runs the circuit from one phone.",
+        "claim": "2 GAMiq + 1 phone",
+        "device": "Phone",
+        "units": [
+          {
+            "t": "Station 1 · blue",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · red",
+            "p": "cc2"
+          }
+        ]
+      },
+      {
+        "name": "Three stations",
+        "d": "Cyan joins; the order of the colours stays fixed: blue, red, cyan, violet, grey.",
+        "claim": "3 GAMiq + 1 phone",
+        "device": "Phone",
+        "units": [
+          {
+            "t": "Station 1 · blue",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · red",
+            "p": "cc2"
+          },
+          {
+            "t": "Station 3 · cyan",
+            "p": "cc3"
+          }
+        ]
+      }
+    ]
+  },
+  "pg_stopwatch": {
+    "title": "Stopwatch",
+    "sub": "A time counts up to a target or down to zero, with a bar that shows how much is done.",
+    "how": [
+      "For warm-up, fitness and cardio: the time and a bar across the display. As elapsed time the clock counts up to the preset time and the bar fills. As time left it counts down, the bar drains and the last 10 seconds turn red.",
+      "Start, pause and reset come from the phone. The display stays readable from the far end of the hall."
+    ],
+    "setups": [
+      {
+        "name": "One display",
+        "d": "One GAMiq on the wall, operated from the phone.",
+        "claim": "1 GAMiq + 1 phone",
+        "device": "Phone",
+        "units": [
+          {
+            "t": "Elapsed time",
+            "p": "tb_timer"
+          }
+        ]
+      },
+      {
+        "name": "Two displays",
+        "d": "Elapsed time and time left side by side, for example for two groups with different tasks.",
+        "claim": "2 GAMiq + 1 phone",
+        "device": "Phone",
+        "units": [
+          {
+            "t": "Elapsed time",
+            "p": "tb_timer"
+          },
+          {
+            "t": "Time left",
+            "p": "tb_countdown"
+          }
+        ]
+      }
+    ]
+  },
+  "pg_interval-timer": {
+    "title": "Interval timer",
+    "sub": "Work, rest and rounds for HIIT, Tabata, EMOM and boxing rounds. The panel changes colour with every phase.",
+    "how": [
+      "The display shows the phase by its colour. A ring empties in work and fills in rest, so the athletes see at a glance how much is left.",
+      "Three roles share the job: combined (time, round and ring), the time alone in large figures for the far end of the hall, and the round counter with a strip across all rounds."
+    ],
+    "setups": [
+      {
+        "name": "One display",
+        "d": "One GAMiq with time, round and ring, operated from the phone.",
+        "claim": "1 GAMiq + 1 phone",
+        "device": "Phone",
+        "units": [
+          {
+            "t": "Combined",
+            "p": "iv_work_combi"
+          }
+        ]
+      },
+      {
+        "name": "Three displays",
+        "d": "The coach sees the combined display, the far end of the hall the time, the round counter hangs where everyone can see it.",
+        "claim": "3 GAMiq + 1 phone",
+        "device": "Phone",
+        "units": [
+          {
+            "t": "Combined",
+            "p": "iv_work_combi"
+          },
+          {
+            "t": "Time",
+            "p": "iv_work_time"
+          },
+          {
+            "t": "Rounds",
+            "p": "iv_work_rounds"
+          }
+        ]
+      }
+    ]
   }
 }

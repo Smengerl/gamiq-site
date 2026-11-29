@@ -146,6 +146,46 @@ nav .links a:hover {
   color: #fff;
 }
 
+/* "Game types" drop-down: opens on hover and keyboard focus (and by tap on touch screens, see nav.njk).
+   The padding/negative margin of .dd keeps the hover area closed between the link and the menu. */
+.dd {
+  position: relative;
+  padding: 18px 0;
+  margin: -18px 0;
+}
+
+.dd-m {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  min-width: 220px;
+  margin: 0;
+  padding: var(--sp-2);
+  list-style: none;
+  background: var(--surface);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.dd:hover .dd-m,
+.dd:focus-within .dd-m,
+.dd.open .dd-m {
+  display: block;
+}
+
+.dd-m a {
+  display: block;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.dd-m a:hover,
+.dd-m a:focus-visible {
+  background: var(--raised);
+}
+
 nav .lang {
   color: var(--muted);
   font-size: var(--fs-14);
@@ -1269,6 +1309,67 @@ header.pghead {
 .legal p {
   color: var(--muted);
   margin: 0 0 var(--sp-2);
+}
+
+/* ======================================================================
+ * Game type pages and links to them
+ * Clickable cards (stretched link on the title), the controlling device in the set-up rows.
+ * Used by: home-blocks.njk (cards), setup.njk and pages/game.njk (set-ups).
+ * ====================================================================== */
+
+/* the whole card is the click target of its title link */
+.go {
+  position: relative;
+}
+
+.go .more {
+  color: inherit;
+  text-decoration: none;
+}
+
+.go .more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.go:hover,
+.go:focus-within {
+  border-color: var(--accent);
+}
+
+.go .more:focus-visible {
+  outline: none;
+}
+
+.go:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.go .to {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.rolebox.go {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.rolebox.go h3,
+.rolebox.go p {
+  margin: 0;
+}
+
+/* a phone as controlling device in a set-up row is narrower than the tablet */
+.flat .cell.ph .dev {
+  max-width: 120px;
+  margin: 0 auto;
 }
 
 /* ======================================================================

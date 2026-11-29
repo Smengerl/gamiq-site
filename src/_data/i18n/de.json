@@ -127,12 +127,13 @@
       "Fußball"
     ],
     "soon_ask": "Eine bestimmte Sportart im Verein?",
-    "soon_link": "Sagt es uns."
+    "soon_link": "Sagt es uns.",
+    "more": "Aufbauten und Rollen →"
   },
   "build": {
     "eyebrow": "Vom Einstieg bis zum Maximalausbau · Beispiel Basketball",
     "title": "Für jede Hallengröße: von Mini bis Maxi",
-    "sub": "Drei Beispielkonfigurationen für Basketball, vom Einstieg bis zum Maximalausbau. Alle Einheiten und Geräte hängen im selben WLAN und sind darüber synchron. Die Rollen sind frei einstellbar, jederzeit kann eine Anzeige dazukommen.",
+    "sub": "Der volle Ausbau für Basketball: Alle Einheiten und Geräte hängen im selben WLAN und bleiben darüber im Gleichtakt. Kleinere Aufbauten, vom ersten Set mit einem Tablet, und die Aufbauten der anderen Spielarten stehen auf den Seiten der Spielarten.",
     "wifi": "WLAN · alle synchron",
     "units": [
       {
@@ -162,52 +163,11 @@
       "Kampfrichter 3"
     ],
     "foot": "* Ein Kampfgericht kann auch alle Geräte gleichzeitig über ein Tablet bedienen.",
-    "configs": [
-      {
-        "name": "Mini",
-        "d": "Ein Tablet bedient Spielzeit mit Ballbesitz sowie die Punkte für Heim und Gast.",
-        "tablet": "Tablet",
-        "units": [
-          {
-            "t": "Spielzeit + Ballbesitz",
-            "p": "clock_run"
-          },
-          {
-            "t": "Punkte",
-            "p": "score"
-          }
-        ],
-        "claim": "2 GAMiq + 1 Tablet"
-      },
-      {
-        "name": "Midi",
-        "d": "Ein Tablet, dazu je eine Wurfuhr für Heim und Gast.",
-        "tablet": "Tablet",
-        "units": [
-          {
-            "t": "Wurfuhr Heim",
-            "p": "shot_run"
-          },
-          {
-            "t": "Punkte",
-            "p": "score"
-          },
-          {
-            "t": "Spielzeit + Ballbesitz",
-            "p": "clock_run"
-          },
-          {
-            "t": "Wurfuhr Gast",
-            "p": "shot_run"
-          }
-        ],
-        "claim": "4 GAMiq + 1 Tablet"
-      }
-    ],
     "maxi": {
       "name": "Maxi",
       "claim": "5 GAMiq + 3 Handys"
-    }
+    },
+    "more": "Weitere Aufbauten für jede Spielart"
   },
   "roles": {
     "eyebrow": "Rollen",
@@ -279,7 +239,8 @@
           }
         ]
       }
-    ]
+    ],
+    "more": "Aufbauten, Rollen und Bedienung →"
   },
   "operate": {
     "eyebrow": "Bedienung",
@@ -651,5 +612,221 @@
       }
     ],
     "contact": "Zum Kontaktformular →"
+  },
+  "gamepage": {
+    "eyebrow": "Spielart",
+    "how_title": "So unterstützt GAMiq das Spiel",
+    "setups_title": "Beispielaufbauten",
+    "setups_sub": "Alle Einheiten und Geräte hängen im selben WLAN und bleiben darüber im Gleichtakt. Die Rollen sind frei einstellbar, eine Anzeige lässt sich jederzeit ergänzen.",
+    "roles_title": "Rollen und Bedienung",
+    "roles_sub": "Jede Einheit übernimmt eine Rolle. Die Handyseite der Rolle zeigt, was die Person am Tisch bedient.",
+    "cta_title": "Einen Aufbau für Ihre Halle planen?",
+    "cta_text": "Nennen Sie uns Sportart, Halle und wie viele Anzeigen Sie sich vorstellen. Wir erarbeiten den Aufbau gemeinsam.",
+    "cta_btn": "Kontakt aufnehmen",
+    "all": "Alle Spielarten"
+  },
+  "pg_basketball": {
+    "title": "Basketball",
+    "sub": "Wurfuhr, Spielzeit mit Ballbesitzpfeil und Punkte aus baugleichen Einheiten, bedient vom Kampfgericht per Handy oder Tablet.",
+    "how": [
+      "Jedes GAMiq übernimmt eine Rolle im Spiel: die Wurfuhr mit 24 s und 14 s nach Offensivrebound, die Spielzeit mit aktuellem Abschnitt und Ballbesitzpfeil oder die Punkte für Heim und Gast.",
+      "Das Kampfgericht steuert die Einheiten über WLAN von einem Tablet oder bis zu drei Handys gleichzeitig. Es braucht keine App und keinen Server, die Bedienseite öffnet sich per QR-Code."
+    ],
+    "setups": [
+      {
+        "name": "Mini",
+        "d": "Ein Tablet bedient Spielzeit mit Ballbesitz sowie die Punkte für Heim und Gast.",
+        "claim": "2 GAMiq + 1 Tablet",
+        "device": "Tablet",
+        "units": [
+          {
+            "t": "Spielzeit + Ballbesitz",
+            "p": "clock_run"
+          },
+          {
+            "t": "Punkte",
+            "p": "score"
+          }
+        ]
+      },
+      {
+        "name": "Midi",
+        "d": "Ein Tablet, dazu je eine Wurfuhr für Heim und Gast.",
+        "claim": "4 GAMiq + 1 Tablet",
+        "device": "Tablet",
+        "units": [
+          {
+            "t": "Wurfuhr Heim",
+            "p": "shot_run"
+          },
+          {
+            "t": "Punkte",
+            "p": "score"
+          },
+          {
+            "t": "Spielzeit + Ballbesitz",
+            "p": "clock_run"
+          },
+          {
+            "t": "Wurfuhr Gast",
+            "p": "shot_run"
+          }
+        ]
+      },
+      {
+        "name": "Maxi",
+        "d": "Fünf Einheiten: Wurfuhr an jedem Korb, Punkte für Heim und Gast, Spielzeit in der Mitte. Das Kampfgericht bedient mit bis zu drei Handys.",
+        "claim": "5 GAMiq + 3 Handys",
+        "device": "Handys",
+        "units": [
+          {
+            "t": "Wurfuhr · Korb links",
+            "p": "shot_run"
+          },
+          {
+            "t": "Punkte Heim · Heimteam",
+            "p": "home"
+          },
+          {
+            "t": "Spielzeit + Ballbesitz · Mitte",
+            "p": "clock_run"
+          },
+          {
+            "t": "Punkte Gast · Gastteam",
+            "p": "guest"
+          },
+          {
+            "t": "Wurfuhr · Korb rechts",
+            "p": "shot_run"
+          }
+        ]
+      }
+    ]
+  },
+  "pg_circuit-training": {
+    "title": "Zirkeltraining",
+    "sub": "Eine Farbe je Station, ein Countdown für alle: Läuft er ab, wandern die Farben weiter und die Gruppe mit ihnen.",
+    "how": [
+      "An jeder Station steht ein GAMiq, von einer bis fünf. Jede Anzeige zeigt eine Farbe mit ihrem Namen und die Zeit bis zum Wechsel. Bei null wandern die Farben eine Anzeige weiter.",
+      "Am Handy des Trainers zeigt ein Farbrad, welche Station gerade welche Farbe hat. Ein Tipp auf die runde Taste springt sofort zur nächsten Station."
+    ],
+    "setups": [
+      {
+        "name": "Zwei Stationen",
+        "d": "Blau und Rot tauschen bei jedem Schritt die Plätze. Der Trainer steuert den Zirkel mit einem Handy.",
+        "claim": "2 GAMiq + 1 Handy",
+        "device": "Handy",
+        "units": [
+          {
+            "t": "Station 1 · Blau",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · Rot",
+            "p": "cc2"
+          }
+        ]
+      },
+      {
+        "name": "Drei Stationen",
+        "d": "Türkis kommt dazu; die Reihenfolge der Farben bleibt fest: Blau, Rot, Türkis, Violett, Grau.",
+        "claim": "3 GAMiq + 1 Handy",
+        "device": "Handy",
+        "units": [
+          {
+            "t": "Station 1 · Blau",
+            "p": "cc1"
+          },
+          {
+            "t": "Station 2 · Rot",
+            "p": "cc2"
+          },
+          {
+            "t": "Station 3 · Türkis",
+            "p": "cc3"
+          }
+        ]
+      }
+    ]
+  },
+  "pg_stopwatch": {
+    "title": "Stoppuhr",
+    "sub": "Eine Zeit zählt hoch bis zu einem Ziel oder herunter bis null, mit einem Balken, der den Fortschritt zeigt.",
+    "how": [
+      "Für Warmup, Fitness und Cardio: die Zeit und ein Balken über die Anzeige. Als abgelaufene Zeit zählt die Uhr bis zur vorgegebenen Zeit hoch und der Balken füllt sich. Als Restzeit zählt sie herunter, der Balken leert sich und die letzten 10 Sekunden werden rot.",
+      "Start, Pause und Zurücksetzen kommen vom Handy. Die Anzeige bleibt vom anderen Ende der Halle lesbar."
+    ],
+    "setups": [
+      {
+        "name": "Eine Anzeige",
+        "d": "Ein GAMiq an der Wand, bedient vom Handy.",
+        "claim": "1 GAMiq + 1 Handy",
+        "device": "Handy",
+        "units": [
+          {
+            "t": "Abgelaufene Zeit",
+            "p": "tb_timer"
+          }
+        ]
+      },
+      {
+        "name": "Zwei Anzeigen",
+        "d": "Abgelaufene Zeit und Restzeit nebeneinander, zum Beispiel für zwei Gruppen mit verschiedenen Aufgaben.",
+        "claim": "2 GAMiq + 1 Handy",
+        "device": "Handy",
+        "units": [
+          {
+            "t": "Abgelaufene Zeit",
+            "p": "tb_timer"
+          },
+          {
+            "t": "Restzeit",
+            "p": "tb_countdown"
+          }
+        ]
+      }
+    ]
+  },
+  "pg_interval-timer": {
+    "title": "Intervall",
+    "sub": "Belastung, Pause und Runden für HIIT, Tabata, EMOM und Boxrunden. Das Panel wechselt mit jeder Phase die Farbe.",
+    "how": [
+      "Die Anzeige zeigt die Phase an ihrer Farbe. Ein Ring leert sich in der Belastung und füllt sich in der Pause, so sehen die Sportler auf einen Blick, wie viel noch bleibt.",
+      "Drei Rollen teilen sich die Aufgabe: kombiniert (Zeit, Runde und Ring), die Zeit allein in großen Ziffern für das andere Hallenende und der Rundenzähler mit einem Streifen über alle Runden."
+    ],
+    "setups": [
+      {
+        "name": "Eine Anzeige",
+        "d": "Ein GAMiq mit Zeit, Runde und Ring, bedient vom Handy.",
+        "claim": "1 GAMiq + 1 Handy",
+        "device": "Handy",
+        "units": [
+          {
+            "t": "Kombiniert",
+            "p": "iv_work_combi"
+          }
+        ]
+      },
+      {
+        "name": "Drei Anzeigen",
+        "d": "Der Trainer sieht die kombinierte Anzeige, das andere Hallenende die Zeit, der Rundenzähler hängt dort, wo ihn alle sehen.",
+        "claim": "3 GAMiq + 1 Handy",
+        "device": "Handy",
+        "units": [
+          {
+            "t": "Kombiniert",
+            "p": "iv_work_combi"
+          },
+          {
+            "t": "Zeit",
+            "p": "iv_work_time"
+          },
+          {
+            "t": "Runden",
+            "p": "iv_work_rounds"
+          }
+        ]
+      }
+    ]
   }
 }
