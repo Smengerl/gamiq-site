@@ -1,2 +1,6 @@
+{#- Sub page Privacy: legal text from the sections of the language file.
+   Inputs: pg (t.pg_privacy of the page language), t.
+   Included from: page.njk (slug "privacy").
+-#}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ pg.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1></div></header>
 <section><div class="wrap legal">{% for s in pg.sections %}<h2>{{ s.t }}</h2>{% for x in s.p %}<p>{{ x }}</p>{% endfor %}{% endfor %}</div></section>

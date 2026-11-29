@@ -21,5 +21,17 @@ for (const p of pages) {
   const kb = Buffer.byteLength(h) / 1024;
   if (kb > 100) err(`${p}: ${kb.toFixed(0)} KB of HTML, budget 100`);
 }
+// Every template starts with a comment ({# ... #}) that names its task, inputs and where it is included from (after optional front matter).
+const njk = [];
+const walkSrc = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walkSrc(p) : p.endsWith(".njk") && njk.push(p); } };
+walkSrc("src");
+for (const p of njk) {
+  const body = readFileSync(p, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
+  if (!/^\{#-?\s/.test(body)) err(`${p}: no header comment ({# task, inputs, included from #})`);
+}
+// Pictures that show text but exist only in German: listed, not an error (see scripts/sync-media.mjs).
+if (existsSync("src/assets/untranslated.json")) {
+  for (const [lang, files] of Object.entries(JSON.parse(readFileSync("src/assets/untranslated.json", "utf8")))) console.log(`note: ${files.length} pictures on the ${lang} pages show German texts: ${files.join(", ")}`);
+}
 console.log(bad ? `site: ${bad} problem(s)` : `site: ${pages.length} pages ok`);
 process.exit(bad ? 1 : 0);

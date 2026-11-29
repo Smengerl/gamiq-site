@@ -1,3 +1,7 @@
+{#- Page shell of the landing page: <head> (title, description, hreflang links, stylesheets), title bar, page content, footer.
+   Inputs: L (language entry of languages.js: lang, t), languages, build (cache-busting stamp), content (the rendered page).
+   Included from: used as layout by src/home.njk.
+-#}
 <!doctype html>
 <html lang="{{ L.lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ L.t.meta.title }}</title>

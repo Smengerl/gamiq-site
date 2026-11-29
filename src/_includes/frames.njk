@@ -1,0 +1,19 @@
+{#- Device frames drawn around every screen picture, one macro per environment, used by every picture of the site.
+   gamiq(src, alt)         front view of a GAMiq housing (simplified line drawing, proportions measured from the Fusion front view:
+                           square, four corner covers, thin side walls) with the 64 x 64 matrix picture in the opening (87 % of the width).
+                           The drawing is one SVG symbol (defs()), every picture only references it.
+   phone(src, alt, w, h)   generic phone outline (rounded, speaker slit, home bar) around a screenshot of w x h px.
+   tablet(src, alt, w, h)  generic tablet outline (rounded, camera dot) around a screenshot of w x h px.
+   defs()                  the SVG symbol of the GAMiq housing; call once per page, before the first picture.
+   Styled by the section "Device frames" in src/css/site.css. Lines use the design-system greys (--muted, --raised).
+   Inputs: none (src is the full path of the picture, built by the caller).
+   Included from: home-blocks.njk (import). -#}
+{%- macro defs() %}<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="gq-cover" d="M0 17.8V5.1A5.1 5.1 0 0 1 5.1 0H17.8V6.5H6.5V17.8Z"/>
+<rect id="gq-wall" x="17.8" y="3.4" width="64.4" height="3.1"/>
+</defs><symbol id="gq-frame" viewBox="0 0 100 100"><g class="gq-lines" style="fill:var(--raised);stroke:var(--muted)" stroke-width="1.25" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+{%- for a in [0, 90, 180, 270] %}<g transform="rotate({{ a }} 50 50)"><use href="#gq-cover"/><use href="#gq-wall"/></g>{% endfor -%}
+</g></symbol></svg>{% endmacro -%}
+{%- macro gamiq(src, alt) %}<div class="gq"><svg class="gq-f" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#gq-frame"/></svg><img class="pnl" src="{{ src }}" alt="{{ alt }}" width="512" height="512" loading="lazy"></div>{% endmacro -%}
+{%- macro phone(src, alt, w, h) %}{% set ratio = (92 * h / w + 16) / 100 %}<div class="dev phc" style="--ry:{{ (11 / ratio) | round(1) }}%"><div class="dev-in"><img src="{{ src }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}" style="aspect-ratio:{{ w }}/{{ h }};object-fit:cover;object-position:top" loading="lazy"></div></div>{% endmacro -%}
+{%- macro tablet(src, alt, w, h) %}{% set ratio = (93 * h / w + 7) / 100 %}<div class="dev tabc" style="--ry:{{ (4.5 / ratio) | round(1) }}%"><div class="dev-in"><img src="{{ src }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}" loading="lazy"></div></div>{% endmacro -%}

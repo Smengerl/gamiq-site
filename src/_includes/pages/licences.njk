@@ -1,2 +1,6 @@
+{#- Sub page Licences: legal text from the sections of the language file and a link to the contact block.
+   Inputs: pg (t.pg_licences of the page language), t.
+   Included from: page.njk (slug "licences").
+-#}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ pg.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1></div></header>
 <section><div class="wrap legal">{% for s in pg.sections %}<h2>{{ s.t }}</h2>{% for x in s.p %}<p>{{ x }}</p>{% endfor %}{% endfor %}<p><a class="btn s" href="../#kontakt">{{ pg.contact }}</a></p></div></section>
