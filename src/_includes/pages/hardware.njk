@@ -1,10 +1,10 @@
-{#- Sub page Hardware: header with the photo of stacked units, placeholders for the animated renderings (#15), fact cards, open-hardware block with link to the downloads.
+{#- Sub page Hardware: header with the photo of stacked units, fact cards, chapter Details (technical drawing with highlights, drawing.njk), open-hardware block with link to the downloads.
    Inputs: pg (t.pg_hardware of the page language), t.
    Included from: page.njk (slug "hardware").
 -#}
-{%- import "frames.njk" as f -%}
+{%- import "drawing.njk" as dr -%}
 <header class="pghead"><div class="wrap split"><div><div class="eyebrow">{{ pg.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p></div>
 <div class="photo"><img src="../../assets/photos/stacked.jpg" alt="{{ pg.alt }}" width="1200" height="800"></div></div></header>
 <section><div class="wrap"><h2>{{ pg.facts_title }}</h2><div class="grid">{% for i in pg.facts %}<div class="card"><b>{{ i.t }}</b><p>{{ i.d }}</p></div>{% endfor %}</div></div></section>
-<section><div class="wrap"><h2>{{ pg.clips_title }}</h2><p class="sub">{{ pg.clips_sub }}</p><div class="clips">{% for c in pg.clips %}<div>{{ f.clip(c.n, c.t, t.clip.soon) }}<p>{{ c.d }}</p></div>{% endfor %}</div></div></section>
+{{ dr.details(pg) }}
 <section class="alt"><div class="wrap"><h2>{{ pg.open_title }}</h2><p class="sub">{{ pg.open_text }}</p><a class="btn s" href="../#downloads">{{ pg.open_btn }}</a></div></section>

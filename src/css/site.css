@@ -1683,6 +1683,238 @@ html.stepped .rstack .sx {
 }
 
 /* ======================================================================
+ * Technical drawing
+ * Chapter "Details" of the Hardware page (drawing.njk): front and side view of a unit on a sheet, one highlight per step with leader lines
+ * to the callouts (chapters.js, stage class dt). Stepped: the drawing stays, highlight and callout fade over; otherwise numbered marks and a list.
+ * Used by: pages/hardware.njk.
+ * ====================================================================== */
+
+.dsheet {
+  position: relative;
+  aspect-ratio: 1000 / 540;
+  container-type: inline-size;
+  margin: 0 auto;
+  background: #050505;
+  border: var(--stroke) solid var(--line);
+  border-radius: 12px;
+}
+
+.dsheet svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dsheet svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.dsheet .ln,
+.dsheet .ln * {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.1;
+}
+
+.dsheet .sheet,
+.dsheet .thin {
+  stroke: var(--line);
+}
+
+.dsheet .cl {
+  stroke: var(--line);
+  stroke-dasharray: 14 3 2 3;
+  stroke-width: .8;
+}
+
+.dsheet .body use {
+  fill: var(--raised);
+}
+
+.dsheet .hid,
+.dsheet .hid * {
+  stroke-dasharray: 4 3;
+  stroke-width: .9;
+  opacity: .8;
+}
+
+.dsheet .dot {
+  fill: var(--dot);
+  stroke: none;
+}
+
+.dsheet .hatch {
+  stroke: var(--muted);
+  stroke-width: .7;
+}
+
+.dsheet .ghost,
+.dsheet .ghost * {
+  stroke-dasharray: 5 4;
+  opacity: .75;
+}
+
+.dsheet .tx {
+  fill: var(--muted);
+  font: 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .04em;
+}
+
+.dsheet .tx.big {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dsheet .tx.view {
+  font-size: 12px;
+}
+
+.dsheet .acc {
+  fill: color-mix(in srgb, var(--accent) 28%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.dsheet .hidacc {
+  fill: none;
+  stroke-dasharray: 4 3;
+}
+
+.dsheet .arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.dsheet .lead {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  marker-end: url(#dt-end);
+}
+
+.dsheet .mk {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.dsheet .hl {
+  display: none;
+  opacity: 0;
+}
+
+.dsheet .hl.on .lead {
+  stroke-dashoffset: 0;
+}
+
+.dsheet .nums circle {
+  fill: #050505;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.dsheet .nums text {
+  fill: #fff;
+  font: 700 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.dsheet .co {
+  display: none;
+}
+
+.dlist {
+  margin: var(--sp-4) 0 0;
+  padding-left: 1.4em;
+  color: var(--muted);
+}
+
+.dlist li {
+  margin-bottom: var(--sp-2);
+}
+
+.dlist b {
+  color: #fff;
+}
+
+html.stepped .dt .dsheet {
+  width: calc((100svh - 67px - 200px) * 1000 / 540);
+  max-width: 100%;
+}
+
+html.stepped .dt .dsheet .hl {
+  display: block;
+}
+
+html.stepped .dt .dsheet .nums,
+html.stepped .dt .dlist {
+  display: none;
+}
+
+html.stepped.anim .dt .dsheet .hl {
+  transition: opacity .55s ease;
+}
+
+html.stepped.anim .dt .dsheet .lead {
+  transition: stroke-dashoffset .9s ease .15s;
+}
+
+html.stepped .dt .dsheet .hl.on {
+  opacity: 1;
+}
+
+html.stepped .dt .dsheet .co {
+  display: block;
+  position: absolute;
+  width: 24%;
+  box-sizing: border-box;
+  padding-left: 1.6cqw;
+  border-left: 2px solid var(--accent);
+  font-size: max(11px, 1.45cqw);
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.stepped.anim .dt .dsheet .co {
+  transition: opacity .55s ease;
+}
+
+html.stepped .dt .dsheet .co.on {
+  opacity: 1;
+}
+
+html.stepped .dt .dsheet .co-l {
+  left: 1%;
+}
+
+html.stepped .dt .dsheet .co-r {
+  left: 77%;
+  width: 22%;
+}
+
+.dsheet .co .no {
+  display: block;
+  color: var(--accent);
+  font: 700 .85em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.dsheet .co b {
+  display: block;
+  color: #fff;
+  margin: .2em 0;
+}
+
+.dsheet .co p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ======================================================================
  * Footer
  * Footer links.
  * Used by: footer.njk.
@@ -1710,7 +1942,7 @@ footer .sp {
   margin-left: auto;
 }
 
-/* Renderings (#15): placeholders for the clips, used by frames.njk (clip) on the landing page and the Hardware page */
+/* Renderings (#15): placeholder for the clip of the landing page, used by frames.njk (clip) */
 .clip {
   display: flex;
   flex-direction: column;
@@ -1728,12 +1960,6 @@ footer .sp {
 
 .clip figcaption {
   font-weight: 600;
-}
-
-.clips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
 }
 
 .wrap-clip {

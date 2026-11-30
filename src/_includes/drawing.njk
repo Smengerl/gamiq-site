@@ -1,0 +1,81 @@
+{#- Technical drawing of a GAMiq unit for the Hardware page, chapter "Details": front view and side view (schematic, not to scale) on a drawing sheet,
+   with one highlight per step of the stage (chapters.js, class dt): accent marks on the places, leader lines to the callout of the step.
+   Geometry is drawn in the viewBox 0 0 1000 540; the callouts (HTML) sit over the same coordinates (left 1 %..25 %, right 77 %..99 % of the width).
+   details(pg)  pg = t.pg_hardware: pg.details (t, d per highlight), pg.details_title, pg.details_sub, pg.draw (front, side, note, label, sheet).
+   Steps (index = entry of pg.details): 0 feet and corners of TPU, 1 hooks, corners and orientation sensor, 2 stackable, 3 standard parts.
+   Without script or on small windows: the drawing with numbered marks and the list of all details below it.
+   Styled by "Technical drawing" in site.css.
+   Included from: pages/hardware.njk. -#}
+{%- macro details(pg) %}{% set D = pg.details | length %}
+<section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
+ <h2>{{ pg.details_title }}</h2><p class="sub">{{ pg.details_sub }}</p>
+ <div class="dsheet">
+  <svg viewBox="0 0 1000 540" role="img" aria-label="{{ pg.details_title }}">
+   <defs>
+    <path id="dt-cover" d="M0 17.8V5.1A5.1 5.1 0 0 1 5.1 0H17.8V6.5H6.5V17.8Z"/>
+    <rect id="dt-wall" x="17.8" y="3.4" width="64.4" height="3.1"/>
+    <pattern id="dt-dots" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><circle cx="1.25" cy="1.25" r=".5" class="dot"/></pattern>
+    <pattern id="dt-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hatch"/></pattern>
+    <marker id="dt-end" viewBox="-4 -4 8 8" markerWidth="8" markerHeight="8"><circle r="2.6" class="mk"/></marker>
+   </defs>
+   {#- Sheet: frame, title block, centre lines. #}
+   <rect class="ln sheet" x="6" y="6" width="988" height="528"/>
+   <g class="ln thin"><path d="M12 492H316V534M12 492V534"/></g>
+   <text class="tx big" x="22" y="512">{{ pg.draw.sheet }}</text><text class="tx" x="22" y="526">{{ pg.draw.note }}</text>
+   <g class="ln cl"><path d="M280 260H620M450 90V430M650 260H750M700 40V480"/></g>
+
+   {#- Front view (A): housing of four corner covers and four walls, matrix opening, hooks at the sides, hidden lines (back cover, sensor). #}
+   <g transform="translate(300 110) scale(3)" class="front">
+    <g class="ln body">{% for a in [0, 90, 180, 270] %}<g transform="rotate({{ a }} 50 50)"><use href="#dt-cover" class="cv"/><use href="#dt-wall" class="wl"/></g>{% endfor %}</g>
+    <rect class="ln opening" x="6.5" y="6.5" width="87" height="87"/><rect x="6.5" y="6.5" width="87" height="87" fill="url(#dt-dots)"/>
+    <g class="ln hook"><rect x="-5" y="42" width="5" height="16" rx="2"/><circle cx="-2.5" cy="50" r="1.4"/><rect x="100" y="42" width="5" height="16" rx="2"/><circle cx="102.5" cy="50" r="1.4"/></g>
+    <g class="ln hid"><rect x="4" y="4" width="92" height="92" rx="3"/><rect class="sensor" x="9" y="70" width="9" height="7"/><path d="M11 70v-2M13.5 70v-2M16 70v-2M11 77v2M13.5 77v2M16 77v2"/></g>
+   </g>
+   <text class="tx view" x="450" y="446" text-anchor="middle">{{ pg.draw.front }}</text>
+
+   {#- Side view (B): profile with corner caps, feet, back cover; the units above and below only as hidden outlines with break lines. #}
+   <g class="side">
+    <rect class="ln prof" x="665" y="110" width="70" height="300"/>
+    <rect class="ln back" x="727" y="110" width="8" height="300" fill="url(#dt-hatch)"/>
+    <g class="ln cap"><rect x="665" y="110" width="70" height="14" fill="url(#dt-hatch)"/><rect x="665" y="396" width="70" height="14" fill="url(#dt-hatch)"/></g>
+    <g class="ln foot"><rect x="672" y="410" width="20" height="8" fill="url(#dt-hatch)"/><rect x="708" y="410" width="20" height="8" fill="url(#dt-hatch)"/></g>
+   </g>
+   <text class="tx view" x="700" y="496" text-anchor="middle">{{ pg.draw.side }}</text>
+
+   {#- One overlay per step. #}
+   {#- 0: feet and corners of TPU #}
+   <g class="hl" data-step="0">
+    <g transform="translate(300 110) scale(3)">{% for a in [0, 90, 180, 270] %}<g transform="rotate({{ a }} 50 50)"><use href="#dt-cover" class="acc"/></g>{% endfor %}</g>
+    <g class="acc"><rect x="665" y="110" width="70" height="14"/><rect x="665" y="396" width="70" height="14"/><rect x="672" y="410" width="20" height="8"/><rect x="708" y="410" width="20" height="8"/></g>
+    <path class="lead" pathLength="1" d="M770 100H606L596 114"/><path class="lead" pathLength="1" d="M770 140H750V414H730"/>
+   </g>
+   {#- 1: hooks, corners, orientation sensor #}
+   <g class="hl" data-step="1">
+    <g transform="translate(300 110) scale(3)"><g class="acc"><rect x="-5" y="42" width="5" height="16" rx="2"/><rect x="100" y="42" width="5" height="16" rx="2"/><rect x="9" y="70" width="9" height="7"/></g>{% for a in [0, 90, 180, 270] %}<g transform="rotate({{ a }} 50 50)"><use href="#dt-cover" class="acc"/></g>{% endfor %}</g>
+    <path class="lead" pathLength="1" d="M250 245L288 258"/><path class="lead" pathLength="1" d="M250 290L338 330"/><path class="lead" pathLength="1" d="M250 335L306 402"/>
+   </g>
+   {#- 2: stackable: the units above and below as hidden outlines, interlocking feet #}
+   <g class="hl" data-step="2">
+    <g class="ln ghost"><rect x="665" y="50" width="70" height="52"/><rect x="672" y="102" width="20" height="8"/><rect x="708" y="102" width="20" height="8"/><path d="M660 50l10-5 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 6 4"/>
+     <rect x="665" y="418" width="70" height="52"/><path d="M660 470l10-5 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 6 4"/></g>
+    <g class="acc"><rect x="672" y="102" width="20" height="8"/><rect x="708" y="102" width="20" height="8"/><rect x="672" y="410" width="20" height="8"/><rect x="708" y="410" width="20" height="8"/></g>
+    <path class="arrow" d="M756 62V98M752 92l4 6 4-6"/>
+    <path class="lead" pathLength="1" d="M770 215L738 114"/><path class="lead" pathLength="1" d="M770 290L738 414"/>
+   </g>
+   {#- 3: standard parts: walls, corners, back cover #}
+   <g class="hl" data-step="3">
+    <g transform="translate(300 110) scale(3)"><g class="acc">{% for a in [0, 90, 180, 270] %}<g transform="rotate({{ a }} 50 50)"><use href="#dt-wall"/><use href="#dt-cover"/></g>{% endfor %}</g><rect class="acc hidacc" x="4" y="4" width="92" height="92" rx="3"/></g>
+    <rect class="acc" x="727" y="110" width="8" height="300"/>
+    <path class="lead" pathLength="1" d="M250 100H330L420 124"/><path class="lead" pathLength="1" d="M250 150L309 135"/><path class="lead" pathLength="1" d="M250 195L312 200"/>
+   </g>
+   {#- Numbered marks, only without stepping (the callouts are then a list below the drawing). #}
+   <g class="nums">{% for p in [[612, 98], [270, 232], [752, 98], [440, 98]] %}<g transform="translate({{ p[0] }} {{ p[1] }})"><circle r="10"/><text y="4" text-anchor="middle">{{ loop.index }}</text></g>{% endfor %}</g>
+  </svg>
+  {#- Callouts, one per step, over the drawing; sides and rows match the leader lines. #}
+  {%- set pos = [{ s: "r", y: 13 }, { s: "l", y: 40 }, { s: "r", y: 36 }, { s: "l", y: 15 }] %}
+  {% for x in pg.details %}<div class="co {{ 'co-r' if pos[loop.index0].s == 'r' else 'co-l' }}{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}" style="top:{{ pos[loop.index0].y }}%"><span class="no">{{ pg.draw.label }} {{ "0" ~ loop.index }}</span><b>{{ x.t }}</b><p>{{ x.d }}</p></div>{% endfor %}
+ </div>
+ <ol class="dlist">{% for x in pg.details %}<li><b>{{ x.t }}</b> {{ x.d }}</li>{% endfor %}</ol>
+</div></div>
+ <div class="anchors" aria-hidden="true">{% for x in pg.details %}<i></i>{% endfor %}</div>
+</section>{% endmacro -%}

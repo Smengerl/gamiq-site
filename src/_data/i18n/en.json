@@ -338,35 +338,33 @@
     "open_title": "Build it yourself",
     "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
     "open_btn": "To the downloads →",
-    "clips_title": "Animated renderings",
-    "clips_sub": "See how the unit is built, stacked and mounted. Animations are planned; these are placeholders for now.",
-    "clips": [
+    "details_title": "Details",
+    "details_sub": "The unit as a technical drawing. As you scroll, each detail points to its place.",
+    "details": [
       {
-        "n": "stack",
-        "t": "Stacking",
-        "d": "The units are stacked, the corners fit into each other."
+        "t": "Rubber feet and rubber corners made of TPU",
+        "d": "Feet and corners are printed in TPU, a flexible, rubber-like plastic."
       },
       {
-        "n": "mount",
-        "t": "Attaching and standing it up",
-        "d": "Hang it from the side hooks, set it down or mount it on a wall."
+        "t": "Hanging, standing, aligning",
+        "d": "Hooks for hanging and corners for standing, in every direction. An orientation sensor detects the position and the display aligns itself automatically."
       },
       {
-        "n": "build",
-        "t": "Built from simple parts",
-        "d": "Frame, corners, back cover and rubber feet."
+        "t": "Stackable design",
+        "d": "The units stack on top of each other, the corners fit into each other."
       },
       {
-        "n": "feet-corners",
-        "t": "Rubber feet and corners",
-        "d": "Close-up of the corners and rubber feet."
-      },
-      {
-        "n": "hall",
-        "t": "Units in the hall",
-        "d": "The units are placed around the court."
+        "t": "Standard printable parts",
+        "d": "Frame, corners and back cover are standard parts from the 3D printer. For an easy repair only the broken part is printed again and swapped."
       }
-    ]
+    ],
+    "draw": {
+      "front": "View from the front",
+      "side": "View from the side",
+      "note": "Schematic, not to scale",
+      "label": "Detail",
+      "sheet": "GAMiq · unit"
+    }
   },
   "pg_imprint": {
     "eyebrow": "Legal",

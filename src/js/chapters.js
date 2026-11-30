@@ -34,7 +34,7 @@
     var step = -1, want = 0, swap = 0;
 
     function text(n) {
-      [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+      [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step], .dt [data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
     }
 
     function apply(n) {
@@ -72,7 +72,7 @@
     function setStep(n) {
       want = n;
       if (n === step || swap) return;
-      if (step < 0 || stage.classList.contains("rs") || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
+      if (step < 0 || stage.classList.contains("rs") || stage.classList.contains("dt") || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
       text(n);
       stage.classList.add("swap");
       swap = setTimeout(function () {
