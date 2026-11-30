@@ -4,6 +4,9 @@
                         ctl = the matching entry of games.js (ctl.kind "tablet" or "phone", ctl.n picture name), lang = L.lang.
    maxi(t, lang, base, name, claim, desc)  the Maxi set-up of basketball: five units with their roles, network lines and Wi-Fi symbol, the three phone pages of the officials below
                         (texts t.build.units, t.build.officials, t.build.wifi, t.build.foot); base = path to the assets folder (../assets/ or ../../assets/), desc optional.
+   stage(t, lang, base, pg, g, head)  the set-ups of one game type as ONE stage that builds up while scrolling (chapters.js, class stepped): GAMiq units on top, the Wi-Fi symbol, tablet/phones below;
+                        every step (= entry of pg.setups, matching g.setups) adds units or devices and changes the screen pictures. head = {id, eyebrow, title, sub} of the chapter.
+                        Without script or on small windows the page shows the last step and the texts of all steps. Styled by "Build-up stage" in site.css.
    Sub pages only (setup): the paths of the pictures start with ../../assets/. Styled by .max, .cfg and .flat in site.css.
    Included from: pages/game.njk (setup, maxi), home-blocks.njk (maxi). -#}
 {%- import "frames.njk" as f -%}
@@ -26,3 +29,32 @@
   <div class="p5"><div></div>{% for o in t.build.officials %}<figure>{{ f.screen(base, lang, ph[loop.index0], "") }}<figcaption><b>{{ o }}</b></figcaption></figure>{% endfor %}<div></div></div>
   <p class="foot">{{ t.build.foot }}</p>
  </div>{% endmacro -%}
+
+{%- macro stage(t, lang, base, pg, g, head) %}
+{%- set K = pg.setups | length %}{% set nu = [] %}{% set nd = [] %}
+{#- Steps: units (t, p) and devices (kind, n, w, h, cap) of every set-up. -#}
+{%- set st = [] %}
+{%- for c in pg.setups %}{% set ctl = g.setups[loop.index0].ctl %}{% set us = [] %}{% set ds = [] %}
+ {%- if ctl.kind == "phones" %}
+  {%- for u in t.build.units %}{% set _ = us.push({ t: u.t, p: ctl.p[loop.index0] }) %}{% endfor %}
+  {%- for o in t.build.officials %}{% set _ = ds.push({ kind: "phone", n: ctl.devs[loop.index0], cap: o }) %}{% endfor %}
+ {%- else %}
+  {%- for u in c.units %}{% set _ = us.push(u) %}{% endfor %}
+  {%- if ctl.kind == "tablet" %}{% set _ = ds.push({ kind: "tablet", n: ctl.n, w: ctl.w, h: ctl.h, cap: c.device }) %}{% else %}{% set _ = ds.push({ kind: "phone", n: ctl.n, cap: c.device }) %}{% endif %}
+ {%- endif %}
+ {%- set _ = nu.push(us | length) %}{% set _ = nd.push(ds | length) %}
+ {%- set _ = st.push({ c: c, us: us, ds: ds }) %}
+{%- endfor %}
+{%- set N = (nu | sort | last) %}{% set D = (nd | sort | last) %}
+<section id="{{ head.id }}" class="alt build" style="--steps:{{ K }};--n:{{ N }}"><div class="stage"><div class="wrap">
+ {% if head.eyebrow %}<div class="eyebrow">{{ head.eyebrow }}</div>{% endif %}<h2>{{ head.title }}</h2><p class="sub">{{ head.sub }}</p>
+ <div class="max bd" data-steps="{{ K }}">
+  <div class="sinfo">{% for x in st %}<div class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}"><div class="ch"><h3>{{ x.c.name }}</h3><span class="claim">{{ x.c.claim }}</span></div><p>{{ x.c.d }}</p></div>{% endfor %}</div>
+  <div class="urow">{% for i in range(0, N) %}{% set fs = [] %}{% for x in st %}{% if x.us[i] %}{% set _ = fs.push(loop.index0) %}{% endif %}{% endfor %}{% set first = fs[0] %}
+   <div class="slot in" data-first="{{ first }}"><div class="stk">{% for x in st %}{% if x.us[i] %}<figure class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}">{{ f.panel(base, lang, x.us[i].p, "") }}<figcaption><b>{{ x.us[i].t }}</b></figcaption></figure>{% endif %}{% endfor %}</div></div>{% endfor %}</div>
+  <div class="hubr"><div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div><span class="wl">{{ t.build.wifi }}</span></div>
+  <div class="drow">{% for j in range(0, D) %}{% set fs = [] %}{% set ks = [] %}{% for x in st %}{% if x.ds[j] %}{% set _ = fs.push(loop.index0) %}{% set _ = ks.push(x.ds[j].kind) %}{% endif %}{% endfor %}{% set first = fs[0] %}{% set wide = "tablet" in ks %}
+   <div class="slot dslot{{ ' wide' if wide }} in" data-first="{{ first }}"><div class="stk">{% for x in st %}{% set d = x.ds[j] %}{% if d %}<figure class="v{{ ' on' if loop.last }} {{ d.kind }}" data-step="{{ loop.index0 }}">{% if d.kind == "tablet" %}{{ f.tablet(base + lang + "/phone/" + d.n + ".png", "", d.w, d.h) }}{% else %}{{ f.screen(base, lang, d.n, "") }}{% endif %}<figcaption><b>{{ d.cap }}</b></figcaption></figure>{% endif %}{% endfor %}</div></div>{% endfor %}</div>
+ </div></div></div>
+ <div class="anchors" aria-hidden="true">{% for x in st %}<i></i>{% endfor %}</div>
+</section>{% endmacro -%}

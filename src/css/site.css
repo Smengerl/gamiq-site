@@ -1524,6 +1524,266 @@ html.snap {
 }
 
 /* ======================================================================
+ * Build-up stage of the game type pages (setup.njk, macro stage; chapters.js)
+ * One stage with GAMiq units on top, the Wi-Fi symbol and the tablet/phones below. While scrolling (html.stepped, large windows with script)
+ * the stage stays put and every snap step adds a unit or a device and changes the screen pictures; the heading and the text above stay.
+ * Without script or on small windows: the last step is shown and the texts of all steps are listed above it.
+ * Used by: pages/game.njk.
+ * ====================================================================== */
+
+.bd {
+  padding: var(--sp-6);
+}
+
+.bd .sinfo .v {
+  margin-bottom: var(--sp-4);
+}
+
+.bd .sinfo p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.bd .urow,
+.bd .drow {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.bd .drow {
+  align-items: flex-start;
+}
+
+.bd .slot {
+  flex: 0 0 0;
+  min-width: 0;
+  opacity: 0;
+  transform: scale(.6);
+}
+
+.bd .slot.in {
+  flex-basis: calc(100% / var(--n));
+  opacity: 1;
+  transform: none;
+}
+
+.bd .dslot.in {
+  flex-basis: min(28%, 150px);
+}
+
+.bd .dslot.wide.in {
+  flex-basis: min(60%, 420px);
+}
+
+.bd .stk {
+  display: grid;
+  padding: 0 var(--sp-2);
+}
+
+.bd .stk .v {
+  grid-area: 1 / 1;
+  margin: 0;
+  text-align: center;
+  opacity: 0;
+}
+
+.bd .stk .v.on {
+  opacity: 1;
+}
+
+.bd figcaption {
+  font-size: var(--fs-14);
+  margin-top: var(--sp-2);
+  color: #fff;
+}
+
+.bd .gq {
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.bd .dev {
+  margin: 0 auto;
+}
+
+.bd .v.phone .dev {
+  max-width: 130px;
+}
+
+.bd .hubr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+
+.bd .hubr::before,
+.bd .hubr::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--accent);
+  opacity: .5;
+}
+
+.bd .hubr .wifi {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #050505;
+  border: var(--stroke) solid var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.bd .hubr .wifi svg {
+  width: 24px;
+  height: 24px;
+}
+
+.bd .hubr .wifi svg path {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.bd .hubr .wl {
+  order: 2;
+  color: var(--accent);
+  font-size: var(--fs-13);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.build .anchors {
+  display: none;
+}
+
+.anim .bd .slot,
+.anim .bd .stk .v,
+.anim .bd .sinfo .v {
+  transition: flex-basis .5s ease, opacity .45s ease, transform .5s ease;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .anim .bd .slot,
+  .anim .bd .stk .v,
+  .anim .bd .sinfo .v {
+    transition: none;
+  }
+}
+
+html.stepped .build {
+  display: block;
+  padding: 0;
+  align-content: normal;
+  min-height: 0;
+  height: calc(var(--steps) * (100svh - 67px));
+  position: relative;
+  scroll-snap-align: none;
+}
+
+html.stepped .build .stage {
+  position: sticky;
+  top: 67px;
+  height: calc(100svh - 67px);
+  display: grid;
+  align-content: center;
+}
+
+html.stepped .build .stage > .wrap {
+  width: 100%;
+}
+
+html.stepped .build .anchors {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+html.stepped .build .anchors i {
+  display: block;
+  height: calc(100svh - 67px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+html.stepped .bd {
+  padding: var(--sp-4) var(--sp-6);
+}
+
+html.stepped .bd .sinfo {
+  display: grid;
+  min-height: 5.5em;
+}
+
+html.stepped .bd .sinfo .v {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+}
+
+html.stepped .bd .sinfo .v.on {
+  opacity: 1;
+}
+
+html.stepped .build h2 {
+  margin-bottom: var(--sp-2);
+}
+
+html.stepped .build .sub {
+  margin-bottom: var(--sp-4);
+}
+
+html.stepped .bd .sinfo p {
+  font-size: var(--fs-14);
+}
+
+html.stepped .bd .gq {
+  max-width: min(200px, 16svh);
+}
+
+html.stepped .bd .v.phone .dev {
+  max-width: min(130px, 10svh);
+}
+
+html.stepped .bd .v.tablet .dev {
+  max-width: min(420px, 27svh);
+}
+
+/* a device slot is as wide as the device it shows in the current step */
+html.stepped .bd .dslot.in {
+  flex-basis: max(104px, calc(min(130px, 10svh) + 2 * var(--sp-2)));
+}
+
+html.stepped .bd .dslot.in:has(.v.tablet.on) {
+  flex-basis: calc(min(420px, 27svh) + 2 * var(--sp-2));
+}
+
+html.stepped .bd .hubr {
+  margin: var(--sp-2) 0 var(--sp-3);
+}
+
+html.stepped .bd figcaption {
+  margin-top: var(--sp-1);
+  white-space: nowrap;
+}
+
+@media(max-height: 700px) {
+  html.stepped .build h2 {
+    font-size: var(--fs-28);
+  }
+
+  html.stepped .bd .gq {
+    max-width: 13svh;
+  }
+}
+
+/* ======================================================================
  * Footer
  * Footer links.
  * Used by: footer.njk.

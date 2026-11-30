@@ -4,7 +4,7 @@
 //   slug   path of its sub page: /<lang>/<slug>/
 //   pair   two panel pictures for the card on the landing page
 //   roles  one entry per row of t.roles.boxes[i].rows: w = phone page (src/assets/<lang>/phone/<w>.png), p = panel pictures
-//   setups one entry per set-up of pg_<slug>.setups: ctl = the controlling device ("tablet": picture of the page, "phone": phone page, "phones": the three phone pages of the Maxi set-up)
+//   setups one entry per set-up of pg_<slug>.setups: ctl = the controlling device ("tablet": picture of the page, "phone": phone page, "phones": the five units (p) and the three phone pages (devs) of the Maxi set-up)
 export default [
   {
     slug: "basketball",
@@ -17,7 +17,7 @@ export default [
     setups: [
       { ctl: { kind: "tablet", n: "tablet_mini", w: 615, h: 247 } },
       { ctl: { kind: "tablet", n: "tablet_midi", w: 615, h: 348 } },
-      { ctl: { kind: "phones" } },
+      { ctl: { kind: "phones", p: ["shot_run", "home", "clock_run", "guest", "shot_run"], devs: ["shot", "game", "score"] } },   // panel pictures of the units (texts t.build.units) and phone pages of the officials (texts t.build.officials)
     ],
   },
   {

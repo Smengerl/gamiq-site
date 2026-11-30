@@ -1,6 +1,6 @@
 // Landing page and sub pages: parallax of the background layer (dots 0.08, court 0.45 of the scroll), the court tile repeated while it
 // is scrolled out of view, and (html.snap, set on every page) the dots at the right edge. Snapping itself is CSS only (site.css).
-// Without this script the page is complete: the layer stands still.
+// Build-up stage of the game type pages (html.stepped): the step follows the scroll position. Without this script the page is complete: the layer stands still, the stage shows its last step.
 (function () {
   var de = document.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,6 +19,30 @@
     while (cl.children.length > need) cl.removeChild(cl.lastElementChild);
   }
 
+  // Build-up stage (setup.njk): while scrolled, every anchor step adds a unit or device (html.stepped: large windows only, otherwise the last step shows).
+  var stage = document.querySelector(".build");
+  var anchors = stage ? [].slice.call(stage.querySelectorAll(".anchors i")) : [];
+  var big = matchMedia("(min-width: 900px) and (min-height: 640px)");
+  var step = -1;
+
+  function setStep(n) {
+    if (n === step) return;
+    step = n;
+    [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
+    [].forEach.call(stage.querySelectorAll("[data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+  }
+
+  function stageFrame() {
+    var on = big.matches && de.classList.contains("snap");
+    de.classList.toggle("stepped", on);
+    var cur = anchors.length - 1;
+    if (on) {
+      cur = 0;
+      anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= 67 + (innerHeight - 67) / 2) cur = i; });
+    }
+    setStep(cur);
+  }
+
   function frame() {
     tick = 0;
     var y = scrollY;
@@ -26,6 +50,7 @@
       if (dots) dots.style.transform = "translateY(" + (-y * 0.08) + "px)";
       if (cl) cl.style.transform = "translateY(" + (-y * 0.45) + "px)";
     }
+    if (stage) stageFrame();
     var cur = 0;
     secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= innerHeight / 2) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
@@ -53,4 +78,5 @@
   addEventListener("resize", onResize);
   addEventListener("load", onResize);
   onResize();
+  if (stage) requestAnimationFrame(function () { de.classList.add("anim"); });
 })();
