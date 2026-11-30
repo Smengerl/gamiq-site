@@ -264,7 +264,7 @@ nav .btn {
 
 .bgl .dots {
   position: absolute;
-  inset: -40px 0;
+  inset: 0;
   background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 8px 8px;
 }
 

@@ -112,6 +112,7 @@
     var on = big.matches && de.classList.contains("snap");
     var was = de.classList.contains("stepped");
     de.classList.toggle("stepped", on);
+    if (on !== was) tile();   // the stepped chapters change the page height
     if (on !== was || resized) { resized = false; stages.forEach(function (g) { g.measure(); }); }
     stages.forEach(function (g) { g.frame(on); });
   }
@@ -120,7 +121,7 @@
     tick = 0;
     var y = scrollY;
     if (!rm) {
-      if (dots) dots.style.transform = "translateY(" + (-y * 0.08) + "px)";
+      if (dots) dots.style.backgroundPositionY = (-y * 0.08 % 8) + "px";   // the pattern repeats every 8 px, so it covers the window at every scroll position
       if (cl) cl.style.transform = "translateY(" + (-y * 0.45) + "px)";
     }
     if (stages.length) stageFrame();
