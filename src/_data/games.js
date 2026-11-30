@@ -15,8 +15,8 @@ export default [
       { w: "score", p: ["score", "home", "guest", "score_rise"] },
     ],
     setups: [
-      { ctl: { kind: "tablet", n: "tablet_mini", w: 615, h: 265 } },
-      { ctl: { kind: "tablet", n: "tablet_midi", w: 615, h: 360 } },
+      { ctl: { kind: "tablet", n: "tablet_mini", w: 615, h: 247 } },
+      { ctl: { kind: "tablet", n: "tablet_midi", w: 615, h: 348 } },
       { ctl: { kind: "phones" } },
     ],
   },

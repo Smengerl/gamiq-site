@@ -2,7 +2,7 @@
 
 The public website of GAMiq for interested clubs. Concept, content and design: `docs/design/website.md` in the gamiq repository (#472).
 Static pages built with Eleventy; texts in `src/_data/i18n/<lang>.json` (one file per language, the list of files is the list of languages);
-design tokens of the phone page, panel renders, phone screenshots and photos are copied from the gamiq repository.
+design tokens of the phone page, the pictures of the site (panel renders, phone and tablet screenshots, one set per language, `docs/design/site-pictures` with its manifest) and photos are copied from the gamiq repository.
 
 To sync these files, the complete gamiq repository must be checked out alongside this repository at `../gamiq`.
 For a checkout elsewhere, set `GAMIQ_REPO` to its path (for example, `GAMIQ_REPO="/path/to/gamiq" npm run sync`).
@@ -27,7 +27,7 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 | `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `games.js` (the game types: slug, panel pictures, roles, set-ups; **a new game type is a new entry here plus its texts**), `build.js` (cache-busting stamp) | yes |
 | `src/css/site.css` | Styles of the site, sections in page order | yes |
 | `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
-| `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (pictures with text, one folder per language), `photos/`, `untranslated.json` (pictures that still show German on other languages) from the gamiq repository; `<lang>/phone/tablet_*.png` stay in this repository (see `scripts/sync-media.mjs`) | no, synced |
+| `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (web UI pictures with text, one folder per language; `tablet_*.png` are the page at 820 px, scaled to half size), `photos/`, `untranslated.json` (pictures that still show German on other languages, empty since gamiq#531). All from `docs/design/site-pictures` of the gamiq repository (made there by `ui_doc.py site`, named by its `manifest.json`) | no, synced |
 | `scripts/` | `sync-tokens.mjs` and `sync-media.mjs` (copy from `../gamiq`), `check-i18n.mjs` and `check-site.mjs` (checks of `npm run check`) | yes |
 | `.github/` | Workflows `check.yml` (checks on every push) and `pages.yml` (deployment to GitHub Pages), `dependabot.yml` | yes |
 | `eleventy.config.js` | Eleventy settings: input `src`, output `_site`, `src/assets` and `src/css` copied as they are | yes |
