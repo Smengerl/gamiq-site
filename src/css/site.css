@@ -1374,17 +1374,6 @@ header.pghead {
   font-weight: 700;
 }
 
-.rolebox.go {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-
-.rolebox.go h3,
-.rolebox.go p {
-  margin: 0;
-}
-
 /* a phone as controlling device in a set-up row is narrower than the tablet */
 .flat .cell.ph .dev {
   max-width: 120px;
