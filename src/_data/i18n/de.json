@@ -656,10 +656,10 @@
   },
   "pg_basketball": {
     "title": "Basketball",
-    "sub": "Wurfuhr, Spielzeit mit Ballbesitzpfeil und Punkte aus baugleichen Einheiten, bedient vom Kampfgericht per Handy oder Tablet.",
+    "sub": "Vom Kampfgericht bis zur Hallenmitte: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht vom Tablet oder Handy bedient.",
     "how": [
-      "Jedes GAMiq übernimmt eine Rolle im Spiel: die Wurfuhr mit 24 s und 14 s nach Offensivrebound, die Spielzeit mit aktuellem Abschnitt und Ballbesitzpfeil oder die Punkte für Heim und Gast.",
-      "Das Kampfgericht steuert die Einheiten über WLAN von einem Tablet oder bis zu drei Handys gleichzeitig. Es braucht keine App und keinen Server, die Bedienseite öffnet sich per QR-Code."
+      "Sie legen fest, wie viele Anzeigen Sie aufhängen: ein Tablet mit Spielzeit und Punkten für das Training, oder zwei Wurfuhren, Spielzeit mit Ballbesitzpfeil und die Punkte für Heim und Gast für den Spieltag. Jede Anzeige übernimmt eine Rolle, die Sie jederzeit ändern.",
+      "Das Kampfgericht bedient alles von einem Tablet oder von bis zu drei Handys gleichzeitig, ohne App und ohne Server: Die Bedienseite öffnet sich per QR-Code. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein, die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
     ],
     "setups": [
       {
@@ -712,10 +712,10 @@
   },
   "pg_circuit-training": {
     "title": "Zirkeltraining",
-    "sub": "Eine Farbe je Station, ein Countdown für alle: Läuft er ab, wandern die Farben weiter und die Gruppe mit ihnen.",
+    "sub": "Von zwei bis fünf Stationen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten.",
     "how": [
-      "An jeder Station steht ein GAMiq, von einer bis fünf. Jede Anzeige zeigt eine Farbe mit ihrem Namen und die Zeit bis zum Wechsel. Bei null wandern die Farben eine Anzeige weiter.",
-      "Am Handy des Trainers zeigt ein Farbrad, welche Station gerade welche Farbe hat. Ein Tipp auf die runde Taste springt sofort zur nächsten Station."
+      "Sie hängen an jeder Station ein GAMiq auf, zwei bis fünf, jedes in seiner Farbe. Alle Anzeigen zählen gemeinsam herunter; bei null wandern die Farben eine Station weiter und die Gruppen mit ihnen, ohne dass jemand eine Stoppuhr neu stellt.",
+      "Wie lange eine Station dauert, legen Sie am Handy fest (von 5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel, oder Sie lassen den Zirkel endlos laufen. Ein Tipp auf „Nächste Station“ springt sofort weiter, das Farbrad am Handy zeigt, welche Farbe gerade an welcher Station steht."
     ],
     "setups": [
       {
@@ -810,10 +810,10 @@
   },
   "pg_stopwatch": {
     "title": "Stoppuhr",
-    "sub": "Eine Zeit zählt hoch bis zu einem Ziel oder herunter bis null, mit einem Balken, der den Fortschritt zeigt.",
+    "sub": "Aufwärmen, Ausdauer, Staffeln: eine Zeit, die jeder in der Halle sieht, gestartet vom Handy.",
     "how": [
-      "Für Warmup, Fitness und Cardio: die Zeit und ein Balken über die Anzeige. Als abgelaufene Zeit zählt die Uhr bis zur vorgegebenen Zeit hoch und der Balken füllt sich. Als Restzeit zählt sie herunter, der Balken leert sich und die letzten 10 Sekunden werden rot.",
-      "Start, Pause und Zurücksetzen kommen vom Handy. Die Anzeige bleibt vom anderen Ende der Halle lesbar."
+      "Am Handy wählen Sie die Zeit, mit Vorgaben von einer Minute bis zu einer Stunde oder in Schritten von einer Minute. Als abgelaufene Zeit zählt die Uhr hoch und ein Balken füllt sich, als Restzeit zählt sie herunter, der Balken leert sich und die letzten zehn Sekunden werden rot.",
+      "Mehrere Anzeigen zeigen dieselbe Zeit an verschiedenen Stellen der Halle, oder Sie kombinieren abgelaufene Zeit und Restzeit derselben Uhr. Auf Wunsch ertönt am Ende ein Signal am Handy."
     ],
     "setups": [
       {
@@ -868,10 +868,10 @@
   },
   "pg_interval-timer": {
     "title": "Intervall",
-    "sub": "Belastung, Pause und Runden für HIIT, Tabata, EMOM und Boxrunden. Das Panel wechselt mit jeder Phase die Farbe.",
+    "sub": "HIIT, Tabata, EMOM oder Boxrunden: Arbeit, Pause und Runden einmal einstellen, den Rest übernimmt die Anzeige.",
     "how": [
-      "Die Anzeige zeigt die Phase an ihrer Farbe. Ein Ring leert sich in der Belastung und füllt sich in der Pause, so sehen die Sportler auf einen Blick, wie viel noch bleibt.",
-      "Drei Rollen teilen sich die Aufgabe: kombiniert (Zeit, Runde und Ring), die Zeit allein in großen Ziffern für das andere Hallenende und der Rundenzähler mit einem Streifen über alle Runden."
+      "Am Handy wählen Sie eine Vorlage (Tabata, HIIT 30/30, Zirkel 45/15, EMOM, Boxen, Runden 3/1) oder stellen Arbeit, Pause, Runden und Vorlauf selbst ein, bis zu 99 Runden. Die Anzeige wechselt mit jeder Phase die Farbe, ein Ring zeigt, wie viel noch bleibt, und ein Streifen, wie viele Runden geschafft sind.",
+      "Eine Anzeige, die Sportler und Trainer gemeinsam sehen, oder drei in der Halle verteilt: kombiniert, nur die Zeit in großen Ziffern oder der Rundenzähler. Eine Taste springt zur nächsten Phase, wenn der Trainer früher wechseln will, und auf Wunsch spielt das Handy bei jedem Wechsel einen Ton."
     ],
     "setups": [
       {
