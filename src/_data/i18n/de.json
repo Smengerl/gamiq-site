@@ -170,9 +170,6 @@
     "more": "Weitere Aufbauten für jede Spielart"
   },
   "roles": {
-    "eyebrow": "Rollen",
-    "title": "Für jede Aufgabe: jedes GAMiq in jeder Rolle",
-    "sub": "Konfigurieren Sie Ihr individuelles Setup für Spieler und Zuschauer aus baugleichen Einheiten. Spielleitung und Kampfgericht steuern die Einheiten drahtlos über WLAN.",
     "th": [
       "Rolle",
       "Bedienung",
@@ -239,8 +236,7 @@
           }
         ]
       }
-    ],
-    "more": "Aufbauten, Rollen und Bedienung →"
+    ]
   },
   "operate": {
     "eyebrow": "Bedienung",

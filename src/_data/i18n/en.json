@@ -170,9 +170,6 @@
     "more": "More set-ups for every game type"
   },
   "roles": {
-    "eyebrow": "Roles",
-    "title": "For every task: every GAMiq in every role",
-    "sub": "Configure your own set-up for players and spectators from identical units. Game officials and the table crew control the units wirelessly over Wi-Fi.",
     "th": [
       "Role",
       "Operation",
@@ -239,8 +236,7 @@
           }
         ]
       }
-    ],
-    "more": "Set-ups, roles and operation →"
+    ]
   },
   "operate": {
     "eyebrow": "Operation",
