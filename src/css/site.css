@@ -1684,12 +1684,17 @@ html.stepped .rstack .sx {
 
 /* ======================================================================
  * Technical drawing
- * Chapter "Details" of the Hardware page (drawing.njk): front and side view of a unit on a sheet, one highlight per step with leader lines
- * to the callouts (chapters.js, stage class dt). Stepped: the drawing stays, highlight and callout fade over; otherwise numbered marks and a list.
+ * Chapter "Technische Details" of the Hardware page (drawing.njk): isometric drawing of the unit, generated from the STL files (scripts/build-drawing.py),
+ * one highlight per step with leader lines to the callouts (chapters.js, stage class dt).
+ * Stepped: the drawing stays, state, highlight and callout fade over; otherwise the drawing of the last step and a list.
  * Used by: pages/hardware.njk.
  * ====================================================================== */
 
 .dsheet {
+  --t0: color-mix(in srgb, var(--muted) 46%, #050505);
+  --t1: color-mix(in srgb, var(--muted) 27%, #050505);
+  --t2: color-mix(in srgb, var(--muted) 11%, #050505);
+  --ln: color-mix(in srgb, var(--muted) 90%, transparent);
   position: relative;
   aspect-ratio: 1000 / 540;
   container-type: inline-size;
@@ -1709,49 +1714,47 @@ html.stepped .rstack .sx {
   vector-effect: non-scaling-stroke;
 }
 
-.dsheet .ln,
-.dsheet .ln * {
+/* The classes of the geometry (f0, f1, f2, l) are single selectors without .dsheet in front: the highlights draw the same paths again through <use>,
+   and rules with an ancestor do not reach the copy. The colours come from the custom properties, which the <use> element overrides (.acc). */
+.f0 {
+  fill: var(--t0);
+}
+
+.f1 {
+  fill: var(--t1);
+}
+
+.f2 {
+  fill: var(--t2);
+}
+
+.l {
   fill: none;
-  stroke: var(--muted);
-  stroke-width: 1.1;
-}
-
-.dsheet .sheet,
-.dsheet .thin {
-  stroke: var(--line);
-}
-
-.dsheet .cl {
-  stroke: var(--line);
-  stroke-dasharray: 14 3 2 3;
+  stroke: var(--ln);
   stroke-width: .8;
+  stroke-linejoin: round;
 }
 
-.dsheet .body use {
-  fill: var(--raised);
+.l.hid {
+  stroke-dasharray: 3 3;
 }
 
-.dsheet .hid,
-.dsheet .hid * {
-  stroke-dasharray: 4 3;
-  stroke-width: .9;
-  opacity: .8;
-}
-
-.dsheet .dot {
-  fill: var(--dot);
+.dsheet .led {
+  fill: var(--muted);
+  fill-opacity: .6;
   stroke: none;
 }
 
-.dsheet .hatch {
-  stroke: var(--muted);
-  stroke-width: .7;
+.dsheet .led.a {
+  fill: var(--accent);
+  fill-opacity: 1;
 }
 
-.dsheet .ghost,
-.dsheet .ghost * {
-  stroke-dasharray: 5 4;
-  opacity: .75;
+.dsheet .acc {
+  --t0: color-mix(in srgb, var(--accent) 80%, #050505);
+  --t1: color-mix(in srgb, var(--accent) 54%, #050505);
+  --t2: color-mix(in srgb, var(--accent) 30%, #050505);
+  --ln: #ffd9a3;
 }
 
 .dsheet .tx {
@@ -1766,25 +1769,28 @@ html.stepped .rstack .sx {
   font-weight: 700;
 }
 
-.dsheet .tx.view {
-  font-size: 12px;
+.dsheet .tx.acct {
+  fill: var(--accent);
 }
 
-.dsheet .acc {
-  fill: color-mix(in srgb, var(--accent) 28%, transparent);
-  stroke: var(--accent);
-  stroke-width: 1.6;
-}
-
-.dsheet .hidacc {
-  fill: none;
-  stroke-dasharray: 4 3;
-}
-
-.dsheet .arrow {
+.dsheet .sensor {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+}
+
+.dsheet .st {
+  opacity: 0;
+}
+
+.dsheet .st.on {
+  opacity: 1;
+}
+
+.dsheet .hl {
+  display: none;
+  opacity: 0;
 }
 
 .dsheet .lead {
@@ -1796,33 +1802,36 @@ html.stepped .rstack .sx {
   marker-end: url(#dt-end);
 }
 
+.dsheet .hl.on .lead {
+  stroke-dashoffset: 0;
+}
+
 .dsheet .mk {
   fill: var(--accent);
   stroke: none;
 }
 
-.dsheet .hl {
-  display: none;
-  opacity: 0;
-}
-
-.dsheet .hl.on .lead {
-  stroke-dashoffset: 0;
-}
-
-.dsheet .nums circle {
+.dsheet .bal circle {
   fill: #050505;
   stroke: var(--accent);
   stroke-width: 1.4;
 }
 
-.dsheet .nums text {
+.dsheet .bal text {
   fill: #fff;
   font: 700 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 .dsheet .co {
   display: none;
+}
+
+.dt .hint {
+  margin: 0 0 var(--sp-3);
+  color: var(--accent);
+  font: 700 var(--fs-13) ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .dlist {
@@ -1840,7 +1849,7 @@ html.stepped .rstack .sx {
 }
 
 html.stepped .dt .dsheet {
-  width: calc((100svh - 67px - 200px) * 1000 / 540);
+  width: calc((100svh - 67px - 215px) * 1000 / 540);
   max-width: 100%;
 }
 
@@ -1848,9 +1857,31 @@ html.stepped .dt .dsheet .hl {
   display: block;
 }
 
-html.stepped .dt .dsheet .nums,
 html.stepped .dt .dlist {
   display: none;
+}
+
+@media(max-height: 700px) {
+  html.stepped .dt h1 {
+    font-size: var(--fs-28) !important;
+    margin-bottom: var(--sp-1);
+  }
+
+  html.stepped .dt .sub {
+    margin-bottom: var(--sp-2);
+  }
+
+  html.stepped .dt .hint {
+    margin-bottom: var(--sp-2);
+  }
+
+  html.stepped .dt .dsheet {
+    width: calc((100svh - 67px - 160px) * 1000 / 540);
+  }
+}
+
+html.stepped.anim .dt .dsheet .st {
+  transition: opacity .6s ease;
 }
 
 html.stepped.anim .dt .dsheet .hl {
@@ -1872,7 +1903,7 @@ html.stepped .dt .dsheet .co {
   box-sizing: border-box;
   padding-left: 1.6cqw;
   border-left: 2px solid var(--accent);
-  font-size: max(11px, 1.45cqw);
+  font-size: max(10px, 1.3cqw);
   line-height: 1.35;
   opacity: 0;
   pointer-events: none;
@@ -1912,6 +1943,22 @@ html.stepped .dt .dsheet .co-r {
 .dsheet .co p {
   margin: 0;
   color: var(--muted);
+}
+
+.dsheet .parts {
+  margin-top: .8em;
+  border-collapse: collapse;
+  font: .95em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--muted);
+}
+
+.dsheet .parts td {
+  padding: .15em .5em .15em 0;
+}
+
+.dsheet .parts .pn {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 /* ======================================================================

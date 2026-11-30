@@ -304,67 +304,88 @@
     "text": "TBD: diese Seite folgt, sobald die Vorbedingungen aus Issue 472 geklärt sind."
   },
   "pg_hardware": {
-    "eyebrow": "Hardware",
     "title": "Die Anzeige",
-    "sub": "Jede Einheit ist gleich gebaut: eine 64×64-LED-Matrix hinter dem Gehäuse, ein ESP32 darin. Welche Rolle sie hat, entscheidet die Software, nicht die Hardware.",
-    "alt": "Zwei gestapelte GAMiq-Einheiten",
-    "facts_title": "Die Einheit",
-    "facts": [
+    "open_title": "Selbst bauen",
+    "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
+    "open_btn": "Zu den Downloads →",
+    "details_title": "Technische Details",
+    "details_sub": "Jede Einheit ist gleich gebaut: eine 64×64-LED-Matrix hinter dem Gehäuse, ein ESP32 darin. Welche Rolle sie hat, entscheidet die Software, nicht die Hardware.",
+    "details": [
+      {
+        "t": "Aus druckbaren Standardteilen",
+        "d": "Acht Teilearten in PETG und TPU, ohne Stützmaterial gedruckt. Jedes Teil passt auf ein Druckbett von 230 × 230 mm. Für eine einfache Reparatur wird nur das defekte Teil neu gedruckt und getauscht."
+      },
+      {
+        "t": "Rahmen, Rückwand und Strom",
+        "d": "Die Seitenteile werden über die Ecken geschoben und verschraubt. Die Rückwand trägt Netzteil und Steuerplatine und schließt das Gehäuse. Strom kommt per USB, etwa aus einer Powerbank, oder über das eingebaute Netzteil mit einem Kaltgerätekabel."
+      },
       {
         "t": "Farbige LED-Matrix",
         "d": "64×64 Pixel, auch aus der Hallenmitte gut zu lesen. Die Wurfuhr zeigt ganze Sekunden mit Ziffern von rund 11 cm."
       },
       {
-        "t": "Strom",
-        "d": "Per USB, etwa aus einer Powerbank, oder über das eingebaute Netzteil mit einem Kaltgerätekabel."
-      },
-      {
-        "t": "Aufstellen und Aufhängen",
-        "d": "Auf dem Tisch, mit Haken an Wand oder Decke: Die Anzeige richtet sich von selbst richtig aus, egal wie das GAMiq steht oder hängt."
-      },
-      {
-        "t": "Stapelbar",
-        "d": "Für den Transport zur Halle lassen sich die Einheiten übereinander stapeln."
-      },
-      {
-        "t": "Gehäuse aus dem 3D-Drucker",
-        "d": "Für den Alltag in der Sporthalle gebaut. Gedruckt wird in PETG, Dämpfer und Füße in TPU. Jedes Teil passt auf ein Druckbett von 230 × 230 mm."
+        "t": "Gummifüße und Gummiecken aus TPU",
+        "d": "Dämpfer und Füße sind aus TPU gedruckt, einem flexiblen, gummiartigen Kunststoff. Die Eckabdeckung hält beide Dämpfer an der Ecke."
       },
       {
         "t": "Farben der Ecken",
         "d": "Die Eckabdeckungen lassen sich pro Einheit in einer anderen Farbe drucken, so erkennt man, welche Einheit welche ist."
-      }
-    ],
-    "open_title": "Selbst bauen",
-    "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
-    "open_btn": "Zu den Downloads →",
-    "details_title": "Details",
-    "details_sub": "Die Einheit als technische Zeichnung. Beim Scrollen zeigt jedes Detail auf seine Stelle.",
-    "details": [
-      {
-        "t": "Gummifüße und Gummiecken aus TPU",
-        "d": "Füße und Ecken sind aus TPU gedruckt, einem flexiblen, gummiartigen Kunststoff."
       },
       {
         "t": "Aufhängen, Aufstellen, Ausrichten",
-        "d": "Haken zum Aufhängen und Ecken zum Aufstellen, in jeder Richtung. Ein Lagesensor erkennt die Lage, die Anzeige richtet sich automatisch aus."
+        "d": "Haken zum Aufhängen an den Seitenteilen und Ecken zum Aufstellen, in jeder Richtung. Der Lagesensor der Steuerplatine erkennt die Lage, die Anzeige richtet sich automatisch aus."
       },
       {
         "t": "Stapelbares Design",
-        "d": "Die Einheiten lassen sich übereinander stapeln, die Ecken greifen ineinander."
-      },
-      {
-        "t": "Aus druckbaren Standardteilen",
-        "d": "Rahmen, Ecken und Rückwand sind Standardteile aus dem 3D-Drucker. Für eine einfache Reparatur wird nur das defekte Teil neu gedruckt und getauscht."
+        "d": "Für den Transport zur Halle lassen sich die Einheiten übereinander stapeln, die Ecken greifen ineinander."
       }
     ],
     "draw": {
-      "front": "Ansicht von vorn",
-      "side": "Ansicht von der Seite",
+      "view": "Isometrische Darstellung",
       "note": "Schematisch, nicht maßstäblich",
       "label": "Detail",
-      "sheet": "GAMiq · Einheit"
-    }
+      "sheet": "GAMiq · Einheit",
+      "hook": "D-Ring-Haken",
+      "sensor": "Lagesensor"
+    },
+    "parts": [
+      {
+        "t": "Rückwand",
+        "n": "1×",
+        "m": "PETG"
+      },
+      {
+        "t": "Seitenteil",
+        "n": "4×",
+        "m": "PETG"
+      },
+      {
+        "t": "Ecke",
+        "n": "4×",
+        "m": "PETG"
+      },
+      {
+        "t": "Eckabdeckung",
+        "n": "4×",
+        "m": "PETG"
+      },
+      {
+        "t": "Dämpfer oben",
+        "n": "4×",
+        "m": "TPU"
+      },
+      {
+        "t": "Dämpfer unten",
+        "n": "4×",
+        "m": "TPU"
+      },
+      {
+        "t": "Fuß",
+        "n": "4×",
+        "m": "TPU"
+      }
+    ],
+    "scroll_hint": "Scrollen, um den Aufbau zu entdecken"
   },
   "pg_imprint": {
     "eyebrow": "Rechtliches",

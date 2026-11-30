@@ -33,8 +33,11 @@
     var dr = stage.querySelector(".drow");
     var step = -1, want = 0, swap = 0;
 
+    // data-step is one step or, in the technical drawing, a list of steps ("2 3 4 5")
+    function has(e, n) { return (" " + e.getAttribute("data-step") + " ").indexOf(" " + n + " ") >= 0; }
+
     function text(n) {
-      [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step], .dt [data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+      [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step], .dt [data-step]"), function (e) { e.classList.toggle("on", has(e, n)); });
     }
 
     function apply(n) {

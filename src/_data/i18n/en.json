@@ -304,67 +304,88 @@
     "text": "TBD: this page follows once the preconditions of issue 472 are settled."
   },
   "pg_hardware": {
-    "eyebrow": "Hardware",
     "title": "The display",
-    "sub": "Every unit uses the same design: a 64×64 LED matrix behind the housing and an ESP32 inside. Software determines each unit's role.",
-    "alt": "Two stacked GAMiq units",
-    "facts_title": "The unit",
-    "facts": [
+    "open_title": "Build it yourself",
+    "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
+    "open_btn": "To the downloads →",
+    "details_title": "Technical details",
+    "details_sub": "Every unit uses the same design: a 64×64 LED matrix behind the housing and an ESP32 inside. Software determines each unit's role.",
+    "details": [
+      {
+        "t": "Standard printable parts",
+        "d": "Eight kinds of parts in PETG and TPU, printed without supports. Every part fits a 230 × 230 mm print bed. For an easy repair only the broken part is printed again and swapped."
+      },
+      {
+        "t": "Frame, back cover and power",
+        "d": "The side panels slide over the corners and are screwed on. The back cover carries the power supply and the controller board and closes the housing. Power comes by USB, for example from a power bank, or through the built-in power supply with a mains cable."
+      },
       {
         "t": "Colour LED matrix",
         "d": "64×64 pixels, easy to read from mid-hall. The shot clock shows whole seconds with digits of about 11 cm."
       },
       {
-        "t": "Power",
-        "d": "By USB, for example from a power bank, or through the built-in power supply with a mains cable."
-      },
-      {
-        "t": "Stand or hang",
-        "d": "Set it on a table or hang it from hooks on a wall or ceiling: the display aligns itself, however the GAMiq stands or hangs."
-      },
-      {
-        "t": "Stackable",
-        "d": "For the trip to the hall the units stack on top of each other."
-      },
-      {
-        "t": "3D-printed housing",
-        "d": "Built for daily use in a sports hall. Printed in PETG, dampers and feet in TPU. Every part fits a 230 × 230 mm print bed."
+        "t": "Rubber feet and rubber corners made of TPU",
+        "d": "Dampers and feet are printed in TPU, a flexible, rubber-like plastic. The corner cover holds both dampers at the corner."
       },
       {
         "t": "Corner colours",
         "d": "The corner covers can be printed in a different colour per unit, so you can tell which unit is which."
-      }
-    ],
-    "open_title": "Build it yourself",
-    "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
-    "open_btn": "To the downloads →",
-    "details_title": "Details",
-    "details_sub": "The unit as a technical drawing. As you scroll, each detail points to its place.",
-    "details": [
-      {
-        "t": "Rubber feet and rubber corners made of TPU",
-        "d": "Feet and corners are printed in TPU, a flexible, rubber-like plastic."
       },
       {
         "t": "Hanging, standing, aligning",
-        "d": "Hooks for hanging and corners for standing, in every direction. An orientation sensor detects the position and the display aligns itself automatically."
+        "d": "Hooks for hanging on the side panels and corners for standing, in every direction. The orientation sensor on the controller board detects the position and the display aligns itself automatically."
       },
       {
         "t": "Stackable design",
-        "d": "The units stack on top of each other, the corners fit into each other."
-      },
-      {
-        "t": "Standard printable parts",
-        "d": "Frame, corners and back cover are standard parts from the 3D printer. For an easy repair only the broken part is printed again and swapped."
+        "d": "For the trip to the hall the units stack on top of each other, the corners fit into each other."
       }
     ],
     "draw": {
-      "front": "View from the front",
-      "side": "View from the side",
+      "view": "Isometric view",
       "note": "Schematic, not to scale",
       "label": "Detail",
-      "sheet": "GAMiq · unit"
-    }
+      "sheet": "GAMiq · unit",
+      "hook": "D-ring hook",
+      "sensor": "Orientation sensor"
+    },
+    "parts": [
+      {
+        "t": "Back cover",
+        "n": "1×",
+        "m": "PETG"
+      },
+      {
+        "t": "Side panel",
+        "n": "4×",
+        "m": "PETG"
+      },
+      {
+        "t": "Corner",
+        "n": "4×",
+        "m": "PETG"
+      },
+      {
+        "t": "Corner cover",
+        "n": "4×",
+        "m": "PETG"
+      },
+      {
+        "t": "Upper damper",
+        "n": "4×",
+        "m": "TPU"
+      },
+      {
+        "t": "Lower damper",
+        "n": "4×",
+        "m": "TPU"
+      },
+      {
+        "t": "Foot",
+        "n": "4×",
+        "m": "TPU"
+      }
+    ],
+    "scroll_hint": "Scroll to explore the build"
   },
   "pg_imprint": {
     "eyebrow": "Legal",
