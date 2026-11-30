@@ -23,21 +23,55 @@
   var stage = document.querySelector(".build");
   var anchors = stage ? [].slice.call(stage.querySelectorAll(".anchors i")) : [];
   var big = matchMedia("(min-width: 900px) and (min-height: 640px)");
-  var step = -1;
+  var step = -1, resized = true;
 
-  // A change of step fades the units and devices out, swaps them while invisible and fades them in again (html.stepped); otherwise it is applied at once.
+  // A change of step: the description crosses over at once, the units and devices fade out, are swapped while invisible and fade in again (html.stepped);
+  // otherwise the step is applied at once. The Wi-Fi line is as wide as the wider row of the step (--lw) and eases to the new width; the rows get
+  // the height of the tallest step (--uh, --dh), so the frame keeps its size.
   var want = 0, swap = 0;
+  var ur = stage ? stage.querySelector(".urow") : null;
+  var dr = stage ? stage.querySelector(".drow") : null;
+  var bd = stage ? stage.querySelector(".bd") : null;
+
+  function text(n) {
+    [].forEach.call(stage.querySelectorAll(".sinfo .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+  }
 
   function apply(n) {
     step = n;
     [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
-    [].forEach.call(stage.querySelectorAll("[data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+    [].forEach.call(stage.querySelectorAll(".stk .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+    text(n);
+    if (!de.classList.contains("stepped")) { bd.style.removeProperty("--lw"); return; }
+    var w = 0;
+    [ur, dr].forEach(function (r) {
+      var sum = 0;
+      [].forEach.call(r.querySelectorAll(".slot.in"), function (e) { sum += e.offsetWidth; });
+      w = Math.max(w, sum);
+    });
+    bd.style.setProperty("--lw", Math.max(0, w - 16) + "px");
+  }
+
+  function measure() {
+    if (!de.classList.contains("stepped")) { bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh"); return; }
+    var keep = step, uh = 0, dh = 0, an = de.classList.contains("anim");
+    de.classList.remove("anim");
+    bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh");
+    for (var n = 0; n < anchors.length; n++) {
+      apply(n);
+      uh = Math.max(uh, ur.offsetHeight); dh = Math.max(dh, dr.offsetHeight);
+    }
+    bd.style.setProperty("--uh", uh + "px"); bd.style.setProperty("--dh", dh + "px");
+    apply(keep < 0 ? 0 : keep);
+    bd.offsetWidth;
+    if (an) de.classList.add("anim");
   }
 
   function setStep(n) {
     want = n;
     if (n === step || swap) return;
     if (step < 0 || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
+    text(n);
     stage.classList.add("swap");
     swap = setTimeout(function () {
       swap = 0;
@@ -48,7 +82,9 @@
 
   function stageFrame() {
     var on = big.matches && de.classList.contains("snap");
+    var was = de.classList.contains("stepped");
     de.classList.toggle("stepped", on);
+    if (on !== was || resized) { resized = false; measure(); }
     var cur = anchors.length - 1;
     if (on) {
       cur = 0;
@@ -87,7 +123,7 @@
   }
 
   function onScroll() { if (!tick) tick = requestAnimationFrame(frame); }
-  function onResize() { tile(); onScroll(); }
+  function onResize() { resized = true; tile(); onScroll(); }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);
