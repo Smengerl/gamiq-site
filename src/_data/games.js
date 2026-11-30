@@ -15,8 +15,8 @@ export default [
       { w: "score", p: ["score", "home", "guest", "score_rise"] },
     ],
     setups: [
-      { ctl: { kind: "tablet", n: "tablet_mini", w: 615, h: 265 } },
-      { ctl: { kind: "tablet", n: "tablet_midi", w: 615, h: 360 } },
+      { ctl: { kind: "tablet", n: "tablet_mini", w: 615, h: 247 } },
+      { ctl: { kind: "tablet", n: "tablet_midi", w: 615, h: 348 } },
       { ctl: { kind: "phones" } },
     ],
   },
@@ -24,7 +24,7 @@ export default [
     slug: "circuit-training",
     pair: ["cc1", "cc3"],
     roles: [{ w: "cc", p: ["cc1", "cc3", "cc2", "cc_big"] }],
-    setups: [1, 2, 3, 4].map(() => ({ ctl: { kind: "phone", n: "cc" } })),
+    setups: ["cc", "cc_3", "cc_4", "cc_5"].map(n => ({ ctl: { kind: "phone", n } })),   // the wheel of the phone page with 2, 3, 4 and 5 stations
   },
   {
     slug: "stopwatch",
