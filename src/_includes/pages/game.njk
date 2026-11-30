@@ -1,4 +1,4 @@
-{#- Sub page of one game type (basketball, circuit training, stopwatch, interval timer): how GAMiq supports it (under the title, no heading of its own), example set-ups, roles with panel pictures and phone page.
+{#- Sub page of one game type (basketball, circuit training, stopwatch, interval timer): how GAMiq supports it (under the title, no heading of its own), example set-ups, roles with panel pictures and phone page (the roles section only for a game type with more than one role).
    Inputs: pg (t.pg_<slug>: title, sub, how, setups), P.gi (index of the game type: games.js, t.roles.boxes, t.types.items), t (texts of the page language incl. t.gamepage), L via P.L.
    Included from: page.njk (tpl "game" of pagelist.js). -#}
 {% import "frames.njk" as f %}{% import "setup.njk" as s %}{{ f.defs() }}
@@ -6,10 +6,10 @@
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p>{% for x in pg.how %}<p class="sub">{{ x }}</p>{% endfor %}</div></header>
 <section id="setups" class="alt"><div class="wrap"><h2>{{ gp.setups_title }}</h2><p class="sub">{{ gp.setups_sub }}</p>
 {% for c in pg.setups %}{% set ctl = g.setups[loop.index0].ctl %}{% if ctl.kind == "phones" %}{{ s.maxi(t, lang, "../../assets/", c.name, c.claim, c.d) }}{% else %}{{ s.setup(c, ctl, lang) }}{% endif %}{% endfor %}</div></section>
-<section id="roles"><div class="wrap"><h2>{{ gp.roles_title }}</h2><p class="sub">{{ gp.roles_sub }}</p>
+{% if box.rows | length > 1 %}<section id="roles"><div class="wrap"><h2>{{ gp.roles_title }}</h2><p class="sub">{{ gp.roles_sub }}</p>
  <div class="rolebox card"><h3>{{ box.t }}</h3><p>{{ box.d }}</p>
   <table class="rl"><thead><tr>{% for h in t.roles.th %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
   {% for r in box.rows %}{% set m = g.roles[loop.index0] %}<tr><td>{% if box.rows | length > 1 %}<b>{{ r.t }}</b>{% endif %}<span>{{ r.d }}</span></td><td class="ui">{{ f.screen("../../assets/", lang, m.w, r.t) }}</td><td><div class="sx w">{% for p in m.p %}{{ f.panel("../../assets/", lang, p, "") }}{% endfor %}</div></td></tr>{% endfor %}
   </tbody></table></div>
-</div></section>
+</div></section>{% endif %}
 <section class="alt"><div class="wrap"><h2>{{ gp.cta_title }}</h2><p class="sub">{{ gp.cta_text }}</p><a class="btn p" href="../#kontakt">{{ gp.cta_btn }}</a> <a class="btn s" href="../#spielarten">{{ gp.all }}</a></div></section>
