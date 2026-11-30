@@ -3,7 +3,7 @@
     "lang": "de",
     "name": "Deutsch",
     "title": "GAMiq – Das Anzeigesystem für Hallen und Vereine",
-    "description": "Vernetzte LED-Anzeigen für Basketball und Training. Ohne Server, ohne App, ohne Lizenzkosten."
+    "description": "Vernetzte LED-Anzeigen für vier Spielarten. Ohne Server, ohne App, ohne laufende Lizenzkosten."
   },
   "nav": {
     "steps": "Spieltag",
@@ -24,8 +24,8 @@
   },
   "hero": {
     "eyebrow": "Das Anzeigesystem für Hallen und Vereine",
-    "h1": "Ein System. Jedes Spiel.",
-    "lead": "Vernetzte LED-Anzeigen, die für jede Sportart zeigen, was zählt, im Spiel und im Training: Spielzeit, Punkte, Intervalle, Stationswechsel. Jede Anzeige hat ihre Rolle, bedient wird mit dem Handy im Browser. Ohne Server, ohne App, ohne Lizenzkosten.",
+    "h1": "Ein System. Vier Spielarten.",
+    "lead": "Vernetzte LED-Anzeigen für vier Spielarten: Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere sind in Planung und lassen sich dank des generischen Systems per Online-Update auf der bestehenden Hardware ergänzen. Jede Anzeige übernimmt eine Rolle; die Bedienung läuft im Browser auf dem Handy. Ohne Server, ohne App, ohne laufende Lizenzkosten.",
     "cta1": "Kontakt aufnehmen",
     "cta2": "So läuft ein Spieltag",
     "note": "Wir klären gemeinsam, was für Ihren Verein passt: Bausatz, fertige Geräte oder etwas dazwischen.",
@@ -36,7 +36,7 @@
       "Stoppuhr",
       "Intervall"
     ],
-    "planned": "weitere in Planung",
+    "planned": "Weitere in Planung",
     "cap_shot": "Wurfuhr",
     "cap_clock": "Spielzeit",
     "cap_score": "Punkte"
@@ -56,7 +56,7 @@
       },
       {
         "t": "QR-Code scannen",
-        "d": "Das Handy öffnet die Bedienseite direkt von der Anzeige. Keine App."
+        "d": "Das Handy öffnet die Bedienseite direkt von der Anzeige."
       },
       {
         "t": "Spielen",
@@ -69,12 +69,12 @@
     "title": "Für Ihren Verein: sechs gute Gründe",
     "items": [
       {
-        "t": "Ein System, jede Spielart",
-        "d": "Basketball, Zirkeltraining, Stoppuhr und Intervall sind dabei, weitere können folgen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf. Neue Spielarten kommen per Update."
+        "t": "Vier Spielarten, ein System",
+        "d": "Basketball, Zirkeltraining, Stoppuhr und Intervall sind schon verfügbar. Weitere Spielarten sind geplant und lassen sich per Online-Update auf derselben Hardware ergänzen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf."
       },
       {
-        "t": "Ohne App, Server und Lizenzgebühren",
-        "d": "Handy oder Tablet mit Browser reichen. Alles läuft auf den Anzeigen, ohne Cloud und ohne Lizenzgebühren."
+        "t": "Ohne App, Server und laufende Kosten",
+        "d": "Handy oder Tablet mit Browser reichen. Die Anzeigen übernehmen die Verarbeitung."
       },
       {
         "t": "Funk statt Kabel",
@@ -97,8 +97,8 @@
   },
   "types": {
     "eyebrow": "Spielarten",
-    "title": "Für jede Sportart: heute vier, weitere in Planung",
-    "sub": "Neue Spielarten kommen per Update über das WLAN auf die vorhandenen Anzeigen. Es braucht keine neue Hardware und kein Öffnen des Gehäuses.",
+    "title": "Für vier Spielarten: weitere in Planung",
+    "sub": "Das generische System ermöglicht weitere Spielarten per Online-Update auf den vorhandenen Anzeigen. Neue Hardware oder ein Öffnen des Gehäuses ist dafür nicht nötig.",
     "items": [
       {
         "t": "Basketball",
@@ -106,7 +106,7 @@
       },
       {
         "t": "Zirkeltraining",
-        "d": "Jede Anzeige zeigt eine Farbe und den Countdown. Beim Ablauf wandern die Farben zur nächsten Station, am Handy zeigt ein Farbrad, wo welche Farbe steht."
+        "d": "Jede Anzeige zeigt eine Farbe und den Countdown. Nach Ablauf wechseln die Farben zur nächsten Station. Am Handy zeigt ein Farbrad, welche Farbe welcher Station zugeordnet ist."
       },
       {
         "t": "Stoppuhr",
@@ -118,7 +118,7 @@
       }
     ],
     "soon_t": "In Planung",
-    "soon_d": "Weitere Spielarten sind vorgesehen, noch ohne Termin.",
+    "soon_d": "Weitere Spielarten sind geplant; einen Termin gibt es noch nicht.",
     "soon_chips": [
       "Volleyball",
       "Tischtennis",
@@ -133,7 +133,7 @@
   "build": {
     "eyebrow": "Vom Einstieg bis zum Maximalausbau · Beispiel Basketball",
     "title": "Für jede Hallengröße: von Mini bis Maxi",
-    "sub": "Der volle Ausbau für Basketball: Alle Einheiten und Geräte hängen im selben WLAN und bleiben darüber im Gleichtakt. Kleinere Aufbauten, vom ersten Set mit einem Tablet, und die Aufbauten der anderen Spielarten stehen auf den Seiten der Spielarten.",
+    "sub": "Der volle Basketball-Aufbau: Alle Anzeigen sind im selben WLAN und laufen synchron. Kleinere Aufbauten, auch mit einer Anzeige und einem Tablet, sowie Beispiele für andere Spielarten finden Sie auf den jeweiligen Spielart-Seiten.",
     "wifi": "WLAN · alle synchron",
     "units": [
       {
@@ -196,7 +196,7 @@
       },
       {
         "t": "Zirkeltraining",
-        "d": "Ein GAMiq an jeder Station platzieren – los geht's!",
+        "d": "Ein GAMiq an jeder Station, dann kann es losgehen!",
         "rows": [
           {
             "t": "Zirkeltraining",
@@ -244,7 +244,7 @@
     "ticks": [
       "Wettkampfleitung und Hallenverwaltung können gleichzeitig stattfindende Spiele einrichten und verwalten",
       "Die verschiedenen Aufgaben im Kampfgericht eines Spiels erhalten alle ihre rollenspezifische Bedienung",
-      "Nur autorisierte Handys können bedienen, keine Störer",
+      "Nur autorisierte Handys können die Anzeigen steuern",
       "Unterstützung mehrerer Sprachen"
     ]
   },
@@ -262,12 +262,12 @@
     ],
     "alt": "Zwei gestapelte GAMiq-Einheiten",
     "more": "Mehr erfahren →",
-    "clip_hero": "Drehbares Rendering einer GAMiq-Einheit"
+    "clip_hero": "360 Grad Ansicht einer GAMiq-Einheit"
   },
   "open": {
     "eyebrow": "Downloads",
-    "title": "Für Techniker: offen und gut dokumentiert",
-    "sub": "GAMiq ist frei. Sie können nachlesen, wie es funktioniert, es selbst bauen und anpassen.",
+    "title": "Für Techniker: dokumentiert und anpassbar",
+    "sub": "Für GAMiq fallen keine laufenden Lizenzkosten an. Unterlagen für Selbstbau und Reparaturen geben wir auf Anfrage heraus.",
     "cards": [
       {
         "t": "Anleitung",
@@ -282,8 +282,8 @@
         "href": "https://github.com/Smengerl/gamiq-releases/releases"
       },
       {
-        "t": "Quelltext und Druckdateien",
-        "d": "Nicht öffentlich einsehbar. Wir geben sie auf Anfrage heraus, schreiben Sie uns.",
+        "t": "Quellcode und Bauunterlagen",
+        "d": "Das Quellcode-Repository ist nicht öffentlich. Druckdateien und Stückliste geben wir auf Anfrage heraus.",
         "l": "Zum Kontakt →",
         "href": "#kontakt"
       }
@@ -344,7 +344,7 @@
       }
     ],
     "open_title": "Selbst bauen",
-    "open_text": "Druckdateien und Stückliste sind offen. Wie Sie sie bekommen, steht im Kapitel Downloads auf der Startseite.",
+    "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
     "open_btn": "Zu den Downloads →",
     "clips_title": "Animierte Renderings",
     "clips_sub": "Wie die Einheit gebaut, gestapelt und aufgehängt wird. Die Animationen folgen, bis dahin stehen hier Platzhalter.",
@@ -454,8 +454,8 @@
         "t": "Ein System, jede Spielart",
         "items": [
           {
-            "t": "Eine Plattform, jede Spielart",
-            "d": "Basketball, Zirkeltraining, Stoppuhr und Intervall sind dabei, weitere können folgen."
+            "t": "Eine Plattform, vier Spielarten",
+            "d": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
           },
           {
             "t": "Jede Aufgabe auf jeder Anzeige",
@@ -476,15 +476,15 @@
         ]
       },
       {
-        "t": "Ohne App, Server und Lizenzgebühren",
+        "t": "Ohne App, Server und laufende Lizenzkosten",
         "items": [
           {
             "t": "Keine App",
-            "d": "Handy oder Tablet reichen: keine App, nur ein Browser."
+            "d": "Handy oder Tablet genügen; die Bedienung läuft im Browser."
           },
           {
             "t": "Kein Server, keine Cloud",
-            "d": "Alles läuft auf den Anzeigen, ohne Cloud und ohne Lizenzgebühren."
+            "d": "Die Anzeigen übernehmen die Verarbeitung vor Ort."
           }
         ]
       },
@@ -559,7 +559,7 @@
     "faq": [
       {
         "q": "Brauchen wir Internet in der Halle?",
-        "a": "Nein. Es gibt keinen Server und keine Cloud, alles läuft auf den Anzeigen. Nur wenn Sie ein Update einspielen, holt sich die Anzeige die neue Version über das WLAN."
+        "a": "Nein. Im laufenden Betrieb läuft alles auf den Anzeigen, ohne Server oder Cloud. Für Updates holt sich die Anzeige die neue Version über WLAN."
       },
       {
         "q": "Wie viele Handys können gleichzeitig bedienen?",
@@ -567,7 +567,7 @@
       },
       {
         "q": "Welche Sportarten gibt es?",
-        "a": "Heute Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere sind in Planung, noch ohne Termin. Schreiben Sie uns, welche Sportart Sie brauchen."
+        "a": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und sollen per Online-Update auf der vorhandenen Hardware ergänzt werden. Schreiben Sie uns, welche Spielart Sie brauchen."
       },
       {
         "q": "Ist es für Ligaspiele zugelassen?",
@@ -597,7 +597,7 @@
       {
         "t": "Überblick",
         "p": [
-          "Software, Druckdateien und Bilder von GAMiq sind unter freien Lizenzen veröffentlicht. Hier steht, was wofür gilt."
+          "Software, Druckdateien und Bilder von GAMiq stehen unter freien Lizenzen. Hier steht, welche Lizenz für welchen Teil gilt."
         ]
       },
       {
@@ -633,7 +633,7 @@
       {
         "t": "Quelltext und Druckdateien",
         "p": [
-          "Quelltext, Druckdateien und Stückliste sind nicht öffentlich einsehbar. Wir geben sie auf Anfrage heraus: Schreiben Sie uns über das Kontaktformular."
+          "Der Quellcode ist nicht öffentlich. Wir geben ihn sowie die Druckdateien und Stückliste für Selbstbau und Reparaturen geben wir auf Anfrage heraus. Schreiben Sie uns über das Kontaktformular."
         ]
       }
     ],
@@ -644,7 +644,7 @@
     "setups_title": "Beispielaufbauten",
     "setups_sub": "Alle Einheiten und Geräte hängen im selben WLAN und bleiben darüber im Gleichtakt. Die Rollen sind frei einstellbar, eine Anzeige lässt sich jederzeit ergänzen.",
     "roles_title": "Rollen und Bedienung",
-    "roles_sub": "Jede Einheit übernimmt eine Rolle. Die Handyseite der Rolle zeigt, was die Person am Tisch bedient.",
+    "roles_sub": "Jede Einheit übernimmt eine Rolle. Auf dem Handy sieht die Person am Kampfgericht die Bedienelemente ihrer Rolle.",
     "cta_title": "Einen Aufbau für Ihre Halle planen?",
     "cta_text": "Nennen Sie uns Sportart, Halle und wie viele Anzeigen Sie sich vorstellen. Wir erarbeiten den Aufbau gemeinsam.",
     "cta_btn": "Kontakt aufnehmen",
@@ -655,7 +655,7 @@
     "sub": "Vom Kampfgericht bis zur Hallenmitte: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht vom Tablet oder Handy bedient.",
     "how": [
       "Sie legen fest, wie viele Anzeigen Sie aufhängen: ein Tablet mit Spielzeit und Punkten für das Training, oder zwei Wurfuhren, Spielzeit mit Ballbesitzpfeil und die Punkte für Heim und Gast für den Spieltag. Jede Anzeige übernimmt eine Rolle, die Sie jederzeit ändern.",
-      "Das Kampfgericht bedient alles von einem Tablet oder von bis zu drei Handys gleichzeitig, ohne App und ohne Server: Die Bedienseite öffnet sich per QR-Code. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein, die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
+      "Das Kampfgericht bedient alles über ein Tablet oder bis zu drei Handys gleichzeitig. Die Bedienseite öffnet sich per QR-Code. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
     ],
     "setups": [
       {
@@ -710,8 +710,8 @@
     "title": "Zirkeltraining",
     "sub": "Von zwei bis fünf Stationen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten.",
     "how": [
-      "Sie hängen an jeder Station ein GAMiq auf, zwei bis fünf, jedes in seiner Farbe. Alle Anzeigen zählen gemeinsam herunter; bei null wandern die Farben eine Station weiter und die Gruppen mit ihnen, ohne dass jemand eine Stoppuhr neu stellt.",
-      "Wie lange eine Station dauert, legen Sie am Handy fest (von 5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel, oder Sie lassen den Zirkel endlos laufen. Ein Tipp auf „Nächste Station“ springt sofort weiter, das Farbrad am Handy zeigt, welche Farbe gerade an welcher Station steht."
+      "Sie hängen an jeder Station ein GAMiq auf, zwei bis fünf insgesamt, jedes in einer eigenen Farbe. Alle Anzeigen zählen gemeinsam herunter. Bei null wechseln die Farben zur nächsten Station und die Gruppen gehen mit; niemand muss eine Stoppuhr neu stellen.",
+      "Am Handy legen Sie die Dauer jeder Station fest (5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel. Sie können den Zirkel auch endlos laufen lassen. Ein Tipp auf „Nächste Station“ schaltet sofort weiter. Das Farbrad am Handy zeigt, welche Farbe welcher Station zugeordnet ist."
     ],
     "setups": [
       {
