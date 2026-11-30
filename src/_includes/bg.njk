@@ -1,0 +1,7 @@
+{#- Background layer of every page, fixed behind the content: the dots of an LED panel and, on the landing page, the court.
+   Parallax (chapters.js): the dots move at 0.08, the court at 0.45 of the scroll, the content at 1. The court tile is repeated by chapters.js
+   while it is scrolled out of view (every second tile mirrored, so that the base lines join); this file holds the first tile.
+   Inputs: bgcourt (true on the landing page).
+   Included from: base.njk (with court), base-sub.njk (dots only).
+-#}
+<div class="bgl" aria-hidden="true"><div class="dots"></div>{% if bgcourt %}<div class="cl"><div class="cr">{% include "court.njk" %}</div></div>{% endif %}</div>

@@ -25,10 +25,11 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 |---|---|---|
 | `src/home.njk`, `src/page.njk` | Page generators: the landing page and the sub pages, one page per language (and slug) | yes |
 | `src/index.html` | Redirect from `/` to `/de/` or `/en/` by browser language | yes |
-| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk`, `frames.njk` (device frames around the screen pictures: GAMiq housing, phone, tablet), `setup.njk` (schematic of one example set-up), `home-blocks.njk` (all chapters of the landing page) | yes |
+| `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk` (one tile of the court), `bg.njk` (fixed background layer: dots, court), `frames.njk` (device frames around the screen pictures: GAMiq housing, phone, tablet), `setup.njk` (schematic of one example set-up), `home-blocks.njk` (all chapters of the landing page) | yes |
 | `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) and `game.njk` for all game type pages | yes |
 | `src/_data/i18n/<lang>.json` | All texts, one file per language; the list of files is the list of languages | yes |
 | `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `games.js` (the game types: slug, panel pictures, roles, set-ups; **a new game type is a new entry here plus its texts**), `build.js` (cache-busting stamp) | yes |
+| `src/js/chapters.js` | Script file of the site (besides two small inline scripts in `nav.njk` and `home-blocks.njk`): parallax of the background layer, repeats the court tile, chapter dots and snap mode on the landing page (works without it, see the header comment) | yes |
 | `src/css/site.css` | Styles of the site, sections in page order | yes |
 | `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
 | `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (web UI pictures with text, one folder per language; `tablet_*.png` are the page at 820 px, scaled to half size), `photos/`, `untranslated.json` (pictures that still show German on other languages, empty since gamiq#531). All from `docs/design/site-pictures` of the gamiq repository (made there by `ui_doc.py site`, named by its `manifest.json`) | no, synced |
