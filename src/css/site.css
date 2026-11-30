@@ -1157,6 +1157,14 @@ header.pghead {
  * Used by: base.njk (class snap on html), home-blocks.njk.
  * ====================================================================== */
 
+html {
+  scrollbar-width: none;   /* no scroll bar on any page; scrolling by wheel, touch, keys and the chapter dots stays */
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 html.snap {
   scroll-snap-type: y proximity;
   scroll-padding-top: 67px;
@@ -1503,7 +1511,7 @@ html.stepped .bd .dslot.wide:has(.v.tablet.on) {
 
 html.stepped .bd .urow,
 html.stepped .bd .drow {
-  transition: opacity .26s ease;
+  transition: opacity .4s ease;
 }
 
 html.stepped .bd .urow {
@@ -1515,7 +1523,7 @@ html.stepped .bd .drow {
 }
 
 html.stepped.anim .bd .hubr::before {
-  transition: width .45s ease;
+  transition: width .6s ease;
 }
 
 html.stepped .build.swap .urow,
@@ -1573,7 +1581,9 @@ html.stepped .bd figcaption {
   margin-right: var(--sp-2);
 }
 
-.rtabs span[data-step] {
+.rtabs a[data-step] {
+  text-decoration: none;
+  cursor: pointer;
   padding: var(--sp-1) var(--sp-3);
   border: var(--stroke) solid var(--line);
   border-radius: 99px;
@@ -1582,7 +1592,16 @@ html.stepped .bd figcaption {
   transition: color .3s, border-color .3s;
 }
 
-.rtabs span[data-step].on {
+.rtabs a[data-step]:hover {
+  color: #fff;
+}
+
+.rtabs a[data-step]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rtabs a[data-step].on {
   color: #fff;
   border-color: var(--accent);
 }
@@ -1634,7 +1653,10 @@ html.stepped .rbox2 {
 
 html.stepped .rstack {
   display: grid;
-  transition: opacity .26s ease;
+}
+
+html.stepped.anim .rstack .v {
+  transition: opacity .55s ease;
 }
 
 html.stepped .rstack .v {
@@ -1646,10 +1668,6 @@ html.stepped .rstack .v {
 
 html.stepped .rstack .v.on {
   opacity: 1;
-}
-
-html.stepped .build.swap .rstack {
-  opacity: 0;
 }
 
 html.stepped .rstack .rp .dev {

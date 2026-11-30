@@ -72,15 +72,26 @@
     function setStep(n) {
       want = n;
       if (n === step || swap) return;
-      if (step < 0 || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
+      if (step < 0 || stage.classList.contains("rs") || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
       text(n);
       stage.classList.add("swap");
       swap = setTimeout(function () {
         swap = 0;
         apply(want);
         requestAnimationFrame(function () { stage.classList.remove("swap"); });
-      }, 260);
+      }, 400);
     }
+
+    // the tabs of the roles stage scroll to the step of their role (the anchor of the step, or the role itself when the page is not stepped)
+    [].forEach.call(stage.querySelectorAll(".rtabs a"), function (a) {
+      a.addEventListener("click", function (e) {
+        var i = +a.getAttribute("data-step");
+        var t = de.classList.contains("stepped") ? anchors[i] : document.getElementById(a.getAttribute("href").slice(1));
+        if (!t) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
+      });
+    });
 
     return {
       measure: measure,

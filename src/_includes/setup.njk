@@ -40,8 +40,8 @@
 <section id="{{ head.id }}" class="build rs" style="--steps:{{ R }}"><div class="stage"><div class="wrap">
  <h2>{{ head.title }}</h2><p class="sub">{{ head.sub }}</p>
  <div class="max rbox2">
-  <div class="rtabs"><span class="rn">{{ box.t }}</span>{% for r in box.rows %}<span class="{{ 'on' if loop.last }}" data-step="{{ loop.index0 }}">{{ r.t }}</span>{% endfor %}</div>
-  <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}">
+  <div class="rtabs"><span class="rn">{{ box.t }}</span>{% for r in box.rows %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">{{ r.t }}</a>{% endfor %}</div>
+  <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" id="{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">
    <div class="rt"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div>
    <div class="rp"><small>{{ t.roles.th[1] }}</small>{{ f.screen(base, lang, m.w, r.t) }}</div>
    <div class="rd"><small>{{ t.roles.th[2] }}</small><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
