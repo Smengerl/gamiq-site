@@ -468,7 +468,7 @@
         ]
       },
       {
-        "t": "No app, no server, no recurring licence fees",
+        "t": "No app, no server, no running costs",
         "items": [
           {
             "t": "No app",
@@ -476,24 +476,14 @@
           },
           {
             "t": "No server, no cloud",
-            "d": "The displays handle processing locally."
-          }
-        ]
-      },
-      {
-        "t": "Wireless instead of cables",
-        "items": [
+            "d": "The displays bring everything with them that is needed on site."
+          },
           {
-            "t": "Wi-Fi between the units",
-            "d": "The displays connect over Wi-Fi; no cables between the units are needed."
-          }
-        ]
-      },
-      {
-        "t": "Several devices at once",
-        "items": [
+            "t": "No running costs",
+            "d": "No subscription, no contract and no running costs."
+          },
           {
-            "t": "Up to three devices",
+            "t": "Control with devices you bring",
             "d": "Up to three phones or tablets operate at the same time, each with its own task."
           }
         ]
@@ -502,16 +492,20 @@
         "t": "Flexible set-up",
         "items": [
           {
+            "t": "Wi-Fi between the units",
+            "d": "The displays connect over Wi-Fi; no cables between the units are needed."
+          },
+          {
             "t": "Stackable",
-            "d": "The housings can be stacked."
+            "d": "The housings can be stacked for space-saving storage."
           },
           {
             "t": "Standing or hanging",
             "d": "Standing on a table or hanging from hooks on a wall or ceiling."
           },
           {
-            "t": "Corner buffers",
-            "d": "Rubber buffers of TPU at all four corners."
+            "t": "Rubber buffers",
+            "d": "Rubber feet and buffers on the impact edges at all four corners for a secure stand and protection."
           },
           {
             "t": "Automatic alignment",
@@ -523,12 +517,16 @@
         "t": "Display and standard parts",
         "items": [
           {
-            "t": "64×64 LED matrix",
-            "d": "A 64×64 LED matrix with large digits."
+            "t": "Bright LED display",
+            "d": "A 64×64 LED matrix with large, bright digits."
           },
           {
             "t": "Standard components",
             "d": "Off-the-shelf standard components, no special circuit board."
+          },
+          {
+            "t": "Easy to repair",
+            "d": "Make spare parts yourself on a 3D printer."
           }
         ]
       }
