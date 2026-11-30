@@ -33,5 +33,10 @@ for (const p of njk) {
 if (existsSync("src/assets/untranslated.json")) {
   for (const [lang, files] of Object.entries(JSON.parse(readFileSync("src/assets/untranslated.json", "utf8")))) console.log(`note: ${files.length} pictures on the ${lang} pages show German texts: ${files.join(", ")}`);
 }
+// What the assets were synced from (scripts/sync-state.mjs): gamiq compares it with its own tree.
+try {
+  const s = JSON.parse(readFileSync("src/sync.json", "utf8"));
+  for (const k of ["gamiq", "pictures", "tokens"]) if (!/^[0-9a-f]{40,64}$/.test(s[k] || "")) err(`src/sync.json: ${k} is not a hash; run npm run sync`);
+} catch { err("src/sync.json is missing or not JSON; run npm run sync"); }
 console.log(bad ? `site: ${bad} problem(s)` : `site: ${pages.length} pages ok`);
 process.exit(bad ? 1 : 0);
