@@ -1,12 +1,12 @@
 // Landing page and sub pages: parallax of the background layer (dots 0.08, court 0.45 of the scroll), the court tile repeated while it
-// is scrolled out of view, and, on the landing page (html.snap), the dots at the right edge. Snapping itself is CSS only (site.css).
+// is scrolled out of view, and (html.snap, set on every page) the dots at the right edge. Snapping itself is CSS only (site.css).
 // Without this script the page is complete: the layer stands still.
 (function () {
   var de = document.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dots = document.querySelector(".bgl .dots");
   var cl = document.querySelector(".bgl .cl");
-  var secs = de.classList.contains("snap") ? [].slice.call(document.querySelectorAll(".hero, section")) : [];
+  var secs = de.classList.contains("snap") ? [].slice.call(document.querySelectorAll(".hero, .pghead, section")) : [];
   var links = [];
   var tick = 0;
 

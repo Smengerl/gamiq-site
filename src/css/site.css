@@ -1430,6 +1430,7 @@ html.snap {
 }
 
 .snap .hero,
+.snap .pghead,
 .snap section {
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -1446,6 +1447,7 @@ html.snap {
   }
 
   .snap .hero,
+  .snap .pghead,
   .snap section {
     min-height: calc(100svh - 67px);
     display: grid;
@@ -1453,6 +1455,7 @@ html.snap {
   }
 
   .snap .hero > .wrap,
+  .snap .pghead > .wrap,
   .snap section > .wrap {
     width: 100%;
   }
