@@ -339,6 +339,8 @@ ANCHORS = {
     "bufl": ("bufl", (-136, 136, -47)),
     "foot": ("foot", (-110, 110, -70)),
     "display": ("display", (-100, 80, 6)),
+    "rcorner": ("corner", (136, -136, -30)),
+    "joint": ("bufu", (136, -136, 15)),            # where two stacked units meet (the upper unit's foot on the lower unit's damper)
     "rcover": ("cover", (136, -136, -25)),         # the corner on the right: for the stack
     "rbufu": ("bufu", (136, -136, 5)),
     "rbufl": ("bufl", (136, -136, -47)),

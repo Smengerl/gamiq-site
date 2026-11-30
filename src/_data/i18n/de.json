@@ -375,7 +375,20 @@
         "t": "Fuß"
       }
     ],
-    "scroll_hint": "Scrollen, um den Aufbau zu entdecken"
+    "scroll_hint": "Scrollen, um den Aufbau zu entdecken",
+    "lbl": {
+      "side": "Seitenteil",
+      "back": "Rückwand",
+      "corner": "Ecke",
+      "display": "LED-Matrix",
+      "bufu": "Dämpfer oben",
+      "bufl": "Dämpfer unten",
+      "foot": "Fuß",
+      "cover": "Eckabdeckung",
+      "hook": "Haken",
+      "sensor": "Lagesensor",
+      "rubber": "Gummiecke"
+    }
   },
   "pg_imprint": {
     "eyebrow": "Rechtliches",

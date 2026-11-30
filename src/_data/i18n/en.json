@@ -375,7 +375,20 @@
         "t": "Foot"
       }
     ],
-    "scroll_hint": "Scroll to explore the build"
+    "scroll_hint": "Scroll to explore the build",
+    "lbl": {
+      "side": "Side panel",
+      "back": "Back cover",
+      "corner": "Corner",
+      "display": "LED matrix",
+      "bufu": "Upper damper",
+      "bufl": "Lower damper",
+      "foot": "Foot",
+      "cover": "Corner cover",
+      "hook": "Hook",
+      "sensor": "Orientation sensor",
+      "rubber": "Rubber corner"
+    }
   },
   "pg_imprint": {
     "eyebrow": "Legal",
