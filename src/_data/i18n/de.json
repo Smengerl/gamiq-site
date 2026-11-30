@@ -132,8 +132,7 @@
   "build": {
     "eyebrow": "Vom Einstieg bis zum Maximalausbau · Beispiel Basketball",
     "title": "Für jede Hallengröße: von Mini bis Maxi",
-    "sub": "Der volle Basketball-Aufbau: Alle Anzeigen sind im selben WLAN und laufen synchron. Kleinere Aufbauten, auch mit einer Anzeige und einem Tablet, sowie Beispiele für andere Spielarten finden Sie auf den jeweiligen Spielart-Seiten.",
-    "wifi": "WLAN · alle synchron",
+    "sub": "Der Ausbau am Beispiel Basketball: Mit jedem Schritt kommt eine Anzeige oder ein Gerät dazu, alle im selben WLAN und synchron. Beispiele für die anderen Spielarten finden Sie auf den jeweiligen Spielart-Seiten.",
     "units": [
       {
         "t": "Wurfuhr",
@@ -160,12 +159,7 @@
       "Kampfrichter 1",
       "Kampfrichter 2",
       "Kampfrichter 3"
-    ],
-    "foot": "* Ein Kampfgericht kann auch alle Geräte gleichzeitig über ein Tablet bedienen.",
-    "maxi": {
-      "name": "Maxi",
-      "claim": "5 GAMiq + 3 Handys"
-    }
+    ]
   },
   "roles": {
     "th": [

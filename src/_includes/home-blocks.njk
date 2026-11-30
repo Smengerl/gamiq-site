@@ -38,11 +38,8 @@
   {% for i in t.types.items %}{% set g = games[loop.index0] %}<div class="card go"><b><a class="more" href="{{ g.slug }}/">{{ i.t }}</a></b><div class="pair">{{ pnl(g.pair[0], "") }}{{ pnl(g.pair[1], "") }}</div><p>{{ i.d }}</p><span class="to">{{ t.types.more }}</span></div>{% endfor %}
   <div class="card soon"><b>{{ t.types.soon_t }}</b><p>{{ t.types.soon_d }}</p><div class="chips">{% for c in t.types.soon_chips %}<span class="chip">{{ c }}</span>{% endfor %}</div><p style="margin-top:auto">{{ t.types.soon_ask }} <a href="#kontakt">{{ t.types.soon_link }}</a></p></div>
  </div></div></section>
-{# Chapter Full build (#ausbau): t.build; the Maxi set-up with five units, network symbol and the phone pages of the three officials; smaller set-ups are on the game type pages. #}
-<section id="ausbau" class="alt"><div class="wrap">
- <div class="eyebrow">{{ t.build.eyebrow }}</div><h2>{{ t.build.title }}</h2><p class="sub">{{ t.build.sub }}</p>
- {{ s.maxi(t, L.lang, "../assets/", t.build.maxi.name, t.build.maxi.claim, "") }}
- </div></section>
+{# Chapter Full build (#ausbau): t.build; the basketball set-ups Mini, Midi and Maxi as the scrolling build-up stage (setup.njk, macro stage). #}
+{{ s.stage(t, L.lang, "../assets/", t.pg_basketball, games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}
 {# Chapter Operation (#bedienung): t.operate; three phone screenshots (pairing, roles, score). #}
 <section id="bedienung" class="alt"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.operate.eyebrow }}</div><h2>{{ t.operate.title }}</h2>

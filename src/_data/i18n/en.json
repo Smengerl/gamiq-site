@@ -132,8 +132,7 @@
   "build": {
     "eyebrow": "From a first set to the full basketball set-up",
     "title": "For halls of every size: from Mini to Maxi",
-    "sub": "The full basketball set-up connects all displays to the same Wi-Fi network and keeps them in sync. Smaller set-ups, including one display with a tablet, and examples for other game types are on their respective pages.",
-    "wifi": "Wi-Fi · all in sync",
+    "sub": "The build-up using basketball as the example: every step adds a display or a device, all on the same Wi-Fi and in sync. Examples for the other game types are on their own game type pages.",
     "units": [
       {
         "t": "Shot clock",
@@ -160,12 +159,7 @@
       "Official 1",
       "Official 2",
       "Official 3"
-    ],
-    "foot": "* A table crew can also operate all units at once from one tablet.",
-    "maxi": {
-      "name": "Maxi",
-      "claim": "5 GAMiq + 3 phones"
-    }
+    ]
   },
   "roles": {
     "th": [
@@ -651,14 +645,14 @@
   "pg_basketball": {
     "title": "Basketball",
     "sub": "From the table to the centre of the hall: shot clock, game time and score on identical displays, run by your table crew from a tablet or phone.",
-     "how": [
-       "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
-       "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
+    "how": [
+      "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
+      "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
     ],
     "setups": [
       {
         "name": "Mini",
-         "d": "One tablet runs game time with possession and the home and away scores.",
+        "d": "One tablet runs game time with possession and the home and away scores.",
         "claim": "2 GAMiq + 1 tablet",
         "device": "Tablet",
         "units": [
@@ -674,7 +668,7 @@
       },
       {
         "name": "Midi",
-         "d": "One tablet, plus a shot clock for each team.",
+        "d": "One tablet, plus a shot clock for each team.",
         "claim": "4 GAMiq + 1 tablet",
         "device": "Tablet",
         "units": [
@@ -698,7 +692,7 @@
       },
       {
         "name": "Maxi",
-         "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
+        "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
         "claim": "5 GAMiq + 3 phones",
         "device": "Phones"
       }
