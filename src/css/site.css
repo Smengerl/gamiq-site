@@ -1419,18 +1419,14 @@ header.pghead {
 
 /* ======================================================================
  * Chapters of the landing page: snap scrolling and the dots at the right edge (chapters.js)
- * Proximity by default; mandatory (class snap-strict, set by chapters.js) only while every chapter fits into the window,
- * because a taller chapter could not be read to its end with mandatory snapping on some devices.
+ * Mandatory on large windows (the chapters fill the window there, see below), proximity on small ones (phones, landscape),
+ * where a chapter is often taller than the window.
  * Used by: base.njk (class snap on html), home-blocks.njk.
  * ====================================================================== */
 
 html.snap {
   scroll-snap-type: y proximity;
   scroll-padding-top: 67px;
-}
-
-html.snap.snap-strict {
-  scroll-snap-type: y mandatory;
 }
 
 .snap .hero,
@@ -1445,6 +1441,10 @@ html.snap.snap-strict {
 
 /* a chapter fills the window below the title bar and centres its content (large windows only) */
 @media(min-width: 900px) and (min-height: 640px) {
+  html.snap {
+    scroll-snap-type: y mandatory;
+  }
+
   .snap .hero,
   .snap section {
     min-height: calc(100svh - 67px);

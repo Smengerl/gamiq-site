@@ -1,6 +1,6 @@
 // Landing page and sub pages: parallax of the background layer (dots 0.08, court 0.45 of the scroll), the court tile repeated while it
-// is scrolled out of view, and, on the landing page (html.snap), the dots at the right edge and the switch between proximity and
-// mandatory snapping. Without this script the page is complete: the layer stands still and snapping stays proximity.
+// is scrolled out of view, and, on the landing page (html.snap), the dots at the right edge. Snapping itself is CSS only (site.css).
+// Without this script the page is complete: the layer stands still.
 (function () {
   var de = document.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8,7 +8,6 @@
   var cl = document.querySelector(".bgl .cl");
   var secs = de.classList.contains("snap") ? [].slice.call(document.querySelectorAll(".hero, section")) : [];
   var links = [];
-  var NAV = 67;
   var tick = 0;
 
   function tile() {
@@ -18,12 +17,6 @@
     var need = Math.ceil(((de.scrollHeight - innerHeight) * 0.45 + innerHeight) / h) + 1;
     while (cl.children.length < need) cl.appendChild(cl.firstElementChild.cloneNode(true));
     while (cl.children.length > need) cl.removeChild(cl.lastElementChild);
-  }
-
-  function fit() {
-    if (!secs.length) return;
-    var ok = secs.every(function (s) { return s.offsetHeight <= innerHeight - NAV + 1; });
-    de.classList.toggle("snap-strict", ok);
   }
 
   function frame() {
@@ -55,7 +48,7 @@
   }
 
   function onScroll() { if (!tick) tick = requestAnimationFrame(frame); }
-  function onResize() { tile(); fit(); onScroll(); }
+  function onResize() { tile(); onScroll(); }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);
