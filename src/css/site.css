@@ -1613,6 +1613,7 @@ html.snap {
 }
 
 .bd .hubr {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1650,7 +1651,10 @@ html.snap {
 }
 
 .bd .hubr .wl {
-  order: 2;
+  position: absolute;
+  left: calc(50% + 36px);
+  background: #050505;
+  padding: 0 var(--sp-2);
   color: var(--accent);
   font-size: var(--fs-13);
   letter-spacing: .08em;
@@ -1666,6 +1670,11 @@ html.snap {
 .anim .bd .stk .v,
 .anim .bd .sinfo .v {
   transition: flex-basis .5s ease, opacity .45s ease, transform .5s ease;
+}
+
+html.stepped.anim .bd .slot,
+html.stepped.anim .bd .stk .v {
+  transition: none;
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -1743,6 +1752,38 @@ html.stepped .bd .sinfo p {
   font-size: var(--fs-14);
 }
 
+/* fixed slot widths, so that the gaps between the units are the same in every step and the row stays centred */
+html.stepped .bd .slot:not(.in) {
+  display: none;
+}
+
+html.stepped .bd .slot.in {
+  flex: 0 0 var(--sw);
+  transform: none;
+}
+
+html.stepped .bd .urow {
+  --sw: 176px;
+}
+
+html.stepped .bd .dslot {
+  --sw: calc(max(104px, min(130px, 10svh)) + 2 * var(--sp-2));
+}
+
+html.stepped .bd .dslot.wide:has(.v.tablet.on) {
+  --sw: calc(min(420px, 27svh) + 2 * var(--sp-2));
+}
+
+html.stepped .bd .urow,
+html.stepped .bd .drow {
+  transition: opacity .26s ease;
+}
+
+html.stepped .build.swap .urow,
+html.stepped .build.swap .drow {
+  opacity: 0;
+}
+
 html.stepped .bd .gq {
   max-width: min(200px, 16svh);
 }
@@ -1753,15 +1794,6 @@ html.stepped .bd .v.phone .dev {
 
 html.stepped .bd .v.tablet .dev {
   max-width: min(420px, 27svh);
-}
-
-/* a device slot is as wide as the device it shows in the current step */
-html.stepped .bd .dslot.in {
-  flex-basis: max(104px, calc(min(130px, 10svh) + 2 * var(--sp-2)));
-}
-
-html.stepped .bd .dslot.in:has(.v.tablet.on) {
-  flex-basis: calc(min(420px, 27svh) + 2 * var(--sp-2));
 }
 
 html.stepped .bd .hubr {

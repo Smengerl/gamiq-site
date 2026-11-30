@@ -25,11 +25,25 @@
   var big = matchMedia("(min-width: 900px) and (min-height: 640px)");
   var step = -1;
 
-  function setStep(n) {
-    if (n === step) return;
+  // A change of step fades the units and devices out, swaps them while invisible and fades them in again (html.stepped); otherwise it is applied at once.
+  var want = 0, swap = 0;
+
+  function apply(n) {
     step = n;
     [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
     [].forEach.call(stage.querySelectorAll("[data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+  }
+
+  function setStep(n) {
+    want = n;
+    if (n === step || swap) return;
+    if (step < 0 || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
+    stage.classList.add("swap");
+    swap = setTimeout(function () {
+      swap = 0;
+      apply(want);
+      requestAnimationFrame(function () { stage.classList.remove("swap"); });
+    }, 260);
   }
 
   function stageFrame() {
