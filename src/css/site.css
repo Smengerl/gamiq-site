@@ -104,7 +104,8 @@ nav {
   z-index: 5;
   background: rgba(0, 0, 0, .85);
   backdrop-filter: blur(8px);
-  border-bottom: var(--stroke) solid var(--line);
+  border-bottom: var(--rule) solid var(--accent);   /* the line under the header, strong and lit (design system, #48) */
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 27%, transparent);
 }
 
 nav .wrap {
@@ -239,7 +240,6 @@ nav .btn {
 
 .hero {
   position: relative;
-  overflow: hidden;
   padding: var(--sp-16) 0 var(--sp-12);
 }
 
@@ -252,18 +252,48 @@ nav .btn {
   align-items: center;
 }
 
-.court {
-  position: absolute;
+/* Background layer behind every page (bg.njk, moved by chapters.js): the dots of an LED panel, on the landing page the court.
+   The court is zoomed, so that only parts show; its tile repeats while it scrolls out of view, every second one mirrored. */
+.bgl {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: .32;
+  overflow: hidden;
+  z-index: -1;
   pointer-events: none;
+}
+
+.bgl .dots {
+  position: absolute;
+  inset: -40px 0;
+  background: radial-gradient(var(--dot) 1px, transparent 1.5px) 0 0 / 8px 8px;
+}
+
+.cl {
+  position: absolute;
+  left: -35%;
+  top: -6%;
+  width: 170%;
+}
+
+.cr:nth-child(even) {
+  transform: scaleY(-1);
+}
+
+.court {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 28 / 15;
+  opacity: .45;
+}
+
+.court * {
+  vector-effect: non-scaling-stroke;
 }
 
 .court g {
   fill: none;
-  stroke-width: .06;
+  stroke-width: 2px;
 }
 
 .court .cb {
@@ -281,7 +311,7 @@ nav .btn {
 }
 
 .court .d {
-  stroke-dasharray: .25 .2;
+  stroke-dasharray: 10 8;
 }
 
 .eyebrow {
@@ -515,8 +545,7 @@ section {
 }
 
 section.alt {
-  background: var(--surface);
-  border-block: var(--stroke) solid var(--line);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 
 h2 {
@@ -538,8 +567,9 @@ h2 {
 }
 
 .card {
-  background: var(--raised);
-  border: var(--stroke) solid var(--line);
+  background: var(--panel);
+  border: var(--stroke) solid var(--panel-line);
+  border-top: var(--rule) solid var(--accent);
   border-radius: var(--radius);
   padding: var(--sp-6);
 }
@@ -1385,6 +1415,105 @@ header.pghead {
 .flat .cell.ph .dev {
   max-width: 120px;
   margin: 0 auto;
+}
+
+/* ======================================================================
+ * Chapters of the landing page: snap scrolling and the dots at the right edge (chapters.js)
+ * Mandatory on large windows (the chapters fill the window there, see below), proximity on small ones (phones, landscape),
+ * where a chapter is often taller than the window.
+ * Used by: base.njk (class snap on html), home-blocks.njk.
+ * ====================================================================== */
+
+html.snap {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 67px;
+}
+
+.snap .hero,
+.snap section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.snap footer {
+  scroll-snap-align: end;
+}
+
+/* a chapter fills the window below the title bar and centres its content (large windows only) */
+@media(min-width: 900px) and (min-height: 640px) {
+  html.snap {
+    scroll-snap-type: y mandatory;
+  }
+
+  .snap .hero,
+  .snap section {
+    min-height: calc(100svh - 67px);
+    display: grid;
+    align-content: center;
+  }
+
+  .snap .hero > .wrap,
+  .snap section > .wrap {
+    width: 100%;
+  }
+}
+
+.rail {
+  position: fixed;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.rail a::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff33;
+  transition: background .15s, transform .15s;
+}
+
+.rail a:hover::after {
+  background: #ffffff88;
+}
+
+.rail a.on::after {
+  background: var(--accent);
+  transform: scale(1.5);
+}
+
+.rail a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media(max-width: 700px) {
+  .rail {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rail a::after {
+    transition: none;
+  }
 }
 
 /* ======================================================================

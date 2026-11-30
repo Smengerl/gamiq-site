@@ -8,7 +8,9 @@
 {% for X in languages %}<link rel="alternate" hreflang="{{ X.lang }}" href="../../{{ X.lang }}/{{ P.slug }}/">
 {% endfor %}<link rel="stylesheet" href="../../css/tokens.css?v={{ build }}"><link rel="stylesheet" href="../../css/site.css?v={{ build }}">
 </head><body>
+{% include "bg.njk" %}
 {% set t = P.L.t %}{% set up = "../" %}{% set langhref = "../../" + t.nav.other_lang_code + "/" + P.slug + "/" %}{% include "nav.njk" %}
 {{ content | safe }}
 {% include "footer.njk" %}
+<script src="../../js/chapters.js?v={{ build }}" defer></script>
 </body></html>

@@ -10,7 +10,7 @@
 {%- import "setup.njk" as s -%}
 {%- macro pnl(n, alt) %}{{ f.panel("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {%- macro phone(n, alt) %}{{ f.screen("../assets/", L.lang, n, alt) }}{% endmacro -%}
-{{ f.defs() }}<header class="hero">{% include "court.njk" %}<div class="wrap">
+{{ f.defs() }}<header class="hero"><div class="wrap">
  <div><div class="eyebrow">{{ t.hero.eyebrow }}</div>
  <h1>{{ t.hero.h1 }}</h1>
  <p class="lead">{{ t.hero.lead }}</p>
