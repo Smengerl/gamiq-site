@@ -313,31 +313,35 @@
     "details": [
       {
         "t": "Aus druckbaren Standardteilen",
-        "d": "Acht Teilearten in PETG und TPU, ohne Stützmaterial gedruckt. Jedes Teil passt auf ein Druckbett von 230 × 230 mm. Für eine einfache Reparatur wird nur das defekte Teil neu gedruckt und getauscht."
+        "d": "Alle Teile sind druckbar und einzeln tauschbar."
       },
       {
-        "t": "Rahmen, Rückwand und Strom",
-        "d": "Die Seitenteile werden über die Ecken geschoben und verschraubt. Die Rückwand trägt Netzteil und Steuerplatine und schließt das Gehäuse. Strom kommt per USB, etwa aus einer Powerbank, oder über das eingebaute Netzteil mit einem Kaltgerätekabel."
+        "t": "Gehäuse aus bruchsicherem PETG",
+        "d": "Rahmen, Ecken und Rückwand sind aus PETG."
+      },
+      {
+        "t": "Strom",
+        "d": "Per USB, etwa aus einer Powerbank, oder über das eingebaute Netzteil."
       },
       {
         "t": "Farbige LED-Matrix",
-        "d": "64×64 Pixel, auch aus der Hallenmitte gut zu lesen. Die Wurfuhr zeigt ganze Sekunden mit Ziffern von rund 11 cm."
+        "d": "64×64 Pixel, auch aus der Hallenmitte gut lesbar."
       },
       {
         "t": "Gummifüße und Gummiecken aus TPU",
-        "d": "Dämpfer und Füße sind aus TPU gedruckt, einem flexiblen, gummiartigen Kunststoff. Die Eckabdeckung hält beide Dämpfer an der Ecke."
+        "d": "Füße und Dämpfer sind aus TPU, einem flexiblen Kunststoff."
       },
       {
         "t": "Farben der Ecken",
-        "d": "Die Eckabdeckungen lassen sich pro Einheit in einer anderen Farbe drucken, so erkennt man, welche Einheit welche ist."
+        "d": "Die Eckabdeckungen lassen sich pro Einheit in anderer Farbe drucken."
       },
       {
         "t": "Aufhängen, Aufstellen, Ausrichten",
-        "d": "Haken zum Aufhängen an den Seitenteilen und Ecken zum Aufstellen, in jeder Richtung. Der Lagesensor der Steuerplatine erkennt die Lage, die Anzeige richtet sich automatisch aus."
+        "d": "Haken zum Aufhängen, Ecken zum Aufstellen, in jeder Richtung. Ein Lagesensor richtet die Anzeige automatisch aus."
       },
       {
         "t": "Stapelbares Design",
-        "d": "Für den Transport zur Halle lassen sich die Einheiten übereinander stapeln, die Ecken greifen ineinander."
+        "d": "Die Einheiten lassen sich stapeln, die Ecken greifen ineinander."
       }
     ],
     "draw": {
@@ -350,39 +354,25 @@
     },
     "parts": [
       {
-        "t": "Rückwand",
-        "n": "1×",
-        "m": "PETG"
+        "t": "Rückwand"
       },
       {
-        "t": "Seitenteil",
-        "n": "4×",
-        "m": "PETG"
+        "t": "Seitenteil"
       },
       {
-        "t": "Ecke",
-        "n": "4×",
-        "m": "PETG"
+        "t": "Ecke"
       },
       {
-        "t": "Eckabdeckung",
-        "n": "4×",
-        "m": "PETG"
+        "t": "Dämpfer oben"
       },
       {
-        "t": "Dämpfer oben",
-        "n": "4×",
-        "m": "TPU"
+        "t": "Eckabdeckung"
       },
       {
-        "t": "Dämpfer unten",
-        "n": "4×",
-        "m": "TPU"
+        "t": "Dämpfer unten"
       },
       {
-        "t": "Fuß",
-        "n": "4×",
-        "m": "TPU"
+        "t": "Fuß"
       }
     ],
     "scroll_hint": "Scrollen, um den Aufbau zu entdecken"

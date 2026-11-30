@@ -1735,6 +1735,10 @@ html.stepped .rstack .sx {
   stroke-linejoin: round;
 }
 
+.l.ring {
+  stroke-width: 1.8;
+}
+
 .l.hid {
   stroke-dasharray: 3 3;
 }

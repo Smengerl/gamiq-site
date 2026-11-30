@@ -313,31 +313,35 @@
     "details": [
       {
         "t": "Standard printable parts",
-        "d": "Eight kinds of parts in PETG and TPU, printed without supports. Every part fits a 230 × 230 mm print bed. For an easy repair only the broken part is printed again and swapped."
+        "d": "All parts are printable and can be swapped one by one."
       },
       {
-        "t": "Frame, back cover and power",
-        "d": "The side panels slide over the corners and are screwed on. The back cover carries the power supply and the controller board and closes the housing. Power comes by USB, for example from a power bank, or through the built-in power supply with a mains cable."
+        "t": "Housing made of break-resistant PETG",
+        "d": "Frame, corners and back cover are made of PETG."
+      },
+      {
+        "t": "Power",
+        "d": "By USB, for example from a power bank, or through the built-in power supply."
       },
       {
         "t": "Colour LED matrix",
-        "d": "64×64 pixels, easy to read from mid-hall. The shot clock shows whole seconds with digits of about 11 cm."
+        "d": "64×64 pixels, easy to read from mid-hall."
       },
       {
         "t": "Rubber feet and rubber corners made of TPU",
-        "d": "Dampers and feet are printed in TPU, a flexible, rubber-like plastic. The corner cover holds both dampers at the corner."
+        "d": "Feet and dampers are made of TPU, a flexible plastic."
       },
       {
         "t": "Corner colours",
-        "d": "The corner covers can be printed in a different colour per unit, so you can tell which unit is which."
+        "d": "The corner covers can be printed in a different colour per unit."
       },
       {
         "t": "Hanging, standing, aligning",
-        "d": "Hooks for hanging on the side panels and corners for standing, in every direction. The orientation sensor on the controller board detects the position and the display aligns itself automatically."
+        "d": "Hooks for hanging, corners for standing, in every direction. An orientation sensor aligns the display automatically."
       },
       {
         "t": "Stackable design",
-        "d": "For the trip to the hall the units stack on top of each other, the corners fit into each other."
+        "d": "The units stack, the corners fit into each other."
       }
     ],
     "draw": {
@@ -350,39 +354,25 @@
     },
     "parts": [
       {
-        "t": "Back cover",
-        "n": "1×",
-        "m": "PETG"
+        "t": "Back cover"
       },
       {
-        "t": "Side panel",
-        "n": "4×",
-        "m": "PETG"
+        "t": "Side panel"
       },
       {
-        "t": "Corner",
-        "n": "4×",
-        "m": "PETG"
+        "t": "Corner"
       },
       {
-        "t": "Corner cover",
-        "n": "4×",
-        "m": "PETG"
+        "t": "Upper damper"
       },
       {
-        "t": "Upper damper",
-        "n": "4×",
-        "m": "TPU"
+        "t": "Corner cover"
       },
       {
-        "t": "Lower damper",
-        "n": "4×",
-        "m": "TPU"
+        "t": "Lower damper"
       },
       {
-        "t": "Foot",
-        "n": "4×",
-        "m": "TPU"
+        "t": "Foot"
       }
     ],
     "scroll_hint": "Scroll to explore the build"

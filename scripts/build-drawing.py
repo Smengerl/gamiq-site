@@ -41,8 +41,8 @@ DISPLAY = (128.0, -8.0, 6.0)     # half width, bottom and top of the LED panel (
 
 # offsets along z per part kind and state; unit 2 of state 3 is shifted by STACK
 OFFSET = {
-    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 110, "bufu": 48, "bufl": -48, "foot": -105, "display": 0},
-    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 110, "bufu": 48, "bufl": -48, "foot": -105, "display": 0},
+    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -48, "foot": -105, "display": 0},
+    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -48, "foot": -105, "display": 0},
     2: {k: 0 for k in PARTS},
     3: {k: 0 for k in PARTS},
 }
@@ -307,7 +307,7 @@ LOADED["display"] = box(DISPLAY[0], DISPLAY[1], DISPLAY[2])
 EDGES = {k: feature_edges(LOADED[k]) for k in PARTS}
 
 
-RING = [(0, -11), (14, -11), (19, -6), (19, 6), (14, 11), (0, 11)]   # D-ring hook of a hook panel: outline in the horizontal plane (outward, along)
+RING = [(0, -17), (22, -17), (30, -9), (30, 9), (22, 17), (0, 17)]   # D-ring hook of a hook panel: outline in the horizontal plane (outward, along)
 
 
 def ring_segments(dz):
@@ -317,6 +317,12 @@ def ring_segments(dz):
             pts = [rotz(np.array([[139 + a, yc + b, -57 + dz]]), r)[0] for a, b in RING]
             pts.append(pts[0] + 0)
             segs += [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+            # mounting plate on the outside of the side panel, with the ring's two stems
+            plate = [rotz(np.array([[139, yc + b, z + dz]]), r)[0] for b, z in ((-17, -46), (17, -46), (17, -58), (-17, -58))]
+            plate.append(plate[0] + 0)
+            segs += [(plate[i], plate[i + 1]) for i in range(len(plate) - 1)]
+            for b in (-17, 17):
+                segs.append((rotz(np.array([[139, yc + b, -57 + dz]]), r)[0], rotz(np.array([[139, yc + b, -52 + dz]]), r)[0]))
     return segs
 
 
@@ -327,7 +333,7 @@ ANCHORS = {
     "hookside": ("hook", (-139, 0, -25)),          # hook panel on the near left
     "ring": ("hook", (-158, -72, -57)),
     "side": ("side", (0, -139, -25)),
-    "corner": ("corner", (-136, 136, 8)),
+    "corner": ("corner", (-136, 136, -30)),
     "cover": ("cover", (-136, 136, -25)),
     "bufu": ("bufu", (-136, 136, 5)),
     "bufl": ("bufl", (-136, 136, -47)),
