@@ -1821,6 +1821,116 @@ html.stepped .bd figcaption {
   }
 }
 
+/* Roles stage (setup.njk, macro roles): tabs with the roles, below them the stack of the roles (name and text, phone page, panel pictures).
+   Stepped: one role at a time, the stack fades out and in; otherwise all roles one below the other. */
+.rbox2 {
+  padding: var(--sp-6);
+}
+
+.rtabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.rtabs .rn {
+  font-weight: 800;
+  margin-right: var(--sp-2);
+}
+
+.rtabs span[data-step] {
+  padding: var(--sp-1) var(--sp-3);
+  border: var(--stroke) solid var(--line);
+  border-radius: 99px;
+  font-size: var(--fs-14);
+  color: var(--muted);
+  transition: color .3s, border-color .3s;
+}
+
+.rtabs span[data-step].on {
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.rstack .v {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
+  gap: var(--sp-8);
+  align-items: center;
+  padding: var(--sp-4) 0;
+}
+
+.rstack .v + .v {
+  border-top: var(--stroke) solid var(--line);
+}
+
+.rstack small {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-12);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.rstack .rt h3 {
+  margin: 0 0 var(--sp-2);
+}
+
+.rstack .rt p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.rstack .rp .dev {
+  max-width: 130px;
+}
+
+@media(max-width: 700px) {
+  .rstack .v {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+}
+
+html.stepped .rbox2 {
+  padding: var(--sp-4) var(--sp-6);
+}
+
+html.stepped .rstack {
+  display: grid;
+  transition: opacity .26s ease;
+}
+
+html.stepped .rstack .v {
+  grid-area: 1 / 1;
+  opacity: 0;
+  border-top: 0;
+  padding: var(--sp-2) 0;
+}
+
+html.stepped .rstack .v.on {
+  opacity: 1;
+}
+
+html.stepped .build.swap .rstack {
+  opacity: 0;
+}
+
+html.stepped .rstack .rp .dev {
+  max-width: min(170px, 17svh);
+}
+
+html.stepped .rstack .sx .gq {
+  width: min(100px, 11svh);
+}
+
+html.stepped .rstack .sx {
+  flex-wrap: nowrap;
+}
+
 /* ======================================================================
  * Footer
  * Footer links.

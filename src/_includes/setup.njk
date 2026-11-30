@@ -7,6 +7,8 @@
    stage(t, lang, base, pg, g, head)  the set-ups of one game type as ONE stage that builds up while scrolling (chapters.js, class stepped): GAMiq units on top, the Wi-Fi symbol, tablet/phones below;
                         every step (= entry of pg.setups, matching g.setups) adds units or devices and changes the screen pictures. head = {id, eyebrow, title, sub} of the chapter.
                         Without script or on small windows the page shows the last step and the texts of all steps. Styled by "Build-up stage" in site.css.
+   roles(t, lang, base, g, box, head)  the roles of one game type as a stage too: one role per step (name and text, phone page, panel pictures); a row of tabs names all roles.
+                        box = t.roles.boxes[i], g = games[i] (g.roles: w = phone page, p = panel pictures), head as for stage.
    Sub pages only (setup): the paths of the pictures start with ../../assets/. Styled by .max, .cfg and .flat in site.css.
    Included from: pages/game.njk (setup, maxi), home-blocks.njk (maxi). -#}
 {%- import "frames.njk" as f -%}
@@ -57,4 +59,18 @@
    <div class="slot dslot{{ ' wide' if wide }} in" data-first="{{ first }}"><div class="stk">{% for x in st %}{% set d = x.ds[j] %}{% if d %}<figure class="v{{ ' on' if loop.last }} {{ d.kind }}" data-step="{{ loop.index0 }}">{% if d.kind == "tablet" %}{{ f.tablet(base + lang + "/phone/" + d.n + ".png", "", d.w, d.h) }}{% else %}{{ f.screen(base, lang, d.n, "") }}{% endif %}<figcaption><b>{{ d.cap }}</b></figcaption></figure>{% endif %}{% endfor %}</div></div>{% endfor %}</div>
  </div></div></div>
  <div class="anchors" aria-hidden="true">{% for x in st %}<i></i>{% endfor %}</div>
+</section>{% endmacro -%}
+
+{%- macro roles(t, lang, base, g, box, head) %}{% set R = box.rows | length %}
+<section id="{{ head.id }}" class="build rs" style="--steps:{{ R }}"><div class="stage"><div class="wrap">
+ <h2>{{ head.title }}</h2><p class="sub">{{ head.sub }}</p>
+ <div class="max rbox2">
+  <div class="rtabs"><span class="rn">{{ box.t }}</span>{% for r in box.rows %}<span class="{{ 'on' if loop.last }}" data-step="{{ loop.index0 }}">{{ r.t }}</span>{% endfor %}</div>
+  <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}">
+   <div class="rt"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div>
+   <div class="rp"><small>{{ t.roles.th[1] }}</small>{{ f.screen(base, lang, m.w, r.t) }}</div>
+   <div class="rd"><small>{{ t.roles.th[2] }}</small><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
+  </div>{% endfor %}</div>
+ </div></div></div>
+ <div class="anchors" aria-hidden="true">{% for r in box.rows %}<i></i>{% endfor %}</div>
 </section>{% endmacro -%}

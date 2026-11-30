@@ -19,78 +19,90 @@
     while (cl.children.length > need) cl.removeChild(cl.lastElementChild);
   }
 
-  // Build-up stage (setup.njk): while scrolled, every anchor step adds a unit or device (html.stepped: large windows only, otherwise the last step shows).
-  var stage = document.querySelector(".build");
-  var anchors = stage ? [].slice.call(stage.querySelectorAll(".anchors i")) : [];
+  // Stages of the game type pages (setup.njk): the set-up build-up (.bd) and the roles (.rbox). While scrolled, every anchor step is one step of the stage
+  // (html.stepped: large windows only, otherwise the last step shows). A change of step: the description crosses over at once, the pictures fade out,
+  // are swapped while invisible and fade in again. In the build-up the Wi-Fi line is as wide as the wider row of the step (--lw) and eases to the new width;
+  // the rows get the height of the tallest step (--uh, --dh), so the frame keeps its size.
   var big = matchMedia("(min-width: 900px) and (min-height: 640px)");
-  var step = -1, resized = true;
+  var resized = true;
 
-  // A change of step: the description crosses over at once, the units and devices fade out, are swapped while invisible and fade in again (html.stepped);
-  // otherwise the step is applied at once. The Wi-Fi line is as wide as the wider row of the step (--lw) and eases to the new width; the rows get
-  // the height of the tallest step (--uh, --dh), so the frame keeps its size.
-  var want = 0, swap = 0;
-  var ur = stage ? stage.querySelector(".urow") : null;
-  var dr = stage ? stage.querySelector(".drow") : null;
-  var bd = stage ? stage.querySelector(".bd") : null;
+  function makeStage(stage) {
+    var anchors = [].slice.call(stage.querySelectorAll(".anchors i"));
+    var bd = stage.querySelector(".bd");
+    var ur = stage.querySelector(".urow");
+    var dr = stage.querySelector(".drow");
+    var step = -1, want = 0, swap = 0;
 
-  function text(n) {
-    [].forEach.call(stage.querySelectorAll(".sinfo .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
-  }
-
-  function apply(n) {
-    step = n;
-    [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
-    [].forEach.call(stage.querySelectorAll(".stk .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
-    text(n);
-    if (!de.classList.contains("stepped")) { bd.style.removeProperty("--lw"); return; }
-    var w = 0;
-    [ur, dr].forEach(function (r) {
-      var sum = 0;
-      [].forEach.call(r.querySelectorAll(".slot.in"), function (e) { sum += e.offsetWidth; });
-      w = Math.max(w, sum);
-    });
-    bd.style.setProperty("--lw", Math.max(0, w - 16) + "px");
-  }
-
-  function measure() {
-    if (!de.classList.contains("stepped")) { bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh"); return; }
-    var keep = step, uh = 0, dh = 0, an = de.classList.contains("anim");
-    de.classList.remove("anim");
-    bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh");
-    for (var n = 0; n < anchors.length; n++) {
-      apply(n);
-      uh = Math.max(uh, ur.offsetHeight); dh = Math.max(dh, dr.offsetHeight);
+    function text(n) {
+      [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step]"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
     }
-    bd.style.setProperty("--uh", uh + "px"); bd.style.setProperty("--dh", dh + "px");
-    apply(keep < 0 ? 0 : keep);
-    bd.offsetWidth;
-    if (an) de.classList.add("anim");
+
+    function apply(n) {
+      step = n;
+      [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
+      [].forEach.call(stage.querySelectorAll(".stk .v, .rstack .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+      text(n);
+      if (!bd) return;
+      if (!de.classList.contains("stepped")) { bd.style.removeProperty("--lw"); return; }
+      var w = 0;
+      [ur, dr].forEach(function (r) {
+        var sum = 0;
+        [].forEach.call(r.querySelectorAll(".slot.in"), function (e) { sum += e.offsetWidth; });
+        w = Math.max(w, sum);
+      });
+      bd.style.setProperty("--lw", Math.max(0, w - 16) + "px");
+    }
+
+    function measure() {
+      if (!bd) return;
+      if (!de.classList.contains("stepped")) { bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh"); return; }
+      var keep = step, uh = 0, dh = 0, an = de.classList.contains("anim");
+      de.classList.remove("anim");
+      bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh");
+      for (var n = 0; n < anchors.length; n++) {
+        apply(n);
+        uh = Math.max(uh, ur.offsetHeight); dh = Math.max(dh, dr.offsetHeight);
+      }
+      bd.style.setProperty("--uh", uh + "px"); bd.style.setProperty("--dh", dh + "px");
+      apply(keep < 0 ? 0 : keep);
+      bd.offsetWidth;
+      if (an) de.classList.add("anim");
+    }
+
+    function setStep(n) {
+      want = n;
+      if (n === step || swap) return;
+      if (step < 0 || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
+      text(n);
+      stage.classList.add("swap");
+      swap = setTimeout(function () {
+        swap = 0;
+        apply(want);
+        requestAnimationFrame(function () { stage.classList.remove("swap"); });
+      }, 260);
+    }
+
+    return {
+      measure: measure,
+      frame: function (on) {
+        var cur = anchors.length - 1;
+        if (on) {
+          cur = 0;
+          anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= 67 + (innerHeight - 67) / 2) cur = i; });
+        }
+        setStep(cur);
+      }
+    };
   }
 
-  function setStep(n) {
-    want = n;
-    if (n === step || swap) return;
-    if (step < 0 || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
-    text(n);
-    stage.classList.add("swap");
-    swap = setTimeout(function () {
-      swap = 0;
-      apply(want);
-      requestAnimationFrame(function () { stage.classList.remove("swap"); });
-    }, 260);
-  }
+  var stages = [].slice.call(document.querySelectorAll(".build")).map(makeStage);
 
   function stageFrame() {
     var on = big.matches && de.classList.contains("snap");
     var was = de.classList.contains("stepped");
     de.classList.toggle("stepped", on);
-    if (on !== was || resized) { resized = false; measure(); }
-    var cur = anchors.length - 1;
-    if (on) {
-      cur = 0;
-      anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= 67 + (innerHeight - 67) / 2) cur = i; });
-    }
-    setStep(cur);
+    if (on !== was || resized) { resized = false; stages.forEach(function (g) { g.measure(); }); }
+    stages.forEach(function (g) { g.frame(on); });
   }
 
   function frame() {
@@ -100,7 +112,7 @@
       if (dots) dots.style.transform = "translateY(" + (-y * 0.08) + "px)";
       if (cl) cl.style.transform = "translateY(" + (-y * 0.45) + "px)";
     }
-    if (stage) stageFrame();
+    if (stages.length) stageFrame();
     var cur = 0;
     secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= innerHeight / 2) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
@@ -128,5 +140,5 @@
   addEventListener("resize", onResize);
   addEventListener("load", onResize);
   onResize();
-  if (stage) requestAnimationFrame(function () { de.classList.add("anim"); });
+  if (stages.length) requestAnimationFrame(function () { de.classList.add("anim"); });
 })();
