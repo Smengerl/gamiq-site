@@ -428,7 +428,7 @@
         ]
       },
       {
-        "t": "Eure Rechte",
+        "t": "Ihre Rechte",
         "p": [
           "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreiben Sie dazu an die Adresse oben. Beschwerden können Sie an eine Datenschutz-Aufsichtsbehörde richten, in Niedersachsen an die Landesbeauftragte für den Datenschutz."
         ]
@@ -466,7 +466,7 @@
         ]
       },
       {
-        "t": "Ohne App, Server und laufende Lizenzkosten",
+        "t": "Ohne App, Server und laufende Kosten",
         "items": [
           {
             "t": "Keine App",
@@ -474,24 +474,14 @@
           },
           {
             "t": "Kein Server, keine Cloud",
-            "d": "Die Anzeigen übernehmen die Verarbeitung vor Ort."
-          }
-        ]
-      },
-      {
-        "t": "Funk statt Kabel",
-        "items": [
+            "d": "Die Anzeigen bringen alles mit vor Ort, was benötigt wird."
+          },
           {
-            "t": "WLAN zwischen den Einheiten",
-            "d": "Die Anzeigen verbinden sich per WLAN, Kabel zwischen den Einheiten sind nicht nötig."
-          }
-        ]
-      },
-      {
-        "t": "Mehrere Geräte gleichzeitig",
-        "items": [
+            "t": "Keine laufenden Kosten",
+            "d": "Kein Abonnement, kein Vertrag und keine laufenden Kosten."
+          },
           {
-            "t": "Bis zu drei Geräte",
+            "t": "Steuerung durch mitgebrachte Geräte",
             "d": "Bis zu drei Handys oder Tablets steuern gleichzeitig, jedes mit seiner Aufgabe."
           }
         ]
@@ -500,16 +490,20 @@
         "t": "Flexibel aufstellen",
         "items": [
           {
+            "t": "WLAN zwischen den Einheiten",
+            "d": "Die Anzeigen verbinden sich per WLAN, Kabel zwischen den Einheiten sind nicht nötig."
+          },
+          {
             "t": "Stapelbar",
-            "d": "Die Gehäuse lassen sich stapeln."
+            "d": "Die Gehäuse lassen sich stapeln für platzsparende Aufbewahrung."
           },
           {
             "t": "Stehend oder hängend",
             "d": "Auf dem Tisch stehend oder mit Haken an Wand oder Decke hängend."
           },
           {
-            "t": "Eckpuffer",
-            "d": "Gummipuffer aus TPU an allen vier Ecken."
+            "t": "Gummipuffer",
+            "d": "Füße und Puffer an den Stoßkanten aus Gummi an allen vier Ecken für sicheren Stand und Schutz."
           },
           {
             "t": "Automatische Ausrichtung",
@@ -521,12 +515,16 @@
         "t": "Anzeige und Standardteile",
         "items": [
           {
-            "t": "64×64-LED-Matrix",
-            "d": "Eine 64×64-LED-Matrix mit großen Ziffern."
+            "t": "Leuchtstarkes LED Display",
+            "d": "Eine 64×64-LED-Matrix mit großen und leuchtstarken Ziffern."
           },
           {
             "t": "Standardkomponenten",
             "d": "Handelsübliche Standardkomponenten, ohne Spezialplatine."
+          },
+          {
+            "t": "Reparaturfreundlich",
+            "d": "Ersatzteile selber herstellen aus dem 3D Drucker."
           }
         ]
       }
@@ -623,7 +621,7 @@
       {
         "t": "Quelltext und Druckdateien",
         "p": [
-          "Der Quellcode ist nicht öffentlich. Wir geben ihn sowie die Druckdateien und Stückliste für Selbstbau und Reparaturen geben wir auf Anfrage heraus. Schreiben Sie uns über das Kontaktformular."
+          "Der Quellcode ist nicht öffentlich. Wir geben ihn sowie die Druckdateien und Stückliste für Selbstbau und Reparaturen auf Anfrage heraus. Schreiben Sie uns über das Kontaktformular."
         ]
       }
     ],
