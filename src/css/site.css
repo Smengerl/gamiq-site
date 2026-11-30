@@ -1333,12 +1333,14 @@ header.pghead {
 /* ======================================================================
  * Game type pages and links to them
  * Clickable cards (stretched link on the title), the controlling device in the set-up rows.
- * Used by: home-blocks.njk (cards), setup.njk and pages/game.njk (set-ups).
+ * Used by: home-blocks.njk (game type and download cards), setup.njk and pages/game.njk (set-ups).
  * ====================================================================== */
 
 /* the whole card is the click target of its title link */
 .go {
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .go .more {
@@ -1372,6 +1374,11 @@ header.pghead {
   color: var(--accent);
   font-size: var(--fs-14);
   font-weight: 700;
+}
+
+/* a linked card in a plain grid (Downloads chapter): the link line sits at the foot */
+.grid .go .to {
+  padding-top: var(--sp-3);
 }
 
 /* a phone as controlling device in a set-up row is narrower than the tablet */
