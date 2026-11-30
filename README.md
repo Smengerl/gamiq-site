@@ -10,10 +10,14 @@ The checked-in assets can be used without syncing or having a gamiq checkout.
 
 ```bash
 npm install
-npm run sync     # copy tokens and media from ../gamiq (or GAMIQ_REPO=<path>); commit the result
+npm run sync     # copy tokens and media from ../gamiq (or GAMIQ_REPO=<path>) and record what they came from (src/sync.json); commit the result
 npm run serve    # local preview
 npm run check    # i18n parity, build, links, one h1 per page, size budget
 ```
+
+## Is the site current with gamiq?
+
+`src/sync.json` holds the gamiq commit of the last sync and the fingerprints of the pictures (`docs/design/site-pictures`) and of the token block that were copied (`scripts/lib/gamiq.mjs`). The gamiq repository is private, so this repository's CI cannot read it; gamiq reads this file instead: `python3 -m ship sitecheck` (gate 17 of a release) and a weekly workflow there compare the fingerprints with gamiq's own tree and say when the site has not taken a change yet. Then run `npm run sync` and commit.
 
 ## Repository layout
 

@@ -6,7 +6,7 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-tokens.mjs && node scripts/sync-media.mjs",
+    "sync": "node scripts/sync-tokens.mjs && node scripts/sync-media.mjs && node scripts/sync-state.mjs",
     "build": "eleventy",
     "serve": "eleventy --serve",
     "check": "node scripts/check-i18n.mjs && npm run build && node scripts/check-site.mjs"
