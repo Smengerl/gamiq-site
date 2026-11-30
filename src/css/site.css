@@ -826,11 +826,9 @@ ul.tick li:before {
 }
 
 /* ======================================================================
- * Full build
- * Landing page chapter "Full build": the Midi and Maxi configurations, network symbol, phone row
- * and the flat row of units.
- * The radii at the end follow the picture size and the columns may shrink, so phones get no horizontal scroll.
- * Used by: home-blocks.njk.
+ * Frame of the set-ups
+ * The rounded frame (.max) around the build-up stage and the heading line of a set-up (.ch, .claim).
+ * Used by: setup.njk (macro stage).
  * ====================================================================== */
 
 .max {
@@ -841,138 +839,10 @@ ul.tick li:before {
   padding: var(--sp-8) var(--sp-6);
 }
 
-.net {
-  position: relative;
-  margin: 0;
-}
-
-.net svg {
-  display: block;
-  width: 100%;
-  height: 150px;
-}
-
-.net svg line,
-.net svg path {
-  stroke: var(--accent);
-  stroke-width: 2;
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-
-.net .wifi {
-  position: absolute;
-  left: 50%;
-  top: 52px;
-  transform: translateX(-50%);
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #050505;
-  border: var(--stroke) solid var(--accent);
-  display: grid;
-  place-items: center;
-}
-
-.net .wifi svg {
-  width: 34px;
-  height: 34px;
-}
-
-.net .wifi svg path {
-  stroke-width: 2.2;
-}
-
-.net .wl {
-  position: absolute;
-  left: calc(50% + 44px);
-  top: 70px;
-  color: var(--accent);
-  font-size: var(--fs-13);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
 /* the label next to the network symbol is dropped on narrow screens and the drawing gets smaller */
-@media(max-width: 900px) {
-  .net .wl {
-    display: none;
-  }
-
-  .net svg {
-    height: 110px;
-  }
-
-  .net .wifi {
-    top: 34px;
-  }
-}
 
 /* phone row: five phone pages side by side;
    minmax(0, ...) lets the columns shrink so phones get no horizontal scroll */
-.p5 {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--sp-4);
-}
-
-.p5 figure {
-  margin: 0;
-  text-align: center;
-}
-
-.p5 figcaption {
-  font-size: var(--fs-14);
-  color: var(--muted);
-  margin-top: var(--sp-2);
-}
-
-.p5 figcaption b {
-  display: block;
-  color: #fff;
-}
-
-.p5 .phc {
-  grid-column: auto;
-}
-
-.cfg {
-  margin-bottom: var(--sp-6);
-}
-
-.cfg h3,
-.max>h3 {
-  margin: 0 0 var(--sp-2);
-}
-
-.cfg p {
-  color: var(--muted);
-  margin: 0 0 var(--sp-6);
-}
-
-.cfg .row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-6);
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.cfg figure {
-  margin: 0;
-  text-align: center;
-  width: 120px;
-}
-
-.cfg figure.tab {
-  width: 90px;
-}
-
-.cfg figcaption {
-  font-size: var(--fs-14);
-  margin-top: var(--sp-2);
-}
 
 .ch {
   display: flex;
@@ -994,145 +864,12 @@ ul.tick li:before {
   letter-spacing: .04em;
 }
 
-.flat {
-  max-width: calc(var(--u)*140px + 440px);
-  margin: 0 auto;
-  --hub: 110px;
-  --tw: 2;
-  --tfr: 2fr;
-}
-
 /* row of --u units, then the hub with the network symbol, then the tablet;
    minmax(0, ...) lets the columns shrink on phones */
-.flat .imgs,
-.flat .caps {
-  display: grid;
-  grid-template-columns: repeat(var(--u), minmax(0, 1fr)) var(--hub) minmax(0, var(--tfr));
-}
-
-.flat .imgs {
-  position: relative;
-  align-items: center;
-}
-
-.flat .imgs::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  background: var(--accent);
-  left: calc((100% - var(--hub)) / (var(--u) + var(--tw)) / 2);
-  right: calc((100% - var(--hub)) / (var(--u) + var(--tw)) * var(--tw) / 2);
-}
-
-.flat .cell {
-  position: relative;
-  padding: 0 var(--sp-2);
-}
-
-.flat .cell.tab {
-  padding: 0 0 0 var(--sp-2);
-}
-
-.flat .hub {
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.flat .wifi {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #050505;
-  border: var(--stroke) solid var(--accent);
-  display: grid;
-  place-items: center;
-}
-
-.flat .wifi svg {
-  width: 26px;
-  height: 26px;
-}
-
-.flat .wifi svg path {
-  stroke: var(--accent);
-  stroke-width: 2.2;
-}
-
-.flat .caps {
-  margin-top: var(--sp-2);
-  font-size: var(--fs-14);
-  text-align: center;
-}
-
-.flat .caps b {
-  color: #fff;
-  font-weight: 700;
-  padding: 0 var(--sp-2);
-  overflow-wrap: anywhere;
-}
-
-.p5 figcaption .d {
-  display: block;
-}
-
-@media(max-width: 700px) {
-  .p5 figcaption {
-    font-size: var(--fs-13);
-  }
-}
 
 @media(max-width: 600px) {
   .max {
     padding: var(--sp-6) var(--sp-3);
-  }
-
-  .p5 {
-    gap: var(--sp-2);
-  }
-
-  .p5 figcaption .d {
-    display: none;
-  }
-
-  .p5 figcaption {
-    font-size: 10.5px;
-  }
-
-  .p5 figcaption b {
-    font-size: 10.5px;
-    letter-spacing: -.01em;
-  }
-
-  .flat {
-    --hub: 36px;
-    --tw: 1.5;
-    --tfr: 1.5fr;
-  }
-
-  .flat .wifi {
-    width: 30px;
-    height: 30px;
-  }
-
-  .flat .wifi svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .flat .cell {
-    padding: 0 3px;
-  }
-
-  .flat .caps b {
-    font-size: 9.5px;
-    padding: 0;
-  }
-
-  .cfg p {
-    margin-bottom: var(--sp-4);
   }
 }
 
@@ -1412,10 +1149,6 @@ header.pghead {
 }
 
 /* a phone as controlling device in a set-up row is narrower than the tablet */
-.flat .cell.ph .dev {
-  max-width: 120px;
-  margin: 0 auto;
-}
 
 /* ======================================================================
  * Chapters of the landing page: snap scrolling and the dots at the right edge (chapters.js)
