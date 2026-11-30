@@ -475,7 +475,7 @@
         ]
       },
       {
-        "t": "No app, no server, no recurring licence fees",
+        "t": "No app, no server, no running costs",
         "items": [
           {
             "t": "No app",
@@ -483,24 +483,14 @@
           },
           {
             "t": "No server, no cloud",
-            "d": "The displays handle processing locally."
-          }
-        ]
-      },
-      {
-        "t": "Wireless instead of cables",
-        "items": [
+            "d": "The displays bring everything with them that is needed on site."
+          },
           {
-            "t": "Wi-Fi between the units",
-            "d": "The displays connect over Wi-Fi; no cables between the units are needed."
-          }
-        ]
-      },
-      {
-        "t": "Several devices at once",
-        "items": [
+            "t": "No running costs",
+            "d": "No subscription, no contract and no running costs."
+          },
           {
-            "t": "Up to three devices",
+            "t": "Control with devices you bring",
             "d": "Up to three phones or tablets operate at the same time, each with its own task."
           }
         ]
@@ -509,16 +499,20 @@
         "t": "Flexible set-up",
         "items": [
           {
+            "t": "Wi-Fi between the units",
+            "d": "The displays connect over Wi-Fi; no cables between the units are needed."
+          },
+          {
             "t": "Stackable",
-            "d": "The housings can be stacked."
+            "d": "The housings can be stacked for space-saving storage."
           },
           {
             "t": "Standing or hanging",
             "d": "Standing on a table or hanging from hooks on a wall or ceiling."
           },
           {
-            "t": "Corner buffers",
-            "d": "Rubber buffers of TPU at all four corners."
+            "t": "Rubber buffers",
+            "d": "Rubber feet and buffers on the impact edges at all four corners for a secure stand and protection."
           },
           {
             "t": "Automatic alignment",
@@ -530,12 +524,16 @@
         "t": "Display and standard parts",
         "items": [
           {
-            "t": "64×64 LED matrix",
-            "d": "A 64×64 LED matrix with large digits."
+            "t": "Bright LED display",
+            "d": "A 64×64 LED matrix with large, bright digits."
           },
           {
             "t": "Standard components",
             "d": "Off-the-shelf standard components, no special circuit board."
+          },
+          {
+            "t": "Easy to repair",
+            "d": "Make spare parts yourself on a 3D printer."
           }
         ]
       }
@@ -652,14 +650,14 @@
   "pg_basketball": {
     "title": "Basketball",
     "sub": "From the table to the centre of the hall: shot clock, game time and score on identical displays, run by your table crew from a tablet or phone.",
-     "how": [
-       "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
-       "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
+    "how": [
+      "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
+      "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
     ],
     "setups": [
       {
         "name": "Mini",
-         "d": "One tablet runs game time with possession and the home and away scores.",
+        "d": "One tablet runs game time with possession and the home and away scores.",
         "claim": "2 GAMiq + 1 tablet",
         "device": "Tablet",
         "units": [
@@ -675,7 +673,7 @@
       },
       {
         "name": "Midi",
-         "d": "One tablet, plus a shot clock for each team.",
+        "d": "One tablet, plus a shot clock for each team.",
         "claim": "4 GAMiq + 1 tablet",
         "device": "Tablet",
         "units": [
@@ -699,7 +697,7 @@
       },
       {
         "name": "Maxi",
-         "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
+        "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
         "claim": "5 GAMiq + 3 phones",
         "device": "Phones"
       }
