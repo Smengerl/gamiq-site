@@ -127,7 +127,7 @@
     ],
     "soon_ask": "A particular sport in your club?",
     "soon_link": "Tell us.",
-    "more": "Set-ups and roles →"
+    "more": "More information →"
   },
   "build": {
     "eyebrow": "From a first set to the full basketball set-up",
@@ -165,8 +165,7 @@
     "maxi": {
       "name": "Maxi",
       "claim": "5 GAMiq + 3 phones"
-    },
-    "more": "More set-ups for every game type"
+    }
   },
   "roles": {
     "th": [

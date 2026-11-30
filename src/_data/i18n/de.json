@@ -127,7 +127,7 @@
     ],
     "soon_ask": "Eine bestimmte Sportart im Verein?",
     "soon_link": "Sagt es uns.",
-    "more": "Aufbauten und Rollen →"
+    "more": "Mehr Informationen →"
   },
   "build": {
     "eyebrow": "Vom Einstieg bis zum Maximalausbau · Beispiel Basketball",
@@ -165,8 +165,7 @@
     "maxi": {
       "name": "Maxi",
       "claim": "5 GAMiq + 3 Handys"
-    },
-    "more": "Weitere Aufbauten für jede Spielart"
+    }
   },
   "roles": {
     "th": [
