@@ -34,7 +34,7 @@ if (!existsSync(`${pics}/manifest.json`)) {
 const manifest = JSON.parse(readFileSync(`${pics}/manifest.json`, "utf8"));
 const panels = Object.keys(manifest.panels), phone = Object.keys(manifest.phone), tablet = Object.keys(manifest.tablet);
 const lacking = langs.filter(l => !manifest.languages.includes(l));
-const missing = [...langs.filter(l => !lacking.includes(l)).flatMap(l => [...panels.map(n => `${pics}/${l}/panels/${n}.png`), ...phone.map(n => `${pics}/${l}/phone/${n}.png`), ...tablet.map(n => `${pics}/${l}/tablet/${n}.png`)])].filter(f => !existsSync(f.startsWith("/") ? f : `${repo}/${f}`));
+const missing = langs.filter(l => !lacking.includes(l)).flatMap(l => [...panels.map(n => `${pics}/${l}/panels/${n}.png`), ...phone.map(n => `${pics}/${l}/phone/${n}.png`), ...tablet.map(n => `${pics}/${l}/tablet/${n}.png`)]).filter(f => !existsSync(f));
 if (lacking.length || missing.length) {
   console.error(`Cannot sync media from ${repo}:${lacking.length ? `\n  no pictures for the language(s) ${lacking.join(", ")} in the manifest` : ""}${missing.map(f => `\n  missing ${f}`).join("")}`);
   process.exit(1);
