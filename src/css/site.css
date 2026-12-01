@@ -1817,13 +1817,7 @@ html.stepped .rstack .sx {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
   marker-end: url(#dt-end);
-}
-
-.dsheet .lb.on .lead {
-  stroke-dashoffset: 0;
 }
 
 .dsheet .mk {
@@ -1902,10 +1896,6 @@ html.stepped.anim .dt .dsheet .lb {
   transition: opacity .3s ease;
 }
 
-html.stepped.anim .dt .dsheet .lead {
-  transition: stroke-dashoffset .5s ease;
-}
-
 html.stepped .dt .dsheet .ac.on,
 html.stepped .dt .dsheet .lb.on {
   opacity: 1;
@@ -1960,13 +1950,24 @@ html.stepped .dt .dsheet .co-r {
 }
 
 .dsheet .parts {
-  margin-top: .8em;
+  margin-top: .5em;
+  line-height: 1.5;
   border-collapse: collapse;
   color: var(--muted);
 }
 
+.dsheet .parts,
+.dsheet .parts tbody {
+  display: block;
+}
+
+.dsheet .parts tr {
+  display: block;
+}
+
 .dsheet .parts td {
-  padding: .15em .5em .15em 0;
+  display: inline;
+  padding: 0 .5em 0 0;
 }
 
 .dsheet .parts .pn {

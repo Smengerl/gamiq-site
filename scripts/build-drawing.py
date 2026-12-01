@@ -41,8 +41,8 @@ DISPLAY = (128.0, -8.0, 6.0)     # half width, bottom and top of the LED panel (
 
 # offsets along z per part kind and state; unit 2 of state 3 is shifted by STACK
 OFFSET = {
-    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -190, "display": 0},
-    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -190, "display": 0},
+    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -170, "display": 0},
+    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -170, "display": 0},
     2: {k: 0 for k in PARTS},
     3: {k: 0 for k in PARTS},
 }
@@ -333,7 +333,7 @@ ANCHORS = {
     "sensor": ("back", (41, -43, -49)),            # controller board with the orientation sensor (schematic position)
     "hookside": ("hook", (-139, 0, -25)),          # hook panel on the near left
     "ring": ("hook", (-158, -72, -57)),
-    "side": ("side", (0, -139, -50)),
+    "side": ("side", (-70, -139, -36)),
     "corner": ("corner", (-136, 136, -30)),
     "cover": ("cover", (-136, 136, -25)),
     "bufu": ("bufu", (-136, 136, 5)),
