@@ -10,12 +10,12 @@
    Included from: pages/hardware.njk. -#}
 {%- macro state(i, st, kinds, dr) %}
     <g id="s{{ i }}">
-     {%- for k in kinds %}{% if st[k] and k != 'ring' %}<g class="mv" data-k="{{ k }}"><g id="s{{ i }}-{{ k }}"><g id="s{{ i }}-{{ k }}-f" class="fl"><path class="f2" d="{{ st[k].f[2] }}"/><path class="f1" d="{{ st[k].f[1] }}"/><path class="f0" d="{{ st[k].f[0] }}"/></g>
+     {%- for k in kinds %}{% if st[k] and k != 'ring' %}{% for x in st[k] %}<g class="mv" data-k="{{ k }}" data-i="{{ x.i }}" data-d="{{ x.d }}"><g id="s{{ i }}-{{ k }}{{ x.i }}"><g id="s{{ i }}-{{ k }}{{ x.i }}-f" class="fl"><path class="f2" d="{{ x.f[2] }}"/><path class="f1" d="{{ x.f[1] }}"/><path class="f0" d="{{ x.f[0] }}"/></g>
       {%- if i == 2 and k == "display" %}<polygon class="ledface" points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led)"/>{% endif %}
-      {%- if st[k].l and not (k == 'foot' and i == 2) %}<path id="s{{ i }}-{{ k }}-l" class="l{{ ' ring' if k == 'ring' }}" d="{{ st[k].l }}"/>{% endif %}</g></g>{% endif %}{% endfor %}
+      {%- if x.l and not (k == 'foot' and i == 2) %}<path id="s{{ i }}-{{ k }}{{ x.i }}-l" class="l" d="{{ x.l }}"/>{% endif %}</g></g>{% endfor %}{% endif %}{% endfor %}
     </g>
 {%- endmacro %}
-{%- macro acc(i, ks, dy) %}{% for k in ks %}<use class="acc" href="#s{{ i }}-{{ k }}-f"{% if dy %} transform="translate(0 {{ dy }})"{% endif %}/><use class="acc" href="#s{{ i }}-{{ k }}-l"{% if dy %} transform="translate(0 {{ dy }})"{% endif %}/>{% endfor %}{% endmacro %}
+{%- macro acc(i, st, ks, dy) %}{% for k in ks %}{% for x in st[k] %}{% if not (k == 'foot' and i == 2) %}<use class="acc" href="#s{{ i }}-{{ k }}{{ x.i }}-f"{% if dy %} transform="translate(0 {{ dy }})"{% endif %}/>{% if x.l %}<use class="acc" href="#s{{ i }}-{{ k }}{{ x.i }}-l"{% if dy %} transform="translate(0 {{ dy }})"{% endif %}/>{% endif %}{% endif %}{% endfor %}{% endfor %}{% endmacro %}
 {%- macro details(pg, dr) %}{% set D = pg.details | length %}
 {%- set kinds = ["back", "bufl", "foot", "side", "hook", "corner", "bufu", "cover", "display", "ring"] %}
 {%- set A = dr.anchors %}
@@ -39,7 +39,7 @@
 <section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
  <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p>
  <div class="dsheet">
-  <div class="dsvg"><svg viewBox="0 0 1000 540" role="img" aria-label="{{ pg.details_title }}" data-pxmm="{{ dr.pxmm }}" data-dy="{{ dr.stackDy }}" data-off="{{ dr.offsets | dump }}">
+  <div class="dsvg"><svg viewBox="0 0 1000 540" role="img" aria-label="{{ pg.details_title }}" data-pxmm="{{ dr.pxmm }}" data-uz="{{ dr.uz }}" data-dy="{{ dr.stackDy }}" data-off="{{ dr.offsets | dump }}">
    <defs>
     <pattern id="dt-led" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="matrix({{ dr.axes[0][0] }} {{ dr.axes[0][1] }} {{ dr.axes[1][0] }} {{ dr.axes[1][1] }} {{ dr.display[0][0] }} {{ dr.display[0][1] }})"><circle cx="2" cy="2" r="1.1" class="led"/></pattern>
     <pattern id="dt-led2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="matrix({{ dr.axes[0][0] }} {{ dr.axes[0][1] }} {{ dr.axes[1][0] }} {{ dr.axes[1][1] }} {{ dr.display[0][0] }} {{ dr.display[0][1] }})"><circle cx="2" cy="2" r="1.3" class="led a"/></pattern>
@@ -52,7 +52,7 @@
    <g class="st" id="st3" data-state="3" data-step="7"><use id="u-lo" href="#s2" transform="translate(0 {{ dr.stackDy / 2 }})"/><use id="u-up" href="#s2" transform="translate(0 {{ 0 - dr.stackDy / 2 }})"/></g>
 
    {#- The moving parts alone (nothing in front of them), at their assembled place; chapters.js moves them while the states change. #}
-   <g class="fr">{% for k in ["back", "bufl", "foot", "bufu", "cover", "display"] %}<g class="fk" data-k="{{ k }}"><g class="fl"><path class="f2" d="{{ dr.free[k].f[2] }}"/><path class="f1" d="{{ dr.free[k].f[1] }}"/><path class="f0" d="{{ dr.free[k].f[0] }}"/></g>{% if k == "display" %}<polygon class="ledface" points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led)"/>{% endif %}{% if dr.free[k].l %}<path class="l" d="{{ dr.free[k].l }}"/>{% endif %}</g>{% endfor %}</g>
+   <g class="fr">{% for k in ["back", "bufl", "foot", "bufu", "cover", "display"] %}{% for x in dr.free[k] %}<g class="fk" data-k="{{ k }}" data-i="{{ x.i }}" data-d="{{ x.d }}"><g class="fl"><path class="f2" d="{{ x.f[2] }}"/><path class="f1" d="{{ x.f[1] }}"/><path class="f0" d="{{ x.f[0] }}"/></g>{% if k == "display" %}<polygon class="ledface" points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led)"/>{% endif %}{% if x.l %}<path class="l" d="{{ x.l }}"/>{% endif %}</g>{% endfor %}{% endfor %}</g><g class="layer"></g>
 
    {#- Labels (class lb: lines and names, balloons) and highlights (class ac: the same areas and lines again in the accent colour, on top); both fade with the steps, see chapters.js. #}
    <g class="lb" data-step="0">
@@ -60,12 +60,12 @@
     <path class="lead" pathLength="1" d="M{{ bx }} {{ by | round }}H{{ A[0][b[0]][0] | round }}"/><g class="bal" transform="translate({{ bx }} {{ by | round }})"><circle r="12"/><text y="5" text-anchor="middle">{{ loop.index }}</text></g>
     {%- endfor %}
    </g>
-   <g class="ac" data-step="1">{{ acc(1, ["back", "side", "hook", "corner"]) }}</g>
-   <g class="ac" data-step="2">{{ acc(1, ["back"]) }}</g>
-   <g class="ac" data-step="3">{{ acc(2, ["display"]) }}<polygon points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led2)"/></g>
-   <g class="ac" data-step="4">{{ acc(2, ["bufu", "bufl"]) }}<path class="l hid" style="--ln:#ffd9a3" d="{{ dr.states[2].foot.l }}"/></g>
-   <g class="ac" data-step="5">{{ acc(2, ["cover"]) }}</g>
-   <g class="ac" data-step="6">{{ acc(2, ["bufu", "bufl"]) }}<path class="l ring" style="--ln:#ffd9a3" d="{{ dr.states[2].ring.l }}"/><polygon class="sensor" points="{% for p in dr.sensor %}{{ p[0] }},{{ p[1] }} {% endfor %}"/></g>
+   <g class="ac" data-step="1">{{ acc(1, dr.states[1], ["back", "side", "hook", "corner"]) }}</g>
+   <g class="ac" data-step="2">{{ acc(1, dr.states[1], ["back"]) }}</g>
+   <g class="ac" data-step="3">{{ acc(2, dr.states[2], ["display"]) }}<polygon points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led2)"/></g>
+   <g class="ac" data-step="4">{{ acc(2, dr.states[2], ["bufu", "bufl"]) }}<path class="l hid" style="--ln:#ffd9a3" d="{% for x in dr.states[2].foot %}{{ x.l }}{% endfor %}"/></g>
+   <g class="ac" data-step="5">{{ acc(2, dr.states[2], ["cover"]) }}</g>
+   <g class="ac" data-step="6">{{ acc(2, dr.states[2], ["bufu", "bufl"]) }}<path class="l ring" style="--ln:#ffd9a3" d="{{ dr.states[2].ring[0].l }}"/><polygon class="sensor" points="{% for p in dr.sensor %}{{ p[0] }},{{ p[1] }} {% endfor %}"/></g>
    <g class="lb" data-step="7"><path class="lead" pathLength="1" d="M770 {{ jy | round }}H{{ A[2].joint[0] | round }}"/></g>
 
    {#- Labels of the parts of each step: a straight line from the edge of the sheet (left, right) or from above to the part, the name at its start. #}

@@ -68,9 +68,12 @@
         [].forEach.call(sts, function (e) { e.style.transition = ""; });
         lo.style.visibility = "";
       }
+      var ZOOM = [1, 1.08, 1.18, 1.12];      // phones: the picture is zoomed to the width the state needs (the css only uses it on phones)
+      function zoom(k) { svg.style.setProperty("--z", ZOOM[k]); }
       function show(n) {
         reset();
         var k = stOf(n);
+        zoom(k);
         sts.forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-state") === k); });
         set(".ac", n);
         set(".lb, .co", n);
@@ -80,6 +83,7 @@
       // two units: the lower unit (state 2) moves down while the upper one comes in from above, and the other way round
       function stackIn() {
         var st2 = stEl(2), st3 = stEl(3);
+        zoom(3);
         lo.style.visibility = "hidden";
         quick(st3, true);
         var a = st2.animate([{ transform: "translateY(0px)" }, { transform: "translateY(" + dy / 2 + "px)" }], { duration: 750, easing: ease, fill: "forwards" });
@@ -92,6 +96,7 @@
       }
       function stackOut() {
         var st2 = stEl(2), st3 = stEl(3);
+        zoom(2);
         lo.style.visibility = "hidden";
         quick(st2, true);
         var a = st2.animate([{ transform: "translateY(" + dy / 2 + "px)" }, { transform: "translateY(0px)" }], { duration: 750, easing: ease, fill: "both" });
@@ -104,55 +109,92 @@
       // From state i to the next state j. The parts that move are shown as their own pictures (nothing in front of them: .fk) while they move,
       // so they are complete all the way; the other parts cross over between the pictures of the two states. Going back (j < i) the display leaves and
       // the inside shows first, then the parts move apart; going forward the parts move together first, then the display arrives.
+      // While this runs, all pictures sit in one layer and are ordered by depth every frame (the part nearer to the viewer is drawn later),
+      // so parts overlap in the order they have in the standing picture.
       var MOVING = ["back", "bufl", "foot", "bufu", "cover", "display"];
       var LIFT = 70;     // mm: the display hovers above its place while it arrives or leaves
-      var fk = {};
-      [].forEach.call(stage.querySelectorAll(".fk"), function (e) { fk[e.getAttribute("data-k")] = e; });
+      var uz = +svg.getAttribute("data-uz");
+      var layer = svg.querySelector(".layer");
+      var fks = [].slice.call(stage.querySelectorAll(".fk"));
       function exists(s, k) { return k === "display" ? s === 2 : true; }
       function pos(s, k) { return k === "display" && s < 2 ? LIFT : off[s][k]; }
-      function wrap(g, k) { return g.querySelector('.mv[data-k="' + k + '"]'); }
       function T(mm) { return "translateY(" + (-mm * kz) + "px)"; }
-      function fade(el, a, b, ms) { return el && el.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: "ease", fill: "both" }).finished; }
+      function inst(e) { return e.getAttribute("data-k") + e.getAttribute("data-i"); }
+      function fade(el, a, b, ms) { return el ? el.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: "ease", fill: "both" }).finished : null; }
 
       function hop(i, j) {
         if (i === 2 && j === 3) return stackIn();
         if (i === 3 && j === 2) return stackOut();
-        var back = j < i, from = stEl(i), to = stEl(j), done = [];
+        var back = j < i, from = stEl(i), to = stEl(j), done = [], running = true, phase = 1, anim2 = null;
+        var fe = [].slice.call(from.querySelectorAll(".mv")), te = [].slice.call(to.querySelectorAll(".mv"));
+        var fm = {}, tm = {}, all = {};
+        fe.forEach(function (e) { fm[inst(e)] = e; all[inst(e)] = e.getAttribute("data-k"); });
+        te.forEach(function (e) { tm[inst(e)] = e; all[inst(e)] = e.getAttribute("data-k"); });
         var movers = MOVING.filter(function (k) { return (exists(i, k) || exists(j, k)) && (exists(i, k) !== exists(j, k) || pos(i, k) !== pos(j, k)); });
-        var kinds = {};
-        [].concat([].slice.call(from.querySelectorAll(".mv")), [].slice.call(to.querySelectorAll(".mv"))).forEach(function (m) { kinds[m.getAttribute("data-k")] = 1; });
-        var stays = Object.keys(kinds).filter(function (k) { return movers.indexOf(k) < 0; });
+        var fk = fks.filter(function (f) { return movers.indexOf(f.getAttribute("data-k")) >= 0; });
+
+        // the pictures take part in the order by depth
+        var homes = [], items = [], shown = "";
+        function take(el, k, s) { homes.push({ el: el, parent: el.parentNode }); items.push({ el: el, k: k, s: s, d: +el.getAttribute("data-d") }); }
+        fe.forEach(function (e) { take(e, e.getAttribute("data-k"), i); });
+        te.forEach(function (e) { take(e, e.getAttribute("data-k"), j); });
+        fk.forEach(function (f) { take(f, f.getAttribute("data-k"), "f"); });
+        function curPos(k) {
+          if (phase === 2 && anim2) { var p = anim2.effect.getComputedTiming().progress; return pos(i, k) + (pos(j, k) - pos(i, k)) * (p == null ? 0 : p); }
+          return pos(phase === 3 ? j : i, k);
+        }
+        function order() {
+          items.forEach(function (e) { e.key = e.d + (e.s === "f" ? curPos(e.k) : pos(e.s, e.k)) * uz; });
+          var sorted = items.map(function (e, n) { return { e: e, n: n }; }).sort(function (a, b) { return a.e.key - b.e.key || a.n - b.n; }).map(function (x) { return x.e; });
+          var id = sorted.map(function (e) { return items.indexOf(e); }).join();
+          if (id === shown) return;
+          shown = id;
+          sorted.forEach(function (e) { layer.appendChild(e.el); });
+        }
+        function tick() { if (running) { order(); requestAnimationFrame(tick); } }
 
         to.style.transition = "none";
         to.classList.add("on");
-        [].forEach.call(to.querySelectorAll(".mv"), function (m) { m.style.opacity = 0; });
-        movers.forEach(function (k) { fk[k].style.opacity = 0; });
-        to.getBoundingClientRect();
+        te.forEach(function (m) { m.style.opacity = 0; });
+        fk.forEach(function (f) { f.style.opacity = 0; f.style.transform = T(pos(i, f.getAttribute("data-k"))); });
+        order();
+        tick();
 
         // 1. the moving parts change over to their own pictures; going back the other parts cross over too
-        movers.forEach(function (k) {
-          if (!exists(i, k)) return;
-          fk[k].style.transform = T(pos(i, k));
-          done.push(fade(wrap(from, k), 1, 0, 300), fade(fk[k], 0, 1, 300));
+        fk.forEach(function (f) {
+          if (exists(i, f.getAttribute("data-k"))) done.push(fade(fm[inst(f)], 1, 0, 300), fade(f, 0, 1, 300));
         });
-        if (back) stays.forEach(function (k) { done.push(fade(wrap(from, k), 1, 0, 300), fade(wrap(to, k), 0, 1, 300)); });
+        if (back) Object.keys(all).forEach(function (n) {
+          if (movers.indexOf(all[n]) < 0) done.push(fade(fm[n], 1, 0, 300), fade(tm[n], 0, 1, 300));
+        });
         return Promise.all(done).then(function () {
           // 2. the parts move
-          done = movers.map(function (k) {
-            return fk[k].animate([{ transform: T(pos(i, k)), opacity: exists(i, k) ? 1 : 0 }, { transform: T(pos(j, k)), opacity: exists(j, k) ? 1 : 0 }],
-              { duration: 650, easing: ease, fill: "both" }).finished;
+          phase = 2;
+          zoom(j);
+          done = fk.map(function (f) {
+            var k = f.getAttribute("data-k");
+            var a = f.animate([{ transform: T(pos(i, k)), opacity: exists(i, k) ? 1 : 0 }, { transform: T(pos(j, k)), opacity: exists(j, k) ? 1 : 0 }],
+              { duration: 650, easing: ease, fill: "both" });
+            if (!anim2) anim2 = a;
+            return a.finished;
           });
           return Promise.all(done);
         }).then(function () {
           // 3. the pictures of the new state cross over
+          phase = 3;
           done = [];
-          movers.forEach(function (k) {
-            if (exists(j, k)) done.push(fade(wrap(to, k), 0, 1, 350), fade(fk[k], 1, 0, 350));
-            else done.push(fade(fk[k], 0, 0, 350));
+          fk.forEach(function (f) {
+            var k = f.getAttribute("data-k");
+            if (exists(j, k)) done.push(fade(tm[inst(f)], 0, 1, 350), fade(f, 1, 0, 350));
+            else done.push(fade(f, 0, 0, 350));
           });
-          if (!back) stays.forEach(function (k) { done.push(fade(wrap(from, k), 1, 0, 350), fade(wrap(to, k), 0, 1, 350)); });
+          if (!back) Object.keys(all).forEach(function (n) {
+            if (movers.indexOf(all[n]) < 0) done.push(fade(fm[n], 1, 0, 350), fade(tm[n], 0, 1, 350));
+          });
           return Promise.all(done);
         }).then(function () {
+          running = false;
+          homes.forEach(function (h) { h.parent.appendChild(h.el); });
           from.style.transition = "none";
           from.classList.remove("on");
           from.getBoundingClientRect();
@@ -239,6 +281,7 @@
     });
 
     return {
+      el: stage,
       measure: measure,
       frame: function (on) {
         var cur = anchors.length - 1;
@@ -260,6 +303,9 @@
     if (on !== was) tile();   // the stepped chapters change the page height
     if (on !== was || resized) { resized = false; stages.forEach(function (g) { g.measure(); }); }
     stages.forEach(function (g) { g.frame(on); });
+    // a stage fills the screen: snapping becomes mandatory (CSS on phones), so that a swipe moves exactly one step
+    var fill = on && stages.some(function (g) { var r = g.el.getBoundingClientRect(); return r.top <= 70 && r.bottom >= innerHeight - 2; });
+    de.classList.toggle("snapstage", fill);
   }
 
   function frame() {

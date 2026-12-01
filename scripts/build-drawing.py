@@ -126,6 +126,7 @@ def project(p):
 LIGHT = np.array([-0.35, -0.55, 0.76])
 LIGHT /= np.linalg.norm(LIGHT)
 KINDS = list(PARTS)
+INST_KEYS = [(k, r) for k, (fn, rots) in PARTS.items() for r in rots]      # every part instance: its shade labels in the picture buffer
 
 
 def tones(tris):
@@ -141,8 +142,8 @@ def tones(tris):
 def rasterise(inst, sc, ox, oy):
     zb = np.full((H * SS, W * SS), -1e9, dtype=np.float32)
     lab = np.full((H * SS, W * SS), -1, dtype=np.int8)
-    for kind, _, tris in inst:
-        tn = tones(tris) + 3 * KINDS.index(kind)
+    for kind, nm, tris in inst:
+        tn = tones(tris) + 3 * INST_KEYS.index((kind, int(re.match(r"[a-z]+(\d)u", nm).group(1))))
         P = project(tris.reshape(-1, 3)).reshape(-1, 3, 3)
         X = (P[:, :, 0] * sc + ox) * SS
         Y = (P[:, :, 1] * sc + oy) * SS
@@ -367,7 +368,6 @@ def build_state(state, sc, ox, oy, only=None):
         LAB0 = lab
     out = {}
     for kind, name, t in inst:
-        # recover the rotation and offset of this instance from the triangles: simply transform the cached edges the same way
         r = int(re.match(r"[a-z]+(\d)u", name).group(1))
         unit = int(name[-1])
         dz = OFFSET[state][kind] + STACK * unit
@@ -383,17 +383,19 @@ def build_state(state, sc, ox, oy, only=None):
             vis = [(tuple(hull[i]), tuple(hull[(i + 1) % len(hull)])) for i in range(len(hull))]
         else:
             vis = visible_lines(segs, zb, sc, ox, oy, tol=1.6)
-        out.setdefault(kind, []).extend(vis)
+        out[(kind, r)] = vis
     if state == 2 and only is None:
-        out["ring"] = visible_lines(ring_segments(0), zb, sc, ox, oy, tol=3.0)
+        segs = ring_segments(0)
+        out[("ring", 0)] = visible_lines(segs, zb, sc, ox, oy, tol=3.0)
     res = {}
-    for k in out:
+    for (k, r), vis in out.items():
         if k == "ring":
-            res[k] = {"l": path(chain(out[k])), "f": ["", "", ""]}
+            e = {"i": 0, "d": round(float(np.mean([(np.array(a) + np.array(b)) / 2 @ U for a, b in segs])), 1), "l": path(chain(vis)), "f": ["", "", ""]}
+            res.setdefault(k, []).append(e)
             continue
         fills = []
         for tn in range(3):
-            m = (lab == tn + 3 * KINDS.index(k)).astype(np.uint8)
+            m = (lab == tn + 3 * INST_KEYS.index((k, r))).astype(np.uint8)
             cs, _ = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
             lines = []
             for c in cs:
@@ -404,7 +406,11 @@ def build_state(state, sc, ox, oy, only=None):
                     continue
                 lines.append([(float(x) / SS, float(y) / SS) for x, y in c[:, 0]])
             fills.append(path(lines, True))
-        res[k] = {"l": path(chain(out[k])), "f": fills}
+        l = path(chain(vis))
+        if not l and not any(fills):
+            continue
+        d = float((rotz(LOADED[k].reshape(-1, 3), r).mean(axis=0)) @ U)       # depth of the part at its assembled place, for the order while it moves
+        res.setdefault(k, []).append({"i": r, "d": round(d, 1), "l": l, "f": fills})
     return res
 
 
@@ -417,13 +423,13 @@ def main():
     oy = H * 0.5 - (P[:, 1].max() + P[:, 1].min()) / 2 * sc
     global SC
     SC = (sc, ox, oy)
-    res = {"viewBox": [W, H], "scale": round(sc, 4), "stackDy": round(STACK * UP[2] * sc, 1), "pxmm": round(UP[2] * sc, 4), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "states": [], "anchors": []}
+    res = {"viewBox": [W, H], "scale": round(sc, 4), "stackDy": round(STACK * UP[2] * sc, 1), "pxmm": round(UP[2] * sc, 4), "uz": round(float(U[2]), 4), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "states": [], "anchors": []}
     for s in (0, 1, 2):
         st = build_state(s, sc, ox, oy)
         res["states"].append(st)
         res["anchors"].append(anchor_points(s))
         if s == 0:      # a point on the visible part of the back cover, at its left corner, so that the label line ends on it
-            m = np.isin(LAB0, [3 * KINDS.index("back") + t for t in range(3)])
+            m = np.isin(LAB0, [3 * INST_KEYS.index(("back", 0)) + t for t in range(3)])
             ys, xs = np.nonzero(m)
             x0 = xs.min()
             y0 = int(np.median(ys[xs <= x0 + 6]))
@@ -431,7 +437,7 @@ def main():
             while not m[y0, x1] and x1 < x0 + 60 * SS:
                 x1 += 1
             res["anchors"][0]["back"] = [round(x1 / SS, 1), round(y0 / SS, 1)]
-        print("state", s, {k: (len(v['l']), sum(map(len, v['f']))) for k, v in st.items()}, sum(len(v['l']) + sum(map(len, v['f'])) for v in st.values()), "bytes", file=sys.stderr)
+        print("state", s, {k: len(v) for k, v in st.items()}, sum(len(x['l']) + sum(map(len, x['f'])) for v in st.values() for x in v), "bytes", file=sys.stderr)
     # the moving parts alone (nothing in front of them), at their assembled place: used while they move between the states
     res["free"] = {k: build_state(2, sc, ox, oy, only=k)[k] for k in ("back", "bufl", "foot", "bufu", "cover", "display")}
     res["display"] = [[round(float(project(np.array([x, y, DISPLAY[2]]))[0]) * sc + ox, 1), round(float(project(np.array([x, y, DISPLAY[2]]))[1]) * sc + oy, 1)] for x, y in ((-128, -128), (128, -128), (128, 128), (-128, 128))]

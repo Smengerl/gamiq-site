@@ -1983,6 +1983,11 @@ html.stepped .dt .dsheet .co-r {
  * ====================================================================== */
 
 @media(max-width: 700px) {
+  /* while a stage fills the screen, snapping is mandatory: one swipe is one step (chapters.js sets snapstage) */
+  html.snapstage {
+    scroll-snap-type: y mandatory;
+  }
+
   html.stepped .build .eyebrow,
   html.stepped .build:not(.dt) .sub {
     display: none;
@@ -2106,15 +2111,23 @@ html.stepped .dt .dsheet .co-r {
     display: block;
     position: relative;
     overflow: hidden;
-    aspect-ratio: 1 / .81;
+    height: min(calc((100vw - 32px) * 1.04), calc(100vh - 67px - 235px));
+    height: min(calc((100vw - 32px) * 1.04), calc(100svh - 67px - 235px));
   }
 
   html.stepped .dt .dsvg svg {
     position: absolute;
-    left: -25%;
+    left: 50%;
     top: 0;
-    width: 150%;
-    height: auto;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1000 / 540;
+    transform: translateX(-50%) scale(var(--z, 1));
+    transform-origin: 50% 50%;
+  }
+
+  html.stepped.anim .dt .dsvg svg {
+    transition: transform .7s ease;
   }
 
   html.stepped .dt .dsheet .lb {
