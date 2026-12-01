@@ -1716,22 +1716,30 @@ html.stepped .rstack .sx {
 
 /* The classes of the geometry (f0, f1, f2, l) are single selectors without .dsheet in front: the highlights draw the same paths again through <use>,
    and rules with an ancestor do not reach the copy. The colours come from the custom properties, which the <use> element overrides (.acc). */
+/* the fills get a thin stroke in their own colour, so no hairline gap remains between a fill and its neighbour; lines are at least 1 px with round ends */
 .f0 {
   fill: var(--t0);
+  stroke: var(--t0);
+  stroke-width: .6;
 }
 
 .f1 {
   fill: var(--t1);
+  stroke: var(--t1);
+  stroke-width: .6;
 }
 
 .f2 {
   fill: var(--t2);
+  stroke: var(--t2);
+  stroke-width: .6;
 }
 
 .l {
   fill: none;
   stroke: var(--ln);
-  stroke-width: .8;
+  stroke-width: 1;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 

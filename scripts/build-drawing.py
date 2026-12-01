@@ -17,12 +17,12 @@ import cv2
 STL = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "gamiq/print/stl")
 OUT = Path(__file__).resolve().parents[1] / "src/_data/drawing.json"
 W, H = 1000, 540          # viewBox of the drawing
-SS = 3                    # supersampling of the depth buffer
+SS = 6                    # supersampling of the depth buffer
 ELEV, AZ = math.radians(30), math.radians(-135)
 CREASE = math.radians(32)  # edges between faces that turn by more than this are drawn
 MIN_LEN = 2.5              # shortest line kept (viewBox units)
-FILL_EPS = 1.0             # simplification of the shaded areas
-RDP = 0.6                 # simplification (viewBox units)
+FILL_EPS = 0.55            # simplification of the shaded areas
+RDP = 0.7                 # simplification (viewBox units)
 
 # part kind -> (file, number per unit, rotation steps of the instances (90 degrees about z))
 PARTS = {
@@ -94,17 +94,18 @@ def feature_edges(tris):
         p, r = tris[f, a], tris[f, b]
         if np.linalg.norm(p - r) < 1e-6:
             continue
+        faces = tuple(sorted({x[0] for x in fs}))      # the triangles on this edge (their ids tell the picture buffer that the edge belongs to them)
         if len(fs) == 1:
-            sharp.append((p, r))
+            sharp.append((p, r, faces))
         elif len(fs) == 2:
             n1, n2 = nrm[fs[0][0]], nrm[fs[1][0]]
             ang = math.acos(max(-1, min(1, float(n1 @ n2))))
             if ang > CREASE:
-                sharp.append((p, r))
+                sharp.append((p, r, faces))
             elif ang > math.radians(4):
-                smooth.append((p, r, n1, n2))
+                smooth.append((p, r, n1, n2, faces))
         else:
-            sharp.append((p, r))
+            sharp.append((p, r, faces))
     return sharp, smooth
 
 
@@ -140,14 +141,20 @@ def tones(tris):
 
 
 def rasterise(inst, sc, ox, oy):
+    """depth buffer, shade label per pixel and the id of the triangle seen (ids count on from instance to instance: bases[name])"""
     zb = np.full((H * SS, W * SS), -1e9, dtype=np.float32)
     lab = np.full((H * SS, W * SS), -1, dtype=np.int8)
+    fid = np.full((H * SS, W * SS), -1, dtype=np.int32)
+    bases, nxt = {}, 0
     for kind, nm, tris in inst:
+        bases[nm] = nxt
         tn = tones(tris) + 3 * INST_KEYS.index((kind, int(re.match(r"[a-z]+(\d)u", nm).group(1))))
         P = project(tris.reshape(-1, 3)).reshape(-1, 3, 3)
         X = (P[:, :, 0] * sc + ox) * SS
         Y = (P[:, :, 1] * sc + oy) * SS
         D = P[:, :, 2]
+        base = nxt
+        nxt += len(P)
         for t in range(len(P)):
             x0, x1 = int(max(0, math.floor(X[t].min()))), int(min(W * SS - 1, math.ceil(X[t].max())))
             y0, y1 = int(max(0, math.floor(Y[t].min()))), int(min(H * SS - 1, math.ceil(Y[t].max())))
@@ -168,7 +175,8 @@ def rasterise(inst, sc, ox, oy):
             better = m & (z > sub)
             sub[better] = z[better]
             lab[y0:y1 + 1, x0:x1 + 1][better] = tn[t]
-    return zb, lab
+            fid[y0:y1 + 1, x0:x1 + 1][better] = base + t
+    return zb, lab, fid, bases
 
 
 def rdp(pts, eps):
@@ -184,10 +192,35 @@ def rdp(pts, eps):
     return [pts[0], pts[-1]]
 
 
-def visible_lines(segs, zb, sc, ox, oy, tol):
-    """segs: list of (p, r) in world coordinates; returns polylines (viewBox units) of the visible parts"""
+GAP = 2.0          # a hidden piece of an edge shorter than this (viewBox units) between two visible pieces counts as visible: it is noise of the buffer
+ADJ_TOL = 4.0      # mm: an edge is visible where a face next to it is seen, if it is not hidden by more than this
+
+
+def close_gaps(vis, n):
+    """short runs of False between True runs become True"""
+    out = vis.copy()
+    i, m = 0, len(vis)
+    while i < m:
+        if not vis[i]:
+            j = i
+            while j < m and not vis[j]:
+                j += 1
+            if i > 0 and j < m and j - i <= n:
+                out[i:j] = True
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def visible_lines(segs, zb, fid, sc, ox, oy, tol):
+    """segs: list of (p, r) or (p, r, faces) in world coordinates; returns line pieces (viewBox units) of the visible parts.
+    An edge is visible where it is not behind the picture (depth with a tolerance) or where one of the triangles on the edge is seen at that
+    pixel (then the edge cannot be behind its own surface, whatever the buffer says about the neighbours)."""
     out = []
-    for p, r in segs:
+    for sg in segs:
+        p, r = sg[0], sg[1]
+        faces = sg[2] if len(sg) > 2 else ()
         P, R = project(np.array([p, r]))
         L = float(np.hypot(*(R[:2] - P[:2]))) * sc
         if L < MIN_LEN * .6:
@@ -199,10 +232,15 @@ def visible_lines(segs, zb, sc, ox, oy, tol):
         sy = np.clip(((pt[:, 1] * sc + oy) * SS).astype(int), 0, H * SS - 1)
         # the neighbourhood (3 x 3) so that a line on the edge of a face is not cut by rounding
         z = np.full(n, -1e9, dtype=np.float32)
+        adj = np.zeros(n, dtype=bool)
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
-                z = np.maximum(z, zb[np.clip(sy + dy, 0, H * SS - 1), np.clip(sx + dx, 0, W * SS - 1)])
-        vis = pt[:, 2] >= z - tol
+                yy, xx = np.clip(sy + dy, 0, H * SS - 1), np.clip(sx + dx, 0, W * SS - 1)
+                z = np.maximum(z, zb[yy, xx])
+                if faces:
+                    adj |= np.isin(fid[yy, xx], faces)
+        vis = (pt[:, 2] >= z - tol) | (adj & (pt[:, 2] >= z - ADJ_TOL))
+        vis = close_gaps(vis, max(1, int(GAP * SS / 1.5)))
         run = []
         for i in range(n):
             if vis[i]:
@@ -257,6 +295,20 @@ def chain(segs):
 def num(v):
     t = ("%.1f" % v).rstrip("0").rstrip(".")
     return "0" if t in ("-0", "") else t
+
+
+def smooth_contour(c, sigma=1.6):
+    """takes the stair steps out of a traced contour: a closed curve of pixel corners, averaged with a Gaussian along the curve"""
+    pts = c[:, 0].astype(np.float64)
+    n = len(pts)
+    if n < 12:
+        return c
+    r = max(2, int(3 * sigma))
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2)
+    k /= k.sum()
+    ext = np.concatenate([pts[-r:], pts, pts[:r]])
+    out = np.stack([np.convolve(ext[:, 0], k, mode="valid"), np.convolve(ext[:, 1], k, mode="valid")], axis=1)
+    return out.astype(np.float32).reshape(-1, 1, 2)
 
 
 def path(lines, close=False):
@@ -362,7 +414,7 @@ def anchor_points(state):
 def build_state(state, sc, ox, oy, only=None):
     """only: draw just this kind (alone, for the free pictures of the moving parts)"""
     inst = [x for x in instances(state) if only is None or x[0] == only]
-    zb, lab = rasterise(inst, sc, ox, oy)
+    zb, lab, fid, bases = rasterise(inst, sc, ox, oy)
     global LAB0
     if state == 0:
         LAB0 = lab
@@ -372,21 +424,60 @@ def build_state(state, sc, ox, oy, only=None):
         unit = int(name[-1])
         dz = OFFSET[state][kind] + STACK * unit
         sharp, smooth = EDGES[kind]
-        segs = [(rotz(p[None], r)[0] + [0, 0, dz], rotz(q[None], r)[0] + [0, 0, dz]) for p, q in sharp]
-        for p, q, n1, n2 in smooth:
+        base = bases[name]
+        segs = [(rotz(p[None], r)[0] + [0, 0, dz], rotz(q[None], r)[0] + [0, 0, dz], tuple(base + f for f in fs)) for p, q, fs in sharp]
+        for p, q, n1, n2, fs in smooth:
             n1r, n2r = rotz(n1[None], r)[0], rotz(n2[None], r)[0]
             if (n1r @ U > 0) != (n2r @ U > 0):      # silhouette of a curved face
-                segs.append((rotz(p[None], r)[0] + [0, 0, dz], rotz(q[None], r)[0] + [0, 0, dz]))
+                segs.append((rotz(p[None], r)[0] + [0, 0, dz], rotz(q[None], r)[0] + [0, 0, dz], tuple(base + f for f in fs)))
         if kind == "foot" and state == 2 and only is None:      # under the back cover: only the outline, as hidden lines
             xy = project(t.reshape(-1, 3))[:, :2] * sc + [ox, oy]
             hull = cv2.convexHull(xy.astype(np.float32))[:, 0]
             vis = [(tuple(hull[i]), tuple(hull[(i + 1) % len(hull)])) for i in range(len(hull))]
         else:
-            vis = visible_lines(segs, zb, sc, ox, oy, tol=1.6)
+            vis = visible_lines(segs, zb, fid, sc, ox, oy, tol=1.6)
         out[(kind, r)] = vis
+    # B. the borders of the regions as lines where no line is yet (rounded corners have no edge of their own): the outline of every part
+    #    instance, minus what lies within 1.5 units of a line that is there
+    lm = np.zeros((H * SS, W * SS), dtype=np.uint8)
+    thick = int(3 * SS)
+    for vis in out.values():
+        for a, b in vis:
+            cv2.line(lm, (int(a[0] * SS), int(a[1] * SS)), (int(b[0] * SS), int(b[1] * SS)), 1, thick)
+    for (k, r) in list(out.keys()):
+        m = np.isin(lab, [3 * INST_KEYS.index((k, r)) + t for t in range(3)]).astype(np.uint8)
+        cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        for c in cs:
+            if cv2.contourArea(c) < 40 * SS * SS * 0.25:
+                continue
+            pts = smooth_contour(c)[:, 0]
+            keep = np.array([lm[min(H * SS - 1, int(y)), min(W * SS - 1, int(x))] == 0 for x, y in pts])
+            n = len(pts)
+            if keep.all():
+                runs = [list(range(n)) + [0]]
+            else:
+                start = int(np.argmin(keep))            # start at a point that is not kept, so no run wraps around
+                order = [(start + i) % n for i in range(n)]
+                runs, cur = [], []
+                for i in order:
+                    if keep[i]:
+                        cur.append(i)
+                    elif cur:
+                        runs.append(cur)
+                        cur = []
+                if cur:
+                    runs.append(cur)
+            for run in runs:
+                if len(run) < int(MIN_LEN * SS):
+                    continue
+                pl = [(float(pts[i][0]) / SS, float(pts[i][1]) / SS) for i in run]
+                segs_b = [(pl[i], pl[i + 1]) for i in range(len(pl) - 1)]
+                out[(k, r)].extend(segs_b)
+                for a, b in segs_b:
+                    cv2.line(lm, (int(a[0] * SS), int(a[1] * SS)), (int(b[0] * SS), int(b[1] * SS)), 1, thick)
     if state == 2 and only is None:
         segs = ring_segments(0)
-        out[("ring", 0)] = visible_lines(segs, zb, sc, ox, oy, tol=3.0)
+        out[("ring", 0)] = visible_lines(segs, zb, fid, sc, ox, oy, tol=3.0)
     res = {}
     for (k, r), vis in out.items():
         if k == "ring":
@@ -396,12 +487,12 @@ def build_state(state, sc, ox, oy, only=None):
         fills = []
         for tn in range(3):
             m = (lab == tn + 3 * INST_KEYS.index((k, r))).astype(np.uint8)
-            cs, _ = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+            cs, _ = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
             lines = []
             for c in cs:
                 if cv2.contourArea(c) < 40 * SS * SS * 0.25:
                     continue
-                c = cv2.approxPolyDP(c, FILL_EPS * SS, True)
+                c = cv2.approxPolyDP(smooth_contour(c), FILL_EPS * SS, True)
                 if len(c) < 3:
                     continue
                 lines.append([(float(x) / SS, float(y) / SS) for x, y in c[:, 0]])
