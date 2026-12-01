@@ -53,8 +53,8 @@
 
    {#- Labels (class lb: lines and names, balloons) and highlights (class ac: the same areas and lines again in the accent colour, on top); both fade with the steps, see chapters.js. #}
    <g class="lb" data-step="0">
-    {%- for b in [["back", 420, 478], ["side", 778, 0], ["corner", 215, 0], ["bufu", 215, 0], ["cover", 215, 0], ["bufl", 215, 0], ["foot", 215, 0]] %}{% set bx = b[1] %}{% set by = b[2] if b[2] else A[0][b[0]][1] %}
-    <path class="lead" pathLength="1" d="M{{ bx }} {{ by | round }}{{ 'V' ~ (A[0][b[0]][1] | round) if b[0] == 'back' else 'H' ~ (A[0][b[0]][0] | round) }}"/><g class="bal" transform="translate({{ bx }} {{ by | round }})"><circle r="10"/><text y="4" text-anchor="middle">{{ loop.index }}</text></g>
+    {%- for b in [["back", 215, 0], ["side", 778, 0], ["corner", 215, 0], ["bufu", 215, 0], ["cover", 215, 0], ["bufl", 215, 0], ["foot", 215, 0]] %}{% set bx = b[1] %}{% set by = b[2] if b[2] else A[0][b[0]][1] %}
+    <path class="lead" pathLength="1" d="M{{ bx }} {{ by | round }}H{{ A[0][b[0]][0] | round }}"/><g class="bal" transform="translate({{ bx }} {{ by | round }})"><circle r="10"/><text y="4" text-anchor="middle">{{ loop.index }}</text></g>
     {%- endfor %}
    </g>
    <g class="ac" data-step="1">{{ acc(1, ["back", "side", "hook", "corner"]) }}</g>

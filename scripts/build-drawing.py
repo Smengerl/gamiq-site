@@ -41,8 +41,8 @@ DISPLAY = (128.0, -8.0, 6.0)     # half width, bottom and top of the LED panel (
 
 # offsets along z per part kind and state; unit 2 of state 3 is shifted by STACK
 OFFSET = {
-    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -48, "foot": -105, "display": 0},
-    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -48, "foot": -105, "display": 0},
+    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -140, "display": 0},
+    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -140, "display": 0},
     2: {k: 0 for k in PARTS},
     3: {k: 0 for k in PARTS},
 }
@@ -291,6 +291,7 @@ def instances(state):
 
 
 SC = (1.0, 0.0, 0.0)
+LAB0 = None
 def box(h, z0, z1):
     c = [(x, y, z) for z in (z0, z1) for y in (-h, h) for x in (-h, h)]
     f = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
@@ -360,6 +361,9 @@ def anchor_points(state):
 def build_state(state, sc, ox, oy):
     inst = instances(state)
     zb, lab = rasterise(inst, sc, ox, oy)
+    global LAB0
+    if state == 0:
+        LAB0 = lab
     out = {}
     for kind, name, t in inst:
         # recover the rotation and offset of this instance from the triangles: simply transform the cached edges the same way
@@ -417,6 +421,15 @@ def main():
         st = build_state(s, sc, ox, oy)
         res["states"].append(st)
         res["anchors"].append(anchor_points(s))
+        if s == 0:      # a point on the visible part of the back cover, at its left corner, so that the label line ends on it
+            m = np.isin(LAB0, [3 * KINDS.index("back") + t for t in range(3)])
+            ys, xs = np.nonzero(m)
+            x0 = xs.min()
+            y0 = int(np.median(ys[xs <= x0 + 6]))
+            x1 = x0 + 6 * SS
+            while not m[y0, x1] and x1 < x0 + 60 * SS:
+                x1 += 1
+            res["anchors"][0]["back"] = [round(x1 / SS, 1), round(y0 / SS, 1)]
         print("state", s, {k: (len(v['l']), sum(map(len, v['f']))) for k, v in st.items()}, sum(len(v['l']) + sum(map(len, v['f'])) for v in st.values()), "bytes", file=sys.stderr)
     res["display"] = [[round(float(project(np.array([x, y, DISPLAY[2]]))[0]) * sc + ox, 1), round(float(project(np.array([x, y, DISPLAY[2]]))[1]) * sc + oy, 1)] for x, y in ((-128, -128), (128, -128), (128, 128), (-128, 128))]
     res["sensor"] = [[round(float(project(np.array([x, y, -49.0]))[0]) * sc + ox, 1), round(float(project(np.array([x, y, -49.0]))[1]) * sc + oy, 1)] for x, y in ((30, -50), (52, -50), (52, -36), (30, -36))]
