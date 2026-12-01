@@ -1699,9 +1699,6 @@ html.stepped .rstack .sx {
   aspect-ratio: 1000 / 540;
   container-type: inline-size;
   margin: 0 auto;
-  background: #050505;
-  border: var(--stroke) solid var(--line);
-  border-radius: 12px;
 }
 
 .dsheet svg {
@@ -1831,14 +1828,6 @@ html.stepped .rstack .sx {
   display: none;
 }
 
-.dt .hint {
-  margin: 0 0 var(--sp-3);
-  color: var(--accent);
-  font: 700 var(--fs-13) ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
 .dlist {
   margin: var(--sp-4) 0 0;
   padding-left: 1.4em;
@@ -1854,7 +1843,7 @@ html.stepped .rstack .sx {
 }
 
 html.stepped .dt .dsheet {
-  width: calc((100svh - 67px - 215px) * 1000 / 540);
+  width: calc((100svh - 67px - 175px) * 1000 / 540);
   max-width: 100%;
 }
 
@@ -1877,12 +1866,8 @@ html.stepped .dt .dlist {
     margin-bottom: var(--sp-2);
   }
 
-  html.stepped .dt .hint {
-    margin-bottom: var(--sp-2);
-  }
-
   html.stepped .dt .dsheet {
-    width: calc((100svh - 67px - 160px) * 1000 / 540);
+    width: calc((100svh - 67px - 135px) * 1000 / 540);
   }
 }
 
@@ -1918,8 +1903,10 @@ html.stepped .dt .dsheet .co {
   position: absolute;
   width: 24%;
   box-sizing: border-box;
-  padding-left: 1.6cqw;
-  border-left: 2px solid var(--accent);
+  padding: .9em 1.1em;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border-radius: 10px;
+  background: #050505;
   font-size: max(10px, 1.3cqw);
   line-height: 1.35;
   opacity: 0;

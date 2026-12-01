@@ -309,7 +309,7 @@
     "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
     "open_btn": "Zu den Downloads →",
     "details_title": "Technische Details",
-    "details_sub": "Jede Einheit ist gleich gebaut: eine 64×64-LED-Matrix hinter dem Gehäuse, ein ESP32 darin. Welche Rolle sie hat, entscheidet die Software, nicht die Hardware.",
+    "details_sub": "Scrollen, um den Aufbau zu entdecken",
     "details": [
       {
         "t": "Aus druckbaren Standardteilen",
@@ -375,7 +375,6 @@
         "t": "Fuß"
       }
     ],
-    "scroll_hint": "Scrollen, um den Aufbau zu entdecken",
     "lbl": {
       "side": "Seitenteil",
       "back": "Rückwand",

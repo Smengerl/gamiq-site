@@ -1,7 +1,7 @@
 {#- Technical drawing of a GAMiq unit for the Hardware page, chapter "Technische Details": isometric views of the printable parts (exploded, frame closed, assembled, two units stacked),
    generated from the STL files of the gamiq repository (scripts/build-drawing.py -> src/_data/drawing.json), with one highlight per step of the stage (chapters.js, class dt):
    accent colour on the parts, leader lines to the callout of the step.
-   details(pg, dr)  pg = t.pg_hardware: details (t, d per step), parts (legend of step 0: t), details_title, details_sub, scroll_hint, draw (view, note, label, sheet, sensor).
+   details(pg, dr)  pg = t.pg_hardware: details (t, d per step), parts (legend of step 0: t), details_title, details_sub, draw (view, note, label, sheet, sensor).
                     dr = drawing.json: states[0..2][kind] = {l: line path, f: [three tones of the fills]}, anchors[state][name] = [x, y], display (top face), sensor, axes, stackDy.
    Steps: 0 exploded (state 0), 1 housing and 2 power (state 1), 3..6 assembled (state 2: LED matrix, TPU, corner colours, hooks / sensor / rubber corners), 7 stacked (two copies of state 2).
    Drawing coordinates are the viewBox 0 0 1000 540; the callouts (HTML) sit over the same coordinates (left 1 %..25 %, right 77 %..99 % of the width), the part labels (SVG text) in the margins beside the drawing.
@@ -37,7 +37,7 @@
   []
 ] %}
 <section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
- <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p><p class="hint">{{ pg.scroll_hint }}</p>
+ <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p>
  <div class="dsheet">
   <svg viewBox="0 0 1000 540" role="img" aria-label="{{ pg.details_title }}" data-pxmm="{{ dr.pxmm }}" data-dy="{{ dr.stackDy }}" data-off="{{ dr.offsets | dump }}">
    <defs>

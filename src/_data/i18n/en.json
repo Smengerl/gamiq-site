@@ -309,7 +309,7 @@
     "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
     "open_btn": "To the downloads →",
     "details_title": "Technical details",
-    "details_sub": "Every unit uses the same design: a 64×64 LED matrix behind the housing and an ESP32 inside. Software determines each unit's role.",
+    "details_sub": "Scroll to explore the build",
     "details": [
       {
         "t": "Standard printable parts",
@@ -375,7 +375,6 @@
         "t": "Foot"
       }
     ],
-    "scroll_hint": "Scroll to explore the build",
     "lbl": {
       "side": "Side panel",
       "back": "Back cover",
