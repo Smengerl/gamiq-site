@@ -412,7 +412,7 @@ def main():
     oy = H * 0.5 - (P[:, 1].max() + P[:, 1].min()) / 2 * sc
     global SC
     SC = (sc, ox, oy)
-    res = {"viewBox": [W, H], "scale": round(sc, 4), "stackDy": round(STACK * UP[2] * sc, 1), "states": [], "anchors": []}
+    res = {"viewBox": [W, H], "scale": round(sc, 4), "stackDy": round(STACK * UP[2] * sc, 1), "pxmm": round(UP[2] * sc, 4), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "states": [], "anchors": []}
     for s in (0, 1, 2):
         st = build_state(s, sc, ox, oy)
         res["states"].append(st)

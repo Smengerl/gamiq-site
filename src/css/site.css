@@ -1792,7 +1792,8 @@ html.stepped .rstack .sx {
   opacity: 1;
 }
 
-.dsheet .hl {
+.dsheet .ac,
+.dsheet .lb {
   display: none;
   opacity: 0;
 }
@@ -1806,7 +1807,7 @@ html.stepped .rstack .sx {
   marker-end: url(#dt-end);
 }
 
-.dsheet .hl.on .lead {
+.dsheet .lb.on .lead {
   stroke-dashoffset: 0;
 }
 
@@ -1857,7 +1858,8 @@ html.stepped .dt .dsheet {
   max-width: 100%;
 }
 
-html.stepped .dt .dsheet .hl {
+html.stepped .dt .dsheet .ac,
+html.stepped .dt .dsheet .lb {
   display: block;
 }
 
@@ -1884,20 +1886,31 @@ html.stepped .dt .dlist {
   }
 }
 
+/* Change of step (chapters.js, makeDt): labels and texts fade out, the parts move, the states and colours cross over, the new labels and texts fade in. */
 html.stepped.anim .dt .dsheet .st {
-  transition: opacity .6s ease;
+  transition: opacity .35s ease;
 }
 
-html.stepped.anim .dt .dsheet .hl {
-  transition: opacity .55s ease;
+html.stepped.anim .dt .dsheet .ac {
+  transition: opacity .45s ease;
+}
+
+html.stepped.anim .dt .dsheet .lb {
+  transition: opacity .3s ease;
 }
 
 html.stepped.anim .dt .dsheet .lead {
-  transition: stroke-dashoffset .9s ease .15s;
+  transition: stroke-dashoffset .5s ease;
 }
 
-html.stepped .dt .dsheet .hl.on {
+html.stepped .dt .dsheet .ac.on,
+html.stepped .dt .dsheet .lb.on {
   opacity: 1;
+}
+
+.dsheet #u-lo,
+.dsheet #u-up {
+  transition: none;
 }
 
 html.stepped .dt .dsheet .co {
@@ -1914,7 +1927,7 @@ html.stepped .dt .dsheet .co {
 }
 
 html.stepped.anim .dt .dsheet .co {
-  transition: opacity .55s ease;
+  transition: opacity .3s ease;
 }
 
 html.stepped .dt .dsheet .co.on {

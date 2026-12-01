@@ -40,8 +40,105 @@
       [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step], .dt [data-step]"), function (e) { e.classList.toggle("on", has(e, n)); });
     }
 
+
+    // Technical drawing (drawing.njk, class dt): every change of step runs in turns: labels and texts fade out, the parts move to their new place,
+    // the states and the colours cross over, the new labels and texts fade in. Without stepping or with reduced motion the step is shown at once.
+    var dtc = null;
+    if (stage.classList.contains("dt")) dtc = (function () {
+      var svg = stage.querySelector("svg");
+      var kz = +svg.getAttribute("data-pxmm"), dy = +svg.getAttribute("data-dy");
+      var off = JSON.parse(svg.getAttribute("data-off"));
+      var sts = [].slice.call(stage.querySelectorAll(".st"));
+      var lo = stage.querySelector("#u-lo"), up = stage.querySelector("#u-up");
+      var cur = -1, want = 0, busy = false;
+      var ease = "cubic-bezier(.45,0,.2,1)";
+
+      function stOf(n) {
+        for (var i = 0; i < sts.length; i++) if (has(sts[i], n)) return +sts[i].getAttribute("data-state");
+        return 0;
+      }
+      function stEl(k) { return stage.querySelector('.st[data-state="' + k + '"]'); }
+      function set(sel, n) { [].forEach.call(stage.querySelectorAll(sel), function (e) { e.classList.toggle("on", has(e, n)); }); }
+      function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      function reset() {
+        [].forEach.call(stage.querySelectorAll(".mv, .st, #u-up"), function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
+        [].forEach.call(sts, function (e) { e.style.transition = ""; });
+        lo.style.visibility = "";
+      }
+      function show(n) {
+        reset();
+        var k = stOf(n);
+        sts.forEach(function (e) { e.classList.toggle("on", +e.getAttribute("data-state") === k); });
+        set(".ac", n);
+        set(".lb, .co", n);
+      }
+      function quick(e, on) { e.style.transition = "none"; e.classList.toggle("on", on); e.getBoundingClientRect(); }
+
+      // two units: the lower unit (state 2) moves down while the upper one comes in from above, and the other way round
+      function stackIn() {
+        var st2 = stEl(2), st3 = stEl(3);
+        lo.style.visibility = "hidden";
+        quick(st3, true);
+        var a = st2.animate([{ transform: "translateY(0px)" }, { transform: "translateY(" + dy / 2 + "px)" }], { duration: 750, easing: ease, fill: "forwards" });
+        var b = up.animate([{ transform: "translateY(" + (-dy / 2 - 90) + "px)", opacity: 0 }, { transform: "translateY(" + (-dy / 2) + "px)", opacity: 1 }], { duration: 750, easing: ease, fill: "forwards" });
+        return Promise.all([a.finished, b.finished]).then(function () {
+          lo.style.visibility = "";
+          quick(st2, false);
+          return wait(60);
+        }).then(reset);
+      }
+      function stackOut() {
+        var st2 = stEl(2), st3 = stEl(3);
+        lo.style.visibility = "hidden";
+        quick(st2, true);
+        var a = st2.animate([{ transform: "translateY(" + dy / 2 + "px)" }, { transform: "translateY(0px)" }], { duration: 750, easing: ease, fill: "both" });
+        var b = up.animate([{ transform: "translateY(" + (-dy / 2) + "px)", opacity: 1 }, { transform: "translateY(" + (-dy / 2 - 90) + "px)", opacity: 0 }], { duration: 750, easing: ease, fill: "forwards" });
+        return Promise.all([a.finished, b.finished]).then(function () {
+          quick(st3, false);
+          return wait(60);
+        }).then(reset);
+      }
+      // from state i to the next state j: the parts move by the difference of their places (the picture of state i moves), then the pictures cross over
+      function hop(i, j) {
+        if (i === 2 && j === 3) return stackIn();
+        if (i === 3 && j === 2) return stackOut();
+        var from = stEl(i), to = stEl(j), anims = [];
+        [].forEach.call(from.querySelectorAll(".mv"), function (m) {
+          var k = m.getAttribute("data-k");
+          if (!to.querySelector('.mv[data-k="' + k + '"]')) { anims.push(m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: "forwards" })); return; }
+          var d = -(off[j][k] - off[i][k]) * kz;
+          if (d) anims.push(m.animate([{ transform: "translateY(0px)" }, { transform: "translateY(" + d + "px)" }], { duration: 750, easing: ease, fill: "forwards" }));
+        });
+        return Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
+          to.classList.add("on");
+          from.classList.remove("on");
+          return wait(400);
+        }).then(reset);
+      }
+
+      function go(n) {
+        want = n;
+        if (n === cur || busy) return;
+        if (cur < 0 || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) { show(n); cur = n; return; }
+        busy = true;
+        var sa = stOf(cur), sb = stOf(n), p;
+        set(".lb, .co", -1);
+        p = wait(280);
+        if (sa !== sb) {
+          p = p.then(function () { set(".ac", -1); });
+          var dir = sb > sa ? 1 : -1;
+          for (var s = sa; s !== sb; s += dir) (function (x, y) { p = p.then(function () { return hop(x, y); }); })(s, s + dir);
+        }
+        p.then(function () { set(".ac", n); return wait(450); })
+          .then(function () { set(".lb, .co", n); return wait(380); })
+          .then(function () { cur = n; busy = false; if (want !== cur) go(want); });
+      }
+      return { go: go, show: function (n) { show(n); cur = n; } };
+    })();
+
     function apply(n) {
       step = n;
+      if (dtc) { dtc.show(n); return; }
       [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
       [].forEach.call(stage.querySelectorAll(".stk .v, .rstack .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
       text(n);
@@ -74,6 +171,7 @@
 
     function setStep(n) {
       want = n;
+      if (dtc) { step = n; dtc.go(n); return; }
       if (n === step || swap) return;
       if (step < 0 || stage.classList.contains("rs") || stage.classList.contains("dt") || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
       text(n);
