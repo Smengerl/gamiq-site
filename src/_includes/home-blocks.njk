@@ -8,6 +8,7 @@
    Hero: headline, call to action, three panel pictures (t.hero.cap_*), chips of the other game types. -#}
 {%- import "frames.njk" as f -%}
 {%- import "setup.njk" as s -%}
+{%- import "drawing.njk" as dr -%}
 {%- macro pnl(n, alt) %}{{ f.panel("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {%- macro phone(n, alt) %}{{ f.screen("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {{ f.defs() }}<header class="hero"><div class="wrap">
@@ -46,12 +47,11 @@
   <ul class="tick">{% for i in t.operate.ticks %}<li>{{ i }}</li>{% endfor %}</ul></div>
   <div class="ph3">{{ f.phone("../assets/" + L.lang + "/phone/pair.png", "", 585, 1266) }}{{ f.phone("../assets/" + L.lang + "/phone/roles.png", "", 585, 1266) }}{{ f.phone("../assets/" + L.lang + "/phone/score.png", "", 585, 1266) }}</div></div>
 </div></section>
-{# Chapter Hardware (#hardware): t.hardware; photo of stacked units, link to the hardware page. #}
+{# Chapter Hardware (#hardware): t.hardware; exploded view of a unit (drawing.njk), link to the hardware page. #}
 <section id="hardware"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.hardware.eyebrow }}</div><h2>{{ t.hardware.title }}</h2><p class="sub">{{ t.hardware.sub }}</p>
   <ul class="tick">{% for i in t.hardware.ticks %}<li>{{ i }}</li>{% endfor %}</ul><a class="btn s" href="hardware/">{{ t.hardware.more }}</a></div>
-  <div class="photo"><img src="../assets/photos/stacked.jpg" alt="{{ t.hardware.alt }}" width="1200" height="900" loading="lazy"></div></div>
- <div class="wrap-clip">{{ f.clip("hero", t.hardware.clip_hero, t.clip.soon) }}</div></div></section>
+  <div class="expl-box">{{ dr.exploded(drawing, t.hardware.alt) }}</div></div></div></section>
 {# Chapter Open and manual (#downloads): t.open.cards; link targets come from the language file. #}
 <section id="downloads" class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.open.eyebrow }}</div><h2>{{ t.open.title }}</h2><p class="sub">{{ t.open.sub }}</p>

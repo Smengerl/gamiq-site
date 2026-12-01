@@ -1,4 +1,4 @@
-// Copies the pictures of the site from the gamiq repository (docs/design/site-pictures, made by `ui_doc.py site`, gamiq#531) and makes web photos. Originals stay there.
+// Copies the pictures of the site from the gamiq repository (docs/design/site-pictures, made by `ui_doc.py site`, gamiq#531) and resizes them. Originals stay there.
 // The manifest of that folder names every picture and language; this script keeps no list of its own. Pictures that show text exist per language: src/assets/<lang>/panels
 // (WebP, one round dot per pixel, see CELL/DOT), src/assets/<lang>/phone (web UI at 390 px) and tablet_*.png there (web UI at 820 px, scaled to half size); the languages are the files in src/_data/i18n/.
 // A language of the site that the manifest lacks fails the sync; pictures that are not translated are listed in src/assets/untranslated.json (empty when all are).
@@ -10,7 +10,6 @@ const out = "src/assets";
 // Panel pictures: every pixel of the 64 x 64 matrix becomes a round dot in a cell of CELL px, DOT is the dot diameter relative to the cell.
 const CELL = 8, DOT = 7 / 8, UNLIT = 14, LIMIT_KB = 40;
 const langs = readdirSync("src/_data/i18n").filter(f => f.endsWith(".json")).map(f => JSON.parse(readFileSync(`src/_data/i18n/${f}`, "utf8")).meta.lang).sort();
-const photo = "print/photos/fully_assembled_stacked.png";
 const sizes = [];
 async function dots(src, dest) {
   const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -40,7 +39,6 @@ if (lacking.length || missing.length) {
   console.error(`Cannot sync media from ${repo}:${lacking.length ? `\n  no pictures for the language(s) ${lacking.join(", ")} in the manifest` : ""}${missing.map(f => `\n  missing ${f}`).join("")}`);
   process.exit(1);
 }
-mkdirSync(`${out}/photos`, { recursive: true });
 const tabletSizes = {};
 for (const lang of langs) {
   mkdirSync(`${out}/${lang}/panels`, { recursive: true });
@@ -54,7 +52,6 @@ for (const lang of langs) {
 }
 // Pictures that show text in German on pages of another language: listed for the check (npm run check prints them).
 writeFileSync(`${out}/untranslated.json`, "{}\n");   // every language has its own pictures now (gamiq#531)
-await sharp(`${repo}/${photo}`).resize(1200).jpeg({ quality: 78 }).toFile(`${out}/photos/stacked.jpg`);
 const big = sizes.filter(([, b]) => b > LIMIT_KB * 1024);
 console.log(`panel pictures: ${sizes.length}, largest ${Math.round(Math.max(...sizes.map(([, b]) => b)) / 1024)} KB, total ${Math.round(sizes.reduce((a, [, b]) => a + b, 0) / 1024)} KB`);
 if (big.length) { console.error(`Over ${LIMIT_KB} KB:\n${big.map(([f, b]) => `  ${f} ${Math.round(b / 1024)} KB`).join("\n")}`); process.exit(1); }

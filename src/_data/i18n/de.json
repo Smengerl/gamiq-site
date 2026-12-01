@@ -252,9 +252,8 @@
       "Handelsübliche Standardkomponenten, einzeln nachkaufbar",
       "Mit dem Logo Ihres Vereins personalisierbar"
     ],
-    "alt": "Zwei gestapelte GAMiq-Einheiten",
-    "more": "Mehr erfahren →",
-    "clip_hero": "360 Grad Ansicht einer GAMiq-Einheit"
+    "alt": "Explosionszeichnung einer GAMiq-Einheit: Rückwand, Rahmen, Ecken, Dämpfer, Eckabdeckungen und Füße",
+    "more": "Mehr erfahren →"
   },
   "open": {
     "eyebrow": "Downloads",
@@ -954,8 +953,5 @@
         ]
       }
     ]
-  },
-  "clip": {
-    "soon": "Rendering folgt"
   }
 }

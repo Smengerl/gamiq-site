@@ -252,9 +252,8 @@
       "Standard off-the-shelf components, available individually",
       "Customisable with your club's logo"
     ],
-    "alt": "Two stacked GAMiq units",
-    "more": "Learn more →",
-    "clip_hero": "Rotating view of a GAMiq unit"
+    "alt": "Exploded view of a GAMiq unit: back cover, frame, corners, dampers, corner covers and feet",
+    "more": "Learn more →"
   },
   "open": {
     "eyebrow": "Downloads",
@@ -954,8 +953,5 @@
         ]
       }
     ]
-  },
-  "clip": {
-    "soon": "Rendering to follow"
   }
 }

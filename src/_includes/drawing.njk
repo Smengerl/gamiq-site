@@ -7,7 +7,12 @@
    Drawing coordinates are the viewBox 0 0 1000 540; the callouts (HTML) sit over the same coordinates (left 1 %..25 %, right 77 %..99 % of the width), the part labels (SVG text) in the margins beside the drawing.
    Without script or on small windows: the drawing of the last step and the list of all steps below it.
    Styled by "Technical drawing" in site.css.
-   Included from: pages/hardware.njk. -#}
+   exploded(dr, label)  the exploded view alone, for the landing page chapter Hardware.
+   Included from: pages/hardware.njk, home-blocks.njk. -#}
+{#- exploded(dr, label): the exploded view of a unit (state 0 of the drawing, without labels) as a picture for the landing page. #}
+{%- macro exploded(dr, label) %}<svg class="expl" viewBox="225 10 550 520" role="img" aria-label="{{ label }}">
+ {%- for k in ["back", "bufl", "foot", "side", "hook", "corner", "bufu", "cover"] %}{% for x in dr.states[0][k] %}<g><path class="f2" d="{{ x.f[2] }}"/><path class="f1" d="{{ x.f[1] }}"/><path class="f0" d="{{ x.f[0] }}"/>{% if x.l %}<path class="l" d="{{ x.l }}"/>{% endif %}</g>{% endfor %}{% endfor %}
+</svg>{% endmacro -%}
 {%- macro state(i, st, kinds, dr) %}
     <g id="s{{ i }}">
      {%- for k in kinds %}{% if st[k] and k != 'ring' %}{% for x in st[k] %}<g class="mv" data-k="{{ k }}" data-i="{{ x.i }}" data-d="{{ x.d }}"><g id="s{{ i }}-{{ k }}{{ x.i }}"><g id="s{{ i }}-{{ k }}{{ x.i }}-f" class="fl"><path class="f2" d="{{ x.f[2] }}"/><path class="f1" d="{{ x.f[1] }}"/><path class="f0" d="{{ x.f[0] }}"/></g>
