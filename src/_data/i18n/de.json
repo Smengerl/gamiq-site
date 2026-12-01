@@ -98,24 +98,6 @@
     "eyebrow": "Spielarten",
     "title": "Für vier Spielarten: weitere in Planung",
     "sub": "Das generische System ermöglicht weitere Spielarten per Online-Update auf den vorhandenen Anzeigen. Neue Hardware oder ein Öffnen des Gehäuses ist dafür nicht nötig.",
-    "items": [
-      {
-        "t": "Basketball",
-        "d": "Wurfuhr, Spielzeit mit Ballbesitzpfeil, Punkte. Viertel, Verlängerung, 24 s und 14 s."
-      },
-      {
-        "t": "Zirkeltraining",
-        "d": "Jede Anzeige zeigt eine Farbe und den Countdown. Nach Ablauf wechseln die Farben zur nächsten Station. Am Handy zeigt ein Farbrad, welche Farbe welcher Station zugeordnet ist."
-      },
-      {
-        "t": "Stoppuhr",
-        "d": "Eine Zeit zählt bis zum Ziel hoch oder bis null herunter, mit einem Balken. Als abgelaufene Zeit oder als Restzeit."
-      },
-      {
-        "t": "Intervall",
-        "d": "Arbeit, Pause und Runden: HIIT, Tabata, EMOM, Boxrunden. Das Panel wechselt mit jeder Phase die Farbe, der Ring zeigt, wie viel noch bleibt."
-      }
-    ],
     "soon_t": "In Planung",
     "soon_d": "Weitere Spielarten sind geplant; einen Termin gibt es noch nicht.",
     "soon_chips": [
@@ -166,9 +148,15 @@
       "Rolle",
       "Bedienung",
       "Anzeige"
-    ],
-    "boxes": [
-      {
+    ]
+  },
+  "games": {
+    "basketball": {
+      "card": {
+        "t": "Basketball",
+        "d": "Wurfuhr, Spielzeit mit Ballbesitzpfeil, Punkte. Viertel, Verlängerung, 24 s und 14 s."
+      },
+      "roles": {
         "t": "Basketball",
         "d": "GAMiqs in drei unterschiedlichen Rollen für alle Anzeigezwecke im Spiel",
         "rows": [
@@ -185,8 +173,14 @@
             "d": "Spielstand Heim und Gast auf separaten Anzeigen oder einer kombinierten Anzeige."
           }
         ]
+      }
+    },
+    "circuit-training": {
+      "card": {
+        "t": "Zirkeltraining",
+        "d": "Jede Anzeige zeigt eine Farbe und den Countdown. Nach Ablauf wechseln die Farben zur nächsten Station. Am Handy zeigt ein Farbrad, welche Farbe welcher Station zugeordnet ist."
       },
-      {
+      "roles": {
         "t": "Zirkeltraining",
         "d": "Ein GAMiq an jeder Station, dann kann es losgehen!",
         "rows": [
@@ -195,8 +189,14 @@
             "d": "An jeder Station ein GAMiq platzieren. Countdown bis zum Wechsel der Stationen, dann wandert die Farbe zur nächsten Station. Am Handy zeigt ein Farbrad, welche Station welche Farbe hat."
           }
         ]
+      }
+    },
+    "stopwatch": {
+      "card": {
+        "t": "Stoppuhr",
+        "d": "Eine Zeit zählt bis zum Ziel hoch oder bis null herunter, mit einem Balken. Als abgelaufene Zeit oder als Restzeit."
       },
-      {
+      "roles": {
         "t": "Stoppuhr",
         "d": "Für Warmup, Fitness und Cardio",
         "rows": [
@@ -209,8 +209,14 @@
             "d": "Die Restzeit zählt herunter, der Balken leert sich, die letzten 10 Sekunden werden rot."
           }
         ]
+      }
+    },
+    "interval-timer": {
+      "card": {
+        "t": "Intervall",
+        "d": "Arbeit, Pause und Runden: HIIT, Tabata, EMOM, Boxrunden. Das Panel wechselt mit jeder Phase die Farbe, der Ring zeigt, wie viel noch bleibt."
       },
-      {
+      "roles": {
         "t": "Intervall",
         "d": "Für HIIT, Tabata, EMOM und Boxrunden",
         "rows": [
@@ -228,7 +234,7 @@
           }
         ]
       }
-    ]
+    }
   },
   "operate": {
     "eyebrow": "Bedienung",

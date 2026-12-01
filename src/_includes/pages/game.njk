@@ -1,8 +1,8 @@
 {#- Sub page of one game type (basketball, circuit training, stopwatch, interval timer): how GAMiq supports it (under the title, no heading of its own), example set-ups, roles with panel pictures and phone page (the roles section only for a game type with more than one role).
-   Inputs: pg (t.pg_<slug>: title, sub, how, setups), P.gi (index of the game type: games.js, t.roles.boxes, t.types.items), t (texts of the page language incl. t.gamepage), L via P.L.
+   Inputs: pg (t.pg_<slug>: title, sub, how, setups), P.gi (index of the game type in games, src/_data/games.json; its texts are t.games[slug] and t.pg_<slug>), t (texts of the page language incl. t.gamepage), L via P.L.
    Included from: page.njk (tpl "game" of pagelist.js). -#}
 {% import "frames.njk" as f %}{% import "setup.njk" as s %}{{ f.defs() }}
-{% set g = games[P.gi] %}{% set gp = t.gamepage %}{% set box = t.roles.boxes[P.gi] %}{% set lang = P.L.lang %}
+{% set g = games[P.gi] %}{% set gp = t.gamepage %}{% set box = t.games[g.slug].roles %}{% set lang = P.L.lang %}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p>{% for x in pg.how %}<p class="sub">{{ x }}</p>{% endfor %}</div></header>
 {{ s.stage(t, lang, "../../assets/", pg, g, { id: "setups", title: gp.setups_title, sub: gp.setups_sub }) }}
 {% if box.rows | length > 1 %}{{ s.roles(t, lang, "../../assets/", g, box, { id: "roles", title: gp.roles_title, sub: gp.roles_sub }) }}{% endif %}

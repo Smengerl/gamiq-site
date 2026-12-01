@@ -34,7 +34,7 @@ if (!existsSync(`${pics}/manifest.json`)) {
 const manifest = JSON.parse(readFileSync(`${pics}/manifest.json`, "utf8"));
 const panels = Object.keys(manifest.panels), phone = Object.keys(manifest.phone), tablet = Object.keys(manifest.tablet);
 const lacking = langs.filter(l => !manifest.languages.includes(l));
-const missing = [photo, ...langs.filter(l => !lacking.includes(l)).flatMap(l => [...panels.map(n => `${pics}/${l}/panels/${n}.png`), ...phone.map(n => `${pics}/${l}/phone/${n}.png`), ...tablet.map(n => `${pics}/${l}/tablet/${n}.png`)])].filter(f => !existsSync(f.startsWith("/") ? f : `${repo}/${f}`));
+const missing = [...langs.filter(l => !lacking.includes(l)).flatMap(l => [...panels.map(n => `${pics}/${l}/panels/${n}.png`), ...phone.map(n => `${pics}/${l}/phone/${n}.png`), ...tablet.map(n => `${pics}/${l}/tablet/${n}.png`)])].filter(f => !existsSync(f.startsWith("/") ? f : `${repo}/${f}`));
 if (lacking.length || missing.length) {
   console.error(`Cannot sync media from ${repo}:${lacking.length ? `\n  no pictures for the language(s) ${lacking.join(", ")} in the manifest` : ""}${missing.map(f => `\n  missing ${f}`).join("")}`);
   process.exit(1);
@@ -47,7 +47,7 @@ for (const lang of langs) {
   for (const n of phone) copyFileSync(`${pics}/${lang}/phone/${n}.png`, `${out}/${lang}/phone/${n}.png`);
   for (const n of tablet) {
     const info = await sharp(`${pics}/${lang}/tablet/${n}.png`).resize({ width: 615 }).png({ palette: true }).toFile(`${out}/${lang}/phone/${n}.png`);
-    tabletSizes[n] = `${info.width} x ${info.height}`;
+    tabletSizes[n] = { w: info.width, h: info.height };
   }
 }
 // Pictures that show text in German on pages of another language: listed for the check (npm run check prints them).
@@ -55,5 +55,9 @@ writeFileSync(`${out}/untranslated.json`, "{}\n");   // every language has its o
 const big = sizes.filter(([, b]) => b > LIMIT_KB * 1024);
 console.log(`panel pictures: ${sizes.length}, largest ${Math.round(Math.max(...sizes.map(([, b]) => b)) / 1024)} KB, total ${Math.round(sizes.reduce((a, [, b]) => a + b, 0) / 1024)} KB`);
 if (big.length) { console.error(`Over ${LIMIT_KB} KB:\n${big.map(([f, b]) => `  ${f} ${Math.round(b / 1024)} KB`).join("\n")}`); process.exit(1); }
-console.log(`tablet pictures (set the w and h of games.js to these): ${JSON.stringify(tabletSizes)}`);
+// The game types of the site (the manifest's `games`, made from each game type's game.json in gamiq, docs/dev/game-registry.md there), with the size of
+// each tablet picture as it was made here: src/_data/games.json, the one list the pages, the cards and the navigation are built from.
+const games = manifest.games.map((g) => ({ ...g, setups: g.setups.map((s) => s.ctl.kind === "tablet" ? { ctl: { ...s.ctl, ...tabletSizes[s.ctl.n] } } : s) }));
+writeFileSync("src/_data/games.json", JSON.stringify(games, null, 2) + "\n");
+console.log(`game types: ${games.map((g) => g.slug).join(", ")}`);
 console.log(`media synced for ${langs.join(", ")}`);

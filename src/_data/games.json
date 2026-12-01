@@ -1,0 +1,223 @@
+[
+  {
+    "key": "bb",
+    "slug": "basketball",
+    "pair": [
+      "shot_run",
+      "clock_run"
+    ],
+    "roles": [
+      {
+        "w": "shot",
+        "p": [
+          "shot_ready",
+          "shot_run",
+          "shot_expired"
+        ]
+      },
+      {
+        "w": "game",
+        "p": [
+          "clock_ready",
+          "clock_run",
+          "clock_last",
+          "clock_end",
+          "clock_ot"
+        ]
+      },
+      {
+        "w": "score",
+        "p": [
+          "score",
+          "home",
+          "guest",
+          "score_rise"
+        ]
+      }
+    ],
+    "setups": [
+      {
+        "ctl": {
+          "kind": "tablet",
+          "n": "tablet_mini",
+          "w": 615,
+          "h": 247
+        }
+      },
+      {
+        "ctl": {
+          "kind": "tablet",
+          "n": "tablet_midi",
+          "w": 615,
+          "h": 348
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phones",
+          "p": [
+            "shot_run",
+            "home",
+            "clock_run",
+            "guest",
+            "shot_run"
+          ],
+          "devs": [
+            "shot",
+            "game",
+            "score"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "key": "cc",
+    "slug": "circuit-training",
+    "pair": [
+      "cc1",
+      "cc3"
+    ],
+    "roles": [
+      {
+        "w": "cc",
+        "p": [
+          "cc1",
+          "cc3",
+          "cc2",
+          "cc_big"
+        ]
+      }
+    ],
+    "setups": [
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "cc"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "cc_3"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "cc_4"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "cc_5"
+        }
+      }
+    ]
+  },
+  {
+    "key": "tb",
+    "slug": "stopwatch",
+    "pair": [
+      "tb_timer",
+      "tb_countdown"
+    ],
+    "roles": [
+      {
+        "w": "tb",
+        "p": [
+          "tb_timer",
+          "tb_timer_pause",
+          "tb_timer_done"
+        ]
+      },
+      {
+        "w": "tb",
+        "p": [
+          "tb_countdown",
+          "tb_countdown_alarm",
+          "tb_countdown_done"
+        ]
+      }
+    ],
+    "setups": [
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "tb"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "tb"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "tb"
+        }
+      }
+    ]
+  },
+  {
+    "key": "iv",
+    "slug": "interval-timer",
+    "pair": [
+      "iv_work_combi",
+      "iv_rest_combi"
+    ],
+    "roles": [
+      {
+        "w": "iv",
+        "p": [
+          "iv_prep_combi",
+          "iv_work_combi",
+          "iv_rest_combi"
+        ]
+      },
+      {
+        "w": "iv",
+        "p": [
+          "iv_work_time",
+          "iv_rest_time"
+        ]
+      },
+      {
+        "w": "iv",
+        "p": [
+          "iv_work_rounds",
+          "iv_rest_rounds"
+        ]
+      }
+    ],
+    "setups": [
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "iv"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "iv"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "iv"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "iv"
+        }
+      }
+    ]
+  }
+]

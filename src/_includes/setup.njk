@@ -1,10 +1,10 @@
 {#- Build-up stages of the game type pages and of the landing page chapter "Ausbau", driven by chapters.js (html.stepped) and styled by "Build-up stage" in site.css.
    stage(t, lang, base, pg, g, head)  the set-ups of one game type as ONE stage that builds up while scrolling: GAMiq units on top, the Wi-Fi symbol, tablet/phones below;
-                        every step (= entry of pg.setups, matching g.setups of games.js) adds units or devices and changes the screen pictures.
+                        every step (= entry of pg.setups, matching g.setups of games.json) adds units or devices and changes the screen pictures.
                         head = {id, eyebrow, title, sub} of the chapter; base = path to the assets folder (../assets/ or ../../assets/); texts t.build.units / t.build.officials for the Maxi step.
                         Without script or on small windows the page shows the last step and the texts of all steps.
    roles(t, lang, base, g, box, head)  the roles of one game type as a stage too: one role per step (name and text, phone page, panel pictures); a row of tabs names all roles.
-                        box = t.roles.boxes[i], g = games[i] (g.roles: w = phone page, p = panel pictures), head as for stage.
+                        box = t.games[g.slug].roles, g = an entry of games (g.roles: w = phone page, p = panel pictures), head as for stage.
    Included from: pages/game.njk (stage, roles), home-blocks.njk (stage, basketball). -#}
 {%- import "frames.njk" as f -%}
 {%- macro stage(t, lang, base, pg, g, head) %}
