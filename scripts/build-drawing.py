@@ -41,8 +41,8 @@ DISPLAY = (128.0, -8.0, 6.0)     # half width, bottom and top of the LED panel (
 
 # offsets along z per part kind and state; unit 2 of state 3 is shifted by STACK
 OFFSET = {
-    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -140, "display": 0},
-    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -140, "display": 0},
+    0: {"back": -75, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -190, "display": 0},
+    1: {"back": 0, "side": 0, "hook": 0, "corner": 0, "cover": 55, "bufu": 112, "bufl": -120, "foot": -190, "display": 0},
     2: {k: 0 for k in PARTS},
     3: {k: 0 for k in PARTS},
 }

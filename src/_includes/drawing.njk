@@ -10,7 +10,7 @@
    Included from: pages/hardware.njk. -#}
 {%- macro state(i, st, kinds, dr) %}
     <g id="s{{ i }}">
-     {%- for k in kinds %}{% if st[k] %}<g class="mv" data-k="{{ k }}"><g id="s{{ i }}-{{ k }}"><g id="s{{ i }}-{{ k }}-f" class="fl"><path class="f2" d="{{ st[k].f[2] }}"/><path class="f1" d="{{ st[k].f[1] }}"/><path class="f0" d="{{ st[k].f[0] }}"/></g>
+     {%- for k in kinds %}{% if st[k] and k != 'ring' %}<g class="mv" data-k="{{ k }}"><g id="s{{ i }}-{{ k }}"><g id="s{{ i }}-{{ k }}-f" class="fl"><path class="f2" d="{{ st[k].f[2] }}"/><path class="f1" d="{{ st[k].f[1] }}"/><path class="f0" d="{{ st[k].f[0] }}"/></g>
       {%- if i == 2 and k == "display" %}<polygon class="ledface" points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led)"/>{% endif %}
       {%- if st[k].l and not (k == 'foot' and i == 2) %}<path id="s{{ i }}-{{ k }}-l" class="l{{ ' ring' if k == 'ring' }}" d="{{ st[k].l }}"/>{% endif %}</g></g>{% endif %}{% endfor %}
     </g>
@@ -65,7 +65,7 @@
    <g class="ac" data-step="3">{{ acc(2, ["display"]) }}<polygon points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led2)"/></g>
    <g class="ac" data-step="4">{{ acc(2, ["bufu", "bufl"]) }}<path class="l hid" style="--ln:#ffd9a3" d="{{ dr.states[2].foot.l }}"/></g>
    <g class="ac" data-step="5">{{ acc(2, ["cover"]) }}</g>
-   <g class="ac" data-step="6">{{ acc(2, ["ring", "bufu", "bufl"]) }}<polygon class="sensor" points="{% for p in dr.sensor %}{{ p[0] }},{{ p[1] }} {% endfor %}"/></g>
+   <g class="ac" data-step="6">{{ acc(2, ["bufu", "bufl"]) }}<path class="l ring" style="--ln:#ffd9a3" d="{{ dr.states[2].ring.l }}"/><polygon class="sensor" points="{% for p in dr.sensor %}{{ p[0] }},{{ p[1] }} {% endfor %}"/></g>
    <g class="lb" data-step="7"><path class="lead" pathLength="1" d="M770 {{ jy | round }}H{{ A[2].joint[0] | round }}"/></g>
 
    {#- Labels of the parts of each step: a straight line from the edge of the sheet (left, right) or from above to the part, the name at its start. #}
