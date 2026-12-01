@@ -121,6 +121,8 @@
       function T(mm) { return "translateY(" + (-mm * kz) + "px)"; }
       function inst(e) { return e.getAttribute("data-k") + e.getAttribute("data-i"); }
       function fade(el, a, b, ms) { return el ? el.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: "ease", fill: "both" }).finished : null; }
+      // the old picture stays fully opaque until the new one, faded in on top of it, is opaque too, then it goes at once: no dip of the picture in between
+      function hold(el, ms) { return el ? el.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .999 }, { opacity: 0, offset: 1 }], { duration: ms, fill: "both" }).finished : null; }
 
       function hop(i, j) {
         if (i === 2 && j === 3) return stackIn();
@@ -135,7 +137,8 @@
 
         // the pictures take part in the order by depth
         var homes = [], items = [], shown = "";
-        function take(el, k, s) { homes.push({ el: el, parent: el.parentNode }); items.push({ el: el, k: k, s: s, d: +el.getAttribute("data-d") }); }
+        function take(el, k, s) { homes.push({ el: el, parent: el.parentNode }); items.push({ el: el, k: k, s: s, d: +el.getAttribute("data-d"), b: 0 }); }
+        function above(el, on) { items.forEach(function (e) { if (e.el === el) e.b = on ? 0.02 : 0; }); }
         fe.forEach(function (e) { take(e, e.getAttribute("data-k"), i); });
         te.forEach(function (e) { take(e, e.getAttribute("data-k"), j); });
         fk.forEach(function (f) { take(f, f.getAttribute("data-k"), "f"); });
@@ -144,7 +147,7 @@
           return pos(phase === 3 ? j : i, k);
         }
         function order() {
-          items.forEach(function (e) { e.key = e.d + (e.s === "f" ? curPos(e.k) : pos(e.s, e.k)) * uz; });
+          items.forEach(function (e) { e.key = e.d + (e.s === "f" ? curPos(e.k) : pos(e.s, e.k)) * uz + e.b; });
           var sorted = items.map(function (e, n) { return { e: e, n: n }; }).sort(function (a, b) { return a.e.key - b.e.key || a.n - b.n; }).map(function (x) { return x.e; });
           var id = sorted.map(function (e) { return items.indexOf(e); }).join();
           if (id === shown) return;
@@ -162,21 +165,27 @@
 
         // 1. the moving parts change over to their own pictures; going back the other parts cross over too
         fk.forEach(function (f) {
-          if (exists(i, f.getAttribute("data-k"))) done.push(fade(fm[inst(f)], 1, 0, 300), fade(f, 0, 1, 300));
+          if (exists(i, f.getAttribute("data-k"))) { above(f, true); done.push(hold(fm[inst(f)], 300), fade(f, 0, 1, 300)); }
         });
         if (back) Object.keys(all).forEach(function (n) {
-          if (movers.indexOf(all[n]) < 0) done.push(fade(fm[n], 1, 0, 300), fade(tm[n], 0, 1, 300));
+          if (movers.indexOf(all[n]) < 0) { above(tm[n], true); done.push(hold(fm[n], 300), fade(tm[n], 0, 1, 300)); }
         });
+        order();
         return Promise.all(done).then(function () {
           // 2. the parts move
           phase = 2;
           zoom(j);
-          done = fk.map(function (f) {
+          done = [];
+          fk.forEach(function (f) {
             var k = f.getAttribute("data-k");
-            var a = f.animate([{ transform: T(pos(i, k)), opacity: exists(i, k) ? 1 : 0 }, { transform: T(pos(j, k)), opacity: exists(j, k) ? 1 : 0 }],
-              { duration: 650, easing: ease, fill: "both" });
+            var a = f.animate([{ transform: T(pos(i, k)) }, { transform: T(pos(j, k)) }], { duration: 650, easing: ease, fill: "both" });
             if (!anim2) anim2 = a;
-            return a.finished;
+            done.push(a.finished);
+            // the display arrives opaque early (it hides the inside under it), and it goes early when it leaves (the inside shows)
+            if (exists(i, k) !== exists(j, k)) {
+              var arrive = exists(j, k);
+              done.push(f.animate([{ opacity: arrive ? 0 : 1 }, { opacity: arrive ? 1 : 0 }], { duration: arrive ? 260 : 390, delay: arrive ? 0 : 0, easing: "ease", fill: "both" }).finished);
+            }
           });
           return Promise.all(done);
         }).then(function () {
@@ -185,12 +194,14 @@
           done = [];
           fk.forEach(function (f) {
             var k = f.getAttribute("data-k");
-            if (exists(j, k)) done.push(fade(tm[inst(f)], 0, 1, 350), fade(f, 1, 0, 350));
+            above(f, false);
+            if (exists(j, k)) { above(tm[inst(f)], true); done.push(fade(tm[inst(f)], 0, 1, 350), hold(f, 350)); }
             else done.push(fade(f, 0, 0, 350));
           });
           if (!back) Object.keys(all).forEach(function (n) {
-            if (movers.indexOf(all[n]) < 0) done.push(fade(fm[n], 1, 0, 350), fade(tm[n], 0, 1, 350));
+            if (movers.indexOf(all[n]) < 0) { above(tm[n], true); done.push(hold(fm[n], 350), fade(tm[n], 0, 1, 350)); }
           });
+          order();
           return Promise.all(done);
         }).then(function () {
           running = false;
