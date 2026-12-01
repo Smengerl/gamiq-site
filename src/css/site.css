@@ -424,10 +424,18 @@ h1 {
   letter-spacing: .04em;
 }
 
+/* narrow screens: the three phone pages stay in a row, each as wide as its column. The phone frame is a size container, so as a grid item it
+   must get its width from the column (width: 100%), not from auto margins: with those it shrinks to nothing and the pictures vanish. */
 @media(max-width: 560px) {
+  .ph3 {
+    gap: var(--sp-3);
+  }
+
   .ph3 .dev {
+    width: 100%;
     max-width: 240px;
-    margin: 0 auto;
+    margin: 0;
+    justify-self: center;
   }
 }
 
@@ -1425,6 +1433,7 @@ html.stepped .build {
   padding: 0;
   align-content: normal;
   min-height: 0;
+  height: calc(var(--steps) * (100vh - 67px));
   height: calc(var(--steps) * (100svh - 67px));
   position: relative;
   scroll-snap-align: none;
@@ -1433,6 +1442,7 @@ html.stepped .build {
 html.stepped .build .stage {
   position: sticky;
   top: 67px;
+  height: calc(100vh - 67px);
   height: calc(100svh - 67px);
   display: grid;
   align-content: center;
@@ -1451,6 +1461,7 @@ html.stepped .build .anchors {
 
 html.stepped .build .anchors i {
   display: block;
+  height: calc(100vh - 67px);
   height: calc(100svh - 67px);
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -1699,6 +1710,10 @@ html.stepped .rstack .sx {
   aspect-ratio: 1000 / 540;
   container-type: inline-size;
   margin: 0 auto;
+}
+
+.dsvg {
+  display: contents;
 }
 
 .dsheet svg {
@@ -1963,6 +1978,185 @@ html.stepped .dt .dsheet .co-r {
 .dsheet .parts .pn {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* ======================================================================
+ * Stages on phones (portrait)
+ * The stages (build-up, roles, technical drawing) step on phones as on large windows; the layout is compacted so that a step fits the screen:
+ * no eyebrow and intro text, narrower rows, the drawing cropped to its middle with the callout below it instead of over it.
+ * Used by: setup.njk, drawing.njk (via chapters.js, html.stepped).
+ * ====================================================================== */
+
+@media(max-width: 700px) {
+  html.stepped .build .eyebrow,
+  html.stepped .build:not(.dt) .sub {
+    display: none;
+  }
+
+  html.stepped .build h2,
+  html.stepped .dt h1 {
+    font-size: var(--fs-24) !important;
+    margin-bottom: var(--sp-2);
+  }
+
+  html.stepped .dt .sub {
+    margin-bottom: var(--sp-2);
+    font-size: var(--fs-15);
+  }
+
+  /* build-up */
+  html.stepped .bd {
+    padding: var(--sp-3);
+  }
+
+  html.stepped .bd .sinfo {
+    min-height: 0;
+  }
+
+  html.stepped .bd .sinfo p {
+    font-size: var(--fs-13);
+  }
+
+  html.stepped .bd .urow {
+    --sw: calc(100% / var(--n));
+  }
+
+  html.stepped .bd .urow {
+    align-items: flex-start;
+  }
+
+  html.stepped .bd .stk {
+    padding: 0 3px;
+  }
+
+  html.stepped .bd .gq {
+    max-width: none;
+  }
+
+  html.stepped .bd figcaption {
+    white-space: normal;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  html.stepped .bd .dslot {
+    --sw: 92px;
+  }
+
+  html.stepped .bd .dslot.wide:has(.v.tablet.on) {
+    --sw: 216px;
+  }
+
+  html.stepped .bd .v.phone .dev {
+    max-width: 78px;
+  }
+
+  html.stepped .bd .v.tablet .dev {
+    max-width: 200px;
+  }
+
+  html.stepped .bd .hubr {
+    margin: var(--sp-2) 0;
+  }
+
+  /* roles */
+  html.stepped .rbox2 {
+    padding: var(--sp-3);
+  }
+
+  html.stepped .rtabs {
+    margin-bottom: var(--sp-2);
+  }
+
+  html.stepped .rtabs a[data-step] {
+    padding: 2px var(--sp-3);
+    font-size: var(--fs-13);
+  }
+
+  html.stepped .rstack .v {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-3);
+    align-items: start;
+  }
+
+  html.stepped .rstack .rt {
+    grid-column: 1 / -1;
+  }
+
+  html.stepped .rstack .rt p {
+    font-size: var(--fs-14);
+  }
+
+  html.stepped .rstack .rp .dev {
+    max-width: 84px;
+  }
+
+  html.stepped .rstack .sx {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  html.stepped .rstack .sx .gq {
+    width: 54px;
+  }
+
+  /* technical drawing: cropped to the middle (150 % wide), no labels at the margins, the callout below the drawing */
+  html.stepped .dt .dsheet {
+    display: grid;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+
+  html.stepped .dt .dsvg {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / .81;
+  }
+
+  html.stepped .dt .dsvg svg {
+    position: absolute;
+    left: -25%;
+    top: 0;
+    width: 150%;
+    height: auto;
+  }
+
+  html.stepped .dt .dsheet .lb {
+    display: none;
+  }
+
+  html.stepped .dt .dsheet .co,
+  html.stepped .dt .dsheet .co-l,
+  html.stepped .dt .dsheet .co-r {
+    position: static;
+    grid-area: 2 / 1;
+    width: auto;
+    margin-top: var(--sp-2);
+    padding: .6em .8em;
+    font-size: var(--fs-13);
+    top: auto !important;
+    left: auto;
+  }
+
+  html.stepped .dt .dsheet .parts,
+  html.stepped .dt .dsheet .parts tbody {
+    display: block;
+  }
+
+  html.stepped .dt .dsheet .parts tr {
+    display: inline-block;
+    margin-right: .8em;
+  }
+
+  html.stepped .dt .dsheet .parts td {
+    display: inline;
+    padding: 0;
+  }
+
+  html.stepped .dt .dsheet .parts .pn {
+    display: none;
+  }
 }
 
 /* ======================================================================

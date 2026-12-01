@@ -20,10 +20,10 @@
   }
 
   // Stages of the game type pages (setup.njk): the set-up build-up (.bd) and the roles (.rbox). While scrolled, every anchor step is one step of the stage
-  // (html.stepped: large windows only, otherwise the last step shows). A change of step: the description crosses over at once, the pictures fade out,
+  // (html.stepped: windows at least 560 px high, otherwise the last step shows). A change of step: the description crosses over at once, the pictures fade out,
   // are swapped while invisible and fade in again. In the build-up the Wi-Fi line is as wide as the wider row of the step (--lw) and eases to the new width;
   // the rows get the height of the tallest step (--uh, --dh), so the frame keeps its size.
-  var big = matchMedia("(min-width: 900px) and (min-height: 640px)");
+  var big = matchMedia("(min-width: 320px) and (min-height: 560px)");   // large windows and phones in portrait; landscape phones show the last step
   var resized = true;
 
   function makeStage(stage) {
