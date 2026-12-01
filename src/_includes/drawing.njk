@@ -22,7 +22,8 @@
 {%- endmacro %}
 {%- macro acc(i, st, ks, dy) %}{% for k in ks %}{% for x in st[k] %}{% if not (k == 'foot' and i == 2) %}<use class="acc" href="#s{{ i }}-{{ k }}{{ x.i }}-f"{% if dy %} transform="translate(0 {{ dy }})"{% endif %}/>{% if x.l %}<use class="acc" href="#s{{ i }}-{{ k }}{{ x.i }}-l"{% if dy %} transform="translate(0 {{ dy }})"{% endif %}/>{% endif %}{% endif %}{% endfor %}{% endfor %}{% endmacro %}
 {%- macro details(pg, dr) %}{% set D = pg.details | length %}
-{%- set kinds = ["back", "bufl", "foot", "side", "hook", "corner", "bufu", "cover", "display", "ring"] %}
+{#- Draw order of a static picture: the display first, so that everything that stands in front of it covers its dots (the parts of a picture show only what is visible, the dots are a full square). #}
+{%- set kinds = ["display", "back", "bufl", "foot", "side", "hook", "corner", "bufu", "cover", "ring"] %}
 {%- set A = dr.anchors %}
 {#- Callout (title and text) of every step: side (l/r) and top in %; the parts of a step are labelled one by one, see ls. #}
 {%- set jy = A[2].joint[1] + dr.stackDy / 2 %}
@@ -67,7 +68,7 @@
    </g>
    <g class="ac" data-step="1">{{ acc(1, dr.states[1], ["back", "side", "hook", "corner"]) }}</g>
    <g class="ac" data-step="2">{{ acc(1, dr.states[1], ["back"]) }}</g>
-   <g class="ac" data-step="3">{{ acc(2, dr.states[2], ["display"]) }}<polygon points="{% for p in dr.display %}{{ p[0] }},{{ p[1] }} {% endfor %}" fill="url(#dt-led2)"/></g>
+   <g class="ac" data-step="3">{{ acc(2, dr.states[2], ["display"]) }}<path d="{{ dr.states[2].display[0].f[0] }}" fill="url(#dt-led2)"/></g>
    <g class="ac" data-step="4">{{ acc(2, dr.states[2], ["bufu", "bufl"]) }}<path class="l hid" style="--ln:#ffd9a3" d="{% for x in dr.states[2].foot %}{{ x.l }}{% endfor %}"/></g>
    <g class="ac" data-step="5">{{ acc(2, dr.states[2], ["cover"]) }}</g>
    <g class="ac" data-step="6">{{ acc(2, dr.states[2], ["bufu", "bufl"]) }}<path class="l ring" style="--ln:#ffd9a3" d="{{ dr.states[2].ring[0].l }}"/><polygon class="sensor" points="{% for p in dr.sensor %}{{ p[0] }},{{ p[1] }} {% endfor %}"/></g>
