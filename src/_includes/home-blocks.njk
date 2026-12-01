@@ -40,7 +40,7 @@
   <div class="card soon"><b>{{ t.types.soon_t }}</b><p>{{ t.types.soon_d }}</p><div class="chips">{% for c in t.types.soon_chips %}<span class="chip">{{ c }}</span>{% endfor %}</div><p style="margin-top:auto">{{ t.types.soon_ask }} <a href="#kontakt">{{ t.types.soon_link }}</a></p></div>
  </div></div></section>
 {# Chapter Full build (#ausbau): t.build; the set-ups of the first game type (basketball: Mini, Midi and Maxi) as the scrolling build-up stage (setup.njk, macro stage). #}
-{{ s.stage(t, L.lang, "../assets/", t["pg_" + games[0].slug], games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}
+{{ s.stage(t, L.lang, "../assets/", t.games[games[0].slug].page, games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}
 {# Chapter Operation (#bedienung): t.operate; three phone screenshots (pairing, roles, score). #}
 <section id="bedienung" class="alt"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.operate.eyebrow }}</div><h2>{{ t.operate.title }}</h2>

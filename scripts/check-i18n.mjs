@@ -17,11 +17,11 @@ for (const f of files) {
   for (const k of Object.keys(m)) if (!(k in ref)) { console.error(`${f}: extra ${k}`); bad++; }
   for (const [k, v] of Object.entries(m)) if (v === "") { console.error(`${f}: empty ${k}`); bad++; }
 }
-// Every game type of src/_data/games.json (synced from gamiq) has its texts, and no texts are left of one that is gone: games.<slug> and pg_<slug>.
+// Every game type of src/_data/games.json (synced from gamiq) has its texts games.<slug> (card, roles, page), and no texts are left of one that is gone.
 const slugs = JSON.parse(readFileSync("src/_data/games.json", "utf8")).map((g) => g.slug);
 for (const f of files) {
   const t = JSON.parse(readFileSync(`${dir}/${f}`, "utf8"));
-  for (const s of slugs) for (const k of [`games.${s}`, `pg_${s}`]) if (!(k === `pg_${s}` ? t[k] : t.games?.[s])) { console.error(`${f}: no texts ${k} for the game type ${s}`); bad++; }
+  for (const s of slugs) for (const k of ["card", "roles", "page"]) if (!t.games?.[s]?.[k]) { console.error(`${f}: no texts games.${s}.${k} for the game type ${s}`); bad++; }
   for (const s of Object.keys(t.games || {})) if (!slugs.includes(s)) { console.error(`${f}: games.${s} is no game type of games.json`); bad++; }
 }
 console.log(bad ? `i18n: ${bad} problem(s)` : `i18n: ${files.length} languages, ${Object.keys(ref).length} keys, ${slugs.length} game types, parity ok`);

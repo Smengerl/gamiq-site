@@ -47,7 +47,7 @@ Every `.njk` file starts with a comment that names its task, its inputs and wher
 
 ## Notes
 
-- New game type: its `site` block in its `game.json` in the gamiq repository, `ui_doc.py site` there, then `npm run sync` here and, in every language file, the texts `games.<slug>` (`card`, `roles`) and `pg_<slug>`; the page, the card on the landing page and the entry of the drop-down follow from the data. `npm run check` fails a game type without its texts.
+- New game type: its `site` block in its `game.json` in the gamiq repository, `ui_doc.py site` there, then `npm run sync` here and, in every language file, the texts `games.<slug>` (`card`, `roles`, `page`); the page, the card on the landing page and the entry of the drop-down follow from the data. `npm run check` fails a game type without its texts.
 - `src/css/tokens.css` and `src/assets/` are synced, never edited here.
 - `src/css/site.css` format: one selector and one declaration per line, a blank line between rules, no line above 120 characters;
   sections in page order, each with a header comment naming the area and the template that uses it; a media query stands directly after the rules it changes.

@@ -5,4 +5,5 @@ import { readFileSync } from "node:fs";
 const games = JSON.parse(readFileSync(new URL("./games.json", import.meta.url), "utf8"));
 const slugs = ["features", "faq", "hardware", "licences", "imprint", "privacy"];
 const pages = [...slugs.map((slug) => ({ slug })), ...games.map((g, gi) => ({ slug: g.slug, tpl: "game", gi }))];
-export default languages.flatMap((L) => pages.map((p) => ({ L, ...p })));
+// pg: the texts of the page in the language: games.<slug>.page of a game type's page, pg_<slug> of the others (none: a stub page)
+export default languages.flatMap((L) => pages.map((p) => ({ L, ...p, pg: p.tpl === "game" ? L.t.games?.[p.slug]?.page : L.t["pg_" + p.slug] })));
