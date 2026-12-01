@@ -333,7 +333,7 @@ ANCHORS = {
     "sensor": ("back", (41, -43, -49)),            # controller board with the orientation sensor (schematic position)
     "hookside": ("hook", (-139, 0, -25)),          # hook panel on the near left
     "ring": ("hook", (-158, -72, -57)),
-    "side": ("side", (0, -139, -25)),
+    "side": ("side", (0, -139, -50)),
     "corner": ("corner", (-136, 136, -30)),
     "cover": ("cover", (-136, 136, -25)),
     "bufu": ("bufu", (-136, 136, 5)),
@@ -358,8 +358,9 @@ def anchor_points(state):
     return res
 
 
-def build_state(state, sc, ox, oy):
-    inst = instances(state)
+def build_state(state, sc, ox, oy, only=None):
+    """only: draw just this kind (alone, for the free pictures of the moving parts)"""
+    inst = [x for x in instances(state) if only is None or x[0] == only]
     zb, lab = rasterise(inst, sc, ox, oy)
     global LAB0
     if state == 0:
@@ -376,14 +377,14 @@ def build_state(state, sc, ox, oy):
             n1r, n2r = rotz(n1[None], r)[0], rotz(n2[None], r)[0]
             if (n1r @ U > 0) != (n2r @ U > 0):      # silhouette of a curved face
                 segs.append((rotz(p[None], r)[0] + [0, 0, dz], rotz(q[None], r)[0] + [0, 0, dz]))
-        if kind == "foot" and state == 2:      # under the back cover: only the outline, as hidden lines
+        if kind == "foot" and state == 2 and only is None:      # under the back cover: only the outline, as hidden lines
             xy = project(t.reshape(-1, 3))[:, :2] * sc + [ox, oy]
             hull = cv2.convexHull(xy.astype(np.float32))[:, 0]
             vis = [(tuple(hull[i]), tuple(hull[(i + 1) % len(hull)])) for i in range(len(hull))]
         else:
             vis = visible_lines(segs, zb, sc, ox, oy, tol=1.6)
         out.setdefault(kind, []).extend(vis)
-    if state == 2:
+    if state == 2 and only is None:
         out["ring"] = visible_lines(ring_segments(0), zb, sc, ox, oy, tol=3.0)
     res = {}
     for k in out:
@@ -431,6 +432,8 @@ def main():
                 x1 += 1
             res["anchors"][0]["back"] = [round(x1 / SS, 1), round(y0 / SS, 1)]
         print("state", s, {k: (len(v['l']), sum(map(len, v['f']))) for k, v in st.items()}, sum(len(v['l']) + sum(map(len, v['f'])) for v in st.values()), "bytes", file=sys.stderr)
+    # the moving parts alone (nothing in front of them), at their assembled place: used while they move between the states
+    res["free"] = {k: build_state(2, sc, ox, oy, only=k)[k] for k in ("back", "bufl", "foot", "bufu", "cover", "display")}
     res["display"] = [[round(float(project(np.array([x, y, DISPLAY[2]]))[0]) * sc + ox, 1), round(float(project(np.array([x, y, DISPLAY[2]]))[1]) * sc + oy, 1)] for x, y in ((-128, -128), (128, -128), (128, 128), (-128, 128))]
     res["sensor"] = [[round(float(project(np.array([x, y, -49.0]))[0]) * sc + ox, 1), round(float(project(np.array([x, y, -49.0]))[1]) * sc + oy, 1)] for x, y in ((30, -50), (52, -50), (52, -36), (30, -36))]
     res["axes"] = [[round(float(project(np.array(v))[0]) * sc, 3), round(float(project(np.array(v))[1]) * sc, 3)] for v in ([1, 0, 0], [0, 1, 0])]

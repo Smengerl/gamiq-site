@@ -61,7 +61,10 @@
       function set(sel, n) { [].forEach.call(stage.querySelectorAll(sel), function (e) { e.classList.toggle("on", has(e, n)); }); }
       function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
       function reset() {
-        [].forEach.call(stage.querySelectorAll(".mv, .st, #u-up"), function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
+        [].forEach.call(stage.querySelectorAll(".mv, .fk, .st, #u-up"), function (e) {
+          e.getAnimations().forEach(function (a) { a.cancel(); });
+          if (e.classList.contains("mv") || e.classList.contains("fk")) { e.style.opacity = ""; e.style.transform = ""; }
+        });
         [].forEach.call(sts, function (e) { e.style.transition = ""; });
         lo.style.visibility = "";
       }
@@ -98,22 +101,63 @@
           return wait(60);
         }).then(reset);
       }
-      // from state i to the next state j: the parts move by the difference of their places (the picture of state i moves), then the pictures cross over
+      // From state i to the next state j. The parts that move are shown as their own pictures (nothing in front of them: .fk) while they move,
+      // so they are complete all the way; the other parts cross over between the pictures of the two states. Going back (j < i) the display leaves and
+      // the inside shows first, then the parts move apart; going forward the parts move together first, then the display arrives.
+      var MOVING = ["back", "bufl", "foot", "bufu", "cover", "display"];
+      var LIFT = 70;     // mm: the display hovers above its place while it arrives or leaves
+      var fk = {};
+      [].forEach.call(stage.querySelectorAll(".fk"), function (e) { fk[e.getAttribute("data-k")] = e; });
+      function exists(s, k) { return k === "display" ? s === 2 : true; }
+      function pos(s, k) { return k === "display" && s < 2 ? LIFT : off[s][k]; }
+      function wrap(g, k) { return g.querySelector('.mv[data-k="' + k + '"]'); }
+      function T(mm) { return "translateY(" + (-mm * kz) + "px)"; }
+      function fade(el, a, b, ms) { return el && el.animate([{ opacity: a }, { opacity: b }], { duration: ms, easing: "ease", fill: "both" }).finished; }
+
       function hop(i, j) {
         if (i === 2 && j === 3) return stackIn();
         if (i === 3 && j === 2) return stackOut();
-        var from = stEl(i), to = stEl(j), anims = [];
-        [].forEach.call(from.querySelectorAll(".mv"), function (m) {
-          var k = m.getAttribute("data-k");
-          if (!to.querySelector('.mv[data-k="' + k + '"]')) { anims.push(m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: "forwards" })); return; }
-          var d = -(off[j][k] - off[i][k]) * kz;
-          if (d) anims.push(m.animate([{ transform: "translateY(0px)" }, { transform: "translateY(" + d + "px)" }], { duration: 750, easing: ease, fill: "forwards" }));
+        var back = j < i, from = stEl(i), to = stEl(j), done = [];
+        var movers = MOVING.filter(function (k) { return (exists(i, k) || exists(j, k)) && (exists(i, k) !== exists(j, k) || pos(i, k) !== pos(j, k)); });
+        var kinds = {};
+        [].concat([].slice.call(from.querySelectorAll(".mv")), [].slice.call(to.querySelectorAll(".mv"))).forEach(function (m) { kinds[m.getAttribute("data-k")] = 1; });
+        var stays = Object.keys(kinds).filter(function (k) { return movers.indexOf(k) < 0; });
+
+        to.style.transition = "none";
+        to.classList.add("on");
+        [].forEach.call(to.querySelectorAll(".mv"), function (m) { m.style.opacity = 0; });
+        movers.forEach(function (k) { fk[k].style.opacity = 0; });
+        to.getBoundingClientRect();
+
+        // 1. the moving parts change over to their own pictures; going back the other parts cross over too
+        movers.forEach(function (k) {
+          if (!exists(i, k)) return;
+          fk[k].style.transform = T(pos(i, k));
+          done.push(fade(wrap(from, k), 1, 0, 300), fade(fk[k], 0, 1, 300));
         });
-        return Promise.all(anims.map(function (a) { return a.finished; })).then(function () {
-          to.classList.add("on");
+        if (back) stays.forEach(function (k) { done.push(fade(wrap(from, k), 1, 0, 300), fade(wrap(to, k), 0, 1, 300)); });
+        return Promise.all(done).then(function () {
+          // 2. the parts move
+          done = movers.map(function (k) {
+            return fk[k].animate([{ transform: T(pos(i, k)), opacity: exists(i, k) ? 1 : 0 }, { transform: T(pos(j, k)), opacity: exists(j, k) ? 1 : 0 }],
+              { duration: 650, easing: ease, fill: "both" }).finished;
+          });
+          return Promise.all(done);
+        }).then(function () {
+          // 3. the pictures of the new state cross over
+          done = [];
+          movers.forEach(function (k) {
+            if (exists(j, k)) done.push(fade(wrap(to, k), 0, 1, 350), fade(fk[k], 1, 0, 350));
+            else done.push(fade(fk[k], 0, 0, 350));
+          });
+          if (!back) stays.forEach(function (k) { done.push(fade(wrap(from, k), 1, 0, 350), fade(wrap(to, k), 0, 1, 350)); });
+          return Promise.all(done);
+        }).then(function () {
+          from.style.transition = "none";
           from.classList.remove("on");
-          return wait(400);
-        }).then(reset);
+          from.getBoundingClientRect();
+          reset();
+        });
       }
 
       function go(n) {
