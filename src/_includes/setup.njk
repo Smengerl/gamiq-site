@@ -4,7 +4,7 @@
                         head = {id, eyebrow, title, sub} of the chapter; base = path to the assets folder (../assets/ or ../../assets/); texts t.build.units / t.build.officials for the Maxi step.
                         Without script or on small windows the page shows the last step and the texts of all steps.
    roles(t, lang, base, g, box, head)  the roles of one game type as a stage too: one role per step (name and text, phone page, panel pictures); a row of tabs names all roles.
-                        box = t.games[g.slug].roles, g = an entry of games (g.roles: w = phone page, p = panel pictures), head as for stage.
+                        box = t.games[g.slug].roles (rows: t names the tab, d the text of the role), g = an entry of games (g.roles: w = phone page, p = panel pictures), head as for stage.
    Included from: pages/game.njk (stage, roles), home-blocks.njk (stage, basketball). -#}
 {%- import "frames.njk" as f -%}
 {%- macro stage(t, lang, base, pg, g, head) %}
@@ -40,9 +40,9 @@
 <section id="{{ head.id }}" class="build rs" style="--steps:{{ R }}"><div class="stage"><div class="wrap">
  <h2>{{ head.title }}</h2><p class="sub">{{ head.sub }}</p>
  <div class="max rbox2">
-  <div class="rtabs"><span class="rn">{{ box.t }}</span>{% for r in box.rows %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">{{ r.t }}</a>{% endfor %}</div>
+  <div class="rtabs">{% for r in box.rows %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">{{ r.t }}</a>{% endfor %}</div>
   <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" id="{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">
-   <div class="rt"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div>
+   <div class="rt"><p>{{ r.d }}</p></div>
    <div class="rp"><small>{{ t.roles.th[1] }}</small>{{ f.screen(base, lang, m.w, r.t) }}</div>
    <div class="rd"><small>{{ t.roles.th[2] }}</small><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
   </div>{% endfor %}</div>

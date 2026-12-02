@@ -154,29 +154,28 @@
         "d": "Shot clock, game time with possession arrow, score. Periods, overtime, 24 s and 14 s."
       },
       "roles": {
-        "t": "Basketball",
         "d": "Three GAMiq displays cover the main roles in a basketball game.",
         "rows": [
           {
             "t": "Shot clock",
-            "d": "24 s countdown, 14 s after an offensive rebound. Warning in the last 5 s."
+            "d": "The shot clock counts down 24 seconds, or 14 after an offensive rebound. It warns in the last five seconds, so players and referees know how much time is left."
           },
           {
             "t": "Game time + possession",
-            "d": "Shows the game time, current quarter or eighth, and next throw-in."
+            "d": "Game time, the current quarter or eighth and the arrow for the next throw-in on one display. Coaches, players and spectators see at a glance where the game stands."
           },
           {
             "t": "Score",
-            "d": "Home and away scores on separate displays or one combined display."
+            "d": "Home and away scores, on one shared display or one per team. The table crew enters the points on the phone and the whole hall sees them straight away."
           }
         ]
       },
       "page": {
         "title": "Basketball",
-        "sub": "From the table to the centre of the hall: shot clock, game time and score on identical displays, run by your table crew from a tablet or phone.",
+        "sub": "For club practice and game day: shot clock, game time and score on identical displays, run by your table crew or coach from a tablet or phone.",
         "how": [
-          "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
-          "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
+          "You decide how many displays to set up: for practice, one tablet with game time and score; for game day, two shot clocks, game time with a possession arrow, and home and away scores. Each display takes a role that you can change at any time.",
+          "The table crew controls everything from one tablet or up to three phones at once; the control page opens from a QR code, no app needed. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
         ],
         "setups": [
           {
@@ -234,7 +233,6 @@
         "d": "Each display shows a colour and a countdown. When time runs out, the colours move to the next station. A colour wheel on the phone shows which colour is assigned to each station."
       },
       "roles": {
-        "t": "Circuit training",
         "d": "Place one GAMiq at each station to get started.",
         "rows": [
           {
@@ -245,10 +243,10 @@
       },
       "page": {
         "title": "Circuit training",
-        "sub": "From two to five stations: every station has its colour, and when the countdown ends your group moves on to the next one.",
+        "sub": "For coaches who want several stations under control at once: every station has its colour, and when the countdown ends your group moves on to the next. Two to five stations.",
         "how": [
-          "Hang one GAMiq at each of two to five stations, each showing its own colour. The displays count down together. At zero, the colours move to the next station and the groups move with them, so nobody has to reset a stopwatch.",
-          "Set each station's duration on the phone (5 seconds to 60 minutes), along with a lead-in and the number of changes, or run the circuit continuously. Tap “Next station” to move on early. The colour wheel shows which colour is assigned to each station."
+          "One GAMiq hangs at each station, two to five in all, each in its own colour. The displays count down together. At zero, the colours move to the next station and the groups move with them: no stopwatch to reset, and your attention stays on your athletes.",
+          "Set each station's duration on the phone (5 seconds to 60 minutes), along with a lead-in and the number of changes, or run the circuit continuously. Tap “Next station” to move on early; the colour wheel on the phone shows which colour belongs to which station."
         ],
         "setups": [
           {
@@ -348,25 +346,24 @@
         "d": "A time counts up to a target or down to zero, with a bar. As elapsed time or as time left."
       },
       "roles": {
-        "t": "Stopwatch",
         "d": "For warm-up, fitness and cardio",
         "rows": [
           {
             "t": "Elapsed time",
-            "d": "The clock counts up to the preset time, the bar fills."
+            "d": "The clock counts up to the preset time and a bar fills. In the warm-up or an endurance block, your athletes see how far they have come."
           },
           {
             "t": "Time left",
-            "d": "The time left counts down, the bar drains, the last 10 seconds turn red."
+            "d": "The time left counts down, the bar drains and the last ten seconds turn red. Everyone in the hall knows when the exercise ends, without you having to call it."
           }
         ]
       },
       "page": {
         "title": "Stopwatch",
-        "sub": "Warm-up, endurance, relays: one time that everyone in the hall can see, started from the phone.",
+        "sub": "Warm-up, endurance, relays: you start the time on your phone, and everyone in the hall can see it.",
         "how": [
           "On the phone you pick the time, with presets from one minute to one hour or in steps of one minute. As elapsed time the clock counts up and a bar fills; as time left it counts down, the bar empties and the last ten seconds turn red.",
-          "Several displays show the same time at different places in the hall, or you combine elapsed time and time left of the same clock. If you like, the phone sounds a signal at the end."
+          "Several displays show the same time at different places in the hall, or you combine elapsed time and time left of the same clock. Your athletes keep an eye on the time while you correct and motivate. If you like, the phone sounds a signal at the end."
         ],
         "setups": [
           {
@@ -426,29 +423,28 @@
         "d": "Work, rest and rounds: HIIT, Tabata, EMOM, boxing rounds. The panel changes colour with every phase, the ring shows how much is left."
       },
       "roles": {
-        "t": "Interval timer",
         "d": "For HIIT, Tabata, EMOM and boxing rounds",
         "rows": [
           {
             "t": "Combined",
-            "d": "Time, round and a ring that empties in work and fills in rest."
+            "d": "The coach runs the intervals from the phone and keeps the whole session in view. Athletes see the phase, time left and round at once; a ring empties during work and fills during rest."
           },
           {
             "t": "Time",
-            "d": "Large digits in the phase colour, visible from the far end of the hall."
+            "d": "Time only, in large digits on a field in the phase colour. Even from the far end of the hall, everyone sees at once whether it is work or rest."
           },
           {
             "t": "Rounds",
-            "d": "The current round appears in large type, with a strip showing all rounds."
+            "d": "The current round in large type, with a strip across all rounds. The group sees how many rounds are done and how many are still to come."
           }
         ]
       },
       "page": {
         "title": "Interval timer",
-        "sub": "HIIT, Tabata, EMOM or boxing rounds. Set work, rest and rounds on your phone; the display handles the timing.",
+        "sub": "HIIT, Tabata, EMOM or boxing rounds: set work, rest and rounds once on your phone, the display keeps the pace, and your attention stays on your athletes.",
         "how": [
           "On the phone you choose a preset (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxing, Rounds 3/1) or set work, rest, rounds and lead-in yourself, up to 99 rounds. The display changes colour with every phase, a ring shows how much is left, and a strip shows how many rounds are done.",
-          "One display that athletes and coach both see, or three spread around the hall: combined, time only in big digits, or the round counter. A key jumps to the next phase when the coach wants to move on early, and if you like the phone plays a tone at every change."
+          "One display that athletes and coach both see, or three spread around the hall: combined, time only in big digits, or the round counter. Want to move on early? One key jumps to the next phase, and if you like the phone plays a tone at every change."
         ],
         "setups": [
           {
@@ -948,7 +944,7 @@
     "setups_title": "Example set-ups",
     "setups_sub": "All units and devices sit on the same Wi-Fi and stay in sync over it. The roles are freely set, and a display can be added at any time.",
     "roles_title": "Roles and operation",
-    "roles_sub": "Each unit takes one role. The table official sees that role's controls on their phone.",
+    "roles_sub": "Each display takes one role. On the phone, the coach or table crew sees exactly the controls for that role.",
     "cta_title": "Planning a set-up for your hall?",
     "cta_text": "Tell us the sport, the hall and how many displays you have in mind. We work out the set-up together.",
     "cta_btn": "Get in touch",

@@ -1639,11 +1639,6 @@ html.stepped .bd figcaption {
   margin-bottom: var(--sp-4);
 }
 
-.rtabs .rn {
-  font-weight: 800;
-  margin-right: var(--sp-2);
-}
-
 .rtabs a[data-step] {
   text-decoration: none;
   cursor: pointer;
@@ -1688,10 +1683,6 @@ html.stepped .bd figcaption {
   font-size: var(--fs-12);
   letter-spacing: .08em;
   text-transform: uppercase;
-}
-
-.rstack .rt h3 {
-  margin: 0 0 var(--sp-2);
 }
 
 .rstack .rt p {

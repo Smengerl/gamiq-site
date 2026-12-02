@@ -154,29 +154,28 @@
         "d": "Wurfuhr, Spielzeit mit Ballbesitzpfeil, Punkte. Viertel, Verlängerung, 24 s und 14 s."
       },
       "roles": {
-        "t": "Basketball",
         "d": "GAMiqs in drei unterschiedlichen Rollen für alle Anzeigezwecke im Spiel",
         "rows": [
           {
             "t": "Wurfuhr",
-            "d": "24 s Countdown, 14 s für Offensivrebound. Warnung in den letzten 5 s."
+            "d": "Die Wurfuhr zählt 24 Sekunden herunter, nach einem Offensivrebound 14. In den letzten fünf Sekunden warnt sie, damit Spieler und Schiedsrichter wissen, wie viel Zeit bleibt."
           },
           {
             "t": "Spielzeit + Ballbesitz",
-            "d": "Anzeige der Spielzeit, des aktiven Viertels/Achtels und des nächsten Einwurfs."
+            "d": "Spielzeit, laufendes Viertel oder Achtel und der Pfeil für den nächsten Einwurf auf einer Anzeige. Trainer, Spieler und Zuschauer sehen auf einen Blick, wo das Spiel steht."
           },
           {
             "t": "Punkte",
-            "d": "Spielstand Heim und Gast auf separaten Anzeigen oder einer kombinierten Anzeige."
+            "d": "Der Spielstand von Heim und Gast, auf einer gemeinsamen Anzeige oder auf je einer pro Mannschaft. Das Kampfgericht trägt die Punkte am Handy ein, die ganze Halle sieht sie sofort."
           }
         ]
       },
       "page": {
         "title": "Basketball",
-        "sub": "Vom Kampfgericht bis zur Hallenmitte: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht vom Tablet oder Handy bedient.",
+        "sub": "Für Training und Spieltag im Verein: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht oder Ihr Trainer vom Tablet oder Handy bedient.",
         "how": [
-          "Sie legen fest, wie viele Anzeigen Sie aufhängen: ein Tablet mit Spielzeit und Punkten für das Training, oder zwei Wurfuhren, Spielzeit mit Ballbesitzpfeil und die Punkte für Heim und Gast für den Spieltag. Jede Anzeige übernimmt eine Rolle, die Sie jederzeit ändern.",
-          "Das Kampfgericht bedient alles über ein Tablet oder bis zu drei Handys gleichzeitig. Die Bedienseite öffnet sich per QR-Code. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
+          "Sie entscheiden, wie viele Anzeigen Sie aufstellen: im Training ein Tablet mit Spielzeit und Punkten, am Spieltag zwei Wurfuhren, die Spielzeit mit Ballbesitzpfeil und die Punkte für Heim und Gast. Jede Anzeige übernimmt eine Rolle, die Sie jederzeit ändern.",
+          "Das Kampfgericht bedient alles über ein Tablet oder bis zu drei Handys gleichzeitig; die Bedienseite öffnet sich per QR-Code, ohne App. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
         ],
         "setups": [
           {
@@ -234,7 +233,6 @@
         "d": "Jede Anzeige zeigt eine Farbe und den Countdown. Nach Ablauf wechseln die Farben zur nächsten Station. Am Handy zeigt ein Farbrad, welche Farbe welcher Station zugeordnet ist."
       },
       "roles": {
-        "t": "Zirkeltraining",
         "d": "Ein GAMiq an jeder Station, dann kann es losgehen!",
         "rows": [
           {
@@ -245,10 +243,10 @@
       },
       "page": {
         "title": "Zirkeltraining",
-        "sub": "Von zwei bis fünf Stationen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten.",
+        "sub": "Für Trainer, die mehrere Stationen gleichzeitig im Griff haben wollen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten. Zwei bis fünf Stationen.",
         "how": [
-          "Sie hängen an jeder Station ein GAMiq auf, zwei bis fünf insgesamt, jedes in einer eigenen Farbe. Alle Anzeigen zählen gemeinsam herunter. Bei null wechseln die Farben zur nächsten Station und die Gruppen gehen mit; niemand muss eine Stoppuhr neu stellen.",
-          "Am Handy legen Sie die Dauer jeder Station fest (5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel. Sie können den Zirkel auch endlos laufen lassen. Ein Tipp auf „Nächste Station“ schaltet sofort weiter. Das Farbrad am Handy zeigt, welche Farbe welcher Station zugeordnet ist."
+          "An jeder Station hängt ein GAMiq, zwei bis fünf insgesamt, jedes in einer eigenen Farbe. Alle Anzeigen zählen gemeinsam herunter. Bei null wechseln die Farben zur nächsten Station und die Gruppen gehen mit: Sie stellen keine Stoppuhr neu und haben den Kopf frei für Ihre Sportler.",
+          "Am Handy legen Sie die Dauer jeder Station fest (5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel, oder Sie lassen den Zirkel endlos laufen. Ein Tipp auf „Nächste Station“ schaltet sofort weiter; das Farbrad am Handy zeigt, welche Farbe zu welcher Station gehört."
         ],
         "setups": [
           {
@@ -348,25 +346,24 @@
         "d": "Eine Zeit zählt bis zum Ziel hoch oder bis null herunter, mit einem Balken. Als abgelaufene Zeit oder als Restzeit."
       },
       "roles": {
-        "t": "Stoppuhr",
         "d": "Für Warmup, Fitness und Cardio",
         "rows": [
           {
             "t": "Abgelaufene Zeit",
-            "d": "Die Uhr zählt bis zur vorgegebenen Zeit hoch, der Balken füllt sich."
+            "d": "Die Uhr zählt bis zur eingestellten Zeit hoch, ein Balken füllt sich. Beim Aufwärmen oder im Ausdauerblock sehen Ihre Sportler, wie weit sie schon sind."
           },
           {
             "t": "Restzeit",
-            "d": "Die Restzeit zählt herunter, der Balken leert sich, die letzten 10 Sekunden werden rot."
+            "d": "Die Restzeit zählt herunter, der Balken leert sich und die letzten zehn Sekunden leuchten rot. Jeder in der Halle weiß, wann die Übung endet, ohne dass Sie rufen müssen."
           }
         ]
       },
       "page": {
         "title": "Stoppuhr",
-        "sub": "Aufwärmen, Ausdauer, Staffeln: eine Zeit, die jeder in der Halle sieht, gestartet vom Handy.",
+        "sub": "Aufwärmen, Ausdauer, Staffeln: Sie starten die Zeit am Handy, und jeder in der Halle sieht sie.",
         "how": [
-          "Am Handy wählen Sie die Zeit, mit Vorgaben von einer Minute bis zu einer Stunde oder in Schritten von einer Minute. Als abgelaufene Zeit zählt die Uhr hoch und ein Balken füllt sich, als Restzeit zählt sie herunter, der Balken leert sich und die letzten zehn Sekunden werden rot.",
-          "Mehrere Anzeigen zeigen dieselbe Zeit an verschiedenen Stellen der Halle, oder Sie kombinieren abgelaufene Zeit und Restzeit derselben Uhr. Auf Wunsch ertönt am Ende ein Signal am Handy."
+          "Am Handy wählen Sie die Zeit, mit Vorgaben von einer Minute bis zu einer Stunde oder in Schritten von einer Minute. Als abgelaufene Zeit zählt die Uhr hoch und ein Balken füllt sich; als Restzeit zählt sie herunter, der Balken leert sich und die letzten zehn Sekunden werden rot.",
+          "Mehrere Anzeigen zeigen dieselbe Zeit an verschiedenen Stellen der Halle, oder Sie kombinieren abgelaufene Zeit und Restzeit derselben Uhr. So behalten Ihre Sportler die Zeit im Blick, während Sie korrigieren und motivieren. Auf Wunsch ertönt am Ende ein Signal am Handy."
         ],
         "setups": [
           {
@@ -426,29 +423,28 @@
         "d": "Arbeit, Pause und Runden: HIIT, Tabata, EMOM, Boxrunden. Das Panel wechselt mit jeder Phase die Farbe, der Ring zeigt, wie viel noch bleibt."
       },
       "roles": {
-        "t": "Intervall",
         "d": "Für HIIT, Tabata, EMOM und Boxrunden",
         "rows": [
           {
             "t": "Kombi",
-            "d": "Zeit, Runde und ein Ring, der sich in der Arbeit leert und in der Pause füllt."
+            "d": "Über das Handy steuert der Trainer die Intervalle und hat das Training im Blick. Die Sportler sehen Phase, Restzeit und Runde gleichzeitig; ein Ring leert sich in der Arbeit und füllt sich in der Pause."
           },
           {
             "t": "Zeit",
-            "d": "Die Zeit in großen Ziffern auf einer Fläche in der Farbe der Phase, für das andere Hallenende."
+            "d": "Nur die Zeit, in großen Ziffern auf einer Fläche in der Farbe der Phase. Auch am anderen Hallenende erkennt jeder sofort, ob gerade Arbeit oder Pause ist."
           },
           {
             "t": "Runden",
-            "d": "Die aktuelle Runde groß, dazu ein Streifen über alle Runden."
+            "d": "Die aktuelle Runde groß, dazu ein Streifen über alle Runden. Die Gruppe sieht, wie viele Runden geschafft sind und wie viele noch kommen."
           }
         ]
       },
       "page": {
         "title": "Intervall",
-        "sub": "HIIT, Tabata, EMOM oder Boxrunden: Arbeit, Pause und Runden einmal einstellen, den Rest übernimmt die Anzeige.",
+        "sub": "HIIT, Tabata, EMOM oder Boxrunden: Sie stellen Arbeit, Pause und Runden einmal am Handy ein, die Anzeige gibt den Takt vor, und Sie haben den Kopf frei für Ihre Sportler.",
         "how": [
           "Am Handy wählen Sie eine Vorlage (Tabata, HIIT 30/30, Zirkel 45/15, EMOM, Boxen, Runden 3/1) oder stellen Arbeit, Pause, Runden und Vorlauf selbst ein, bis zu 99 Runden. Die Anzeige wechselt mit jeder Phase die Farbe, ein Ring zeigt, wie viel noch bleibt, und ein Streifen, wie viele Runden geschafft sind.",
-          "Eine Anzeige, die Sportler und Trainer gemeinsam sehen, oder drei in der Halle verteilt: kombiniert, nur die Zeit in großen Ziffern oder der Rundenzähler. Eine Taste springt zur nächsten Phase, wenn der Trainer früher wechseln will, und auf Wunsch spielt das Handy bei jedem Wechsel einen Ton."
+          "Eine Anzeige, die Sportler und Trainer gemeinsam sehen, oder drei in der Halle verteilt: kombiniert, nur die Zeit in großen Ziffern oder der Rundenzähler. Wollen Sie früher wechseln, springt eine Taste zur nächsten Phase; auf Wunsch spielt das Handy bei jedem Wechsel einen Ton."
         ],
         "setups": [
           {
@@ -948,7 +944,7 @@
     "setups_title": "Beispielaufbauten",
     "setups_sub": "Alle Einheiten und Geräte hängen im selben WLAN und bleiben darüber im Gleichtakt. Die Rollen sind frei einstellbar, eine Anzeige lässt sich jederzeit ergänzen.",
     "roles_title": "Rollen und Bedienung",
-    "roles_sub": "Jede Einheit übernimmt eine Rolle. Auf dem Handy sieht die Person am Kampfgericht die Bedienelemente ihrer Rolle.",
+    "roles_sub": "Jede Anzeige übernimmt eine Rolle. Am Handy hat der Trainer oder das Kampfgericht genau die Bedienelemente dieser Rolle vor sich.",
     "cta_title": "Einen Aufbau für Ihre Halle planen?",
     "cta_text": "Nennen Sie uns Sportart, Halle und wie viele Anzeigen Sie sich vorstellen. Wir erarbeiten den Aufbau gemeinsam.",
     "cta_btn": "Kontakt aufnehmen",
