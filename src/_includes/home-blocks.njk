@@ -5,7 +5,7 @@
    Macros:
      pnl(n, alt)   panel picture in the GAMiq frame (frames.njk), src/assets/<lang>/panels/<n>.webp (round-dot picture of the 64 x 64 matrix of a display, 512 x 512); n is a key of the panels list in scripts/sync-media.mjs, alt "" for decorative pictures.
      phone(n, alt) phone screenshot in the phone frame, src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
-   Hero: headline, call to action, three panel pictures (t.hero.cap_*), chips of the other game types. -#}
+   Hero: headline, call to action, the film strip of all panel pictures (src/_data/strip.js; chapters.js moves it), chips of the game types. -#}
 {%- import "frames.njk" as f -%}
 {%- import "setup.njk" as s -%}
 {%- import "drawing.njk" as dr -%}
@@ -17,12 +17,11 @@
  <p class="lead">{{ t.hero.lead }}</p>
  <div class="cta"><a class="btn p" href="#kontakt">{{ t.hero.cta1 }}</a></div>
  <small>{{ t.hero.note }}</small></div>
- <div><div class="set">
-  <div>{{ pnl("shot_run", t.hero.cap_shot) }}<div class="cap">{{ t.hero.cap_shot }}</div></div>
-  <div>{{ pnl("clock_run", t.hero.cap_clock) }}<div class="cap">{{ t.hero.cap_clock }}</div></div>
-  <div>{{ pnl("score", t.hero.cap_score) }}<div class="cap">{{ t.hero.cap_score }}</div></div>
- </div>
- <div class="also"><span class="alsolbl">{{ t.hero.same }}</span><div class="chiprow">{% for c in t.hero.chips %}<span class="chip a">{{ c }}</span>{% endfor %}<span class="chip">{{ t.hero.planned }}</span></div></div></div>
+</div>
+<div class="strip" data-strip><div class="strip-in">{% for e in strip %}{% set G = t.games[e.slug] %}{% set role = G.roles.rows[e.r].t %}{% set cap = G.card.t if role == G.card.t else G.card.t + " · " + role %}
+ <figure>{{ pnl(e.n, cap) }}<figcaption class="cap">{{ cap }}</figcaption></figure>{% endfor %}
+</div></div>
+<div class="wrap"><div class="also"><span class="alsolbl">{{ t.hero.same }}</span><div class="chiprow">{% for c in t.hero.chips %}<span class="chip a">{{ c }}</span>{% endfor %}<span class="chip">{{ t.hero.planned }}</span></div></div>
 </div></header>
 {# Chapter Game day (#spieltag): t.steps, numbered timeline, no pictures. #}
 <section id="spieltag"><div class="wrap">

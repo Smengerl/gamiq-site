@@ -243,13 +243,72 @@ nav .btn {
   padding: var(--sp-16) 0 var(--sp-12);
 }
 
-/* text on the left, display pictures on the right; one column below 900 px (media query below) */
+/* the text, then the film strip of the display pictures over the whole width, then the chips of the game types */
 .hero .wrap {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: var(--sp-12);
-  align-items: center;
+}
+
+.hero .wrap > div:first-child {
+  max-width: 54em;
+}
+
+.hero .lead {
+  max-width: none;   /* the whole width of the text column: fewer lines, so the hero with the strip fits the window */
+}
+
+/* the chips of the game types in the line of their label, where there is room */
+@media(min-width: 900px) {
+  .hero .also {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .hero .alsolbl {
+    margin-bottom: 0;
+    white-space: nowrap;
+  }
+}
+
+/* Film strip: every panel picture in one row (src/_data/strip.js). chapters.js scrolls it slowly and endlessly (a copy of the row behind it),
+   stops while the pointer is on it or a finger moves it; without script, or with reduced motion, it is a row to scroll by hand. */
+.strip {
+  position: relative;
+  min-width: 0;
+  margin-top: var(--sp-6);
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip-in {
+  display: flex;
+  gap: var(--sp-6);
+  width: max-content;
+  padding: var(--sp-2) var(--sp-6);
+}
+
+.strip figure {
+  margin: 0;
+  width: clamp(112px, 17svh, 168px);   /* lower windows: smaller pictures, so the hero with the strip still fits the window */
+}
+
+.strip .gq {
+  filter: var(--bubble-shadow);
+}
+
+@media(max-width: 560px) {
+  .strip-in {
+    gap: var(--sp-4);
+  }
+
+  .strip figure {
+    width: 124px;
+  }
 }
 
 /* Background layer behind every page (bg.njk, moved by chapters.js): the dots of an LED panel, on the landing page the court.
@@ -348,24 +407,8 @@ h1 {
   font-size: var(--fs-14);
 }
 
-@media(max-width: 900px) {
-  .hero .wrap {
-    grid-template-columns: 1fr;
-  }
-}
 
-.set {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-4);
-  align-items: center;
-}
 
-@media(max-width: 560px) {
-  .set {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
 /* "also supported" block under the pictures: a label line and a row of chips */
 .also {
@@ -474,9 +517,6 @@ h1 {
   height: 87%;
 }
 
-.set .gq {
-  filter: var(--bubble-shadow);
-}
 
 /* Phone and tablet: the outer element is the size container, so the bezel (cqw) scales with the picture;
    --ry is the vertical corner radius that keeps the corners round (set per picture by frames.njk) */
@@ -1195,6 +1235,25 @@ html.snap {
   .snap .pghead > .wrap,
   .snap section > .wrap {
     width: 100%;
+  }
+
+  .snap .hero {
+    padding: var(--sp-8) 0;   /* the chapter centres its content; the hero with its film strip needs the height */
+  }
+}
+
+/* low windows (720 px): the hero closes up further, so text, strip and chips fit */
+@media(min-width: 900px) and (min-height: 640px) and (max-height: 780px) {
+  .snap .hero {
+    padding: var(--sp-4) 0;
+  }
+
+  .hero .lead {
+    margin-bottom: var(--sp-4);
+  }
+
+  .strip {
+    margin-top: var(--sp-4);
   }
 }
 

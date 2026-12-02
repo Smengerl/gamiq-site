@@ -349,6 +349,51 @@
   }
 
   function onScroll() { if (!tick) tick = requestAnimationFrame(frame); }
+  // Film strip of the hero (site.css .strip): scrolls 32 px/s to the left, endlessly over a copy of the row (hidden from screen readers);
+  // stops while the pointer is on it, the keyboard is in it or a finger moves it, and goes on 3 s after the last touch. Off screen it rests.
+  var strip = document.querySelector("[data-strip]");
+  if (strip && !rm) (function () {
+    var row = strip.firstElementChild, first = row.firstElementChild;
+    [].slice.call(row.children).forEach(function (e) {
+      var c = e.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      [].forEach.call(c.querySelectorAll("img"), function (i) { i.alt = ""; });
+      row.appendChild(c);
+    });
+    var copy = row.children[row.children.length / 2];
+    var pos = 0, set = -1, last = 0, hold = 0, hover = false, seen = true;
+    function span() { return copy.offsetLeft - first.offsetLeft; }
+    function step(now) {
+      var dt = last ? Math.min(now - last, 100) : 0;
+      last = now;
+      if (!hover && now > hold) {
+        pos += dt * 0.032;
+        if (pos >= span()) pos -= span();
+        set = pos;
+        strip.scrollLeft = pos;
+      }
+      if (seen) requestAnimationFrame(step); else last = 0;
+    }
+    strip.addEventListener("scroll", function () {
+      if (Math.abs(strip.scrollLeft - set) < 2) return;
+      pos = strip.scrollLeft;
+      if (pos >= span()) { pos -= span(); strip.scrollLeft = pos; }
+      set = pos;
+      hold = performance.now() + 3000;
+    }, { passive: true });
+    strip.addEventListener("mouseenter", function () { hover = true; });
+    strip.addEventListener("mouseleave", function () { hover = false; });
+    strip.addEventListener("focusin", function () { hover = true; });
+    strip.addEventListener("focusout", function () { hover = false; });
+    strip.addEventListener("pointerdown", function () { hold = performance.now() + 3000; });
+    new IntersectionObserver(function (es) {
+      var was = seen;
+      seen = es[0].isIntersecting;
+      if (seen && !was) requestAnimationFrame(step);
+    }).observe(strip);
+    requestAnimationFrame(step);
+  })();
+
   // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
   var foot = document.querySelector("footer");
   function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); resized = true; tile(); onScroll(); }
