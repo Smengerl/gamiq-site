@@ -1198,6 +1198,11 @@ html.snap {
   }
 }
 
+/* the last chapter and the footer fill the window together: scrolled to the end, only that chapter shows, not the rest of the one before (--fh: footer height, chapters.js) */
+.snap > body > section:last-of-type {
+  min-height: calc(100svh - 67px - var(--fh, 0px));
+}
+
 .rail {
   position: fixed;
   right: 8px;

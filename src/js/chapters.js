@@ -349,7 +349,9 @@
   }
 
   function onScroll() { if (!tick) tick = requestAnimationFrame(frame); }
-  function onResize() { resized = true; tile(); onScroll(); }
+  // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
+  var foot = document.querySelector("footer");
+  function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); resized = true; tile(); onScroll(); }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);
