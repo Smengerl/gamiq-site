@@ -6,4 +6,4 @@
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p>{% for x in pg.how %}<p class="sub">{{ x }}</p>{% endfor %}</div></header>
 {{ s.stage(t, lang, "../../assets/", pg, g, { id: "setups", title: gp.setups_title, sub: gp.setups_sub }) }}
 {% if box.rows | length > 1 %}{{ s.roles(t, lang, "../../assets/", g, box, { id: "roles", title: gp.roles_title, sub: gp.roles_sub }) }}{% endif %}
-<section class="alt"><div class="wrap"><h2>{{ gp.cta_title }}</h2><p class="sub">{{ gp.cta_text }}</p><a class="btn p" href="../#kontakt">{{ gp.cta_btn }}</a> <a class="btn s" href="../#spielarten">{{ gp.all }}</a></div></section>
+<section class="alt"><div class="wrap"><h2>{{ gp.cta_title }}</h2><p class="sub">{{ gp.cta_text }}</p><div class="cta"><a class="btn p" href="../#kontakt">{{ gp.cta_btn }}</a><a class="btn s" href="../#spielarten">{{ gp.all }}</a></div></div></section>

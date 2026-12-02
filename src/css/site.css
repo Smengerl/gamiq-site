@@ -2242,18 +2242,22 @@ footer {
 
 footer .wrap {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;   /* one line on every width */
   gap: var(--sp-6);
   align-items: center;
+  white-space: nowrap;
+}
+
+@media(max-width: 560px) {
+  footer .wrap {
+    gap: var(--sp-4);
+  }
 }
 
 footer a {
   color: var(--muted);
 }
 
-footer .sp {
-  margin-left: auto;
-}
 
 /* Exploded view of a unit on the landing page (drawing.njk, macro exploded); the classes f0, f1, f2 and l are the shared ones of the technical drawing */
 .expl-box {
