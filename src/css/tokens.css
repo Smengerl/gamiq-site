@@ -1,4 +1,4 @@
-/* Synced from gamiq platform/frontend/tokens.css at c4b9f68 by scripts/sync-tokens.mjs. Do not edit. */
+/* Synced from gamiq platform/frontend/tokens.css at 8a029d31 by scripts/sync-tokens.mjs. Do not edit. */
 :root {
   --bg: #000000; --surface: #141414; --raised: #0e0e0e; --line: #5a3d12;   /* the LED look (#517): near black, the outline of a key a dark amber */
   --panel: #0a0a0a; --panel-line: #2a1c08; --rule: 3px; --dot: #1c1c1c;   /* the operating panel, its edge, the accent line above it, the dots of the ground */

@@ -32,15 +32,15 @@
 <section class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.core.eyebrow }}</div><h2>{{ t.core.title }}</h2>{% if t.core.sub %}<p class="sub">{{ t.core.sub }}</p>{% endif %}
  <div class="grid">{% for i in t.core.items %}<div class="card"><div class="ic">{{ loop.index }}</div><b>{{ i.t }}</b><p>{{ i.d }}</p></div>{% endfor %}</div><p style="margin-top:var(--sp-6)"><a class="btn s" href="features/">{{ t.core.more }}</a></p></div></section>
-{# Chapter Game types (#spielarten): t.types and games.js, one clickable card per game type (link to its page) with a pair of panel pictures, plus a card for game types in preparation. #}
+{# Chapter Game types (#spielarten): t.types, games (src/_data/games.json, synced) and t.games[slug].card, one clickable card per game type (link to its page) with a pair of panel pictures, plus a card for game types in preparation. #}
 <section id="spielarten"><div class="wrap">
  <div class="eyebrow">{{ t.types.eyebrow }}</div><h2>{{ t.types.title }}</h2><p class="sub">{{ t.types.sub }}</p>
  <div class="gt">
-  {% for i in t.types.items %}{% set g = games[loop.index0] %}<div class="card go"><b><a class="more" href="{{ g.slug }}/">{{ i.t }}</a></b><div class="pair">{{ pnl(g.pair[0], "") }}{{ pnl(g.pair[1], "") }}</div><p>{{ i.d }}</p><span class="to">{{ t.types.more }}</span></div>{% endfor %}
+  {% for g in games %}{% set i = t.games[g.slug].card %}<div class="card go"><b><a class="more" href="{{ g.slug }}/">{{ i.t }}</a></b><div class="pair">{{ pnl(g.pair[0], "") }}{{ pnl(g.pair[1], "") }}</div><p>{{ i.d }}</p><span class="to">{{ t.types.more }}</span></div>{% endfor %}
   <div class="card soon"><b>{{ t.types.soon_t }}</b><p>{{ t.types.soon_d }}</p><div class="chips">{% for c in t.types.soon_chips %}<span class="chip">{{ c }}</span>{% endfor %}</div><p style="margin-top:auto">{{ t.types.soon_ask }} <a href="#kontakt">{{ t.types.soon_link }}</a></p></div>
  </div></div></section>
-{# Chapter Full build (#ausbau): t.build; the basketball set-ups Mini, Midi and Maxi as the scrolling build-up stage (setup.njk, macro stage). #}
-{{ s.stage(t, L.lang, "../assets/", t.pg_basketball, games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}
+{# Chapter Full build (#ausbau): t.build; the set-ups of the first game type (basketball: Mini, Midi and Maxi) as the scrolling build-up stage (setup.njk, macro stage). #}
+{{ s.stage(t, L.lang, "../assets/", t.games[games[0].slug].page, games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}
 {# Chapter Operation (#bedienung): t.operate; three phone screenshots (pairing, roles, score). #}
 <section id="bedienung" class="alt"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.operate.eyebrow }}</div><h2>{{ t.operate.title }}</h2>

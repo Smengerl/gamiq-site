@@ -98,24 +98,6 @@
     "eyebrow": "Game types",
     "title": "For four game types: more are planned",
     "sub": "The generic system lets us add game types to existing displays through online updates. No new hardware or enclosure work is needed.",
-    "items": [
-      {
-        "t": "Basketball",
-        "d": "Shot clock, game time with possession arrow, score. Periods, overtime, 24 s and 14 s."
-      },
-      {
-        "t": "Circuit training",
-        "d": "Each display shows a colour and a countdown. When time runs out, the colours move to the next station. A colour wheel on the phone shows which colour is assigned to each station."
-      },
-      {
-        "t": "Stopwatch",
-        "d": "A time counts up to a target or down to zero, with a bar. As elapsed time or as time left."
-      },
-      {
-        "t": "Interval timer",
-        "d": "Work, rest and rounds: HIIT, Tabata, EMOM, boxing rounds. The panel changes colour with every phase, the ring shows how much is left."
-      }
-    ],
     "soon_t": "Planned",
     "soon_d": "More game types are planned; no date has been set.",
     "soon_chips": [
@@ -166,9 +148,15 @@
       "Role",
       "Operation",
       "Display"
-    ],
-    "boxes": [
-      {
+    ]
+  },
+  "games": {
+    "basketball": {
+      "card": {
+        "t": "Basketball",
+        "d": "Shot clock, game time with possession arrow, score. Periods, overtime, 24 s and 14 s."
+      },
+      "roles": {
         "t": "Basketball",
         "d": "Three GAMiq displays cover the main roles in a basketball game.",
         "rows": [
@@ -186,7 +174,69 @@
           }
         ]
       },
-      {
+      "page": {
+        "title": "Basketball",
+        "sub": "From the table to the centre of the hall: shot clock, game time and score on identical displays, run by your table crew from a tablet or phone.",
+        "how": [
+          "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
+          "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "One tablet runs game time with possession and the home and away scores.",
+            "claim": "2 GAMiq + 1 tablet",
+            "device": "Tablet",
+            "units": [
+              {
+                "t": "Game time + possession",
+                "p": "clock_run"
+              },
+              {
+                "t": "Score",
+                "p": "score"
+              }
+            ]
+          },
+          {
+            "name": "Midi",
+            "d": "One tablet, plus a shot clock for each team.",
+            "claim": "4 GAMiq + 1 tablet",
+            "device": "Tablet",
+            "units": [
+              {
+                "t": "Shot clock home",
+                "p": "shot_run"
+              },
+              {
+                "t": "Score",
+                "p": "score"
+              },
+              {
+                "t": "Game time + possession",
+                "p": "clock_run"
+              },
+              {
+                "t": "Shot clock guest",
+                "p": "shot_run"
+              }
+            ]
+          },
+          {
+            "name": "Maxi",
+            "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
+            "claim": "5 GAMiq + 3 phones",
+            "device": "Phones"
+          }
+        ]
+      }
+    },
+    "circuit-training": {
+      "card": {
+        "t": "Circuit training",
+        "d": "Each display shows a colour and a countdown. When time runs out, the colours move to the next station. A colour wheel on the phone shows which colour is assigned to each station."
+      },
+      "roles": {
         "t": "Circuit training",
         "d": "Place one GAMiq at each station to get started.",
         "rows": [
@@ -196,7 +246,111 @@
           }
         ]
       },
-      {
+      "page": {
+        "title": "Circuit training",
+        "sub": "From two to five stations: every station has its colour, and when the countdown ends your group moves on to the next one.",
+        "how": [
+          "Hang one GAMiq at each of two to five stations, each showing its own colour. The displays count down together. At zero, the colours move to the next station and the groups move with them, so nobody has to reset a stopwatch.",
+          "Set each station's duration on the phone (5 seconds to 60 minutes), along with a lead-in and the number of changes, or run the circuit continuously. Tap “Next station” to move on early. The colour wheel shows which colour is assigned to each station."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "2 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "Blue and red change places at every step. The coach runs the circuit from one phone.",
+            "units": [
+              {
+                "t": "Station 1 · blue",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · red",
+                "p": "cc2"
+              }
+            ]
+          },
+          {
+            "name": "Three stations",
+            "claim": "3 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "Cyan joins; the order of the colours stays fixed: blue, red, cyan, violet, grey.",
+            "units": [
+              {
+                "t": "Station 1 · blue",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · red",
+                "p": "cc2"
+              },
+              {
+                "t": "Station 3 · cyan",
+                "p": "cc3"
+              }
+            ]
+          },
+          {
+            "name": "Four stations",
+            "claim": "4 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "Violet joins. Every station has its colour, so the athletes find their place at a glance.",
+            "units": [
+              {
+                "t": "Station 1 · blue",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · red",
+                "p": "cc2"
+              },
+              {
+                "t": "Station 3 · cyan",
+                "p": "cc3"
+              },
+              {
+                "t": "Station 4 · violet",
+                "p": "cc4"
+              }
+            ]
+          },
+          {
+            "name": "Five stations",
+            "claim": "5 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "The full circuit with all five colours, still run from one phone.",
+            "units": [
+              {
+                "t": "Station 1 · blue",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · red",
+                "p": "cc2"
+              },
+              {
+                "t": "Station 3 · cyan",
+                "p": "cc3"
+              },
+              {
+                "t": "Station 4 · violet",
+                "p": "cc4"
+              },
+              {
+                "t": "Station 5 · grey",
+                "p": "cc5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "stopwatch": {
+      "card": {
+        "t": "Stopwatch",
+        "d": "A time counts up to a target or down to zero, with a bar. As elapsed time or as time left."
+      },
+      "roles": {
         "t": "Stopwatch",
         "d": "For warm-up, fitness and cardio",
         "rows": [
@@ -210,7 +364,71 @@
           }
         ]
       },
-      {
+      "page": {
+        "title": "Stopwatch",
+        "sub": "Warm-up, endurance, relays: one time that everyone in the hall can see, started from the phone.",
+        "how": [
+          "On the phone you pick the time, with presets from one minute to one hour or in steps of one minute. As elapsed time the clock counts up and a bar fills; as time left it counts down, the bar empties and the last ten seconds turn red.",
+          "Several displays show the same time at different places in the hall, or you combine elapsed time and time left of the same clock. If you like, the phone sounds a signal at the end."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "One GAMiq on the wall, operated from the phone.",
+            "claim": "1 GAMiq + 1 phone",
+            "device": "Phone",
+            "units": [
+              {
+                "t": "Elapsed time",
+                "p": "tb_timer"
+              }
+            ]
+          },
+          {
+            "name": "Two displays",
+            "d": "Elapsed time and time left side by side, for example for two groups with different tasks.",
+            "claim": "2 GAMiq + 1 phone",
+            "device": "Phone",
+            "units": [
+              {
+                "t": "Elapsed time",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Time left",
+                "p": "tb_countdown"
+              }
+            ]
+          },
+          {
+            "name": "Three displays",
+            "claim": "3 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "The elapsed time three times, in three places of the hall, so it is visible from everywhere.",
+            "units": [
+              {
+                "t": "Elapsed time",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Elapsed time",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Elapsed time",
+                "p": "tb_timer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "interval-timer": {
+      "card": {
+        "t": "Interval timer",
+        "d": "Work, rest and rounds: HIIT, Tabata, EMOM, boxing rounds. The panel changes colour with every phase, the ring shows how much is left."
+      },
+      "roles": {
         "t": "Interval timer",
         "d": "For HIIT, Tabata, EMOM and boxing rounds",
         "rows": [
@@ -227,8 +445,90 @@
             "d": "The current round appears in large type, with a strip showing all rounds."
           }
         ]
+      },
+      "page": {
+        "title": "Interval timer",
+        "sub": "HIIT, Tabata, EMOM or boxing rounds. Set work, rest and rounds on your phone; the display handles the timing.",
+        "how": [
+          "On the phone you choose a preset (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxing, Rounds 3/1) or set work, rest, rounds and lead-in yourself, up to 99 rounds. The display changes colour with every phase, a ring shows how much is left, and a strip shows how many rounds are done.",
+          "One display that athletes and coach both see, or three spread around the hall: combined, time only in big digits, or the round counter. A key jumps to the next phase when the coach wants to move on early, and if you like the phone plays a tone at every change."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "1 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "One GAMiq with time, round and ring, operated from the phone.",
+            "units": [
+              {
+                "t": "Combined",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Two displays",
+            "claim": "2 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "The time on one display, the round on the other, each hung separately.",
+            "units": [
+              {
+                "t": "Time",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rounds",
+                "p": "iv_work_rounds"
+              }
+            ]
+          },
+          {
+            "name": "Three displays",
+            "claim": "3 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "The combined display three times, spread around the hall, so every group sees time, round and ring.",
+            "units": [
+              {
+                "t": "Combined",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Combined",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Combined",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Four displays",
+            "claim": "4 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "Two pairs of time and round, apart on two sides of the hall.",
+            "units": [
+              {
+                "t": "Time",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rounds",
+                "p": "iv_work_rounds"
+              },
+              {
+                "t": "Time",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rounds",
+                "p": "iv_work_rounds"
+              }
+            ]
+          }
+        ]
       }
-    ]
+    }
   },
   "operate": {
     "eyebrow": "Operation",
@@ -659,299 +959,5 @@
     "cta_text": "Tell us the sport, the hall and how many displays you have in mind. We work out the set-up together.",
     "cta_btn": "Get in touch",
     "all": "All game types"
-  },
-  "pg_basketball": {
-    "title": "Basketball",
-    "sub": "From the table to the centre of the hall: shot clock, game time and score on identical displays, run by your table crew from a tablet or phone.",
-    "how": [
-      "Choose the number of displays for your set-up: one tablet with game time and score for practice, or two shot clocks, game time with a possession arrow, and home and away scores for game day. You can assign a different role to each display at any time.",
-      "The table crew can control the system from one tablet or up to three phones at once. Scan the QR code to open the control page. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
-    ],
-    "setups": [
-      {
-        "name": "Mini",
-        "d": "One tablet runs game time with possession and the home and away scores.",
-        "claim": "2 GAMiq + 1 tablet",
-        "device": "Tablet",
-        "units": [
-          {
-            "t": "Game time + possession",
-            "p": "clock_run"
-          },
-          {
-            "t": "Score",
-            "p": "score"
-          }
-        ]
-      },
-      {
-        "name": "Midi",
-        "d": "One tablet, plus a shot clock for each team.",
-        "claim": "4 GAMiq + 1 tablet",
-        "device": "Tablet",
-        "units": [
-          {
-            "t": "Shot clock home",
-            "p": "shot_run"
-          },
-          {
-            "t": "Score",
-            "p": "score"
-          },
-          {
-            "t": "Game time + possession",
-            "p": "clock_run"
-          },
-          {
-            "t": "Shot clock guest",
-            "p": "shot_run"
-          }
-        ]
-      },
-      {
-        "name": "Maxi",
-        "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
-        "claim": "5 GAMiq + 3 phones",
-        "device": "Phones"
-      }
-    ]
-  },
-  "pg_circuit-training": {
-    "title": "Circuit training",
-    "sub": "From two to five stations: every station has its colour, and when the countdown ends your group moves on to the next one.",
-    "how": [
-      "Hang one GAMiq at each of two to five stations, each showing its own colour. The displays count down together. At zero, the colours move to the next station and the groups move with them, so nobody has to reset a stopwatch.",
-      "Set each station's duration on the phone (5 seconds to 60 minutes), along with a lead-in and the number of changes, or run the circuit continuously. Tap “Next station” to move on early. The colour wheel shows which colour is assigned to each station."
-    ],
-    "setups": [
-      {
-        "name": "Mini",
-        "claim": "2 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "Blue and red change places at every step. The coach runs the circuit from one phone.",
-        "units": [
-          {
-            "t": "Station 1 · blue",
-            "p": "cc1"
-          },
-          {
-            "t": "Station 2 · red",
-            "p": "cc2"
-          }
-        ]
-      },
-      {
-        "name": "Three stations",
-        "claim": "3 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "Cyan joins; the order of the colours stays fixed: blue, red, cyan, violet, grey.",
-        "units": [
-          {
-            "t": "Station 1 · blue",
-            "p": "cc1"
-          },
-          {
-            "t": "Station 2 · red",
-            "p": "cc2"
-          },
-          {
-            "t": "Station 3 · cyan",
-            "p": "cc3"
-          }
-        ]
-      },
-      {
-        "name": "Four stations",
-        "claim": "4 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "Violet joins. Every station has its colour, so the athletes find their place at a glance.",
-        "units": [
-          {
-            "t": "Station 1 · blue",
-            "p": "cc1"
-          },
-          {
-            "t": "Station 2 · red",
-            "p": "cc2"
-          },
-          {
-            "t": "Station 3 · cyan",
-            "p": "cc3"
-          },
-          {
-            "t": "Station 4 · violet",
-            "p": "cc4"
-          }
-        ]
-      },
-      {
-        "name": "Five stations",
-        "claim": "5 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "The full circuit with all five colours, still run from one phone.",
-        "units": [
-          {
-            "t": "Station 1 · blue",
-            "p": "cc1"
-          },
-          {
-            "t": "Station 2 · red",
-            "p": "cc2"
-          },
-          {
-            "t": "Station 3 · cyan",
-            "p": "cc3"
-          },
-          {
-            "t": "Station 4 · violet",
-            "p": "cc4"
-          },
-          {
-            "t": "Station 5 · grey",
-            "p": "cc5"
-          }
-        ]
-      }
-    ]
-  },
-  "pg_stopwatch": {
-    "title": "Stopwatch",
-    "sub": "Warm-up, endurance, relays: one time that everyone in the hall can see, started from the phone.",
-    "how": [
-      "On the phone you pick the time, with presets from one minute to one hour or in steps of one minute. As elapsed time the clock counts up and a bar fills; as time left it counts down, the bar empties and the last ten seconds turn red.",
-      "Several displays show the same time at different places in the hall, or you combine elapsed time and time left of the same clock. If you like, the phone sounds a signal at the end."
-    ],
-    "setups": [
-      {
-        "name": "Mini",
-        "d": "One GAMiq on the wall, operated from the phone.",
-        "claim": "1 GAMiq + 1 phone",
-        "device": "Phone",
-        "units": [
-          {
-            "t": "Elapsed time",
-            "p": "tb_timer"
-          }
-        ]
-      },
-      {
-        "name": "Two displays",
-        "d": "Elapsed time and time left side by side, for example for two groups with different tasks.",
-        "claim": "2 GAMiq + 1 phone",
-        "device": "Phone",
-        "units": [
-          {
-            "t": "Elapsed time",
-            "p": "tb_timer"
-          },
-          {
-            "t": "Time left",
-            "p": "tb_countdown"
-          }
-        ]
-      },
-      {
-        "name": "Three displays",
-        "claim": "3 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "The elapsed time three times, in three places of the hall, so it is visible from everywhere.",
-        "units": [
-          {
-            "t": "Elapsed time",
-            "p": "tb_timer"
-          },
-          {
-            "t": "Elapsed time",
-            "p": "tb_timer"
-          },
-          {
-            "t": "Elapsed time",
-            "p": "tb_timer"
-          }
-        ]
-      }
-    ]
-  },
-  "pg_interval-timer": {
-    "title": "Interval timer",
-    "sub": "HIIT, Tabata, EMOM or boxing rounds. Set work, rest and rounds on your phone; the display handles the timing.",
-    "how": [
-      "On the phone you choose a preset (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxing, Rounds 3/1) or set work, rest, rounds and lead-in yourself, up to 99 rounds. The display changes colour with every phase, a ring shows how much is left, and a strip shows how many rounds are done.",
-      "One display that athletes and coach both see, or three spread around the hall: combined, time only in big digits, or the round counter. A key jumps to the next phase when the coach wants to move on early, and if you like the phone plays a tone at every change."
-    ],
-    "setups": [
-      {
-        "name": "Mini",
-        "claim": "1 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "One GAMiq with time, round and ring, operated from the phone.",
-        "units": [
-          {
-            "t": "Combined",
-            "p": "iv_work_combi"
-          }
-        ]
-      },
-      {
-        "name": "Two displays",
-        "claim": "2 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "The time on one display, the round on the other, each hung separately.",
-        "units": [
-          {
-            "t": "Time",
-            "p": "iv_work_time"
-          },
-          {
-            "t": "Rounds",
-            "p": "iv_work_rounds"
-          }
-        ]
-      },
-      {
-        "name": "Three displays",
-        "claim": "3 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "The combined display three times, spread around the hall, so every group sees time, round and ring.",
-        "units": [
-          {
-            "t": "Combined",
-            "p": "iv_work_combi"
-          },
-          {
-            "t": "Combined",
-            "p": "iv_work_combi"
-          },
-          {
-            "t": "Combined",
-            "p": "iv_work_combi"
-          }
-        ]
-      },
-      {
-        "name": "Four displays",
-        "claim": "4 GAMiq + 1 phone",
-        "device": "Phone",
-        "d": "Two pairs of time and round, apart on two sides of the hall.",
-        "units": [
-          {
-            "t": "Time",
-            "p": "iv_work_time"
-          },
-          {
-            "t": "Rounds",
-            "p": "iv_work_rounds"
-          },
-          {
-            "t": "Time",
-            "p": "iv_work_time"
-          },
-          {
-            "t": "Rounds",
-            "p": "iv_work_rounds"
-          }
-        ]
-      }
-    ]
   }
 }

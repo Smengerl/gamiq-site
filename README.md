@@ -28,7 +28,7 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 | `src/_includes/` | Templates: `base.njk` / `base-sub.njk` (page shells), `nav.njk`, `footer.njk`, `court.njk` (one tile of the court), `bg.njk` (fixed background layer: dots, court), `frames.njk` (device frames around the screen pictures: GAMiq housing, phone, tablet), `setup.njk` (schematic of one example set-up), `home-blocks.njk` (all chapters of the landing page) | yes |
 | `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) and `game.njk` for all game type pages | yes |
 | `src/_data/i18n/<lang>.json` | All texts, one file per language; the list of files is the list of languages | yes |
-| `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `games.js` (the game types: slug, panel pictures, roles, set-ups; **a new game type is a new entry here plus its texts**), `build.js` (cache-busting stamp) | yes |
+| `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `build.js` (cache-busting stamp); `games.json` (the game types: slug, panel pictures, roles, set-ups), **written by `npm run sync`** from the manifest of the gamiq repository, where each game type's `game.json` names what the site shows (`docs/dev/game-registry.md` there) | yes |
 | `src/js/chapters.js` | Script file of the site (besides two small inline scripts in `nav.njk` and `home-blocks.njk`): parallax of the background layer, repeats the court tile, chapter dots and snap mode on the landing page (works without it, see the header comment) | yes |
 | `src/css/site.css` | Styles of the site, sections in page order | yes |
 | `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
@@ -47,7 +47,7 @@ Every `.njk` file starts with a comment that names its task, its inputs and wher
 
 ## Notes
 
-- New game type: add an entry to `src/_data/games.js` (slug, pictures) and, in every language file, one item each in `types.items` and `roles.boxes` (same position) and the texts `pg_<slug>`; the page, the card on the landing page and the entry of the drop-down follow from the data.
+- New game type: its `site` block in its `game.json` in the gamiq repository, `ui_doc.py site` there, then `npm run sync` here and, in every language file, the texts `games.<slug>` (`card`, `roles`, `page`); the page, the card on the landing page and the entry of the drop-down follow from the data. `npm run check` fails a game type without its texts.
 - `src/css/tokens.css` and `src/assets/` are synced, never edited here.
 - `src/css/site.css` format: one selector and one declaration per line, a blank line between rules, no line above 120 characters;
   sections in page order, each with a header comment naming the area and the template that uses it; a media query stands directly after the rules it changes.
