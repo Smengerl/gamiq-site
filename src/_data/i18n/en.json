@@ -773,7 +773,7 @@
           },
           {
             "t": "New game types by update",
-            "d": "New game types arrive over Wi-Fi as an update on the displays you already have."
+            "d": "New game types and changed rules reach your existing displays by update over Wi-Fi. Update instead of replace."
           }
         ]
       },
@@ -860,6 +860,10 @@
       {
         "q": "Do we need internet in the hall?",
         "a": "No. Day-to-day operation runs on the displays without an internet connection, server or cloud. Displays fetch updates over Wi-Fi."
+      },
+      {
+        "q": "How do updates get onto the displays?",
+        "a": "Over Wi-Fi, right in the settings of the control page, with no technician and without opening the enclosure. The Wi-Fi needs internet for that. If an update fails, the old version keeps running."
       },
       {
         "q": "How many phones can operate at once?",
