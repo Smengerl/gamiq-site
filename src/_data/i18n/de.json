@@ -773,7 +773,7 @@
           },
           {
             "t": "Neue Spielarten per Update",
-            "d": "Neue Spielarten kommen per Update über das WLAN auf Ihre vorhandenen Anzeigen."
+            "d": "Neue Spielarten und geänderte Regeln kommen per Update über das WLAN auf Ihre vorhandenen Anzeigen. Aktualisieren statt ersetzen."
           }
         ]
       },
@@ -860,6 +860,10 @@
       {
         "q": "Brauchen wir Internet in der Halle?",
         "a": "Nein. Im laufenden Betrieb läuft alles auf den Anzeigen, ohne Server oder Cloud. Für Updates holt sich die Anzeige die neue Version über WLAN."
+      },
+      {
+        "q": "Wie kommen Updates auf die Anzeigen?",
+        "a": "Über das WLAN, direkt in den Einstellungen auf der Bedienseite, ohne Techniker und ohne das Gehäuse zu öffnen. Dafür braucht das WLAN Internet. Schlägt ein Update fehl, läuft die alte Version weiter."
       },
       {
         "q": "Wie viele Handys können gleichzeitig bedienen?",
