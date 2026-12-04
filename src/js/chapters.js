@@ -68,7 +68,7 @@
         [].forEach.call(sts, function (e) { e.style.transition = ""; });
         lo.style.visibility = "";
       }
-      var ZOOM = [1, 1.08, 1.18, 1.12];      // phones: the picture is zoomed to the width the state needs (the css only uses it on phones)
+      var ZOOM = [1, 1, 1.18, 1.12];      // phones: the assembled states are zoomed in (the css only uses it on phones); both exploded states keep one scale
       function zoom(k) { svg.style.setProperty("--z", ZOOM[k]); }
       function show(n) {
         reset();
