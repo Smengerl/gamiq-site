@@ -1739,7 +1739,7 @@ html.stepped .rstack .sx {
 /* ======================================================================
  * Technical drawing
  * Chapter "Technische Details" of the Hardware page (drawing.njk): isometric drawing of the unit, generated from the STL files (scripts/build-drawing.py),
- * one highlight per step with leader lines to the callouts (chapters.js, stage class dt).
+ * one highlight per step, the callout as a card in the left column (chapters.js, stage class dt).
  * Stepped: the drawing stays, state, highlight and callout fade over; otherwise the drawing of the last step and a list.
  * Used by: pages/hardware.njk.
  * ====================================================================== */
@@ -1750,8 +1750,8 @@ html.stepped .rstack .sx {
   --t2: color-mix(in srgb, var(--muted) 11%, #050505);
   --ln: color-mix(in srgb, var(--muted) 90%, transparent);
   position: relative;
-  aspect-ratio: 1000 / 540;
-  container-type: inline-size;
+  aspect-ratio: 490 / 532;
+  max-width: 540px;
   margin: 0 auto;
 }
 
@@ -1824,21 +1824,6 @@ html.stepped .rstack .sx {
   --ln: #ffd9a3;
 }
 
-.dsheet .tx {
-  fill: var(--muted);
-  font: 500 16px var(--font-ui);
-}
-
-.dsheet .tx.big {
-  fill: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.dsheet .tx.acct {
-  fill: var(--accent);
-}
-
 .dsheet .sensor {
   fill: none;
   stroke: var(--accent);
@@ -1905,11 +1890,6 @@ html.stepped .rstack .sx {
   color: #fff;
 }
 
-html.stepped .dt .dsheet {
-  width: calc((100svh - 67px - 175px) * 1000 / 540);
-  max-width: 100%;
-}
-
 html.stepped .dt .dsheet .ac,
 html.stepped .dt .dsheet .lb {
   display: block;
@@ -1917,21 +1897,6 @@ html.stepped .dt .dsheet .lb {
 
 html.stepped .dt .dlist {
   display: none;
-}
-
-@media(max-height: 700px) {
-  html.stepped .dt h1 {
-    font-size: var(--fs-28) !important;
-    margin-bottom: var(--sp-1);
-  }
-
-  html.stepped .dt .sub {
-    margin-bottom: var(--sp-2);
-  }
-
-  html.stepped .dt .dsheet {
-    width: calc((100svh - 67px - 135px) * 1000 / 540);
-  }
 }
 
 /* Change of step (chapters.js, makeDt): labels and texts fade out, the parts move, the states and colours cross over, the new labels and texts fade in. */
@@ -1959,15 +1924,6 @@ html.stepped .dt .dsheet .lb.on {
 
 html.stepped .dt .dsheet .co {
   display: block;
-  position: absolute;
-  width: 24%;
-  box-sizing: border-box;
-  padding: .9em 1.1em;
-  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
-  border-radius: 10px;
-  background: #050505;
-  font-size: max(12px, 1.5cqw);
-  line-height: 1.35;
   opacity: 0;
   pointer-events: none;
 }
@@ -1978,26 +1934,6 @@ html.stepped.anim .dt .dsheet .co {
 
 html.stepped .dt .dsheet .co.on {
   opacity: 1;
-}
-
-html.stepped .dt .dsheet .co-l {
-  left: 1%;
-}
-
-html.stepped .dt .dsheet .co-r {
-  left: 77%;
-  width: 22%;
-}
-
-.dsheet .co b {
-  display: block;
-  color: #fff;
-  margin: .2em 0;
-}
-
-.dsheet .co p {
-  margin: 0;
-  color: var(--muted);
 }
 
 .dsheet .parts {
@@ -2024,6 +1960,49 @@ html.stepped .dt .dsheet .co-r {
 .dsheet .parts .pn {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Wider than phones: heading and callout share the left column (flush with the other pages), the drawing takes the full chapter height. */
+@media(min-width: 701px) {
+  html.stepped .dt .stage > .wrap {
+    display: grid;
+    grid-template-columns: minmax(220px, 34%) 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--sp-6);
+    height: calc(100vh - 67px);
+    height: calc(100svh - 67px);
+    padding-top: var(--sp-6);
+    padding-bottom: var(--sp-4);
+    box-sizing: border-box;
+  }
+
+  html.stepped .dt h1,
+  html.stepped .dt .sub {
+    grid-column: 1;
+  }
+
+  html.stepped .dt .dsheet {
+    display: contents;
+  }
+
+  html.stepped .dt .dsvg {
+    display: block;
+    grid-area: 1 / 2 / 4 / 3;
+    position: relative;
+    min-height: 0;
+  }
+
+  html.stepped .dt .dsvg svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* all callouts in one cell: the card column keeps its place from step to step */
+  html.stepped .dt .dsheet .co {
+    grid-area: 3 / 1;
+    align-self: start;
+    margin-top: var(--sp-4);
+  }
 }
 
 /* ======================================================================
@@ -2151,7 +2130,7 @@ html.stepped .dt .dsheet .co-r {
     width: 54px;
   }
 
-  /* technical drawing: cropped to the middle (150 % wide), no labels at the margins, the callout below the drawing */
+  /* technical drawing: no balloons, the callout below the drawing */
   html.stepped .dt .dsheet {
     display: grid;
     width: 100%;
@@ -2172,7 +2151,7 @@ html.stepped .dt .dsheet .co-r {
     top: 0;
     width: auto;
     height: 100%;
-    aspect-ratio: 1000 / 540;
+    aspect-ratio: 490 / 532;
     transform: translateX(-50%) scale(var(--z, 1));
     transform-origin: 50% 50%;
   }
@@ -2185,17 +2164,16 @@ html.stepped .dt .dsheet .co-r {
     display: none;
   }
 
-  html.stepped .dt .dsheet .co,
-  html.stepped .dt .dsheet .co-l,
-  html.stepped .dt .dsheet .co-r {
-    position: static;
+  html.stepped .dt .dsheet .co {
     grid-area: 2 / 1;
     width: auto;
     margin-top: var(--sp-2);
     padding: .6em .8em;
     font-size: var(--fs-13);
-    top: auto !important;
-    left: auto;
+  }
+
+  html.stepped .dt .dsheet .co p {
+    font-size: var(--fs-13);
   }
 
   html.stepped .dt .dsheet .parts,
