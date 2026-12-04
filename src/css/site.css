@@ -1158,18 +1158,31 @@ header.pghead {
   border-radius: inherit;
 }
 
-.go:hover,
-.go:focus-within {
+/* One frame per state: hover only where there is a pointer that hovers (on touch screens it would stick after a tap or a swipe),
+   the pressed card while a finger is on it, the focus frame only for keyboard use (not after going back to the page). */
+@media(hover: hover) {
+  .go:hover {
+    border-color: var(--accent);
+  }
+}
+
+.go:active {
   border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+
+.go .more {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .go .more:focus-visible {
   outline: none;
 }
 
-.go:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.go:has(:focus-visible) {
+  border-color: var(--accent);
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0;
 }
 
 .go .to {
