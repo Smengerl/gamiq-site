@@ -640,30 +640,7 @@
       "sheet": "GAMiq · unit",
       "hook": "D-ring hook",
       "sensor": "Orientation sensor"
-    },
-    "parts": [
-      {
-        "t": "Back cover"
-      },
-      {
-        "t": "Side panel"
-      },
-      {
-        "t": "Corner"
-      },
-      {
-        "t": "Upper damper"
-      },
-      {
-        "t": "Corner cover"
-      },
-      {
-        "t": "Lower damper"
-      },
-      {
-        "t": "Foot"
-      }
-    ]
+    }
   },
   "pg_imprint": {
     "eyebrow": "Legal",

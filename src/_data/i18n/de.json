@@ -640,30 +640,7 @@
       "sheet": "GAMiq · Einheit",
       "hook": "D-Ring-Haken",
       "sensor": "Lagesensor"
-    },
-    "parts": [
-      {
-        "t": "Rückwand"
-      },
-      {
-        "t": "Seitenteil"
-      },
-      {
-        "t": "Ecke"
-      },
-      {
-        "t": "Dämpfer oben"
-      },
-      {
-        "t": "Eckabdeckung"
-      },
-      {
-        "t": "Dämpfer unten"
-      },
-      {
-        "t": "Fuß"
-      }
-    ]
+    }
   },
   "pg_imprint": {
     "eyebrow": "Rechtliches",

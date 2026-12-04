@@ -1839,37 +1839,13 @@ html.stepped .rstack .sx {
   opacity: 1;
 }
 
-.dsheet .ac,
-.dsheet .lb {
+.dsheet .ac {
   display: none;
   opacity: 0;
 }
 
 .dsheet .fk {
   opacity: 0;
-}
-
-.dsheet .lead {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.2;
-  marker-end: url(#dt-end);
-}
-
-.dsheet .mk {
-  fill: var(--accent);
-  stroke: none;
-}
-
-.dsheet .bal circle {
-  fill: #050505;
-  stroke: var(--accent);
-  stroke-width: 1.4;
-}
-
-.dsheet .bal text {
-  fill: #fff;
-  font: 700 14px var(--font-ui);
 }
 
 .dsheet .co {
@@ -1890,8 +1866,7 @@ html.stepped .rstack .sx {
   color: #fff;
 }
 
-html.stepped .dt .dsheet .ac,
-html.stepped .dt .dsheet .lb {
+html.stepped .dt .dsheet .ac {
   display: block;
 }
 
@@ -1908,12 +1883,7 @@ html.stepped.anim .dt .dsheet .ac {
   transition: opacity .45s ease;
 }
 
-html.stepped.anim .dt .dsheet .lb {
-  transition: opacity .3s ease;
-}
-
-html.stepped .dt .dsheet .ac.on,
-html.stepped .dt .dsheet .lb.on {
+html.stepped .dt .dsheet .ac.on {
   opacity: 1;
 }
 
@@ -1934,32 +1904,6 @@ html.stepped.anim .dt .dsheet .co {
 
 html.stepped .dt .dsheet .co.on {
   opacity: 1;
-}
-
-.dsheet .parts {
-  margin-top: .5em;
-  line-height: 1.5;
-  border-collapse: collapse;
-  color: var(--muted);
-}
-
-.dsheet .parts,
-.dsheet .parts tbody {
-  display: block;
-}
-
-.dsheet .parts tr {
-  display: block;
-}
-
-.dsheet .parts td {
-  display: inline;
-  padding: 0 .5em 0 0;
-}
-
-.dsheet .parts .pn {
-  color: var(--accent);
-  font-weight: 700;
 }
 
 /* Wider than phones: heading and callout share the left column (flush with the other pages), the drawing takes the full chapter height. */
@@ -2130,7 +2074,7 @@ html.stepped .dt .dsheet .co.on {
     width: 54px;
   }
 
-  /* technical drawing: no balloons, the callout below the drawing */
+  /* technical drawing: the callout below the drawing */
   html.stepped .dt .dsheet {
     display: grid;
     width: 100%;
@@ -2141,8 +2085,8 @@ html.stepped .dt .dsheet .co.on {
     display: block;
     position: relative;
     overflow: hidden;
-    height: min(calc((100vw - 32px) * 1.04), calc(100vh - 67px - 235px));
-    height: min(calc((100vw - 32px) * 1.04), calc(100svh - 67px - 235px));
+    height: min(calc((100vw - 32px) * 1.04), calc(100vh - 67px - 250px));
+    height: min(calc((100vw - 32px) * 1.04), calc(100svh - 67px - 250px));
   }
 
   html.stepped .dt .dsvg svg {
@@ -2160,40 +2104,13 @@ html.stepped .dt .dsheet .co.on {
     transition: transform .7s ease;
   }
 
-  html.stepped .dt .dsheet .lb {
-    display: none;
-  }
-
   html.stepped .dt .dsheet .co {
     grid-area: 2 / 1;
     width: auto;
     margin-top: var(--sp-2);
-    padding: .6em .8em;
-    font-size: var(--fs-13);
+    padding: var(--sp-3);
   }
 
-  html.stepped .dt .dsheet .co p {
-    font-size: var(--fs-13);
-  }
-
-  html.stepped .dt .dsheet .parts,
-  html.stepped .dt .dsheet .parts tbody {
-    display: block;
-  }
-
-  html.stepped .dt .dsheet .parts tr {
-    display: inline-block;
-    margin-right: .8em;
-  }
-
-  html.stepped .dt .dsheet .parts td {
-    display: inline;
-    padding: 0;
-  }
-
-  html.stepped .dt .dsheet .parts .pn {
-    display: none;
-  }
 }
 
 /* ======================================================================
