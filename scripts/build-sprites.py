@@ -402,10 +402,10 @@ def main():
     sx, sy = int(min(xs0)) - pad, int(min(ys0)) - pad
     scene = (sx, sy, int(max(xs1)) + pad - sx, int(max(ys1)) + pad - sy)
     tk = tokens()
-    any_ = lambda i: True
+    real = lambda i: i["kind"] != "ring"
     plain = lambda i: i["kind"] not in ("display", "ring")
     render(insts, [(0, OFFSET[0], plain)], scene, tk).save(OUT / "exploded.webp", lossless=True, exact=True, method=6)
-    render(insts, [(-STACK / 2, {}, any_), (STACK / 2, {}, any_)], scene, tk, asm=dict(assembled, id="assembled", kind="assembled", key=-1e9)).save(OUT / "static.webp", lossless=True, exact=True, method=6)
+    render(insts, [(-STACK / 2, {}, real), (STACK / 2, {}, real)], scene, tk, asm=dict(assembled, id="assembled", kind="assembled", key=-1e9)).save(OUT / "static.webp", lossless=True, exact=True, method=6)
     sensor = [[round(float(v), 1) for v in project([x, y, -49.0])] for x, y in SENSOR]
     data = {"canvas": list(CAN), "k": round(k, 4), "scene": list(scene), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "stack": STACK, "lift": LIFT, "sensor": sensor, "assembled": assembled, "instances": insts}
     DATA.write_text(json.dumps(data, separators=(",", ":")) + "\n")
