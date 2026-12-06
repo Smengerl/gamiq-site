@@ -1,5 +1,5 @@
-// The 3D unit of the landing page chapter Hardware (#hardware, home-blocks.njk): it flies in from the right, exploded and turning, and assembles while the chapter scrolls into the window;
-// assembled it lies behind the text, and it leaves to the left, exploding again. The scene (scene3d.js, loaded when the chapter comes near the window) is the one of the Hardware page;
+// The 3D unit of the landing page chapter Hardware (#hardware, home-blocks.njk): it flies in from the right, exploded and turning, and puts itself together in the last moment before the chapter has reached its place;
+// assembled it lies behind the text, and it leaves to the left, still assembled. The scene (scene3d.js, loaded when the chapter comes near the window) is the one of the Hardware page;
 // without WebGL, with reduced motion or before it has loaded the still picture (the exploded view, drawing/step-0.webp) stays.
 (function () {
   "use strict";
@@ -21,7 +21,7 @@
   }
   function pose(t, a) {
     var off = D.offsets[0], p = { z: {}, hl: {}, ringA: 0, senA: 0, stack: 0 };
-    var e = t < a ? 1 - ease(clamp(t / (a - 0.03))) : ease(clamp((t - a - 0.03) / (1 - a - 0.03)));      // 1 exploded, 0 assembled (held a little around the snap place)
+    var e = 1 - ease(clamp((t - a + 0.09) / 0.09));      // 1 exploded, 0 assembled: it comes in exploded and puts itself together in the last moment before the snap place, then leaves assembled
     D.instances.forEach(function (i) { p.z[i.kind] = (off[i.kind] || 0) * e; p.hl[i.kind] = 0; });
     p.dispA = 1 - e; p.dispZ = D.lift * e;
     var inn = ease(clamp(t / (a * 0.8))), out = ease(clamp((t - a - 0.03) / (1 - a - 0.03)));
