@@ -4,5 +4,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/drawing": "drawing" });
+  eleventyConfig.addPassthroughCopy({ "src/model": "model" });
   return { dir: { input: "src", includes: "_includes", data: "_data", output: "_site" } };
 }

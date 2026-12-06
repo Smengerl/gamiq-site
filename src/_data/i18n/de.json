@@ -599,6 +599,7 @@
     "open_btn": "Zu den Downloads →",
     "details_title": "Technische Details",
     "details_sub": "Scrollen, um den Aufbau zu entdecken",
+    "details_reset": "Ansicht zurücksetzen",
     "details": [
       {
         "t": "Aus druckbaren Standardteilen",
@@ -895,7 +896,7 @@
       {
         "t": "Diese Website",
         "p": [
-          "Der Quelltext der Website steht unter GPL-3.0-or-later. Sie verwendet keine Cookies, kein Tracking und keine externen Schriften oder Skripte."
+          "Der Quelltext der Website steht unter GPL-3.0-or-later. Sie verwendet keine Cookies, kein Tracking und keine externen Schriften oder Skripte. Die 3D-Darstellung auf der Hardware-Seite nutzt Three.js (MIT-Lizenz), das mit der Seite ausgeliefert wird."
         ]
       },
       {

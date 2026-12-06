@@ -13,7 +13,7 @@
 <section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
  <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p>
  <div class="dsheet">
-  <div class="dsvg"><canvas class="dcv" data-dir="../../drawing/" data-scene='{{ dr | dump | safe }}' role="img" aria-label="{{ pg.details_title }}"></canvas><img class="dfall" src="../../drawing/static.webp" width="{{ dr.scene[2] }}" height="{{ dr.scene[3] }}" alt="{{ pg.details_title }}"></div>
+  <div class="dsvg"><canvas class="dcv" data-dir="../../drawing/" data-model="../../model/unit.glb" data-reset="{{ pg.details_reset }}" data-scene='{{ dr | dump | safe }}' role="img" aria-label="{{ pg.details_title }}"></canvas><img class="dfall" src="../../drawing/static.webp" width="{{ dr.scene[2] }}" height="{{ dr.scene[3] }}" alt="{{ pg.details_title }}"></div>
   {% for x in pg.details %}<div class="card co{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}"><b>{{ x.t }}</b><p>{{ x.d }}</p></div>{% endfor %}
  </div>
  <ol class="dlist">{% for x in pg.details %}<li><b>{{ x.t }}</b> {{ x.d }}</li>{% endfor %}</ol>

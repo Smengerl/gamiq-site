@@ -5,6 +5,7 @@
 // chapters.js calls window.gamiqDrawing(stage, reducedMotion) once and then show(n) (at once) or go(n) (animated) when the step changes.
 (function () {
   "use strict";
+  var SELF = document.currentScript && document.currentScript.src;      // the 3D scene lies next to this script (same version suffix)
 
   // steps: state of the offsets (0 exploded, 1 frame closed, 2 assembled), the part kinds in the accent colour, display / rings / sensor mark shown, two units stacked
   var STEPS = [
@@ -45,7 +46,7 @@
     var base = cv.getAttribute("data-dir");
     var ctx = cv.getContext("2d");
     var K = D.k, SC = D.scene;
-    var imgs = {}, vars = {}, loaded = 0, ready = false;
+    var imgs = {}, vars = {}, loaded = 0, ready = false, g3 = null, palette = null;
     var cur = poseOf(STEPS.length - 1), want = -1, shown = -1, busy = false, raf = 0, token = 0;
 
     function has(e, n) { return (" " + e.getAttribute("data-step") + " ").indexOf(" " + n + " ") >= 0; }
@@ -97,9 +98,31 @@
       for (var k in GROUPS) g[k] = colour(imgs.assembled, col.a, GROUPS[k]);
       vars.assembled = { n: colour(imgs.assembled, col.n), g: g };
       D.accent = col.accent;
+      palette = col;
       ready = true;
       sheet.classList.add("live");
       size();
+      upgrade();
+    }
+
+    // WebGL and no reduced motion: the 3D scene (scene3d.js, loaded when the chapter comes near the window) takes over from this canvas; it draws the same poses
+    function upgrade() {
+      if (reduced || !SELF || !window.IntersectionObserver || !cv.getAttribute("data-model")) return;
+      try { var t = document.createElement("canvas"); if (!(t.getContext("webgl2") || t.getContext("webgl"))) return; } catch (e) { return; }
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        var s = document.createElement("script");
+        s.src = SELF.replace(/drawing\.js/, "scene3d.js");
+        s.onload = function () {
+          window.gamiq3d.create({
+            box: cv.parentNode, data: D, palette: palette, modelUrl: new URL(cv.getAttribute("data-model"), document.baseURI).href,
+            label: { alt: cv.getAttribute("aria-label") || "", reset: cv.getAttribute("data-reset") || "Reset" }
+          }).then(function (g) { g3 = g; sheet.classList.add("d3"); draw(); }, function () { });
+        };
+        document.head.appendChild(s);
+      }, { rootMargin: "400px" });
+      io.observe(stage);
     }
 
     // size of the canvas: the scene is fitted into the box (contain), sharp on high density screens
@@ -156,6 +179,7 @@
     }
 
     function draw() {
+      if (g3) { g3.draw(cur); return; }
       if (!ready || !W) return;
       var p = cur;
       ctx.clearRect(0, 0, W, H);
