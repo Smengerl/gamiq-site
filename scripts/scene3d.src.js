@@ -14,9 +14,9 @@ import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 
 ColorManagement.enabled = false;      // the colours are the ones of the page (sRGB values), written to the canvas as they are
 
-const LIGHT = new Vector3(0.5, -0.3, 0.8).normalize();       // the light of the line art: the three tones (same thresholds as scripts/build-sprites.py)
+const LIGHT = new Vector3(0.5, -0.3, 0.8).normalize();       // the light of the line art: the three tones
 const EDGE = 25;                                              // degrees: edges between faces that bend more than this are drawn (rounded corners included)
-const DISPLAY = { half: 128, bottom: -8, top: 6 };            // the LED panel (purchased part), as in scripts/build-sprites.py
+const DISPLAY = { half: 128, bottom: -8, top: 6 };            // the LED panel (purchased part)
 const HOME = new Vector3(1, -1, 1).normalize();               // direction to the camera of the default view: the isometric view of the drawing (the zoom 1 of the camera poses is this view with everything in)
 const LINE_PX = 0.8;                                          // width of the edges in css pixels
 
@@ -125,7 +125,6 @@ window.gamiq3d = {
           const dispTop = new MeshBasicMaterial({ map: new CanvasTexture(dc), transparent: true });
           dispTop.map.anisotropy = 8;
           D.instances.forEach(function (i) { add(i.kind, i.rot || 0, i.id); });
-          add("display", 0, "display");
           return { root, mats, lines, items, dc, dispTop, hl: {}, dotHl: -1 };
         }
         const units = [makeUnit(), makeUnit()];
@@ -151,12 +150,10 @@ window.gamiq3d = {
         const centre = ext.getCenter(new Vector3());
         const view = { hw: 1, half: 1, sx: 0, sy: 0, zs: 1 };
         let last = null;
-        function fit() {
-          const r = box.getBoundingClientRect();
-          if (!r.width || !r.height) return;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // size of the canvas (css pixels, density) and the window of the camera; card = the subject sits beside the callout card (wide windows: to the right of it) or above it (phones)
+        function layout(w, h, dpr, card) {
           renderer.setPixelRatio(dpr);
-          renderer.setSize(r.width, r.height, false);
+          renderer.setSize(w, h, false);
           // half height / width of the extent seen along the default view
           const m = new Matrix4().lookAt(HOME.clone().multiplyScalar(1500), new Vector3(), new Vector3(0, 0, 1)).invert();
           let hx = 0, hy = 0;
@@ -164,15 +161,33 @@ window.gamiq3d = {
             const p = new Vector3(x ? ext.max.x : ext.min.x, y ? ext.max.y : ext.min.y, z ? ext.max.z : ext.min.z).sub(centre).applyMatrix4(m);
             hx = Math.max(hx, Math.abs(p.x)); hy = Math.max(hy, Math.abs(p.y));
           }
-          const asp = r.width / r.height, pad = 1.04;
+          const asp = w / h, pad = 1.04;
           const half = Math.max(hy * pad, hx * pad / asp), hw = half * asp;
-          // the subject sits beside the callout card (wide windows: to the right of it) or above it (phones)
-          const wide = window.matchMedia("(min-width: 701px)").matches, sx = wide ? 0.17 : 0, sy = wide ? 0 : 0.1;
-          view.hw = hw; view.half = half; view.sx = sx; view.sy = sy; view.zs = wide ? 1 : 0.62;      // phones: the camera poses zoom less (the window is narrow)
-          if (last) draw(last);
-          const res = new Vector2(r.width * dpr, r.height * dpr);
+          const wide = window.matchMedia("(min-width: 701px)").matches;
+          view.hw = hw; view.half = half;
+          view.sx = card && wide ? 0.17 : 0; view.sy = card && !wide ? 0.1 : 0;
+          view.zs = card && !wide ? 0.62 : 1;      // phones: the camera poses zoom less (the window is narrow)
+          const res = new Vector2(w * dpr, h * dpr);
           units.forEach(function (u) { Object.keys(u.lines).forEach(function (k) { u.lines[k].resolution.copy(res); u.lines[k].linewidth = LINE_PX * dpr; }); });
+        }
+        function fit() {
+          const r = box.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          layout(r.width, r.height, Math.min(window.devicePixelRatio || 1, 2), true);
+          if (last) draw(last);
           render();
+        }
+
+        // a picture (PNG data URL) of a pose, framed in the middle, w x h css pixels at density dpr: the still pictures (scripts/build-stills.mjs); the view is restored afterwards
+        function snap(p, w, h, dpr) {
+          const keep = last;
+          layout(w, h, dpr, false);
+          draw(p);
+          render();
+          const url = cv.toDataURL("image/png");
+          fit();
+          if (keep) draw(keep);
+          return url;
         }
 
         let want = 0;
@@ -238,7 +253,7 @@ window.gamiq3d = {
         box.insertBefore(cv, box.firstChild);
         if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else addEventListener("resize", fit);
         fit();
-        resolve({ draw: draw, fit: fit });
+        resolve({ draw: draw, fit: fit, snap: snap });
       }, undefined, reject);
     });
   }

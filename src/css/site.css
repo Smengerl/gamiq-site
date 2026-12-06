@@ -1751,8 +1751,8 @@ html.stepped .rstack .sx {
 
 /* ======================================================================
  * Technical drawing
- * Chapter "Technische Details" of the Hardware page (drawing.njk): isometric drawing of the unit, sprites per part made from the CAD line art (scripts/build-sprites.py),
- * drawn on a canvas by drawing.js (class live), one highlight per step, the callout as a card in the left column (chapters.js, stage class dt).
+ * Chapter "Technische Details" of the Hardware page (drawing.njk): isometric drawing of the unit, the 3D scene (scene3d.js) with a still picture per step (scripts/build-stills.mjs),
+ * drawn by drawing.js (class d3on), one highlight per step, the callout as a card in the left column (chapters.js, stage class dt).
  * Without script or stepping: the picture of the last step (.dfall) and a list of the steps.
  * Used by: pages/hardware.njk.
  * ====================================================================== */
@@ -1771,18 +1771,6 @@ html.stepped .rstack .sx {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.dcv {
-  display: none;
-}
-
-html.stepped .dsheet.live .dcv {
-  display: block;
-}
-
-html.stepped .dsheet.live .dfall {
-  display: none;
 }
 
 /* 3D view (scene3d.js, class d3on on the chapter): the canvas fills the whole stage behind the heading and the callout card; the camera is moved by the steps */
@@ -1876,7 +1864,6 @@ html.stepped .dt .dsheet .co.on {
     min-height: 0;
   }
 
-  html.stepped .dt .dcv,
   html.stepped .dt .dfall {
     position: absolute;
     inset: 0;
@@ -2033,7 +2020,6 @@ html.stepped .dt .dsheet .co.on {
     height: min(calc((100vw - 32px) * 1.04), calc(100svh - 67px - 250px));
   }
 
-  html.stepped .dt .dcv,
   html.stepped .dt .dfall {
     position: absolute;
     inset: 0;
@@ -2098,7 +2084,7 @@ footer a {
 }
 
 
-/* Exploded view of a unit on the landing page (drawing.njk, macro exploded): the picture made by scripts/build-sprites.py */
+/* Exploded view of a unit on the landing page (drawing.njk, macro exploded): the still of step 0 (scripts/build-stills.mjs) */
 .expl-box {
   align-self: center;
 }

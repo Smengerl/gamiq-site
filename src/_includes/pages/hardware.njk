@@ -1,7 +1,7 @@
 {#- Sub page Hardware: the chapter Technische Details (technical drawing of the unit with one step per feature, drawing.njk) straight at the top, then the open-hardware block with the link to the downloads.
-   Inputs: pg (t.pg_hardware of the page language), t, drawing (src/_data/drawing.json, built by scripts/build-sprites.py).
+   Inputs: pg (t.pg_hardware of the page language), t, drawing (src/_data/drawing.json, built by scripts/build-model.mjs), stills (src/_data/stills.json, built by scripts/build-stills.mjs).
    Included from: page.njk (slug "hardware").
 -#}
 {%- import "drawing.njk" as dr -%}
-{{ dr.details(pg, drawing) }}
+{{ dr.details(pg, drawing, stills) }}
 <section><div class="wrap"><h2>{{ pg.open_title }}</h2><p class="sub">{{ pg.open_text }}</p><a class="btn s" href="../#downloads">{{ pg.open_btn }}</a></div></section>
