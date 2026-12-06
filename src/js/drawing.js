@@ -128,9 +128,9 @@
         D.instances.forEach(function (i) {
           if (i.kind !== "ring" || !ring || p.ringA <= 0) return;
           var v = vars[i.id], x = ox + (i.x - SC[0]) * sc, y = oy + (i.y - SC[1] - dz * K) * sc;
-          ctx.globalAlpha = alpha * p.ringA;
+          ctx.globalAlpha = alpha * p.ringA * (1 - p.stack);      // not on stacked units: the rings would show through the frame above
           ctx.drawImage(v.n, x, y, i.w * sc, i.h * sc);
-          if (p.hl.ring > 0) { ctx.globalAlpha = alpha * p.ringA * p.hl.ring; ctx.drawImage(v.a, x, y, i.w * sc, i.h * sc); }
+          if (p.hl.ring > 0) { ctx.globalAlpha = alpha * p.ringA * (1 - p.stack) * p.hl.ring; ctx.drawImage(v.a, x, y, i.w * sc, i.h * sc); }
         });
         ctx.globalAlpha = 1;
         return;
