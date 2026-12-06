@@ -1,6 +1,6 @@
-// The 3D unit of the landing page chapter Hardware (#hardware, home-blocks.njk): the exploded unit flies in from the right, turning, while the chapter scrolls into the window,
-// and leaves to the left, still turning. The scene (scene3d.js, loaded when the chapter comes near the window) is the one of the Hardware page; without WebGL, with reduced motion
-// or before it has loaded the still picture (the exploded view, drawing/step-0.webp) stays.
+// The 3D unit of the landing page chapter Hardware (#hardware, home-blocks.njk): it flies in from the right, exploded and turning, and assembles while the chapter scrolls into the window;
+// assembled it lies behind the text, and it leaves to the left, exploding again. The scene (scene3d.js, loaded when the chapter comes near the window) is the one of the Hardware page;
+// without WebGL, with reduced motion or before it has loaded the still picture (the exploded view, drawing/step-0.webp) stays.
 (function () {
   "use strict";
   var SELF = document.currentScript && document.currentScript.src;
@@ -13,19 +13,26 @@
   var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var clamp = function (t) { return t < 0 ? 0 : t > 1 ? 1 : t; };
 
-  // the exploded unit (the pose of step 0 of the Hardware page); t = 0 when the chapter enters at the bottom of the window, 1 when it has left at the top
-  function pose(t) {
-    var off = D.offsets[0], p = { z: {}, hl: {}, dispA: 0, dispZ: D.lift, ringA: 0, senA: 0, stack: 0 };
-    D.instances.forEach(function (i) { p.z[i.kind] = off[i.kind] || 0; p.hl[i.kind] = 0; });
-    var inn = ease(clamp(t / 0.34)), out = ease(clamp((t - 0.66) / 0.34));
-    p.cam = { az: -45 + 90 * (t - 0.5), el: 33, zoom: 1, x: 0, y: 0, z: -45, px: 0.95 * (1 - inn) - 1.05 * out };
+  // The unit comes in exploded, assembles while the chapter scrolls to its place (where the page snaps: the chapter at the top of the window), stays assembled behind the text,
+  // and explodes again while it leaves. t = 0 when the chapter enters at the bottom of the window, 1 when it has left at the top; rest = the t of the snap place.
+  function rest() {
+    var r = sec.getBoundingClientRect(), vh = window.innerHeight, top = document.querySelector("nav, header") ? document.querySelector("nav, header").getBoundingClientRect().height : 0;
+    return (vh - top) / (vh + r.height);
+  }
+  function pose(t, a) {
+    var off = D.offsets[0], p = { z: {}, hl: {}, ringA: 0, senA: 0, stack: 0 };
+    var e = t < a ? 1 - ease(clamp(t / (a - 0.03))) : ease(clamp((t - a - 0.03) / (1 - a - 0.03)));      // 1 exploded, 0 assembled (held a little around the snap place)
+    D.instances.forEach(function (i) { p.z[i.kind] = (off[i.kind] || 0) * e; p.hl[i.kind] = 0; });
+    p.dispA = 1 - e; p.dispZ = D.lift * e;
+    var inn = ease(clamp(t / (a * 0.8))), out = ease(clamp((t - a - 0.03) / (1 - a - 0.03)));
+    p.cam = { az: -45 + 90 * (t - a), el: 33, zoom: 1, x: 0, y: 0, z: -45, px: 0.95 * (1 - inn) - 1.05 * out };
     return p;
   }
   function progress() {
     var r = sec.getBoundingClientRect(), vh = window.innerHeight;
     return clamp((vh - r.top) / (vh + r.height));
   }
-  function frame() { queued = 0; if (g3) g3.draw(pose(progress())); }
+  function frame() { queued = 0; if (g3) g3.draw(pose(progress(), rest())); }
   function schedule() { if (!queued) queued = requestAnimationFrame(frame); }
 
   var io = new IntersectionObserver(function (es) {
