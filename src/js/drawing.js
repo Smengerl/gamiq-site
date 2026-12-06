@@ -20,6 +20,7 @@
   // while the parts come together (and the other way round): when each kind starts, in ms; the display arrives last
   var DELAY = { back: 0, foot: 0, bufl: 70, cover: 140, bufu: 210, display: 420 };
   var DISPLAY_KEY = -50;
+  var GROUPS = { display: 1, bufu: 2, bufl: 3, cover: 4 };
   var MOVE = 650, FADE = 260;
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -69,7 +70,7 @@
       };
     }
 
-    function colour(img, pal) {
+    function colour(img, pal, gid) {
       var w = img.naturalWidth, h = img.naturalHeight;
       var c = document.createElement("canvas");
       c.width = w; c.height = h;
@@ -78,6 +79,7 @@
       var d = x.getImageData(0, 0, w, h), a = d.data;
       for (var i = 0; i < a.length; i += 4) {
         if (!a[i + 3]) continue;
+        if (gid && a[i + 2] !== gid) { a[i + 3] = 0; continue; }
         var tc = pal.tone[a[i] > 3 ? 1 : a[i]], g = a[i + 1] / 255 * pal.lw;
         a[i] = tc[0] * (1 - g) + pal.line[0] * g;
         a[i + 1] = tc[1] * (1 - g) + pal.line[1] * g;
@@ -90,6 +92,10 @@
     function build() {
       var col = colours();
       D.instances.forEach(function (i) { vars[i.id] = { n: colour(imgs[i.id], col.n), a: colour(imgs[i.id], col.a) }; });
+      // the assembled picture: one canvas, and the accent version of each part that gets a highlight (blue channel of the sprite)
+      var g = {};
+      for (var k in GROUPS) g[k] = colour(imgs.assembled, col.a, GROUPS[k]);
+      vars.assembled = { n: colour(imgs.assembled, col.n), g: g };
       D.accent = col.accent;
       ready = true;
       sheet.classList.add("live");
@@ -111,6 +117,24 @@
 
     // one unit: the parts from far to near
     function unit(p, dz, alpha, ring) {
+      // assembled: the parts overlap at the corners as seen from the camera, in a way no order of drawing can show: one picture of the whole unit
+      if (p.dispA === 1 && p.dispZ === 0 && D.instances.every(function (i) { return i.kind === "display" || i.kind === "ring" || !p.z[i.kind]; })) {
+        var A = D.assembled, V = vars.assembled;
+        var ax = ox + (A.x - SC[0]) * sc, ay = oy + (A.y - SC[1] - dz * K) * sc;
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(V.n, ax, ay, A.w * sc, A.h * sc);
+        for (var k in GROUPS) if (p.hl[k] > 0) { ctx.globalAlpha = alpha * p.hl[k]; ctx.drawImage(V.g[k], ax, ay, A.w * sc, A.h * sc); }
+        ctx.globalAlpha = 1;
+        D.instances.forEach(function (i) {
+          if (i.kind !== "ring" || !ring || p.ringA <= 0) return;
+          var v = vars[i.id], x = ox + (i.x - SC[0]) * sc, y = oy + (i.y - SC[1] - dz * K) * sc;
+          ctx.globalAlpha = alpha * p.ringA;
+          ctx.drawImage(v.n, x, y, i.w * sc, i.h * sc);
+          if (p.hl.ring > 0) { ctx.globalAlpha = alpha * p.ringA * p.hl.ring; ctx.drawImage(v.a, x, y, i.w * sc, i.h * sc); }
+        });
+        ctx.globalAlpha = 1;
+        return;
+      }
       var list = D.instances.filter(function (i) { return (i.kind !== "display" || p.dispA > 0) && (i.kind !== "ring" || (ring && p.ringA > 0)); });
       var item = function (i) {
         var z = (i.kind === "display" ? p.dispZ : p.z[i.kind]) + dz;
@@ -224,8 +248,8 @@
       });
     }
 
-    var todo = D.instances.length;
-    D.instances.forEach(function (i) {
+    var todo = D.instances.length + 1;
+    D.instances.concat([{ id: "assembled" }]).forEach(function (i) {
       var im = new Image();
       im.onload = function () { imgs[i.id] = im; if (++loaded === todo) build(); };
       im.src = base + i.id + ".webp";
