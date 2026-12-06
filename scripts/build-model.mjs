@@ -7,7 +7,7 @@ import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { weld, quantize, meshopt } from "@gltf-transform/functions";
 import { MeshoptEncoder } from "meshoptimizer";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { KINDS, stlHash } from "./lib/parts.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,8 +15,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(process.argv[2] || resolve(here, "../../gamiq"));
 const out = resolve(here, "../src/model/unit.glb");
 const data = resolve(here, "../src/_data/drawing.json");
-// kind of part -> STL file
-const KINDS = { back: "back_cover", side: "side_no_hooks", hook: "side_hooks", corner: "corner", cover: "corner_cover", bufu: "buffer_upper", bufl: "buffer_lower", foot: "foot", ring: "_hooks" };
 
 // the instances of the kinds: id, rotation about z in steps of 90 degrees (the STL corner lies at (-,+) = far in the view, 1 = left, 2 = near, 3 = right); display and rings have no STL (purchased parts)
 const INSTANCES = [
@@ -46,8 +44,6 @@ function stl(file) {
   return new Float32Array(v);
 }
 
-const hash = createHash("sha256");
-for (const file of Object.values(KINDS)) hash.update(readFileSync(resolve(repo, "print/stl", file + ".stl")));
 const doc = new Document();
 const buf = doc.createBuffer();
 const scene = doc.createScene();
@@ -64,7 +60,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, await io.writeBinary(doc));
 writeFileSync(data, JSON.stringify({
-  stl: hash.digest("hex"), stack: STACK, lift: LIFT, offsets: OFFSETS, sensorXY: SENSOR,
+  stl: stlHash(repo), stack: STACK, lift: LIFT, offsets: OFFSETS, sensorXY: SENSOR,
   instances: INSTANCES.map(([id, kind, rot]) => ({ id, kind, rot }))
 }) + "\n");
 console.log("unit.glb:", tris, "triangles,", readFileSync(out).length, "bytes");

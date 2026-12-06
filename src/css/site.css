@@ -1787,6 +1787,7 @@ html.stepped .dt.d3on .dsvg {
 }
 
 html.stepped .dt.d3on .d3cv {
+  pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: 0;
