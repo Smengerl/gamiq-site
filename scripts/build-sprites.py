@@ -149,7 +149,7 @@ def label_regions(free):
     return roots[lab], roots
 
 
-def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None, line_in=None, tone_in=None, group=None, keep=None):
+def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None, line_in=None, tone_in=None, group=None, keep=None, force=None):
     """returns the sprite (RGBA image), its origin in the canvas and the centre of the part in mm"""
     if line_in is None:
         im = Image.open(PNG / f"{png_name}.png").convert("L")
@@ -168,6 +168,8 @@ def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None, line_in=No
     inside = ~out
     inside = np.asarray(Image.fromarray((inside * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))) > 0      # back to the extent of the lines
     inside |= ink
+    if force is not None:
+        inside |= force
     # tone: the STL seen by the camera; inside every area between lines the tone that most pixels have
     t = np.full(CAN[::-1], 255, dtype=np.uint8)
     if tone_in is not None:
@@ -290,8 +292,13 @@ def build_assembled(stl):
         a = np.asarray(Image.open(OUT / f"{iid}.webp").convert("RGBA"))[..., 3] > 0
         meta = next(i for i in INSTS if i["id"] == iid)
         ring[meta["y"]:meta["y"] + a.shape[0], meta["x"]:meta["x"] + a.shape[1]] |= a
+    # where a ring hung in front of the panel, the panel shows (as the depth buffer has it) with its lower edge
+    cov = tone != 255
+    edge = cov & ~(np.asarray(Image.fromarray((cov * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))) > 0)
     line[ring] = 0
-    spr, (ox, oy) = build_sprite("assembled", "assembled", 0, None, None, led_dots_assembled(grp), line_in=line, tone_in=tone, group=grp, keep=None)
+    line[ring & edge] = 0.9
+    force = ring & cov
+    spr, (ox, oy) = build_sprite("assembled", "assembled", 0, None, None, led_dots_assembled(grp), line_in=line, tone_in=tone, group=grp, keep=None, force=force)
     return spr, ox, oy
 
 
