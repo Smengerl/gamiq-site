@@ -1785,43 +1785,29 @@ html.stepped .dsheet.live .dfall {
   display: none;
 }
 
-html.stepped .dsheet.d3 .dcv {
+/* 3D view (scene3d.js, class d3on on the chapter): the canvas fills the whole stage behind the heading and the callout card; the camera is moved by the steps */
+html.stepped .dt.d3on .dsvg {
   display: none;
 }
 
-.d3cv {
+html.stepped .dt.d3on .d3cv {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: block;
   width: 100%;
   height: 100%;
-  cursor: grab;
 }
 
-.d3cv:active {
-  cursor: grabbing;
+html.stepped .dt.d3on .stage > .wrap {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
 
-.d3cv:focus-visible {
-  outline: var(--stroke) solid var(--accent);
-  outline-offset: -2px;
-}
-
-.d3reset {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  min-height: 36px;
-  padding: 0 var(--sp-3);
-  border: var(--stroke) solid var(--line);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: var(--fs-13);
-  cursor: pointer;
-}
-
-.d3reset:hover {
-  color: var(--text);
+html.stepped .dt.d3on h1,
+html.stepped .dt.d3on .sub {
+  text-shadow: 0 1px 10px var(--bg), 0 0 3px var(--bg);
 }
 
 .dsheet .co {
@@ -1891,7 +1877,6 @@ html.stepped .dt .dsheet .co.on {
   }
 
   html.stepped .dt .dcv,
-  html.stepped .dt .d3cv,
   html.stepped .dt .dfall {
     position: absolute;
     inset: 0;
@@ -2049,7 +2034,6 @@ html.stepped .dt .dsheet .co.on {
   }
 
   html.stepped .dt .dcv,
-  html.stepped .dt .d3cv,
   html.stepped .dt .dfall {
     position: absolute;
     inset: 0;
@@ -2063,6 +2047,21 @@ html.stepped .dt .dsheet .co.on {
     width: auto;
     margin-top: var(--sp-2);
     padding: var(--sp-3);
+  }
+
+  /* 3D view: heading on top, the callout card at the bottom, the model in between */
+  html.stepped .dt.d3on .stage > .wrap {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 67px);
+    height: calc(100svh - 67px);
+    padding-top: var(--sp-4);
+    padding-bottom: var(--sp-4);
+    box-sizing: border-box;
+  }
+
+  html.stepped .dt.d3on .dsheet {
+    margin-top: auto;
   }
 
 }

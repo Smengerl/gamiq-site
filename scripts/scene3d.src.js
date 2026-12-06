@@ -1,14 +1,13 @@
 // The 3D scene of the technical drawing (Hardware page): the parts of a unit from src/model/unit.glb (scripts/build-model.mjs), drawn with Three.js as flat tones and light edges,
-// moved by the poses that drawing.js computes for the steps. Source of src/js/scene3d.js (npm run build:scene, esbuild); do not edit the bundle.
+// moved by the poses that drawing.js computes for the steps; the camera is part of the pose (turn, tilt, zoom and target per step), the view is not free. Source of src/js/scene3d.js (npm run build:scene, esbuild); do not edit the bundle.
 // window.gamiq3d.create({ box, data, modelUrl, palette, label }) -> Promise of { draw(pose) }: box = the element of the canvas, data = src/_data/drawing.json (instances with kind and rot,
 // stack, lift, sensor), palette = the token colours. It rejects when WebGL is not available (the picture of drawing.js stays).
 import {
   WebGLRenderer, Scene, OrthographicCamera, Mesh, Group, LineLoop, LineDashedMaterial, BufferGeometry, BufferAttribute, Float32BufferAttribute, EdgesGeometry, ShaderMaterial,
-  MeshBasicMaterial, CanvasTexture, BoxGeometry, Vector3, Vector2, Color, ColorManagement, LinearSRGBColorSpace, Box3, Spherical, Matrix4
+  MeshBasicMaterial, CanvasTexture, BoxGeometry, Vector3, Vector2, Color, ColorManagement, LinearSRGBColorSpace, Box3, Matrix4
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
@@ -18,7 +17,7 @@ ColorManagement.enabled = false;      // the colours are the ones of the page (s
 const LIGHT = new Vector3(0.5, -0.3, 0.8).normalize();       // the light of the line art: the three tones (same thresholds as scripts/build-sprites.py)
 const EDGE = 25;                                              // degrees: edges between faces that bend more than this are drawn (rounded corners included)
 const DISPLAY = { half: 128, bottom: -8, top: 6 };            // the LED panel (purchased part), as in scripts/build-sprites.py
-const HOME = new Vector3(1, -1, 1).normalize();               // direction to the camera of the default view: the isometric view of the drawing
+const HOME = new Vector3(1, -1, 1).normalize();               // direction to the camera of the default view: the isometric view of the drawing (the zoom 1 of the camera poses is this view with everything in)
 const LINE_PX = 0.8;                                          // width of the edges in css pixels
 
 function rgb(a) { return new Color(a[0] / 255, a[1] / 255, a[2] / 255); }
@@ -83,7 +82,6 @@ window.gamiq3d = {
       cv.className = "d3cv";
       cv.setAttribute("role", "img");
       cv.setAttribute("aria-label", o.label.alt);
-      cv.tabIndex = 0;
       const scene = new Scene();
       const cam = new OrthographicCamera(-1, 1, 1, -1, 1, 4000);
       cam.up.set(0, 0, 1);
@@ -151,29 +149,8 @@ window.gamiq3d = {
           });
         });
         const centre = ext.getCenter(new Vector3());
-        const ctl = new OrbitControls(cam, cv);
-        ctl.target.copy(centre);
-        ctl.enablePan = false;
-        ctl.enableDamping = false;
-        ctl.minPolarAngle = 0.1;
-        ctl.maxPolarAngle = Math.PI / 2 - 0.03;       // never below the ground plane
-        ctl.minZoom = 0.8;
-        ctl.maxZoom = 3;
-        ctl.touches = { ONE: -1, TWO: 2 };            // one finger scrolls the page, two rotate and zoom
-        cv.style.touchAction = "pan-y";
-        // the mouse wheel scrolls the page (the steps follow the scroll); zoom with ctrl + wheel / pinch
-        cv.addEventListener("wheel", function (e) { if (!e.ctrlKey) e.stopImmediatePropagation(); }, { capture: true, passive: true });
-
-        function home() {
-          cam.position.copy(centre).addScaledVector(HOME, 1500);
-          cam.zoom = 1;
-          ctl.target.copy(centre);
-          cam.lookAt(centre);
-          cam.updateProjectionMatrix();
-          ctl.update();
-          render();
-        }
-
+        const view = { hw: 1, half: 1, sx: 0, sy: 0, zs: 1 };
+        let last = null;
         function fit() {
           const r = box.getBoundingClientRect();
           if (!r.width || !r.height) return;
@@ -188,9 +165,11 @@ window.gamiq3d = {
             hx = Math.max(hx, Math.abs(p.x)); hy = Math.max(hy, Math.abs(p.y));
           }
           const asp = r.width / r.height, pad = 1.04;
-          const half = Math.max(hy * pad, hx * pad / asp);
-          cam.left = -half * asp; cam.right = half * asp; cam.top = half; cam.bottom = -half;
-          cam.updateProjectionMatrix();
+          const half = Math.max(hy * pad, hx * pad / asp), hw = half * asp;
+          // the subject sits beside the callout card (wide windows: to the right of it) or above it (phones)
+          const wide = window.matchMedia("(min-width: 701px)").matches, sx = wide ? 0.17 : 0, sy = wide ? 0 : 0.1;
+          view.hw = hw; view.half = half; view.sx = sx; view.sy = sy; view.zs = wide ? 1 : 0.62;      // phones: the camera poses zoom less (the window is narrow)
+          if (last) draw(last);
           const res = new Vector2(r.width * dpr, r.height * dpr);
           units.forEach(function (u) { Object.keys(u.lines).forEach(function (k) { u.lines[k].resolution.copy(res); u.lines[k].linewidth = LINE_PX * dpr; }); });
           render();
@@ -199,7 +178,6 @@ window.gamiq3d = {
         let want = 0;
         function render() { renderer.render(scene, cam); want = 0; }
         function later() { if (!want) want = requestAnimationFrame(render); }
-        ctl.addEventListener("change", later);
 
         // the LED matrix of the display, in the tone of its colours
         function dots(u, hl) {
@@ -244,34 +222,21 @@ window.gamiq3d = {
           sensor.material.opacity = p.senA;
           sensor.material.color.copy(acc.line);
           sensor.position.z = -D.stack / 2 * s;
+          const c = p.cam, el = c.el * Math.PI / 180, az = c.az * Math.PI / 180, tg = new Vector3(c.x, c.y, c.z);
+          cam.position.set(Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)).multiplyScalar(1500).add(tg);
+          cam.lookAt(tg);
+          // the zoom narrows the window around the subject (not around the optical axis): the subject stays beside the card
+          const zoom = Math.max(1, c.zoom * view.zs), hw = view.hw / zoom, hh = view.half / zoom;
+          cam.zoom = 1;
+          cam.left = -hw - view.sx * 2 * hw; cam.right = hw - view.sx * 2 * hw;
+          cam.top = hh - view.sy * 2 * hh; cam.bottom = -hh - view.sy * 2 * hh;
+          cam.updateProjectionMatrix();
+          last = p;
           later();
         }
 
-        // keyboard: arrows turn the view, Home goes back
-        cv.addEventListener("keydown", function (e) {
-          const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-          if (e.key === "Home") { e.preventDefault(); home(); return; }
-          if (!k) return;
-          e.preventDefault();
-          const off = cam.position.clone().sub(ctl.target), sph = new Spherical().setFromVector3(off.applyMatrix4(new Matrix4().makeRotationX(Math.PI / 2).invert()));
-          // (z-up to y-up for Spherical)
-          sph.theta -= k[0] * Math.PI / 12;
-          sph.phi = Math.min(Math.max(sph.phi + k[1] * Math.PI / 36, 0.1), Math.PI / 2 - 0.03);
-          cam.position.copy(new Vector3().setFromSpherical(sph).applyMatrix4(new Matrix4().makeRotationX(Math.PI / 2))).add(ctl.target);
-          cam.lookAt(ctl.target);
-          ctl.update();
-        });
-
-        // the button that brings the default view back
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "d3reset";
-        btn.textContent = o.label.reset;
-        btn.addEventListener("click", home);
-        box.appendChild(cv);
-        box.appendChild(btn);
+        box.insertBefore(cv, box.firstChild);
         if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else addEventListener("resize", fit);
-        home();
         fit();
         resolve({ draw: draw, fit: fit });
       }, undefined, reject);

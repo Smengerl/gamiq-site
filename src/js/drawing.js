@@ -9,20 +9,22 @@
 
   // steps: state of the offsets (0 exploded, 1 frame closed, 2 assembled), the part kinds in the accent colour, display / rings / sensor mark shown, two units stacked
   var STEPS = [
-    { state: 0, hl: [], display: 0, ring: 0, sensor: 0, stack: 0 },
-    { state: 1, hl: ["back", "side", "hook", "corner"], display: 0, ring: 0, sensor: 0, stack: 0 },
-    { state: 1, hl: ["back"], display: 0, ring: 0, sensor: 0, stack: 0 },
-    { state: 2, hl: ["display"], display: 1, ring: 0, sensor: 0, stack: 0 },
-    { state: 2, hl: ["bufu", "bufl"], display: 1, ring: 0, sensor: 0, stack: 0 },
-    { state: 2, hl: ["cover"], display: 1, ring: 0, sensor: 0, stack: 0 },
-    { state: 2, hl: ["bufu", "bufl", "ring"], display: 1, ring: 1, sensor: 1, stack: 0 },
-    { state: 2, hl: [], display: 1, ring: 1, sensor: 0, stack: 1 }
+    { state: 0, hl: [], display: 0, ring: 0, sensor: 0, stack: 0, cam: { az: -45, el: 35.3, zoom: 1, x: 0, y: 0, z: -45 } },
+    { state: 1, hl: ["back", "side", "hook", "corner"], display: 0, ring: 0, sensor: 0, stack: 0, cam: { az: -28, el: 38, zoom: 1.45, x: 0, y: 0, z: -25 } },
+    { state: 1, hl: ["back"], display: 0, ring: 0, sensor: 0, stack: 0, cam: { az: -50, el: 58, zoom: 1.4, x: 0, y: 0, z: -50 } },
+    { state: 2, hl: ["display"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: -45, el: 42, zoom: 1.5, x: 0, y: 0, z: -25 } },
+    { state: 2, hl: ["bufu", "bufl"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: -45, el: 26, zoom: 2.1, x: 120, y: -120, z: -10 } },
+    { state: 2, hl: ["cover"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: 45, el: 26, zoom: 2.1, x: 120, y: 120, z: -10 } },
+    { state: 2, hl: ["bufu", "bufl", "ring"], display: 1, ring: 1, sensor: 1, stack: 0, cam: { az: 0, el: 20, zoom: 1.8, x: 135, y: 0, z: -35 } },
+    { state: 2, hl: [], display: 1, ring: 1, sensor: 0, stack: 1, cam: { az: -38, el: 32, zoom: 1.3, x: 0, y: 0, z: -45 } }
   ];
+  // (az: turn about the vertical axis in degrees, 0 = looking at the side with the hooks, -45 = at the near corner; el: tilt; zoom: 1 = the whole exploded unit in view; x y z: the point looked at, mm.
+  //  Used by the 3D scene only; it moves from step to step with the parts.)
   // while the parts come together (and the other way round): when each kind starts, in ms; the display arrives last
   var DELAY = { back: 0, foot: 0, bufl: 70, cover: 140, bufu: 210, display: 420 };
   var DISPLAY_KEY = -50;
   var GROUPS = { display: 1, bufu: 2, bufl: 3, cover: 4 };
-  var MOVE = 650, FADE = 260;
+  var MOVE = 650, FADE = 260, CAMT = 1300;
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
@@ -54,7 +56,7 @@
 
     // the pose of a step: z offset (mm) of every kind, the share of each kind in the accent colour, opacity and height of display, rings, sensor mark, and the stack (0 one unit, 1 two)
     function poseOf(n) {
-      var s = STEPS[n], off = D.offsets[s.state], p = { z: {}, hl: {}, dispA: s.display, dispZ: s.display ? 0 : D.lift, ringA: s.ring, senA: s.sensor, stack: s.stack };
+      var s = STEPS[n], off = D.offsets[s.state], p = { z: {}, hl: {}, dispA: s.display, dispZ: s.display ? 0 : D.lift, ringA: s.ring, senA: s.sensor, stack: s.stack, cam: s.cam };
       D.instances.forEach(function (i) { p.z[i.kind] = off[i.kind] || 0; p.hl[i.kind] = 0; });
       s.hl.forEach(function (k) { p.hl[k] = 1; });
       return p;
@@ -116,9 +118,9 @@
         s.src = SELF.replace(/drawing\.js/, "scene3d.js");
         s.onload = function () {
           window.gamiq3d.create({
-            box: cv.parentNode, data: D, palette: palette, modelUrl: new URL(cv.getAttribute("data-model"), document.baseURI).href,
-            label: { alt: cv.getAttribute("aria-label") || "", reset: cv.getAttribute("data-reset") || "Reset" }
-          }).then(function (g) { g3 = g; sheet.classList.add("d3"); draw(); }, function () { });
+            box: stage.querySelector(".stage"), data: D, palette: palette, modelUrl: new URL(cv.getAttribute("data-model"), document.baseURI).href,
+            label: { alt: cv.getAttribute("aria-label") || "" }
+          }).then(function (g) { g3 = g; stage.classList.add("d3on"); draw(); }, function () { });
         };
         document.head.appendChild(s);
       }, { rootMargin: "400px" });
@@ -208,7 +210,7 @@
     function blend(from, to, ms, dir) {
       var maxd = 0;
       for (var k in DELAY) if (DELAY[k] > maxd) maxd = DELAY[k];
-      var p = { z: {}, hl: {}, dispA: 0, dispZ: 0, ringA: 0, senA: 0, stack: 0 };
+      var p = { z: {}, hl: {}, dispA: 0, dispZ: 0, ringA: 0, senA: 0, stack: 0, cam: {} };
       var t = Math.max(0, ms);
       var f = function (k, dur) {
         var d = DELAY[k] || 0;
@@ -223,12 +225,14 @@
       p.ringA = lerp(from.ringA, to.ringA, ease(clamp(t / FADE)));
       p.senA = lerp(from.senA, to.senA, ease(clamp(t / FADE)));
       p.stack = lerp(from.stack, to.stack, ease(clamp(t / (MOVE + 300))));
+      var fc = ease(clamp(t / CAMT));
+      for (var c in to.cam) p.cam[c] = c === "zoom" ? Math.exp(lerp(Math.log(from.cam[c]), Math.log(to.cam[c]), fc)) : lerp(from.cam[c], to.cam[c], fc);
       return p;
     }
     function total(a, b) {
       var moves = a.stack !== b.stack || a.dispA !== b.dispA;
       for (var k in b.z) if (a.z[k] !== b.z[k]) moves = true;
-      return moves ? 210 + MOVE + 220 : FADE + 80;
+      return Math.max(moves ? 210 + MOVE + 220 : FADE + 80, CAMT + 80);
     }
 
     function play(n) {

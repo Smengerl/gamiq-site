@@ -599,7 +599,6 @@
     "open_btn": "To the downloads →",
     "details_title": "Technical details",
     "details_sub": "Scroll to explore the build",
-    "details_reset": "Reset view",
     "details": [
       {
         "t": "Standard printable parts",
