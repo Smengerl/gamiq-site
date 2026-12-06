@@ -1,9 +1,9 @@
 // The 3D scene of the technical drawing (Hardware page): the parts of a unit from src/model/unit.glb (scripts/build-model.mjs), drawn with Three.js as flat tones and light edges,
 // moved by the poses that drawing.js computes for the steps; the camera is part of the pose (turn, tilt, zoom and target per step), the view is not free. Source of src/js/scene3d.js (npm run build:scene, esbuild); do not edit the bundle.
-// window.gamiq3d.create({ box, data, modelUrl, palette, label }) -> Promise of { draw(pose) }: box = the element of the canvas, data = src/_data/drawing.json (instances with kind and rot,
+// window.gamiq3d.create({ box, data, modelUrl, palette, label }) -> Promise of { draw(pose) } (o.view(wide) -> {sx, sy, zs} places the subject in the box): box = the element of the canvas, data = src/_data/drawing.json (instances with kind and rot,
 // stack, lift, sensor), palette = the token colours. It rejects when WebGL is not available (the picture of drawing.js stays).
 import {
-  WebGLRenderer, Scene, OrthographicCamera, Mesh, Group, LineLoop, LineDashedMaterial, BufferGeometry, BufferAttribute, Float32BufferAttribute, EdgesGeometry, ShaderMaterial,
+  WebGLRenderer, Scene, OrthographicCamera, Mesh, Group, LineLoop, LineDashedMaterial, BufferGeometry, BufferAttribute, EdgesGeometry, ShaderMaterial,
   MeshBasicMaterial, CanvasTexture, BoxGeometry, Vector3, Vector2, Color, ColorManagement, LinearSRGBColorSpace, Box3, Matrix4
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -68,7 +68,29 @@ function toneMaterial() {
   });
 }
 
+// colours of the scene from the site tokens: three tones, the LED dot, the line; the normal and the accent version
+function parseColour(css) {
+  let m = String(css).trim();
+  if (m.charAt(0) === "#") {
+    if (m.length === 4) m = "#" + m[1] + m[1] + m[2] + m[2] + m[3] + m[3];
+    return [parseInt(m.slice(1, 3), 16), parseInt(m.slice(3, 5), 16), parseInt(m.slice(5, 7), 16)];
+  }
+  const n = m.match(/[\d.]+/g) || [0, 0, 0];
+  return [+n[0], +n[1], +n[2]];
+}
+function mix(a, b, f) { return [a[0] * f + b[0] * (1 - f), a[1] * f + b[1] * (1 - f), a[2] * f + b[2] * (1 - f)]; }
+function colours() {
+  const st = getComputedStyle(document.documentElement);
+  const t = function (n) { return parseColour(st.getPropertyValue("--" + n)); };
+  const bg = t("bg"), text = t("text"), muted = t("muted"), accent = t("accent");
+  return {
+    n: { tone: [mix(muted, bg, 0.46), mix(muted, bg, 0.27), mix(muted, bg, 0.11), mix(muted, bg, 0.55)], line: muted },
+    a: { tone: [mix(accent, bg, 0.80), mix(accent, bg, 0.54), mix(accent, bg, 0.30), accent], line: mix(accent, text, 0.4) }
+  };
+}
+
 window.gamiq3d = {
+  colours: colours,
   create: function (o) {
     return new Promise(function (resolve, reject) {
       const D = o.data, P = o.palette, box = o.box;
@@ -165,8 +187,9 @@ window.gamiq3d = {
           const half = Math.max(hy * pad, hx * pad / asp), hw = half * asp;
           const wide = window.matchMedia("(min-width: 701px)").matches;
           view.hw = hw; view.half = half;
-          view.sx = card && wide ? 0.17 : 0; view.sy = card && !wide ? 0.1 : 0;
+          view.sx = card && wide ? 0.17 : 0; view.sy = 0;
           view.zs = card && !wide ? 0.62 : 1;      // phones: the camera poses zoom less (the window is narrow)
+          if (card && o.view) { const v = o.view(wide); view.sx = v.sx; view.sy = v.sy; view.zs = v.zs; }     // another place of the subject (the landing page)
           const res = new Vector2(w * dpr, h * dpr);
           units.forEach(function (u) { Object.keys(u.lines).forEach(function (k) { u.lines[k].resolution.copy(res); u.lines[k].linewidth = LINE_PX * dpr; }); });
         }
@@ -243,7 +266,8 @@ window.gamiq3d = {
           // the zoom narrows the window around the subject (not around the optical axis): the subject stays beside the card
           const zoom = Math.max(1, c.zoom * view.zs), hw = view.hw / zoom, hh = view.half / zoom;
           cam.zoom = 1;
-          cam.left = -hw - view.sx * 2 * hw; cam.right = hw - view.sx * 2 * hw;
+          const sx = view.sx + (c.px || 0);       // px: extra shift of the subject to the right, in widths of the window (the landing page moves it in and out)
+          cam.left = -hw - sx * 2 * hw; cam.right = hw - sx * 2 * hw;
           cam.top = hh - view.sy * 2 * hh; cam.bottom = -hh - view.sy * 2 * hh;
           cam.updateProjectionMatrix();
           last = p;

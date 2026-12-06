@@ -46,8 +46,8 @@
   <ul class="tick">{% for i in t.operate.ticks %}<li>{{ i }}</li>{% endfor %}</ul></div>
   <div class="ph3">{{ f.phone("../assets/" + L.lang + "/phone/pair.png", "", 585, 1266) }}{{ f.phone("../assets/" + L.lang + "/phone/roles.png", "", 585, 1266) }}{{ f.phone("../assets/" + L.lang + "/phone/score.png", "", 585, 1266) }}</div></div>
 </div></section>
-{# Chapter Hardware (#hardware): t.hardware; exploded view of a unit (drawing.njk), link to the hardware page. #}
-<section id="hardware"><div class="wrap">
+{# Chapter Hardware (#hardware): t.hardware; exploded view of a unit (drawing.njk; the 3D unit of home3d.js flies over it when the scene is available), link to the hardware page. #}
+<section id="hardware"><div class="hw3d" data-scene='{{ drawing | dump | safe }}' data-model="../model/unit.glb" data-label="{{ t.hardware.alt }}"></div><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.hardware.eyebrow }}</div><h2>{{ t.hardware.title }}</h2><p class="sub">{{ t.hardware.sub }}</p>
   <ul class="tick">{% for i in t.hardware.ticks %}<li>{{ i }}</li>{% endfor %}</ul><a class="btn s" href="hardware/">{{ t.hardware.more }}</a></div>
   <div class="expl-box">{{ dr.exploded(stills, t.hardware.alt) }}</div></div></div></section>

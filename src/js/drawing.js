@@ -21,35 +21,12 @@
   //  Used by the 3D scene only; it moves from step to step with the parts.)
   // while the parts come together (and the other way round): when each kind starts, in ms; the display arrives last
   var DELAY = { back: 0, foot: 0, bufl: 70, cover: 140, bufu: 210, display: 420 };
-  var DISPLAY_KEY = -50;
-  var GROUPS = { display: 1, bufu: 2, bufl: 3, cover: 4 };
   var MOVE = 650, FADE = 260, CAMT = 1300;
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
 
-  function rgb(css) {
-    var m = String(css).trim();
-    if (m.charAt(0) === "#") {
-      if (m.length === 4) m = "#" + m[1] + m[1] + m[2] + m[2] + m[3] + m[3];
-      return [parseInt(m.slice(1, 3), 16), parseInt(m.slice(3, 5), 16), parseInt(m.slice(5, 7), 16)];
-    }
-    var n = m.match(/[\d.]+/g) || [0, 0, 0];
-    return [+n[0], +n[1], +n[2]];
-  }
-  function mix(a, b, f) { return [a[0] * f + b[0] * (1 - f), a[1] * f + b[1] * (1 - f), a[2] * f + b[2] * (1 - f)]; }
   function lerp(a, b, t) { return a + (b - a) * t; }
-
-  // the colours of the 3D scene from the tokens: three tones, the LED dot, the line; the normal and the accent version
-  function colours() {
-    var st = getComputedStyle(document.documentElement);
-    var t = function (n) { return rgb(st.getPropertyValue("--" + n)); };
-    var bg = t("bg"), text = t("text"), muted = t("muted"), accent = t("accent");
-    return {
-      n: { tone: [mix(muted, bg, 0.46), mix(muted, bg, 0.27), mix(muted, bg, 0.11), mix(muted, bg, 0.55)], line: muted },
-      a: { tone: [mix(accent, bg, 0.80), mix(accent, bg, 0.54), mix(accent, bg, 0.30), accent], line: mix(accent, text, 0.4) }
-    };
-  }
 
   window.gamiqDrawing = function (stage, reduced) {
     var box = stage.querySelector(".dsvg"), img = stage.querySelector(".dfall");
@@ -154,7 +131,7 @@
         s.src = SELF.replace(/drawing\.js/, "scene3d.js");
         s.onload = function () {
           window.gamiq3d.create({
-            box: stage.querySelector(".stage"), data: D, palette: colours(), modelUrl: new URL(box.getAttribute("data-model"), document.baseURI).href,
+            box: stage.querySelector(".stage"), data: D, palette: window.gamiq3d.colours(), modelUrl: new URL(box.getAttribute("data-model"), document.baseURI).href,
             label: { alt: box.getAttribute("data-label") || "" }
           }).then(function (g) { g3 = g; stage.classList.add("d3on"); draw(); }, function () { });
         };

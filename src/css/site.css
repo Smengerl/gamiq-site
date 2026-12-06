@@ -1774,6 +1774,14 @@ html.stepped .rstack .sx {
 }
 
 /* 3D view (scene3d.js, class d3on on the chapter): the canvas fills the whole stage behind the heading and the callout card; the camera is moved by the steps */
+html.stepped .dt .dfall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 html.stepped .dt.d3on .dsvg {
   display: none;
 }
@@ -1862,14 +1870,6 @@ html.stepped .dt .dsheet .co.on {
     grid-area: 1 / 2 / 4 / 3;
     position: relative;
     min-height: 0;
-  }
-
-  html.stepped .dt .dfall {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
   }
 
   /* all callouts in one cell: the card column keeps its place from step to step */
@@ -2020,14 +2020,6 @@ html.stepped .dt .dsheet .co.on {
     height: min(calc((100vw - 32px) * 1.04), calc(100svh - 67px - 250px));
   }
 
-  html.stepped .dt .dfall {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
   html.stepped .dt .dsheet .co {
     grid-area: 2 / 1;
     width: auto;
@@ -2048,6 +2040,11 @@ html.stepped .dt .dsheet .co.on {
 
   html.stepped .dt.d3on .dsheet {
     margin-top: auto;
+  }
+
+  /* room under the last step, so that the heading of the next chapter stays out of the screen */
+  html.stepped .dt {
+    margin-bottom: 28svh;
   }
 
 }
@@ -2083,6 +2080,42 @@ footer a {
   color: var(--muted);
 }
 
+
+/* 3D unit of the landing page chapter Hardware (home3d.js): a layer over the chapter, clipped to it, behind the text; the still picture makes room for it until the scene is there */
+#hardware {
+  position: relative;
+  overflow: clip;
+}
+
+.hw3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hw3d .d3cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hardware > .wrap {
+  position: relative;
+}
+
+#hardware.d3on .expl {
+  visibility: hidden;
+}
+
+@media(max-width: 700px) {
+  #hardware.d3on .expl-box {
+    display: none;
+  }
+
+  #hardware.d3on .hw3d {
+    opacity: 0.35;
+  }
+}
 
 /* Exploded view of a unit on the landing page (drawing.njk, macro exploded): the still of step 0 (scripts/build-stills.mjs) */
 .expl-box {
