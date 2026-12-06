@@ -75,10 +75,10 @@ KINDS = {
     "bufl":    ("buffer_lower",  [("bufl-f", 0, "buffer_lower"), ("bufl-l", 1, "_buffer_lower_4"), ("bufl-n", 2, "_buffer_lower_3"), ("bufl-r", 3, "_buffer_lower_2")]),
     "foot":    ("foot",          [("foot-r", 0, "foot"), ("foot-f", 1, "_foot_3"), ("foot-l", 2, "_foot_4"), ("foot-n", 3, "_foot_2")]),
     "display": (None,            [("display", 0, "_LED")]),
-    "ring":    (None,            [("ring-nr", 0, "_hooks"), ("ring-nl", 0, "_hooks")]),     # D-rings (purchased); the export has only the near right panel's, the near left gets the mirror image
+    "ring":    (None,            [("ring-nr", 0, "_hooks")]),     # D-rings (purchased) of the near right panel; the near left panel of the complete assembly (zsb/full.png) has none
 }
-MIRROR = {"ring-nl"}
-KEY = {"ring-nr": 96.0, "ring-nl": 96.0}      # order of drawing: just after the hook panel (key 94.5) they hang on
+MIRROR = set()
+KEY = {"ring-nr": 96.0}      # order of drawing: just after the hook panel (key 94.5) they hang on
 
 # offsets along z (mm) of the part kinds per state: 0 exploded, 1 frame closed, 2 assembled (the display and the rings come with step 3 and 6, see drawing.js); two units stacked: STACK apart
 OFFSET = {
@@ -149,13 +149,16 @@ def label_regions(free):
     return roots[lab], roots
 
 
-def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None):
+def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None, line_in=None, tone_in=None, group=None, keep=None):
     """returns the sprite (RGBA image), its origin in the canvas and the centre of the part in mm"""
-    im = Image.open(PNG / f"{png_name}.png").convert("L")
-    if iid in MIRROR:
-        im = ImageOps.mirror(im)
-    cov = (255 - np.asarray(im.resize(CAN, Image.BOX), dtype=np.float32)) / 255.0
-    line = np.clip(cov * LINE_GAIN, 0, 1)
+    if line_in is None:
+        im = Image.open(PNG / f"{png_name}.png").convert("L")
+        if iid in MIRROR:
+            im = ImageOps.mirror(im)
+        cov = (255 - np.asarray(im.resize(CAN, Image.BOX), dtype=np.float32)) / 255.0
+        line = np.clip(cov * LINE_GAIN, 0, 1)
+    else:
+        line = line_in
     ink = line > 0.25
     # outside: the area around the part reaches the border through the gaps of the lines (a little closed first)
     closed = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
@@ -167,7 +170,9 @@ def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None):
     inside |= ink
     # tone: the STL seen by the camera; inside every area between lines the tone that most pixels have
     t = np.full(CAN[::-1], 255, dtype=np.uint8)
-    if stl_tris is not None:
+    if tone_in is not None:
+        t = tone_in
+    elif stl_tris is not None:
         t = tones(stl_tris, CAN)
     free = inside & ~ink
     reg, _ = label_regions(free)
@@ -193,6 +198,10 @@ def build_sprite(iid, kind, rot, stl_tris, png_name, extra_tone=None):
     rgba[..., 0] = out_tone
     rgba[..., 1] = (line * 255).astype(np.uint8)
     rgba[..., 3] = np.where(inside | ink, 255, 0)
+    if group is not None:
+        rgba[..., 2] = group
+        if keep is not None:
+            rgba[..., 3] = np.where(keep, rgba[..., 3], 0)
     ys, xs = np.nonzero(rgba[..., 3])
     box_ = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
     return Image.fromarray(rgba).crop(box_), box_[:2]
@@ -216,6 +225,87 @@ def led_dots(out_tone, inside):
     return res
 
 
+GROUPS = {"display": 1, "bufu": 2, "bufl": 3, "cover": 4}      # parts that get a highlight in the assembled picture (blue channel of assembled.webp)
+
+
+def zbuffer(parts):
+    """the assembled unit seen by the camera, every pixel from the nearest triangle: tone map (255 nothing) and group map (0 other, see GROUPS); parts = [(group, triangles)]"""
+    w, h = CAN
+    depth = np.full((h, w), -1e18)
+    tone = np.full((h, w), 255, dtype=np.uint8)
+    grp = np.zeros((h, w), dtype=np.uint8)
+    view = np.array([1.0, -1.0, 1.0]) / math.sqrt(3)
+    for g, tris in parts:
+        n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+        ln = np.linalg.norm(n, axis=1)
+        ok = ln > 1e-9
+        n[ok] /= ln[ok, None]
+        sh = n @ LIGHT
+        tn = np.where(sh > 0.66, 0, np.where(sh > 0.40, 1, 2))
+        pr = project(tris)
+        dp = tris @ np.array([1.0, -1.0, 1.0])
+        for i in np.nonzero(ok & (n @ view > 0.02))[0]:
+            (ax, ay), (bx, by), (cx, cy) = pr[i]
+            x0, x1 = max(int(math.floor(min(ax, bx, cx))), 0), min(int(math.ceil(max(ax, bx, cx))) + 1, w)
+            y0, y1 = max(int(math.floor(min(ay, by, cy))), 0), min(int(math.ceil(max(ay, by, cy))) + 1, h)
+            if x1 <= x0 or y1 <= y0:
+                continue
+            den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(den) < 1e-9:
+                continue
+            gx, gy = np.meshgrid(np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5)
+            l1 = ((by - cy) * (gx - cx) + (cx - bx) * (gy - cy)) / den
+            l2 = ((cy - ay) * (gx - cx) + (ax - cx) * (gy - cy)) / den
+            l3 = 1 - l1 - l2
+            eps = -0.02
+            m = (l1 >= eps) & (l2 >= eps) & (l3 >= eps)
+            d = l1 * dp[i][0] + l2 * dp[i][1] + l3 * dp[i][2]
+            sub = depth[y0:y1, x0:x1]
+            up = m & (d > sub)
+            sub[up] = d[up]
+            tone[y0:y1, x0:x1][up] = tn[i]
+            grp[y0:y1, x0:x1][up] = g
+    return tone, grp
+
+
+def build_assembled(stl):
+    """one picture of the assembled unit: the line art of the complete assembly (zsb/full.png, hooks left out), the display (from its own export, where it is seen) and the tones
+    of the STL files seen with a depth buffer. The parts overlap in the camera's view in a way that no order of drawing can show, so the assembled steps use this one picture."""
+    parts = []
+    for kind, (fn, items) in KINDS.items():
+        if kind == "ring":
+            continue
+        for iid, rot, png in items:
+            tris = box(DISPLAY[0], DISPLAY[1], DISPLAY[2]) if kind == "display" else rotz(stl[kind].reshape(-1, 3), rot).reshape(-1, 3, 3)
+            parts.append((GROUPS.get(kind, 0) or 0, tris))
+    tone, grp = zbuffer(parts)
+    full = Image.open(REPO / "print/zsb/full.png").convert("L")
+    line = np.clip((255 - np.asarray(full.resize(CAN, Image.BOX), dtype=np.float32)) / 255.0 * LINE_GAIN, 0, 1)
+    led = np.clip((255 - np.asarray(Image.open(PNG / "_LED.png").convert("L").resize(CAN, Image.BOX), dtype=np.float32)) / 255.0 * LINE_GAIN, 0, 1)
+    shown = np.asarray(Image.fromarray(((grp == GROUPS["display"]) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0
+    line = np.maximum(line, np.where(shown, led, 0))
+    # the D-rings come with their own pictures (step 6): out of this one
+    ring = np.zeros(CAN[::-1], dtype=bool)
+    for iid, rot, png in KINDS["ring"][1]:
+        a = np.asarray(Image.open(OUT / f"{iid}.webp").convert("RGBA"))[..., 3] > 0
+        meta = next(i for i in INSTS if i["id"] == iid)
+        ring[meta["y"]:meta["y"] + a.shape[0], meta["x"]:meta["x"] + a.shape[1]] |= a
+    line[ring] = 0
+    spr, (ox, oy) = build_sprite("assembled", "assembled", 0, None, None, led_dots_assembled(grp), line_in=line, tone_in=tone, group=grp, keep=None)
+    return spr, ox, oy
+
+
+def led_dots_assembled(grp):
+    """the LED dots of the display, only where it is seen"""
+    def f(out_tone, inside):
+        dots = led_dots(np.full_like(out_tone, 255), np.ones_like(inside, dtype=bool))
+        res = out_tone.copy()
+        m = (dots == 3) & (grp == GROUPS["display"])
+        res[m] = 3
+        return res
+    return f
+
+
 def tokens():
     css = TOKENS.read_text()
     def col(n):
@@ -232,12 +322,14 @@ def palette(tk, accent):
     return [mix(tk["muted"], tk["bg"], f) for f in (0.46, 0.27, 0.11)] + [mix(tk["muted"], tk["bg"], 0.55)], tk["muted"], 0.9
 
 
-def render(insts, units, scene, tk, hl=()):
+def render(insts, units, scene, tk, hl=(), asm=None):
     """a static picture: units = list of z shifts (mm) of the units, drawn from the lowest to the highest; every part at its assembled place plus its offset"""
     x0, y0, w, h = scene
     img = np.zeros((h, w, 4), dtype=np.float64)
     for dz, off, only in units:
         items = [i for i in insts if only(i)]
+        if not off and asm:
+            items = [asm] + [i for i in items if i["kind"] == "ring"]
         for i in sorted(items, key=lambda i: i["key"] + off.get(i["kind"], 0) + dz):
             z = off.get(i["kind"], 0) + dz
             a = np.asarray(Image.open(OUT / f"{i['id']}.webp").convert("RGBA"))
@@ -260,11 +352,15 @@ def render(insts, units, scene, tk, hl=()):
     return Image.fromarray(img.astype(np.uint8), "RGBA")
 
 
+INSTS = []
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.webp"):
         old.unlink()
-    insts = []
+    global INSTS
+    insts = INSTS = []
     stl = {k: (load_stl(v[0]) if v[0] else (box(DISPLAY[0], DISPLAY[1], DISPLAY[2]) if k == "display" else None)) for k, v in KINDS.items()}
     for kind, (fn, items) in KINDS.items():
         for iid, rot, png in items:
@@ -279,6 +375,10 @@ def main():
                 key = 0.0
             insts.append({"id": iid, "kind": kind, "x": ox, "y": oy, "w": spr.size[0], "h": spr.size[1], "key": round(KEY.get(iid, key), 1)})
             print(iid, spr.size, (OUT / f"{iid}.webp").stat().st_size, "bytes", file=sys.stderr)
+    spr, ox, oy = build_assembled(stl)
+    spr.save(OUT / "assembled.webp", lossless=True, exact=True, quality=100, method=6)
+    assembled = {"x": ox, "y": oy, "w": spr.size[0], "h": spr.size[1]}
+    print("assembled", spr.size, (OUT / "assembled.webp").stat().st_size, "bytes", file=sys.stderr)
     # the scene: the box around every picture of every state (exploded, assembled, stacked), so that the steps never move the picture
     k = K * S
     xs0, ys0, xs1, ys1 = [], [], [], []
@@ -295,12 +395,12 @@ def main():
     sx, sy = int(min(xs0)) - pad, int(min(ys0)) - pad
     scene = (sx, sy, int(max(xs1)) + pad - sx, int(max(ys1)) + pad - sy)
     tk = tokens()
-    real = lambda i: i["kind"] != "ring"
+    any_ = lambda i: True
     plain = lambda i: i["kind"] not in ("display", "ring")
     render(insts, [(0, OFFSET[0], plain)], scene, tk).save(OUT / "exploded.webp", lossless=True, exact=True, method=6)
-    render(insts, [(-STACK / 2, {}, real), (STACK / 2, {}, real)], scene, tk).save(OUT / "static.webp", lossless=True, exact=True, method=6)
+    render(insts, [(-STACK / 2, {}, any_), (STACK / 2, {}, any_)], scene, tk, asm=dict(assembled, id="assembled", kind="assembled", key=-1e9)).save(OUT / "static.webp", lossless=True, exact=True, method=6)
     sensor = [[round(float(v), 1) for v in project([x, y, -49.0])] for x, y in SENSOR]
-    data = {"canvas": list(CAN), "k": round(k, 4), "scene": list(scene), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "stack": STACK, "lift": LIFT, "sensor": sensor, "instances": insts}
+    data = {"canvas": list(CAN), "k": round(k, 4), "scene": list(scene), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "stack": STACK, "lift": LIFT, "sensor": sensor, "assembled": assembled, "instances": insts}
     DATA.write_text(json.dumps(data, separators=(",", ":")) + "\n")
     print("scene", scene, "data", DATA.stat().st_size, "bytes", "exploded", (OUT / "exploded.webp").stat().st_size, "static", (OUT / "static.webp").stat().st_size, file=sys.stderr)
 
