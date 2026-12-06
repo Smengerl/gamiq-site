@@ -2113,8 +2113,8 @@ footer a {
     display: none;
   }
 
-  #hardware.d3on .hw3d {
-    opacity: 0.35;
+  #hardware.d3on .wrap > .split > div:first-child {
+    text-shadow: 0 0 6px var(--bg), 0 1px 12px var(--bg);
   }
 }
 
