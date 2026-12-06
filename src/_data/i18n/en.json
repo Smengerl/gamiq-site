@@ -895,7 +895,7 @@
       {
         "t": "This website",
         "p": [
-          "The source code of the website is under GPL-3.0-or-later. It uses no cookies, no tracking and no external fonts or scripts."
+          "The source code of the website is under GPL-3.0-or-later. It uses no cookies, no tracking and no external fonts or scripts. The 3D view on the Hardware page uses Three.js (MIT licence), served with the site."
         ]
       },
       {

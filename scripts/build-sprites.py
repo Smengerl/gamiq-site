@@ -380,7 +380,7 @@ def main():
                 key = float(mid[0] - mid[1] + mid[2])      # nearness to the viewer: along the view direction (1, -1, 1) of the camera
             else:
                 key = 0.0
-            insts.append({"id": iid, "kind": kind, "x": ox, "y": oy, "w": spr.size[0], "h": spr.size[1], "key": round(KEY.get(iid, key), 1)})
+            insts.append({"id": iid, "kind": kind, "rot": rot, "x": ox, "y": oy, "w": spr.size[0], "h": spr.size[1], "key": round(KEY.get(iid, key), 1)})
             print(iid, spr.size, (OUT / f"{iid}.webp").stat().st_size, "bytes", file=sys.stderr)
     spr, ox, oy = build_assembled(stl)
     spr.save(OUT / "assembled.webp", lossless=True, exact=True, quality=100, method=6)
@@ -407,7 +407,7 @@ def main():
     render(insts, [(0, OFFSET[0], plain)], scene, tk).save(OUT / "exploded.webp", lossless=True, exact=True, method=6)
     render(insts, [(-STACK / 2, {}, real), (STACK / 2, {}, real)], scene, tk, asm=dict(assembled, id="assembled", kind="assembled", key=-1e9)).save(OUT / "static.webp", lossless=True, exact=True, method=6)
     sensor = [[round(float(v), 1) for v in project([x, y, -49.0])] for x, y in SENSOR]
-    data = {"canvas": list(CAN), "k": round(k, 4), "scene": list(scene), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "stack": STACK, "lift": LIFT, "sensor": sensor, "assembled": assembled, "instances": insts}
+    data = {"canvas": list(CAN), "k": round(k, 4), "scene": list(scene), "offsets": [OFFSET[0], OFFSET[1], OFFSET[2]], "stack": STACK, "lift": LIFT, "sensor": sensor, "sensorXY": [list(q) for q in SENSOR], "assembled": assembled, "instances": insts}
     DATA.write_text(json.dumps(data, separators=(",", ":")) + "\n")
     print("scene", scene, "data", DATA.stat().st_size, "bytes", "exploded", (OUT / "exploded.webp").stat().st_size, "static", (OUT / "static.webp").stat().st_size, file=sys.stderr)
 

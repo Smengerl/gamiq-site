@@ -895,7 +895,7 @@
       {
         "t": "Diese Website",
         "p": [
-          "Der Quelltext der Website steht unter GPL-3.0-or-later. Sie verwendet keine Cookies, kein Tracking und keine externen Schriften oder Skripte."
+          "Der Quelltext der Website steht unter GPL-3.0-or-later. Sie verwendet keine Cookies, kein Tracking und keine externen Schriften oder Skripte. Die 3D-Darstellung auf der Hardware-Seite nutzt Three.js (MIT-Lizenz), das mit der Seite ausgeliefert wird."
         ]
       },
       {
