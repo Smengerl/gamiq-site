@@ -6,12 +6,13 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-tokens.mjs && node scripts/sync-media.mjs && node scripts/sync-state.mjs",
+    "sync": "node scripts/sync-tokens.mjs && node scripts/sync-media.mjs && node scripts/sync-model.mjs && node scripts/sync-state.mjs",
     "build": "eleventy",
     "serve": "eleventy --serve",
     "check": "node scripts/check-i18n.mjs && npm run build && node scripts/check-site.mjs",
     "build:scene": "esbuild scripts/scene3d.src.js --bundle --minify --format=iife --legal-comments=none --outfile=src/js/scene3d.js",
-    "build:model": "node scripts/build-model.mjs"
+    "build:model": "node scripts/build-model.mjs",
+    "build:stills": "node scripts/build-stills.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
@@ -20,6 +21,7 @@
     "@gltf-transform/functions": "^4.5.1",
     "esbuild": "^0.28.2",
     "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.65.2",
     "sharp": "^0.35.5",
     "three": "^0.187.0"
   }

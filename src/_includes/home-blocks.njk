@@ -50,7 +50,7 @@
 <section id="hardware"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.hardware.eyebrow }}</div><h2>{{ t.hardware.title }}</h2><p class="sub">{{ t.hardware.sub }}</p>
   <ul class="tick">{% for i in t.hardware.ticks %}<li>{{ i }}</li>{% endfor %}</ul><a class="btn s" href="hardware/">{{ t.hardware.more }}</a></div>
-  <div class="expl-box">{{ dr.exploded(drawing, t.hardware.alt) }}</div></div></div></section>
+  <div class="expl-box">{{ dr.exploded(stills, t.hardware.alt) }}</div></div></div></section>
 {# Chapter Open and manual (#downloads): t.open.cards; link targets come from the language file. #}
 <section id="downloads" class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.open.eyebrow }}</div><h2>{{ t.open.title }}</h2><p class="sub">{{ t.open.sub }}</p>

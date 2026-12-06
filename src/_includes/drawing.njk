@@ -1,19 +1,20 @@
 {#- Technical drawing of a GAMiq unit for the Hardware page, chapter "Technische Details", and the exploded view for the landing page.
-   The pictures are made from the line art of the printable parts exported from the CAD model (gamiq print/png) and their STL files (scripts/build-sprites.py ->
-   src/drawing/*.webp, src/_data/drawing.json); drawing.js draws them on a canvas, in the colours of the site tokens, one highlight per step of the stage (chapters.js, class dt).
-   details(pg, dr)  pg = t.pg_hardware: details (t, d per step), details_title, details_sub.  dr = drawing.json (scene, instances, offsets of the states, see build-sprites.py).
+   The 3D scene (src/model/unit.glb and src/_data/drawing.json from the STL files of the printable parts, scripts/build-model.mjs; scene3d.js) draws the steps of the stage (chapters.js, class dt)
+   in the colours of the site tokens; the still pictures of the steps (src/drawing/step-<n>.webp, src/_data/stills.json, scripts/build-stills.mjs) are made from the same scene and show the steps
+   without script, without WebGL and with reduced motion.
+   details(pg, dr, st)  pg = t.pg_hardware: details (t, d per step), details_title, details_sub.  dr = drawing.json (instances, offsets of the poses, see build-model.mjs).  st = stills.json (size of the pictures).
                     Steps: 0 exploded, 1 housing and 2 power (frame closed), 3 LED matrix, 4 TPU parts, 5 corner colours, 6 hooks / sensor / rubber corners (assembled), 7 two units stacked.
-                    The callout of a step is a card in the left column (class co); the canvas replaces the picture (.dfall, the last step) as soon as drawing.js runs.
-                    Without script or on small windows: the picture of the last step and the list of all steps below it.
+                    The callout of a step is a card in the left column (class co); the 3D scene replaces the picture (.dfall) as soon as it has loaded.
+                    Without script: the picture of the last step and the list of all steps below it.
                     Styled by "Technical drawing" in site.css.
-   exploded(dr, label)  the exploded view alone (a picture), for the landing page chapter Hardware; the page is one folder deep (../drawing/).
+   exploded(st, label)  the exploded view alone (the still of step 0), for the landing page chapter Hardware; the page is one folder deep (../drawing/).
    Included from: pages/hardware.njk, home-blocks.njk. -#}
-{%- macro exploded(dr, label) %}<img class="expl" src="../drawing/exploded.webp" width="{{ dr.scene[2] }}" height="{{ dr.scene[3] }}" alt="{{ label }}" loading="lazy">{% endmacro -%}
-{%- macro details(pg, dr) %}{% set D = pg.details | length %}
+{%- macro exploded(st, label) %}<img class="expl" src="../drawing/step-0.webp" width="{{ st.w }}" height="{{ st.h }}" alt="{{ label }}" loading="lazy">{% endmacro -%}
+{%- macro details(pg, dr, st) %}{% set D = pg.details | length %}
 <section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
  <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p>
  <div class="dsheet">
-  <div class="dsvg"><canvas class="dcv" data-dir="../../drawing/" data-model="../../model/unit.glb" data-scene='{{ dr | dump | safe }}' role="img" aria-label="{{ pg.details_title }}"></canvas><img class="dfall" src="../../drawing/static.webp" width="{{ dr.scene[2] }}" height="{{ dr.scene[3] }}" alt="{{ pg.details_title }}"></div>
+  <div class="dsvg" data-scene='{{ dr | dump | safe }}' data-stills="../../drawing/step-" data-model="../../model/unit.glb" data-label="{{ pg.details_title }}"><img class="dfall" src="../../drawing/step-{{ D - 1 }}.webp" width="{{ st.w }}" height="{{ st.h }}" alt="{{ pg.details_title }}"></div>
   {% for x in pg.details %}<div class="card co{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}"><b>{{ x.t }}</b><p>{{ x.d }}</p></div>{% endfor %}
  </div>
  <ol class="dlist">{% for x in pg.details %}<li><b>{{ x.t }}</b> {{ x.d }}</li>{% endfor %}</ol>

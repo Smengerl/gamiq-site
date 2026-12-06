@@ -1,6 +1,7 @@
 // Checks of the build: internal links resolve, images exist, every page has lang and one h1, size budget of the page without images.
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
+import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
 const root = "_site";
 const pages = [];
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && pages.push(p); } };
@@ -38,5 +39,11 @@ try {
   const s = JSON.parse(readFileSync("src/sync.json", "utf8"));
   for (const k of ["gamiq", "pictures", "tokens"]) if (!/^[0-9a-f]{40,64}$/.test(s[k] || "")) err(`src/sync.json: ${k} is not a hash; run npm run sync`);
 } catch { err("src/sync.json is missing or not JSON; run npm run sync"); }
+// The still pictures of the Hardware page are made from the 3D scene (scripts/build-stills.mjs): they exist and are not older than their inputs.
+try {
+  const st = JSON.parse(readFileSync("src/_data/stills.json", "utf8"));
+  for (let n = 0; n < stepCount(); n++) if (!existsSync(`src/drawing/step-${n}.webp`)) err(`src/drawing/step-${n}.webp is missing; run npm run build:stills`);
+  if (st.hash !== inputsHash()) err("the still pictures are older than the 3D model, the scene, the steps or the tokens; run npm run sync (or npm run build:stills)");
+} catch (e) { err(`src/_data/stills.json: ${e.message}; run npm run build:stills`); }
 console.log(bad ? `site: ${bad} problem(s)` : `site: ${pages.length} pages ok`);
 process.exit(bad ? 1 : 0);
