@@ -12,5 +12,6 @@
 {% set t = P.L.t %}{% set up = "../" %}{% set langhref = "../../" + t.nav.other_lang_code + "/" + P.slug + "/" %}{% include "nav.njk" %}
 {{ content | safe }}
 {% include "footer.njk" %}
-<script src="../../js/chapters.js?v={{ build }}" defer></script>
+{% if P.slug == "hardware" %}<script src="../../js/drawing.js?v={{ build }}" defer></script>
+{% endif %}<script src="../../js/chapters.js?v={{ build }}" defer></script>
 </body></html>
