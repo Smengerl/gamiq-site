@@ -219,5 +219,76 @@
         }
       }
     ]
+  },
+  {
+    "key": "ju",
+    "slug": "judo",
+    "pair": [
+      "ju_full_hold",
+      "ju_score"
+    ],
+    "roles": [
+      {
+        "w": "ju",
+        "p": [
+          "ju_full",
+          "ju_full_hold",
+          "ju_full_ippon"
+        ]
+      },
+      {
+        "w": "ju",
+        "p": [
+          "ju_clock",
+          "ju_clock_hold"
+        ]
+      },
+      {
+        "w": "ju",
+        "p": [
+          "ju_score",
+          "ju_score_ippon"
+        ]
+      },
+      {
+        "w": "ju",
+        "p": [
+          "ju_white"
+        ]
+      },
+      {
+        "w": "ju",
+        "p": [
+          "ju_blue",
+          "ju_blue_ippon"
+        ]
+      }
+    ],
+    "setups": [
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "ju"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "ju"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "ju"
+        }
+      },
+      {
+        "ctl": {
+          "kind": "phone",
+          "n": "ju"
+        }
+      }
+    ]
   }
 ]

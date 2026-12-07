@@ -3,7 +3,7 @@
     "lang": "de",
     "name": "Deutsch",
     "title": "GAMiq – Das Anzeigesystem für Hallen und Vereine",
-    "description": "Vernetzte LED-Anzeigen für vier Spielarten. Ohne Server, ohne App, ohne laufende Lizenzkosten."
+    "description": "Vernetzte LED-Anzeigen für fünf Spielarten. Ohne Server, ohne App, ohne laufende Lizenzkosten."
   },
   "nav": {
     "steps": "Spieltag",
@@ -24,8 +24,8 @@
   },
   "hero": {
     "eyebrow": "Das Anzeigesystem für Hallen und Vereine",
-    "h1": "Ein System. Vier Spielarten.",
-    "lead": "Vernetzte LED-Anzeigen für vier Spielarten: Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere sind in Planung und lassen sich dank des generischen Systems per Online-Update auf der bestehenden Hardware ergänzen. Jede Anzeige übernimmt eine Rolle; die Bedienung läuft im Browser auf dem Handy. Ohne Server, ohne App, ohne laufende Lizenzkosten.",
+    "h1": "Ein System. Fünf Spielarten.",
+    "lead": "Vernetzte LED-Anzeigen für fünf Spielarten: Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo. Weitere sind in Planung und lassen sich dank des generischen Systems per Online-Update auf der bestehenden Hardware ergänzen. Jede Anzeige übernimmt eine Rolle; die Bedienung läuft im Browser auf dem Handy. Ohne Server, ohne App, ohne laufende Lizenzkosten.",
     "cta1": "Kontakt aufnehmen",
     "note": "Wir klären gemeinsam, was für Ihren Verein passt: Bausatz, fertige Geräte oder etwas dazwischen.",
     "same": "Gleiche Hardware, andere Spielart:",
@@ -65,8 +65,8 @@
     "title": "Für Ihren Verein: sechs gute Gründe",
     "items": [
       {
-        "t": "Vier Spielarten, ein System",
-        "d": "Basketball, Zirkeltraining, Stoppuhr und Intervall sind schon verfügbar. Weitere Spielarten sind geplant und lassen sich per Online-Update auf derselben Hardware ergänzen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf."
+        "t": "Fünf Spielarten, ein System",
+        "d": "Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo sind schon verfügbar. Weitere Spielarten sind geplant und lassen sich per Online-Update auf derselben Hardware ergänzen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf."
       },
       {
         "t": "Ohne App, Server und laufende Kosten",
@@ -93,7 +93,7 @@
   },
   "types": {
     "eyebrow": "Spielarten",
-    "title": "Für vier Spielarten: weitere in Planung",
+    "title": "Für fünf Spielarten: weitere in Planung",
     "sub": "Das generische System ermöglicht weitere Spielarten per Online-Update auf den vorhandenen Anzeigen. Neue Hardware oder ein Öffnen des Gehäuses ist dafür nicht nötig.",
     "soon_t": "In Planung",
     "soon_d": "Weitere Spielarten sind geplant; einen Termin gibt es noch nicht.",
@@ -521,6 +521,119 @@
           }
         ]
       }
+    },
+    "judo": {
+      "card": {
+        "t": "Judo",
+        "d": "Vom Vereinsturnier mit vielen Matten bis zum großen Finale: Kampfzeit, Haltegriff und Wertungen, nach IJF-, DJB- oder eigenen Regeln."
+      },
+      "roles": {
+        "d": "Eine Anzeige pro Matte oder bis zu fünf für den großen Kampf",
+        "rows": [
+          {
+            "t": "Gesamt",
+            "d": "Alles, was die Matte braucht, auf einer Anzeige: beide Kämpfer mit Wertungen und Strafen, Kampfzeit und Haltezeit."
+          },
+          {
+            "t": "Zeit",
+            "d": "Die Zeit in Großformat, damit Kämpfer, Betreuer und Zuschauer sie im Blick haben. Ein Haltegriff ist an seiner Farbe sofort zu erkennen."
+          },
+          {
+            "t": "Wertung",
+            "d": "Der Stand beider Kämpfer in großen Ziffern, für Tribüne und Mattenrand."
+          },
+          {
+            "t": "Weiß",
+            "d": "Ein eigenes Feld für Weiß: Wer anfeuert oder coacht, sieht den Stand ohne zu suchen."
+          },
+          {
+            "t": "Blau",
+            "d": "Dasselbe für Blau, auf der anderen Seite der Matte."
+          }
+        ]
+      },
+      "page": {
+        "title": "Judo",
+        "sub": "Für Vereinsturnier, Meisterschaft und Training: eine Anzeige pro Matte, wenn viele Kämpfe gleichzeitig laufen, oder mehrere für den großen Auftritt.",
+        "how": [
+          "Am Turniertag zählt jede Matte: Schon eine Anzeige und ein Handy ergeben einen vollständigen Kampfrichtertisch. Mehrere Matten laufen unabhängig nebeneinander im selben WLAN. Für Finale und Mannschaftsabend stellen Sie dieselben Geräte zu einer großen Anzeige zusammen, mit bis zu fünf Einheiten für Zeit, Wertung und jede Kämpferseite.",
+          "Ihre Regeln sind schon dabei: IJF und DJB U18, U15, U13 und U11 wählen Sie mit einem Tipp, Kampfzeit, Golden Score, Yuko und Shido-Grenze passen Sie für eigene Turniere an. Haltegriff-Wertungen vergibt GAMiq selbst, so bleibt der Blick am Tisch bei den Kämpfern. Bedient wird im Browser, ohne App, mit den vertrauten japanischen Begriffen."
+        ],
+        "setups": [
+          {
+            "name": "Eine pro Matte",
+            "claim": "1 GAMiq + 1 Handy",
+            "device": "Handy",
+            "d": "Der komplette Kampf auf einer Anzeige. Ideal, wenn viele Matten gleichzeitig laufen.",
+            "units": [
+              {
+                "t": "Gesamt",
+                "p": "ju_full"
+              }
+            ]
+          },
+          {
+            "name": "Zwei Anzeigen",
+            "claim": "2 GAMiq + 1 Handy",
+            "device": "Handy",
+            "d": "Zeit und Wertung getrennt und groß, für die Hauptmatte.",
+            "units": [
+              {
+                "t": "Zeit",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Wertung",
+                "p": "ju_score"
+              }
+            ]
+          },
+          {
+            "name": "Drei Anzeigen",
+            "claim": "3 GAMiq + 1 Handy",
+            "device": "Handy",
+            "d": "Die Zeit in der Mitte, jeder Kämpfer auf seiner Seite.",
+            "units": [
+              {
+                "t": "Weiß",
+                "p": "ju_white"
+              },
+              {
+                "t": "Zeit",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Blau",
+                "p": "ju_blue"
+              }
+            ]
+          },
+          {
+            "name": "Vier Anzeigen",
+            "claim": "4 GAMiq + 1 Handy",
+            "device": "Handy",
+            "d": "Zeit und Wertung auf zwei Seiten der Matte, damit die ganze Halle mitfiebert.",
+            "units": [
+              {
+                "t": "Zeit",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Wertung",
+                "p": "ju_score"
+              },
+              {
+                "t": "Zeit",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Wertung",
+                "p": "ju_score"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "operate": {
@@ -720,8 +833,8 @@
         "t": "Ein System, jede Spielart",
         "items": [
           {
-            "t": "Eine Plattform, vier Spielarten",
-            "d": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
+            "t": "Eine Plattform, fünf Spielarten",
+            "d": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
           },
           {
             "t": "Jede Aufgabe auf jeder Anzeige",
@@ -835,7 +948,7 @@
       },
       {
         "q": "Welche Sportarten gibt es?",
-        "a": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und sollen per Online-Update auf der vorhandenen Hardware ergänzt werden. Schreiben Sie uns, welche Spielart Sie brauchen."
+        "a": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo. Weitere Spielarten sind geplant und sollen per Online-Update auf der vorhandenen Hardware ergänzt werden. Schreiben Sie uns, welche Spielart Sie brauchen."
       },
       {
         "q": "Ist es für Ligaspiele zugelassen?",
