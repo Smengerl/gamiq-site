@@ -25,12 +25,13 @@
   "hero": {
     "eyebrow": "The display system for halls and clubs",
     "h1": "One system. Five game types.",
-    "lead": "Networked LED displays for five game types: basketball, circuit training, stopwatch, interval timer and judo. More are planned and can be added to the existing hardware through online updates. The generic system gives each display a role, controlled from a phone browser. No server, no app, no recurring licence fees.",
+    "lead": "Networked LED displays for five game types: basketball, judo, circuit training, stopwatch and interval timer. More are planned and can be added to the existing hardware through online updates. The generic system gives each display a role, controlled from a phone browser. No server, no app, no recurring licence fees.",
     "cta1": "Get in touch",
     "note": "We work out together what fits your club: a kit, finished units or something in between.",
     "same": "Same hardware, other game type:",
     "chips": [
       "Basketball",
+      "Judo",
       "Circuit training",
       "Stopwatch",
       "Interval timer"
@@ -66,7 +67,7 @@
     "items": [
       {
         "t": "Five game types, one system",
-        "d": "Basketball, circuit training, stopwatch, interval timer and judo are available now. More are planned and can be added to the same hardware through online updates. All units are identical and can take on any task. Start with one display and add up to four more."
+        "d": "Basketball, judo, circuit training, stopwatch and interval timer are available now. More are planned and can be added to the same hardware through online updates. All units are identical and can take on any task. Start with one display and add up to four more."
       },
       {
         "t": "No app, no server, no recurring licence fees",
@@ -607,30 +608,6 @@
                 "p": "ju_blue"
               }
             ]
-          },
-          {
-            "name": "Four displays",
-            "claim": "4 GAMiq + 1 phone",
-            "device": "Phone",
-            "d": "Time and score on two sides of the mat, so the whole hall follows along.",
-            "units": [
-              {
-                "t": "Time",
-                "p": "ju_clock"
-              },
-              {
-                "t": "Scores",
-                "p": "ju_score"
-              },
-              {
-                "t": "Time",
-                "p": "ju_clock"
-              },
-              {
-                "t": "Scores",
-                "p": "ju_score"
-              }
-            ]
           }
         ]
       }
@@ -834,7 +811,7 @@
         "items": [
           {
             "t": "One platform, five game types",
-            "d": "Basketball, circuit training, stopwatch, interval timer and judo are available now. More are planned and can be added to existing displays through online updates."
+            "d": "Basketball, judo, circuit training, stopwatch and interval timer are available now. More are planned and can be added to existing displays through online updates."
           },
           {
             "t": "Any task on any display",
@@ -948,7 +925,7 @@
       },
       {
         "q": "Which game types are available?",
-        "a": "Basketball, circuit training, stopwatch, interval timer and judo are available now. More are planned and can be added to existing hardware through online updates. Tell us which game type you need."
+        "a": "Basketball, judo, circuit training, stopwatch and interval timer are available now. More are planned and can be added to existing hardware through online updates. Tell us which game type you need."
       },
       {
         "q": "Is it approved for league games?",

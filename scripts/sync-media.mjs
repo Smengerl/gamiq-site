@@ -58,6 +58,10 @@ if (big.length) { console.error(`Over ${LIMIT_KB} KB:\n${big.map(([f, b]) => `  
 // The game types of the site (the manifest's `games`, made from each game type's game.json in gamiq, docs/dev/game-registry.md there), with the size of
 // each tablet picture as it was made here: src/_data/games.json, the one list the pages, the cards and the navigation are built from.
 const games = manifest.games.map((g) => ({ ...g, setups: g.setups.map((s) => s.ctl.kind === "tablet" ? { ctl: { ...s.ctl, ...tabletSizes[s.ctl.n] } } : s) }));
+// The order of the cards, the menu and the pages is the site's choice: the named ones first, the others as the manifest has them.
+const FIRST = ["basketball", "judo"];
+const rank = (g) => { const i = FIRST.indexOf(g.slug); return i < 0 ? FIRST.length : i; };
+games.sort((a, b) => rank(a) - rank(b));
 writeFileSync("src/_data/games.json", JSON.stringify(games, null, 2) + "\n");
 console.log(`game types: ${games.map((g) => g.slug).join(", ")}`);
 console.log(`media synced for ${langs.join(", ")}`);

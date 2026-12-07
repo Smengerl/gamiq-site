@@ -25,12 +25,13 @@
   "hero": {
     "eyebrow": "Das Anzeigesystem für Hallen und Vereine",
     "h1": "Ein System. Fünf Spielarten.",
-    "lead": "Vernetzte LED-Anzeigen für fünf Spielarten: Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo. Weitere sind in Planung und lassen sich dank des generischen Systems per Online-Update auf der bestehenden Hardware ergänzen. Jede Anzeige übernimmt eine Rolle; die Bedienung läuft im Browser auf dem Handy. Ohne Server, ohne App, ohne laufende Lizenzkosten.",
+    "lead": "Vernetzte LED-Anzeigen für fünf Spielarten: Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere sind in Planung und lassen sich dank des generischen Systems per Online-Update auf der bestehenden Hardware ergänzen. Jede Anzeige übernimmt eine Rolle; die Bedienung läuft im Browser auf dem Handy. Ohne Server, ohne App, ohne laufende Lizenzkosten.",
     "cta1": "Kontakt aufnehmen",
     "note": "Wir klären gemeinsam, was für Ihren Verein passt: Bausatz, fertige Geräte oder etwas dazwischen.",
     "same": "Gleiche Hardware, andere Spielart:",
     "chips": [
       "Basketball",
+      "Judo",
       "Zirkeltraining",
       "Stoppuhr",
       "Intervall"
@@ -66,7 +67,7 @@
     "items": [
       {
         "t": "Fünf Spielarten, ein System",
-        "d": "Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo sind schon verfügbar. Weitere Spielarten sind geplant und lassen sich per Online-Update auf derselben Hardware ergänzen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf."
+        "d": "Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall sind schon verfügbar. Weitere Spielarten sind geplant und lassen sich per Online-Update auf derselben Hardware ergänzen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf."
       },
       {
         "t": "Ohne App, Server und laufende Kosten",
@@ -607,30 +608,6 @@
                 "p": "ju_blue"
               }
             ]
-          },
-          {
-            "name": "Vier Anzeigen",
-            "claim": "4 GAMiq + 1 Handy",
-            "device": "Handy",
-            "d": "Zeit und Wertung auf zwei Seiten der Matte, damit die ganze Halle mitfiebert.",
-            "units": [
-              {
-                "t": "Zeit",
-                "p": "ju_clock"
-              },
-              {
-                "t": "Wertung",
-                "p": "ju_score"
-              },
-              {
-                "t": "Zeit",
-                "p": "ju_clock"
-              },
-              {
-                "t": "Wertung",
-                "p": "ju_score"
-              }
-            ]
           }
         ]
       }
@@ -834,7 +811,7 @@
         "items": [
           {
             "t": "Eine Plattform, fünf Spielarten",
-            "d": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
+            "d": "Aktuell gibt es Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
           },
           {
             "t": "Jede Aufgabe auf jeder Anzeige",
@@ -948,7 +925,7 @@
       },
       {
         "q": "Welche Sportarten gibt es?",
-        "a": "Aktuell gibt es Basketball, Zirkeltraining, Stoppuhr, Intervall und Judo. Weitere Spielarten sind geplant und sollen per Online-Update auf der vorhandenen Hardware ergänzt werden. Schreiben Sie uns, welche Spielart Sie brauchen."
+        "a": "Aktuell gibt es Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und sollen per Online-Update auf der vorhandenen Hardware ergänzt werden. Schreiben Sie uns, welche Spielart Sie brauchen."
       },
       {
         "q": "Ist es für Ligaspiele zugelassen?",
