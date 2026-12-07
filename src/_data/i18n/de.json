@@ -152,7 +152,7 @@
     "basketball": {
       "card": {
         "t": "Basketball",
-        "d": "Wurfuhr, Spielzeit mit Ballbesitzpfeil, Punkte. Viertel, Verlängerung, 24 s und 14 s."
+        "d": "Vom Training bis zum Spieltag: Ihr Kampfgericht bekommt Wurfuhr, Spielzeit und Spielstand, und Sie wählen, wie groß der Aufbau diesmal sein soll."
       },
       "roles": {
         "d": "GAMiqs in drei unterschiedlichen Rollen für alle Anzeigezwecke im Spiel",
@@ -231,7 +231,7 @@
     "circuit-training": {
       "card": {
         "t": "Zirkeltraining",
-        "d": "Jede Anzeige zeigt eine Farbe und den Countdown. Nach Ablauf wechseln die Farben zur nächsten Station. Am Handy zeigt ein Farbrad, welche Farbe welcher Station zugeordnet ist."
+        "d": "Schluss mit Stoppuhr und Trillerpfeife: Stationen aufbauen, am Handy starten, und Ihr Zirkel gibt sich den Takt selbst."
       },
       "roles": {
         "d": "Ein GAMiq an jeder Station, dann kann es losgehen!",
@@ -344,7 +344,7 @@
     "stopwatch": {
       "card": {
         "t": "Stoppuhr",
-        "d": "Eine Zeit zählt bis zum Ziel hoch oder bis null herunter, mit einem Balken. Als abgelaufene Zeit oder als Restzeit."
+        "d": "Der Alleskönner für Training und Vereinsfest: Spielzeiten, Staffeln und Aktionen mit Zeitlimit, auf einer oder mehreren Anzeigen in der Halle."
       },
       "roles": {
         "d": "Für Warmup, Fitness und Cardio",
@@ -421,7 +421,7 @@
     "interval-timer": {
       "card": {
         "t": "Intervall",
-        "d": "Arbeit, Pause und Runden: HIIT, Tabata, EMOM, Boxrunden. Das Panel wechselt mit jeder Phase die Farbe, der Ring zeigt, wie viel noch bleibt."
+        "d": "Ihr Kursangebot im richtigen Takt: Vorlage antippen und loslegen, damit jede Trainerin und jeder Trainer sofort startklar ist."
       },
       "roles": {
         "d": "Für HIIT, Tabata, EMOM und Boxrunden",

@@ -152,7 +152,7 @@
     "basketball": {
       "card": {
         "t": "Basketball",
-        "d": "Shot clock, game time with possession arrow, score. Periods, overtime, 24 s and 14 s."
+        "d": "From practice to game day: your officials' table gets shot clock, game time and score, and you choose how big the setup is this time."
       },
       "roles": {
         "d": "Three GAMiq displays cover the main roles in a basketball game.",
@@ -231,7 +231,7 @@
     "circuit-training": {
       "card": {
         "t": "Circuit training",
-        "d": "Each display shows a colour and a countdown. When time runs out, the colours move to the next station. A colour wheel on the phone shows which colour is assigned to each station."
+        "d": "No more stopwatch and whistle: set up the stations, start on your phone, and your circuit keeps its own pace."
       },
       "roles": {
         "d": "Place one GAMiq at each station to get started.",
@@ -344,7 +344,7 @@
     "stopwatch": {
       "card": {
         "t": "Stopwatch",
-        "d": "A time counts up to a target or down to zero, with a bar. As elapsed time or as time left."
+        "d": "The all-rounder for training and club events: playing times, relays and games against the clock, on one or several displays in the hall."
       },
       "roles": {
         "d": "For warm-up, fitness and cardio",
@@ -421,7 +421,7 @@
     "interval-timer": {
       "card": {
         "t": "Interval timer",
-        "d": "Work, rest and rounds: HIIT, Tabata, EMOM, boxing rounds. The panel changes colour with every phase, the ring shows how much is left."
+        "d": "Your classes on the beat: tap a preset and go, so every coach is ready to start at once."
       },
       "roles": {
         "d": "For HIIT, Tabata, EMOM and boxing rounds",
