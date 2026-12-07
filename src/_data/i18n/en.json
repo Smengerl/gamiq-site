@@ -3,7 +3,7 @@
     "lang": "en",
     "name": "English",
     "title": "GAMiq – The display system for sports halls and clubs",
-    "description": "Networked LED displays for four game types. No server, no app, no recurring licence fees."
+    "description": "Networked LED displays for five game types. No server, no app, no recurring licence fees."
   },
   "nav": {
     "steps": "Game day",
@@ -24,8 +24,8 @@
   },
   "hero": {
     "eyebrow": "The display system for halls and clubs",
-    "h1": "One system. Four game types.",
-    "lead": "Networked LED displays for four game types: basketball, circuit training, stopwatch and interval timer. More are planned and can be added to the existing hardware through online updates. The generic system gives each display a role, controlled from a phone browser. No server, no app, no recurring licence fees.",
+    "h1": "One system. Five game types.",
+    "lead": "Networked LED displays for five game types: basketball, circuit training, stopwatch, interval timer and judo. More are planned and can be added to the existing hardware through online updates. The generic system gives each display a role, controlled from a phone browser. No server, no app, no recurring licence fees.",
     "cta1": "Get in touch",
     "note": "We work out together what fits your club: a kit, finished units or something in between.",
     "same": "Same hardware, other game type:",
@@ -65,8 +65,8 @@
     "title": "For your club: six good reasons",
     "items": [
       {
-        "t": "Four game types, one system",
-        "d": "Basketball, circuit training, stopwatch and interval timer are available now. More are planned and can be added to the same hardware through online updates. All units are identical and can take on any task. Start with one display and add up to four more."
+        "t": "Five game types, one system",
+        "d": "Basketball, circuit training, stopwatch, interval timer and judo are available now. More are planned and can be added to the same hardware through online updates. All units are identical and can take on any task. Start with one display and add up to four more."
       },
       {
         "t": "No app, no server, no recurring licence fees",
@@ -93,7 +93,7 @@
   },
   "types": {
     "eyebrow": "Game types",
-    "title": "For four game types: more are planned",
+    "title": "For five game types: more are planned",
     "sub": "The generic system lets us add game types to existing displays through online updates. No new hardware or enclosure work is needed.",
     "soon_t": "Planned",
     "soon_d": "More game types are planned; no date has been set.",
@@ -521,6 +521,119 @@
           }
         ]
       }
+    },
+    "judo": {
+      "card": {
+        "t": "Judo",
+        "d": "From a club tournament with many mats to the big final: contest time, hold-down and scores, by IJF, DJB or your own rules."
+      },
+      "roles": {
+        "d": "One display per mat, or up to five for the big contest",
+        "rows": [
+          {
+            "t": "Full",
+            "d": "Everything a mat needs on one display: both athletes with scores and penalties, contest time and hold-down time."
+          },
+          {
+            "t": "Time",
+            "d": "The time in large digits, in view of athletes, coaches and spectators. The colour of a hold-down shows at once who holds."
+          },
+          {
+            "t": "Scores",
+            "d": "The score of both athletes in large digits, for the stands and the mat side."
+          },
+          {
+            "t": "White",
+            "d": "A display of its own for white: whoever cheers or coaches sees the score without searching."
+          },
+          {
+            "t": "Blue",
+            "d": "The same for blue, on the other side of the mat."
+          }
+        ]
+      },
+      "page": {
+        "title": "Judo",
+        "sub": "For club tournaments, championships and training: one display per mat when many contests run at once, or several for the big stage.",
+        "how": [
+          "On tournament day every mat counts: one display and one phone already make a complete officials' table. Several mats run independently side by side on the same WiFi. For finals and team nights you combine the same devices into one large scoreboard, with up to five units for time, scores and each athlete's side.",
+          "Your rules are built in: choose IJF or DJB U18, U15, U13 and U11 with one tap, and adjust contest time, Golden Score, Yuko and the Shido limit for your own events. GAMiq awards the hold-down scores itself, so the table keeps its eyes on the athletes. Operated in the browser, without an app, with the familiar Japanese terms."
+        ],
+        "setups": [
+          {
+            "name": "One per mat",
+            "claim": "1 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "The whole contest on one display. Ideal when many mats run at once.",
+            "units": [
+              {
+                "t": "Full",
+                "p": "ju_full"
+              }
+            ]
+          },
+          {
+            "name": "Two displays",
+            "claim": "2 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "Time and score apart and large, for the main mat.",
+            "units": [
+              {
+                "t": "Time",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Scores",
+                "p": "ju_score"
+              }
+            ]
+          },
+          {
+            "name": "Three displays",
+            "claim": "3 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "The time in the middle, each athlete on their side.",
+            "units": [
+              {
+                "t": "White",
+                "p": "ju_white"
+              },
+              {
+                "t": "Time",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Blue",
+                "p": "ju_blue"
+              }
+            ]
+          },
+          {
+            "name": "Four displays",
+            "claim": "4 GAMiq + 1 phone",
+            "device": "Phone",
+            "d": "Time and score on two sides of the mat, so the whole hall follows along.",
+            "units": [
+              {
+                "t": "Time",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Scores",
+                "p": "ju_score"
+              },
+              {
+                "t": "Time",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Scores",
+                "p": "ju_score"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "operate": {
@@ -720,8 +833,8 @@
         "t": "One system, every game type",
         "items": [
           {
-            "t": "One platform, four game types",
-            "d": "Basketball, circuit training, stopwatch and interval timer are available now. More are planned and can be added to existing displays through online updates."
+            "t": "One platform, five game types",
+            "d": "Basketball, circuit training, stopwatch, interval timer and judo are available now. More are planned and can be added to existing displays through online updates."
           },
           {
             "t": "Any task on any display",
@@ -835,7 +948,7 @@
       },
       {
         "q": "Which game types are available?",
-        "a": "Basketball, circuit training, stopwatch and interval timer are available now. More are planned and can be added to existing hardware through online updates. Tell us which game type you need."
+        "a": "Basketball, circuit training, stopwatch, interval timer and judo are available now. More are planned and can be added to existing hardware through online updates. Tell us which game type you need."
       },
       {
         "q": "Is it approved for league games?",
