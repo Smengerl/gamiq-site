@@ -1,5 +1,6 @@
-// The 3D unit of the landing page chapter Hardware (#hardware, home-blocks.njk): it flies in from the right, exploded and turning, and puts itself together in the last moment before the chapter has reached its place;
-// assembled it lies behind the text, and it leaves to the left, still assembled. The scene (scene3d.js, loaded when the chapter comes near the window) is the one of the Hardware page;
+// The 3D unit of the landing page chapter Hardware (#hardware, home-blocks.njk): it flies in from the right, exploded and turning, and puts itself together in the last moment before it has arrived;
+// assembled it lies behind the text, and it leaves to the left, still assembled. The flights run by the clock, not by the scroll position: the scroll position only says where the unit has to go,
+// so it never stops half way. The scene (scene3d.js, loaded when the chapter comes near the window) is the one of the Hardware page;
 // without WebGL, with reduced motion or before it has loaded the still picture (the exploded view, drawing/step-0.webp) stays.
 (function () {
   "use strict";
@@ -10,14 +11,16 @@
   try { var t = document.createElement("canvas"); if (!(t.getContext("webgl2") || t.getContext("webgl"))) return; } catch (e) { return; }
 
   var D = JSON.parse(box.getAttribute("data-scene")), g3 = null, queued = 0;
+  var IN_MS = 1400, OUT_MS = 1000;      // a whole flight in and out
   var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
   var clamp = function (t) { return t < 0 ? 0 : t > 1 ? 1 : t; };
 
-  // The unit comes in exploded, assembles while the chapter scrolls to its place (where the page snaps: the chapter at the top of the window), stays assembled behind the text,
-  // and explodes again while it leaves. t = 0 when the chapter enters at the bottom of the window, 1 when it has left at the top; rest = the t of the snap place.
+  // The path of the unit: t = 0 away on the right (before the chapter), t = a at its place behind the text, t = 1 away on the left (after the chapter).
+  // a = share of the path up to the place, from the heights of window and chapter.
+  function pad() { return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; }
   function rest() {
-    var r = sec.getBoundingClientRect(), vh = window.innerHeight, top = document.querySelector("nav, header") ? document.querySelector("nav, header").getBoundingClientRect().height : 0;
-    return (vh - top) / (vh + r.height);
+    var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+    return (vh - pad()) / (vh + r.height);
   }
   function pose(t, a) {
     var off = D.offsets[0], p = { z: {}, hl: {}, ringA: 0, senA: 0, stack: 0 };
@@ -28,11 +31,32 @@
     p.cam = { az: -45 + 90 * (t - a), el: 33, zoom: 1, x: 0, y: 0, z: -45, px: 0.95 * (1 - inn) - 1.05 * out };
     return p;
   }
-  function progress() {
-    var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-    return clamp((vh - r.top) / (vh + r.height));
+  // Where the unit has to be. dist = how far the window is from the chapter's snap place (> 0 before it, < 0 after it; a chapter taller than the window is at its place while it fills it).
+  // Coming within the reach of the snap (half a window) calls the unit in; moving away from the place sends it off.
+  var inside = null, last = 0;
+  function target(a) {
+    var r = sec.getBoundingClientRect(), view = window.innerHeight - pad(), d = r.top - pad();
+    var dist = d > 0 ? d : Math.min(0, d + Math.max(0, r.height - view)), far = Math.abs(dist);
+    if (far <= 8) inside = true;
+    else if (far >= view / 2) inside = false;
+    else if (inside === null) inside = true;
+    else if (Math.abs(far - last) > 2) inside = far < last;
+    else return inside ? a : dist > 0 ? 0 : 1;   // too small a move to tell the direction
+    last = far;
+    return inside ? a : dist > 0 ? 0 : 1;
   }
-  function frame() { queued = 0; if (g3) g3.draw(pose(progress(), rest())); }
+  var t = null, then = 0;
+  function frame(now) {
+    queued = 0;
+    if (!g3) return;
+    var a = rest(), to = target(a), dt = then ? Math.min(now - then, 50) : 16;
+    if (t === null) t = to === a ? 0 : to;       // loaded at the chapter: fly in
+    var speed = t < a || (t === a && to < a) ? a / IN_MS : (1 - a) / OUT_MS;
+    t = to > t ? Math.min(to, t + speed * dt) : Math.max(to, t - speed * dt);
+    g3.draw(pose(t, a));
+    then = 0;
+    if (t !== to) { then = now; schedule(); }
+  }
   function schedule() { if (!queued) queued = requestAnimationFrame(frame); }
 
   var io = new IntersectionObserver(function (es) {
@@ -46,7 +70,7 @@
         label: { alt: box.getAttribute("data-label") || "" },
         view: function (wide) { return wide ? { sx: 0.25, sy: 0, zs: 0.95 } : { sx: 0, sy: 0, zs: 1 }; }     // wide windows: the right half; phones: the middle, behind the text
       }).then(function (g) {
-        g3 = g; sec.classList.add("d3on"); frame();
+        g3 = g; sec.classList.add("d3on"); schedule();
         addEventListener("scroll", schedule, { passive: true });
         addEventListener("resize", schedule);
       }, function () { });
