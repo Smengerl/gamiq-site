@@ -691,36 +691,36 @@
     "details_sub": "Scrollen, um den Aufbau zu entdecken",
     "details": [
       {
-        "t": "Aus druckbaren Standardteilen",
-        "d": "Alle Teile sind druckbar und einzeln tauschbar."
+        "t": "Aufbau aus Standardbauteilen",
+        "d": "Alle Teile lassen sich mit einem handelsüblichen Inbusschlüssel einzeln tauschen. Ersatz für die Gehäuseteile ist druckbar."
       },
       {
-        "t": "Gehäuse aus bruchsicherem PETG",
-        "d": "Rahmen, Ecken und Rückwand sind aus PETG."
+        "t": "Bruchsicheres Gehäuse",
+        "d": "Rahmen, Ecken und Rückwand aus robustem PETG."
       },
       {
-        "t": "Strom",
-        "d": "Per USB, etwa aus einer Powerbank, oder über das eingebaute Netzteil."
+        "t": "Stromversorgung",
+        "d": "Über USB aus einer Powerbank oder mit dem eingebauten Netzteil direkt vom Netz."
       },
       {
-        "t": "Farbige LED-Matrix",
-        "d": "64×64 Pixel, auch aus der Hallenmitte gut lesbar."
+        "t": "LED-Matrix-Display",
+        "d": "Displaytechnologie wie bei professionellen Stadionbanden, um auch aus der Hallenmitte noch klar ablesbar zu sein."
       },
       {
-        "t": "Gummifüße und Gummiecken aus TPU",
-        "d": "Füße und Dämpfer sind aus TPU, einem flexiblen Kunststoff."
+        "t": "Gummifüße und Gummiecken",
+        "d": "Füße und Gummiecken sind aus TPU, um Stöße im rauen Hallenalltag aufzunehmen."
       },
       {
-        "t": "Farben der Ecken",
-        "d": "Die Eckabdeckungen lassen sich pro Einheit in anderer Farbe drucken."
+        "t": "Einheiten unterscheidbar",
+        "d": "Die Eckabdeckungen gibt es in verschiedenen Farben, um die Einheiten individuell zu konfigurieren."
       },
       {
-        "t": "Aufhängen, Aufstellen, Ausrichten",
-        "d": "Haken zum Aufhängen, Ecken zum Aufstellen, in jeder Richtung. Ein Lagesensor richtet die Anzeige automatisch aus."
+        "t": "Vielseitige Befestigungsmöglichkeiten",
+        "d": "Haken zum Aufhängen, aufstellbar in jeder Richtung. Die Anzeige richtet sich automatisch aus."
       },
       {
-        "t": "Stapelbares Design",
-        "d": "Die Einheiten lassen sich stapeln, die Ecken greifen ineinander."
+        "t": "Stapelbar",
+        "d": "Die Einheiten lassen sich stapeln für einfachen Transport und platzsparende Lagerung."
       }
     ],
     "draw": {
