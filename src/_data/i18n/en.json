@@ -691,36 +691,36 @@
     "details_sub": "Scroll to explore the build",
     "details": [
       {
-        "t": "Standard printable parts",
-        "d": "All parts are printable and can be swapped one by one."
+        "t": "Built from standard parts",
+        "d": "Every part can be swapped on its own with an ordinary hex key. Replacements for the housing parts can be printed."
       },
       {
-        "t": "Housing made of break-resistant PETG",
-        "d": "Frame, corners and back cover are made of PETG."
+        "t": "Break-resistant housing",
+        "d": "Frame, corners and back cover made of sturdy PETG."
       },
       {
-        "t": "Power",
-        "d": "By USB, for example from a power bank, or through the built-in power supply."
+        "t": "Power supply",
+        "d": "By USB from a power bank, or straight from the mains with the built-in power supply."
       },
       {
-        "t": "Colour LED matrix",
-        "d": "64×64 pixels, easy to read from mid-hall."
+        "t": "LED matrix display",
+        "d": "Display technology as in professional stadium perimeter boards, to stay clearly readable even from mid-hall."
       },
       {
-        "t": "Rubber feet and rubber corners made of TPU",
-        "d": "Feet and dampers are made of TPU, a flexible plastic."
+        "t": "Rubber feet and rubber corners",
+        "d": "Feet and rubber corners are made of TPU to absorb knocks in everyday hall use."
       },
       {
-        "t": "Corner colours",
-        "d": "The corner covers can be printed in a different colour per unit."
+        "t": "Tell the units apart",
+        "d": "The corner covers come in different colours, to configure each unit individually."
       },
       {
-        "t": "Hanging, standing, aligning",
-        "d": "Hooks for hanging, corners for standing, in every direction. An orientation sensor aligns the display automatically."
+        "t": "Flexible mounting",
+        "d": "Hooks for hanging, stands in every direction. The display aligns itself automatically."
       },
       {
-        "t": "Stackable design",
-        "d": "The units stack, the corners fit into each other."
+        "t": "Stackable",
+        "d": "The units stack, for easy transport and space-saving storage."
       }
     ],
     "draw": {

@@ -12,7 +12,7 @@
     { state: 1, hl: ["back", "side", "hook", "corner"], display: 0, ring: 0, sensor: 0, stack: 0, cam: { az: -28, el: 38, zoom: 1.45, x: 0, y: 0, z: -25 } },
     { state: 1, hl: ["back"], display: 0, ring: 0, sensor: 0, stack: 0, cam: { az: -50, el: 58, zoom: 1.4, x: 0, y: 0, z: -50 } },
     { state: 2, hl: ["display"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: -45, el: 42, zoom: 1.5, x: 0, y: 0, z: -25 } },
-    { state: 2, hl: ["bufu", "bufl"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: -45, el: 26, zoom: 2.1, x: 120, y: -120, z: -10 } },
+    { state: 2, hl: ["bufu", "bufl", "foot"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: -45, el: -34, zoom: 1.5, x: 0, y: 0, z: -35 } },
     { state: 2, hl: ["cover"], display: 1, ring: 0, sensor: 0, stack: 0, cam: { az: 45, el: 26, zoom: 2.1, x: 120, y: 120, z: -10 } },
     { state: 2, hl: ["bufu", "bufl", "ring"], display: 1, ring: 1, sensor: 1, stack: 0, cam: { az: 0, el: 20, zoom: 1.8, x: 135, y: 0, z: -35 } },
     { state: 2, hl: [], display: 1, ring: 1, sensor: 0, stack: 1, cam: { az: -38, el: 32, zoom: 1.3, x: 0, y: 0, z: -45 } }
