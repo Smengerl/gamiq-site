@@ -25,7 +25,7 @@
   "hero": {
     "eyebrow": "Das Anzeigesystem für Hallen und Vereine",
     "h1": "Ein System. Fünf Spielarten.",
-    "lead": "Vernetzte LED-Anzeigen für fünf Spielarten: Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere sind in Planung und lassen sich dank des generischen Systems per Online-Update auf der bestehenden Hardware ergänzen. Jede Anzeige übernimmt eine Rolle; die Bedienung läuft im Browser auf dem Handy. Ohne Server, ohne App, ohne laufende Lizenzkosten.",
+    "lead": "Spielzeit, Punkte und Trainingstakt, für alle in Ihrer Halle sichtbar: Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Bedient wird mit dem Handy, ohne App, Server oder laufende Lizenzkosten. Weitere Spielarten sind geplant und kommen per Update auf Ihre vorhandenen Anzeigen.",
     "cta1": "Kontakt aufnehmen",
     "note": "Wir klären gemeinsam, was für Ihren Verein passt: Bausatz, fertige Geräte oder etwas dazwischen.",
     "same": "Gleiche Hardware, andere Spielart:",
@@ -71,11 +71,11 @@
       },
       {
         "t": "Ohne App, Server und laufende Kosten",
-        "d": "Handy oder Tablet mit Browser reichen. Die Anzeigen übernehmen die Verarbeitung."
+        "d": "Handy oder Tablet, die Sie schon haben, reichen. Nichts zu installieren."
       },
       {
         "t": "Funk statt Kabel",
-        "d": "Die Anzeigen verbinden sich per WLAN und synchronisieren sich selbst. Kabel zwischen den Einheiten sind nicht nötig."
+        "d": "Keine Kabel von Anzeige zu Anzeige: Sie finden sich im WLAN und laufen im Gleichtakt."
       },
       {
         "t": "Mehrere Geräte gleichzeitig",
@@ -83,11 +83,11 @@
       },
       {
         "t": "Flexibel aufstellen",
-        "d": "Stapelbar, stehend auf dem Tisch oder hängend an Wand oder Decke. Die Anzeige richtet ihr Bild automatisch nach ihrer Lage aus."
+        "d": "Auf den Tisch, an die Wand oder unter die Decke: Die Anzeige steht immer richtig herum."
       },
       {
-        "t": "Standardteile, freie Lizenzen",
-        "d": "Handelsübliche Standardkomponenten, ohne Spezialplatine. Software unter GPL, Druckdateien unter CC BY-SA."
+        "t": "Reparieren statt ersetzen",
+        "d": "Geht etwas kaputt, tauschen Sie nur das eine Teil."
       }
     ],
     "more": "Mehr erfahren →"
@@ -95,7 +95,7 @@
   "types": {
     "eyebrow": "Spielarten",
     "title": "Für fünf Spielarten: weitere in Planung",
-    "sub": "Das generische System ermöglicht weitere Spielarten per Online-Update auf den vorhandenen Anzeigen. Neue Hardware oder ein Öffnen des Gehäuses ist dafür nicht nötig.",
+    "sub": "Eine neue Spielart holen Sie per Update auf Ihre Anzeigen. Sie kaufen nichts neu.",
     "soon_t": "In Planung",
     "soon_d": "Weitere Spielarten sind geplant; einen Termin gibt es noch nicht.",
     "soon_chips": [
@@ -155,7 +155,7 @@
         "d": "Vom Training bis zum Spieltag: Ihr Kampfgericht bekommt Wurfuhr, Spielzeit und Spielstand, und Sie wählen, wie groß der Aufbau diesmal sein soll."
       },
       "roles": {
-        "d": "GAMiqs in drei unterschiedlichen Rollen für alle Anzeigezwecke im Spiel",
+        "d": "Wurfuhr, Spielzeit und Spielstand: jede Aufgabe auf ihrer eigenen Anzeige",
         "rows": [
           {
             "t": "Wurfuhr",
@@ -617,22 +617,22 @@
     "eyebrow": "Bedienung",
     "title": "Für die Spielleitung: alles steuerbar per Handy",
     "ticks": [
-      "Wettkampfleitung und Hallenverwaltung können gleichzeitig stattfindende Spiele einrichten und verwalten",
-      "Die verschiedenen Aufgaben im Kampfgericht eines Spiels erhalten alle ihre rollenspezifische Bedienung",
-      "Nur autorisierte Handys können die Anzeigen steuern",
-      "Unterstützung mehrerer Sprachen"
+      "Mehrere Spielfelder gleichzeitig im Griff",
+      "Im Kampfgericht sieht jeder genau die Tasten für seine Aufgabe",
+      "Nur freigegebene Handys steuern, niemand funkt dazwischen",
+      "Auf Deutsch oder Englisch"
     ]
   },
   "hardware": {
     "eyebrow": "Hardware",
     "title": "Für die Halle: robust, stapelbar, aufhängbar",
-    "sub": "Gehäuse aus PETG, Aufbau aus Standardkomponenten, für Ihren Verein anpassbar.",
+    "sub": "Für den Vereinsalltag: leicht zu verstauen, einfach zu reparieren, mit Ihrem Logo.",
     "ticks": [
-      "Robustes, reparierbares Gehäuse aus PETG",
+      "Stabiles, reparierbares Gehäuse",
       "Stapelbar für den Transport",
-      "Richtet die Anzeige automatisch aus",
+      "Egal wie herum aufgestellt, die Anzeige steht richtig",
       "Hängend oder stehend nutzbar",
-      "Handelsübliche Standardkomponenten, einzeln nachkaufbar",
+      "Defekte Teile tauschen statt neu kaufen",
       "Mit dem Logo Ihres Vereins personalisierbar"
     ],
     "alt": "Explosionszeichnung einer GAMiq-Einheit: Rückwand, Rahmen, Ecken, Dämpfer, Eckabdeckungen und Füße",
@@ -640,7 +640,7 @@
   },
   "open": {
     "eyebrow": "Downloads",
-    "title": "Für Techniker: dokumentiert und anpassbar",
+    "title": "Für Bastler im Verein: selbst bauen und reparieren",
     "sub": "Für GAMiq fallen keine laufenden Lizenzkosten an. Unterlagen für Selbstbau und Reparaturen geben wir auf Anfrage heraus.",
     "cards": [
       {
@@ -687,32 +687,32 @@
     "open_title": "Selbst bauen",
     "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
     "open_btn": "Zu den Downloads →",
-    "details_title": "Technische Details",
+    "details_title": "Gemacht für den Vereinsalltag",
     "details_sub": "Scrollen, um den Aufbau zu entdecken",
     "details": [
       {
-        "t": "Aufbau aus Standardbauteilen",
-        "d": "Alle Teile lassen sich mit einem handelsüblichen Inbusschlüssel einzeln tauschen. Ersatz für die Gehäuseteile ist druckbar."
+        "t": "Selbst reparieren",
+        "d": "Geht etwas kaputt, tauschen Sie nur das eine Teil, mit einfachem Werkzeug."
       },
       {
-        "t": "Bruchsicheres Gehäuse",
-        "d": "Rahmen, Ecken und Rückwand aus robustem PETG."
+        "t": "Gebaut für die Halle",
+        "d": "Das stabile Gehäuse macht Transport, Auf- und Abbau mit."
       },
       {
-        "t": "Stromversorgung",
-        "d": "Über USB aus einer Powerbank oder mit dem eingebauten Netzteil direkt vom Netz."
+        "t": "Strom, wo Sie ihn brauchen",
+        "d": "Aus der Steckdose oder von der Powerbank."
       },
       {
-        "t": "LED-Matrix-Display",
-        "d": "Displaytechnologie wie bei professionellen Stadionbanden, um auch aus der Hallenmitte noch klar ablesbar zu sein."
+        "t": "Auch von weitem lesbar",
+        "d": "Große, leuchtende Ziffern, sogar aus der Hallenmitte."
       },
       {
-        "t": "Gummifüße und Gummiecken",
-        "d": "Füße und Gummiecken sind aus TPU, um Stöße im rauen Hallenalltag aufzunehmen."
+        "t": "Sicherer Stand",
+        "d": "Gummifüße und Gummiecken fangen Stöße ab."
       },
       {
-        "t": "Einheiten unterscheidbar",
-        "d": "Die Eckabdeckungen gibt es in verschiedenen Farben, um die Einheiten individuell zu konfigurieren."
+        "t": "Auf einen Blick unterscheiden",
+        "d": "Mit eigenen Eckfarben wissen Ihre Helfer, welche Anzeige wohin gehört."
       },
       {
         "t": "Vielseitige Befestigungsmöglichkeiten",
@@ -819,7 +819,7 @@
           },
           {
             "t": "Alle Geräte baugleich",
-            "d": "Alle Geräte sind baugleich und können jede Aufgabe übernehmen. Eine Anzeige ersetzt jede andere."
+            "d": "Fällt eine Anzeige aus, übernimmt eine andere ihre Aufgabe."
           },
           {
             "t": "Von einer bis fünf Anzeigen",
@@ -840,7 +840,7 @@
           },
           {
             "t": "Kein Server, keine Cloud",
-            "d": "Die Anzeigen bringen alles mit vor Ort, was benötigt wird."
+            "d": "Funktioniert auch ohne Internet in der Halle."
           },
           {
             "t": "Keine laufenden Kosten",
@@ -882,15 +882,15 @@
         "items": [
           {
             "t": "Leuchtstarkes LED Display",
-            "d": "Eine 64×64-LED-Matrix mit großen und leuchtstarken Ziffern."
+            "d": "Große, leuchtende Ziffern, auch von weitem zu lesen."
           },
           {
             "t": "Standardkomponenten",
-            "d": "Handelsübliche Standardkomponenten, ohne Spezialplatine."
+            "d": "Gängige Teile aus dem Handel statt Spezialanfertigungen."
           },
           {
             "t": "Reparaturfreundlich",
-            "d": "Ersatzteile selber herstellen aus dem 3D Drucker."
+            "d": "Gehäuseteile lassen sich nachdrucken."
           }
         ]
       }
