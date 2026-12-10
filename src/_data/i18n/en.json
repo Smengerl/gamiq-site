@@ -25,7 +25,7 @@
   "hero": {
     "eyebrow": "The display system for halls and clubs",
     "h1": "One system. Five game types.",
-    "lead": "Networked LED displays for five game types: basketball, judo, circuit training, stopwatch and interval timer. More are planned and can be added to the existing hardware through online updates. The generic system gives each display a role, controlled from a phone browser. No server, no app, no recurring licence fees.",
+    "lead": "Game time, scores and training rhythm, visible to everyone in your hall: basketball, judo, circuit training, stopwatch and interval timer. You run it from your phone, with no app, server or ongoing licence fees. More game types are planned and arrive by update on the displays you already have.",
     "cta1": "Get in touch",
     "note": "We work out together what fits your club: a kit, finished units or something in between.",
     "same": "Same hardware, other game type:",
@@ -71,11 +71,11 @@
       },
       {
         "t": "No app, no server, no recurring licence fees",
-        "d": "A phone or tablet with a browser is enough. The displays handle the processing."
+        "d": "The phone or tablet you already have is enough. Nothing to install."
       },
       {
         "t": "Wireless instead of cables",
-        "d": "The displays connect over Wi-Fi and synchronise with each other. No cables between the units."
+        "d": "No cables from display to display: they find each other on the WiFi and stay in step."
       },
       {
         "t": "Several devices at once",
@@ -83,11 +83,11 @@
       },
       {
         "t": "Flexible set-up",
-        "d": "Stackable, standing on a table or hanging from a wall or ceiling. The display aligns its picture automatically to its position."
+        "d": "On a table, on the wall or from the ceiling: the picture is always the right way up."
       },
       {
-        "t": "Standard parts, free licences",
-        "d": "Off-the-shelf standard components, no special circuit board. Software under GPL, print files under CC BY-SA."
+        "t": "Repair instead of replace",
+        "d": "If something breaks, you swap just that one part."
       }
     ],
     "more": "Learn more →"
@@ -95,7 +95,7 @@
   "types": {
     "eyebrow": "Game types",
     "title": "For five game types: more are planned",
-    "sub": "The generic system lets us add game types to existing displays through online updates. No new hardware or enclosure work is needed.",
+    "sub": "A new game type comes to your displays by update. There is nothing new to buy.",
     "soon_t": "Planned",
     "soon_d": "More game types are planned; no date has been set.",
     "soon_chips": [
@@ -155,7 +155,7 @@
         "d": "From practice to game day: your officials' table gets shot clock, game time and score, and you choose how big the setup is this time."
       },
       "roles": {
-        "d": "Three GAMiq displays cover the main roles in a basketball game.",
+        "d": "Shot clock, game time and score: each task on its own display",
         "rows": [
           {
             "t": "Shot clock",
@@ -617,22 +617,22 @@
     "eyebrow": "Operation",
     "title": "For game officials: control everything by phone",
     "ticks": [
-      "Competition management and hall management can set up and manage games that take place at the same time",
-      "The different tasks of the table crew of a game each get their own role-specific controls",
-      "Only authorised phones can control the displays",
-      "Support for several languages"
+      "Several courts at once, all under control",
+      "At the officials' table everyone sees just the buttons for their task",
+      "Only approved phones are in control, nobody can interfere",
+      "In German or English"
     ]
   },
   "hardware": {
     "eyebrow": "Hardware",
     "title": "For the hall: durable, stackable and mountable on walls or ceilings",
-    "sub": "Housing made of PETG, built from standard components, adaptable to your club.",
+    "sub": "Made for everyday club life: easy to store, simple to repair, with your logo.",
     "ticks": [
-      "Robust, repairable PETG housing",
+      "Sturdy housing you can repair",
       "Stackable for transport",
-      "Aligns the picture automatically",
+      "Whichever way you set it up, the picture is the right way up",
       "Usable hanging or standing",
-      "Standard off-the-shelf components, available individually",
+      "Swap broken parts instead of buying new",
       "Customisable with your club's logo"
     ],
     "alt": "Exploded view of a GAMiq unit: back cover, frame, corners, dampers, corner covers and feet",
@@ -640,7 +640,7 @@
   },
   "open": {
     "eyebrow": "Downloads",
-    "title": "For technicians: documented and adaptable",
+    "title": "For the club's tinkerers: build and repair it yourself",
     "sub": "GAMiq has no recurring licence fees. We provide the files needed to build and repair a unit on request.",
     "cards": [
       {
@@ -687,32 +687,32 @@
     "open_title": "Build it yourself",
     "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
     "open_btn": "To the downloads →",
-    "details_title": "Technical details",
+    "details_title": "Made for everyday club life",
     "details_sub": "Scroll to explore the build",
     "details": [
       {
-        "t": "Built from standard parts",
-        "d": "Every part can be swapped on its own with an ordinary hex key. Replacements for the housing parts can be printed."
+        "t": "Repair it yourself",
+        "d": "If something breaks, you swap just that one part, with simple tools."
       },
       {
-        "t": "Break-resistant housing",
-        "d": "Frame, corners and back cover made of sturdy PETG."
+        "t": "Built for the hall",
+        "d": "The sturdy housing stands up to transport, set-up and take-down."
       },
       {
-        "t": "Power supply",
-        "d": "By USB from a power bank, or straight from the mains with the built-in power supply."
+        "t": "Power wherever you need it",
+        "d": "From the wall socket or from a power bank."
       },
       {
-        "t": "LED matrix display",
-        "d": "Display technology as in professional stadium perimeter boards, to stay clearly readable even from mid-hall."
+        "t": "Readable from far away",
+        "d": "Large, bright digits, even from mid-hall."
       },
       {
-        "t": "Rubber feet and rubber corners",
-        "d": "Feet and rubber corners are made of TPU to absorb knocks in everyday hall use."
+        "t": "Stands securely",
+        "d": "Rubber feet and rubber corners absorb knocks."
       },
       {
-        "t": "Tell the units apart",
-        "d": "The corner covers come in different colours, to configure each unit individually."
+        "t": "Tell them apart at a glance",
+        "d": "With their own corner colours, your helpers know which display goes where."
       },
       {
         "t": "Flexible mounting",
@@ -819,7 +819,7 @@
           },
           {
             "t": "All units identical",
-            "d": "All units are identical in build and can take on any task. One display can replace any other."
+            "d": "If one display fails, another takes over its task."
           },
           {
             "t": "From one display to five",
@@ -840,7 +840,7 @@
           },
           {
             "t": "No server, no cloud",
-            "d": "The displays bring everything with them that is needed on site."
+            "d": "Works even without internet in the hall."
           },
           {
             "t": "No running costs",
@@ -882,15 +882,15 @@
         "items": [
           {
             "t": "Bright LED display",
-            "d": "A 64×64 LED matrix with large, bright digits."
+            "d": "Large, bright digits, readable from far away."
           },
           {
             "t": "Standard components",
-            "d": "Off-the-shelf standard components, no special circuit board."
+            "d": "Common off-the-shelf parts instead of custom-made ones."
           },
           {
             "t": "Easy to repair",
-            "d": "Make spare parts yourself on a 3D printer."
+            "d": "Housing parts can be printed again."
           }
         ]
       }
