@@ -766,10 +766,6 @@ h2 {
   align-items: center;
 }
 
-.split.rev>:first-child {
-  order: 2;
-}
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -816,9 +812,6 @@ ul.tick li:before {
     grid-template-columns: 1fr;
   }
 
-  .split.rev>:first-child {
-    order: 0;
-  }
 }
 
 /* ======================================================================
@@ -911,54 +904,9 @@ ul.tick li:before {
 
 /* ======================================================================
  * Roles
- * Landing page chapter "Roles": one box per game type with a table of role, panel pictures and phone page.
- * Used by: home-blocks.njk.
+ * Panel pictures of the roles of a game type (setup.njk, macro roles).
+ * Used by: setup.njk.
  * ====================================================================== */
-
-.rolebox {
-  margin-bottom: var(--sp-8);
-}
-
-.rolebox h3 {
-  font: 800 var(--fs-24)/1.2 var(--font-num);
-  margin: 0 0 var(--sp-1);
-}
-
-.rolebox>p {
-  margin: 0 0 var(--sp-4);
-  color: var(--muted);
-}
-
-table.rl {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-table.rl th {
-  font-size: var(--fs-13);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  text-align: left;
-  padding: 0 var(--sp-3) var(--sp-3);
-  font-weight: 700;
-}
-
-table.rl td {
-  padding: var(--sp-3);
-  border-top: var(--stroke) solid var(--line);
-  vertical-align: middle;
-}
-
-table.rl td b {
-  display: block;
-  font-size: var(--fs-18);
-}
-
-table.rl td span {
-  color: var(--muted);
-  font-size: var(--fs-14);
-}
 
 /* panel pictures of a role (small display frames in a row); 90 px wide, a fifth of the cell on phones */
 .sx {
@@ -975,59 +923,7 @@ table.rl td span {
   flex: none;
 }
 
-table.rl td:first-child {
-  width: 25%;
-}
-
-table.rl td.ui {
-  width: 190px;
-}
-
-table.rl td.ui .phc {
-  width: 150px;
-}
-
-/* up to 700 px the table becomes a stack: the header row and the middle column (panel texts)
-   are hidden, every cell is a full-width block */
 @media(max-width: 700px) {
-  table.rl,
-  table.rl tbody {
-    display: block;
-    width: 100%;
-  }
-
-  table.rl thead {
-    display: none;
-  }
-
-  table.rl th:nth-child(2) {
-    display: none;
-  }
-
-  table.rl tr {
-    display: block;
-    border-top: var(--stroke) solid var(--line);
-    padding: var(--sp-3) 0;
-  }
-
-  table.rl td {
-    display: block;
-    border: 0;
-  }
-
-  table.rl td:first-child,
-  table.rl td.ui {
-    width: auto;
-  }
-
-  table.rl td.ui .phc {
-    width: min(190px, 60%);
-  }
-
-  table.rl td b {
-    margin-bottom: var(--sp-1);
-  }
-
   .sx .gq {
     width: calc((100% - 4*var(--sp-2))/5);
     max-width: 90px;
