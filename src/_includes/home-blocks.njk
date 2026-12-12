@@ -26,7 +26,7 @@
 {# Chapter Game day (#spieltag): t.steps, numbered timeline, no pictures. #}
 <section id="spieltag"><div class="wrap">
  <div class="eyebrow">{{ t.steps.eyebrow }}</div><h2>{{ t.steps.title }}</h2><p class="sub">{{ t.steps.sub }}</p>
- <ol class="steps">{% for i in t.steps.items %}<li><b>{{ i.t }}</b><span>{{ i.d }}</span></li>{% endfor %}</ol></div></section>
+ <ol class="steps">{% for i in t.steps.items %}<li><b>{{ i.t }}</b><span>{{ i.d }}</span></li>{% endfor %}</ol><p style="margin-top:var(--sp-6)"><a href="{{ t.steps.manual.href }}">{{ t.steps.manual.l }}</a></p></div></section>
 {# Chapter Core (no id): t.core, numbered cards, link to the features page. #}
 <section class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.core.eyebrow }}</div><h2>{{ t.core.title }}</h2>{% if t.core.sub %}<p class="sub">{{ t.core.sub }}</p>{% endif %}
@@ -54,7 +54,7 @@
 {# Chapter Open and manual (#downloads): t.open.cards; link targets come from the language file. #}
 <section id="downloads" class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.open.eyebrow }}</div><h2>{{ t.open.title }}</h2><p class="sub">{{ t.open.sub }}</p>
- <div class="grid">{% for c in t.open.cards %}{% if c.l %}<div class="card go"><b><a class="more" href="{{ c.href }}">{{ c.t }}</a></b><p>{{ c.d }}</p><span class="to">{{ c.l }}</span></div>{% else %}<div class="card"><b>{{ c.t }}</b><p>{{ c.d }}</p></div>{% endif %}{% endfor %}</div></div></section>
+ <div class="grid two">{% for c in t.open.cards %}{% if c.l %}<div class="card go"><b><a class="more" href="{{ c.href }}">{{ c.t }}</a></b><p>{{ c.d }}</p><span class="to">{{ c.l }}</span></div>{% else %}<div class="card"><b>{{ c.t }}</b><p>{{ c.d }}</p></div>{% endif %}{% endfor %}</div></div></section>
 {# Chapter Contact (#kontakt): t.contact; form that prepares a mail in the visitor's mail program (script at the end of this file). #}
 <section id="kontakt"><div class="wrap contact">
  <div><div class="eyebrow">{{ t.contact.eyebrow }}</div><h2>{{ t.contact.title }}</h2><p class="sub">{{ t.contact.sub }}</p>
