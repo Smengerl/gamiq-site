@@ -4,7 +4,7 @@
    Included from: base.njk and base-sub.njk.
 -#}
 <nav><div class="wrap"><a class="logo" href="{{ up or "./" }}"><i></i>GAMiq</a>
-<div class="links"><a href="{{ up }}features/">{{ t.nav.features }}</a><div class="dd"><a class="dd-t" href="{{ up }}#spielarten" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</a><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/">{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}#ausbau">{{ t.nav.build }}</a><a href="{{ up }}hardware/">{{ t.nav.hardware }}</a><a href="{{ up }}#downloads">{{ t.nav.open }}</a><a href="{{ up }}faq/">{{ t.nav.faq }}</a></div>
+<div class="links"><a href="{{ up }}features/">{{ t.nav.features }}</a><div class="dd"><a class="dd-t" href="{{ up }}#spielarten" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</a><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/">{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}#ausbau">{{ t.nav.build }}</a><a href="{{ up }}hardware/">{{ t.nav.hardware }}</a><a href="{{ up }}#downloads">{{ t.nav.open }}</a><a href="{{ t.open.cards[0].href }}">{{ t.nav.manual }}</a><a href="{{ up }}faq/">{{ t.nav.faq }}</a></div>
 <a class="lang" href="{{ langhref }}">{{ t.nav.other_lang }}</a><a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>
 <script>
 // Touch screens have no hover: the first tap on "Game types" opens the menu, the second follows the link.
