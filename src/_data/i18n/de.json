@@ -59,7 +59,11 @@
         "t": "Spielen",
         "d": "Steuern Sie alle verbundenen Anzeigen vom Tablet oder Handy, mit bis zu 3 Geräten gleichzeitig."
       }
-    ]
+    ],
+    "manual": {
+      "l": "Mit Bildern im Handbuch →",
+      "href": "https://smengerl.github.io/gamiq-releases/de/#every-start"
+    }
   },
   "core": {
     "eyebrow": "Das Wichtigste",
@@ -644,12 +648,6 @@
     "sub": "Für GAMiq fallen keine laufenden Lizenzkosten an. Unterlagen für Selbstbau und Reparaturen geben wir auf Anfrage heraus.",
     "cards": [
       {
-        "t": "Anleitung",
-        "d": "Aufbau, erster Start, Update und Hilfe, mit Bildern der Anzeigen.",
-        "l": "Zur Anleitung →",
-        "href": "https://smengerl.github.io/gamiq-releases/de/"
-      },
-      {
         "t": "Download",
         "d": "Aktuelle Firmware und Release-Notes.",
         "l": "Zu den Releases →",
@@ -917,7 +915,9 @@
       },
       {
         "q": "Wie kommen Updates auf die Anzeigen?",
-        "a": "Über das WLAN, direkt in den Einstellungen auf der Bedienseite, ohne Techniker und ohne das Gehäuse zu öffnen. Dafür braucht das WLAN Internet. Schlägt ein Update fehl, läuft die alte Version weiter."
+        "a": "Über das WLAN, direkt in den Einstellungen auf der Bedienseite, ohne Techniker und ohne das Gehäuse zu öffnen. Dafür braucht das WLAN Internet. Schlägt ein Update fehl, läuft die alte Version weiter.",
+        "l": "So läuft ein Update →",
+        "href": "https://smengerl.github.io/gamiq-releases/de/#update"
       },
       {
         "q": "Wie viele Handys können gleichzeitig bedienen?",
@@ -942,6 +942,12 @@
       {
         "q": "Was kostet es?",
         "a": "Das hängt davon ab, was Sie brauchen: Bausatz, fertige Geräte oder etwas dazwischen. Schreiben Sie uns, dann klären wir das gemeinsam."
+      },
+      {
+        "q": "Was tun, wenn etwas nicht klappt?",
+        "a": "Das Handbuch zeigt zu den häufigsten Fällen, was zu tun ist: Verbindung unterbrochen, Koppeln, Ton und Strom.",
+        "l": "Zur Fehlersuche →",
+        "href": "https://smengerl.github.io/gamiq-releases/de/#troubleshooting"
       }
     ],
     "cta_title": "Passt das zu Ihrem Verein?",

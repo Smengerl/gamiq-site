@@ -59,7 +59,11 @@
         "t": "Play",
         "d": "Control all connected displays from a tablet or phone, with up to 3 devices at once."
       }
-    ]
+    ],
+    "manual": {
+      "l": "With pictures in the manual →",
+      "href": "https://smengerl.github.io/gamiq-releases/en/#every-start"
+    }
   },
   "core": {
     "eyebrow": "What matters",
@@ -644,12 +648,6 @@
     "sub": "GAMiq has no recurring licence fees. We provide the files needed to build and repair a unit on request.",
     "cards": [
       {
-        "t": "Manual",
-        "d": "Set-up, first start, update and help, with pictures of the displays.",
-        "l": "To the manual →",
-        "href": "https://smengerl.github.io/gamiq-releases/en/"
-      },
-      {
         "t": "Download",
         "d": "Current firmware and release notes.",
         "l": "To the releases →",
@@ -917,7 +915,9 @@
       },
       {
         "q": "How do updates get onto the displays?",
-        "a": "Over Wi-Fi, right in the settings of the control page, with no technician and without opening the enclosure. The Wi-Fi needs internet for that. If an update fails, the old version keeps running."
+        "a": "Over Wi-Fi, right in the settings of the control page, with no technician and without opening the enclosure. The Wi-Fi needs internet for that. If an update fails, the old version keeps running.",
+        "l": "How an update works →",
+        "href": "https://smengerl.github.io/gamiq-releases/en/#update"
       },
       {
         "q": "How many phones can operate at once?",
@@ -942,6 +942,12 @@
       {
         "q": "What does it cost?",
         "a": "That depends on what you need: a kit, finished units or something in between. Write to us and we work it out together."
+      },
+      {
+        "q": "What if something does not work?",
+        "a": "The manual says what to do in the most common cases: lost connection, pairing, sound and power.",
+        "l": "To troubleshooting →",
+        "href": "https://smengerl.github.io/gamiq-releases/en/#troubleshooting"
       }
     ],
     "cta_title": "Does that fit your club?",
