@@ -7,9 +7,9 @@
                     The callout of a step is a card in the left column (class co); the 3D scene replaces the picture (.dfall) as soon as it has loaded.
                     Without script: the picture of the last step and the list of all steps below it.
                     Styled by "Technical drawing" in site.css.
-   exploded(st, label)  the exploded view alone (the still of step 0), for the landing page chapter Hardware; the page is one folder deep (../drawing/).
+   exploded(st, label)  the exploded view alone (step 0 without its empty margins, drawing/exploded.webp), for the landing page chapter Hardware; the page is one folder deep (../drawing/).
    Included from: pages/hardware.njk, home-blocks.njk. -#}
-{%- macro exploded(st, label) %}<img class="expl" src="../drawing/step-0.webp" width="{{ st.w }}" height="{{ st.h }}" alt="{{ label }}" loading="lazy">{% endmacro -%}
+{%- macro exploded(st, label) %}<img class="expl" src="../drawing/exploded.webp" width="{{ st.exploded.w }}" height="{{ st.exploded.h }}" alt="{{ label }}" loading="lazy">{% endmacro -%}
 {%- macro details(pg, dr, st) %}{% set D = pg.details | length %}
 <section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
  <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p>

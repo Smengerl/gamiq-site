@@ -17,7 +17,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 
 mkdirSync("src/drawing", { recursive: true });
 // the templates need the size of the pictures: record it first, the fingerprint when the pictures exist
-writeFileSync("src/_data/stills.json", JSON.stringify({ w: W, h: H, hash: "" }, null, 2) + "\n");
+writeFileSync("src/_data/stills.json", JSON.stringify({ w: W, h: H, exploded: { w: W, h: H }, hash: "" }, null, 2) + "\n");
 const build = spawnSync("npx", ["eleventy"], { stdio: "inherit" });
 if (build.status) process.exit(build.status);
 
@@ -30,6 +30,7 @@ const server = createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const url = `http://127.0.0.1:${server.address().port}${PAGE}`;
+let exploded;
 
 let browser;
 try {
@@ -45,9 +46,14 @@ try {
     await sharp(Buffer.from(png.split(",")[1], "base64")).webp({ quality: 84, effort: 6 }).toFile(`src/drawing/step-${n}.webp`);
     console.log(`step-${n}.webp`);
   }
+  // The landing page shows the exploded view as large as the 3D unit: step 0 at twice the density, without its empty margins.
+  const big = await page.evaluate(([w, h]) => window.gamiqStills(0, w, h, 2), [W, H]);
+  if (!big) throw new Error("exploded view: the scene gave no picture");
+  exploded = await sharp(Buffer.from(big.split(",")[1], "base64")).trim().webp({ quality: 84, effort: 6 }).toFile("src/drawing/exploded.webp");
+  console.log("exploded.webp");
 } finally {
   if (browser) await browser.close();
   server.close();
 }
-writeFileSync("src/_data/stills.json", JSON.stringify({ w: W, h: H, hash: inputsHash() }, null, 2) + "\n");
+writeFileSync("src/_data/stills.json", JSON.stringify({ w: W, h: H, exploded: { w: exploded.width, h: exploded.height }, hash: inputsHash() }, null, 2) + "\n");
 console.log(`stills: ${N} pictures, ${W}x${H}`);
