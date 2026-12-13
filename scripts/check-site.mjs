@@ -1,6 +1,7 @@
 // Checks of the build: internal links resolve, images exist, every page has lang and one h1, size budget of the page without images.
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
+import { buildSync } from "esbuild";
 import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
 const root = "_site";
 const pages = [];
@@ -30,15 +31,14 @@ for (const p of njk) {
   const body = readFileSync(p, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
   if (!/^\{#-?\s/.test(body)) err(`${p}: no header comment ({# task, inputs, included from #})`);
 }
-// Pictures that show text but exist only in German: listed, not an error (see scripts/sync-media.mjs).
-if (existsSync("src/assets/untranslated.json")) {
-  for (const [lang, files] of Object.entries(JSON.parse(readFileSync("src/assets/untranslated.json", "utf8")))) console.log(`note: ${files.length} pictures on the ${lang} pages show German texts: ${files.join(", ")}`);
-}
 // What the assets were synced from (scripts/sync-state.mjs): gamiq compares it with its own tree.
 try {
   const s = JSON.parse(readFileSync("src/sync.json", "utf8"));
   for (const k of ["gamiq", "pictures", "tokens"]) if (!/^[0-9a-f]{40,64}$/.test(s[k] || "")) err(`src/sync.json: ${k} is not a hash; run npm run sync`);
 } catch { err("src/sync.json is missing or not JSON; run npm run sync"); }
+// The 3D bundle is committed: it matches its source (same options as `npm run build:scene`).
+const scene = buildSync({ entryPoints: ["scripts/scene3d.src.js"], bundle: true, minify: true, format: "iife", legalComments: "none", write: false });
+if (scene.outputFiles[0].text !== readFileSync("src/js/scene3d.js", "utf8")) err("src/js/scene3d.js does not match scripts/scene3d.src.js; run npm run build:scene");
 // The still pictures of the Hardware page are made from the 3D scene (scripts/build-stills.mjs): they exist and are not older than their inputs.
 try {
   const st = JSON.parse(readFileSync("src/_data/stills.json", "utf8"));

@@ -648,10 +648,10 @@
     "sub": "Für GAMiq fallen keine laufenden Lizenzkosten an. Unterlagen für Selbstbau und Reparaturen geben wir auf Anfrage heraus.",
     "cards": [
       {
-        "t": "Download",
-        "d": "Aktuelle Firmware und Release-Notes.",
-        "l": "Zu den Releases →",
-        "href": "https://github.com/Smengerl/gamiq-releases/releases"
+        "t": "Updates",
+        "d": "Updates kommen per WLAN auf die Anzeigen, auf Wunsch automatisch. Hier können Sie die Funktionen aller Updates einsehen.",
+        "l": "Zu den Release-Notes →",
+        "href": "https://smengerl.github.io/gamiq-releases/official/index.html"
       },
       {
         "t": "Quellcode und Bauunterlagen",

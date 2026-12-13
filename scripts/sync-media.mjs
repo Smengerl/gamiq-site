@@ -1,8 +1,8 @@
 // Copies the pictures of the site from the gamiq repository (docs/design/site-pictures, made by `ui_doc.py site`, gamiq#531) and resizes them. Originals stay there.
 // The manifest of that folder names every picture and language; this script keeps no list of its own. Pictures that show text exist per language: src/assets/<lang>/panels
 // (WebP, one round dot per pixel, see CELL/DOT), src/assets/<lang>/phone (web UI at 390 px) and tablet_*.png there (web UI at 820 px, scaled to half size); the languages are the files in src/_data/i18n/.
-// A language of the site that the manifest lacks fails the sync; pictures that are not translated are listed in src/assets/untranslated.json (empty when all are).
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+// A language of the site that the manifest lacks fails the sync. The picture folders are emptied first, so a picture renamed or removed at the source does not stay.
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
 const repo = resolve(process.env.GAMIQ_REPO || "../gamiq");
@@ -41,6 +41,7 @@ if (lacking.length || missing.length) {
 }
 const tabletSizes = {};
 for (const lang of langs) {
+  for (const d of ["panels", "phone"]) rmSync(`${out}/${lang}/${d}`, { recursive: true, force: true });
   mkdirSync(`${out}/${lang}/panels`, { recursive: true });
   mkdirSync(`${out}/${lang}/phone`, { recursive: true });
   for (const n of panels) await dots(`${pics}/${lang}/panels/${n}.png`, `${out}/${lang}/panels/${n}.webp`);
@@ -50,8 +51,6 @@ for (const lang of langs) {
     tabletSizes[n] = { w: info.width, h: info.height };
   }
 }
-// Pictures that show text in German on pages of another language: listed for the check (npm run check prints them).
-writeFileSync(`${out}/untranslated.json`, "{}\n");   // every language has its own pictures now (gamiq#531)
 const big = sizes.filter(([, b]) => b > LIMIT_KB * 1024);
 console.log(`panel pictures: ${sizes.length}, largest ${Math.round(Math.max(...sizes.map(([, b]) => b)) / 1024)} KB, total ${Math.round(sizes.reduce((a, [, b]) => a + b, 0) / 1024)} KB`);
 if (big.length) { console.error(`Over ${LIMIT_KB} KB:\n${big.map(([f, b]) => `  ${f} ${Math.round(b / 1024)} KB`).join("\n")}`); process.exit(1); }
