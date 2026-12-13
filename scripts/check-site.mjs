@@ -43,6 +43,7 @@ if (scene.outputFiles[0].text !== readFileSync("src/js/scene3d.js", "utf8")) err
 try {
   const st = JSON.parse(readFileSync("src/_data/stills.json", "utf8"));
   for (let n = 0; n < stepCount(); n++) if (!existsSync(`src/drawing/step-${n}.webp`)) err(`src/drawing/step-${n}.webp is missing; run npm run build:stills`);
+  if (!existsSync("src/drawing/exploded.webp")) err("src/drawing/exploded.webp is missing; run npm run build:stills");
   if (st.hash !== inputsHash()) err("the still pictures are older than the 3D model, the scene, the steps or the tokens; run npm run sync (or npm run build:stills)");
 } catch (e) { err(`src/_data/stills.json: ${e.message}; run npm run build:stills`); }
 console.log(bad ? `site: ${bad} problem(s)` : `site: ${pages.length} pages ok`);
