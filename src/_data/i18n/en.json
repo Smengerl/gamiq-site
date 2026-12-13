@@ -648,10 +648,10 @@
     "sub": "GAMiq has no recurring licence fees. We provide the files needed to build and repair a unit on request.",
     "cards": [
       {
-        "t": "Download",
-        "d": "Current firmware and release notes.",
-        "l": "To the releases →",
-        "href": "https://github.com/Smengerl/gamiq-releases/releases"
+        "t": "Updates",
+        "d": "Updates reach the displays over Wi-Fi, automatically if you like. See here what every update brings.",
+        "l": "To the release notes →",
+        "href": "https://smengerl.github.io/gamiq-releases/official/index.html"
       },
       {
         "t": "Source repository and build files",
