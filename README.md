@@ -29,10 +29,12 @@ npm run check    # i18n parity, build, links, one h1 per page, size budget
 | `src/_includes/pages/` | One template per sub page (`faq`, `features`, `hardware`, `imprint`, `licences`, `privacy`) and `game.njk` for all game type pages | yes |
 | `src/_data/i18n/<lang>.json` | All texts, one file per language; the list of files is the list of languages | yes |
 | `src/_data/*.js` | Data for the templates: `languages.js` (from the i18n files), `pagelist.js` (sub pages), `build.js` (cache-busting stamp); `games.json` (the game types: slug, panel pictures, roles, set-ups), **written by `npm run sync`** from the manifest of the gamiq repository, where each game type's `game.json` names what the site shows (`docs/dev/game-registry.md` there) | yes |
-| `src/js/chapters.js` | Script file of the site (besides two small inline scripts in `nav.njk` and `home-blocks.njk`): parallax of the background layer, repeats the court tile, chapter dots and snap mode on the landing page (works without it, see the header comment) | yes |
+| `src/js/` | Scripts of the site (besides two small inline scripts in `nav.njk` and `home-blocks.njk`): `chapters.js` (parallax of the background layer, repeats the court tile, chapter dots and snap mode on the landing page, which works without it), `drawing.js` (the Hardware page drawing), `home3d.js` (the 3D unit on the landing page); see the header comments | yes |
+| `src/js/scene3d.js` | Bundle of `scripts/scene3d.src.js`, made by `npm run build:scene` | no, generated |
+| `src/model/`, `src/drawing/` | The 3D model (`unit.glb`) and the still pictures of the Hardware page, made by `npm run sync` (or `build:model`, `build:stills`) | no, generated |
 | `src/css/site.css` | Styles of the site, sections in page order | yes |
 | `src/css/tokens.css` | Design tokens of the gamiq repository | no, synced (`npm run sync`) |
-| `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (web UI pictures with text, one folder per language; `tablet_*.png` are the page at 820 px, scaled to half size), `photos/`, `untranslated.json` (pictures that still show German on other languages, empty since gamiq#531). All from `docs/design/site-pictures` of the gamiq repository (made there by `ui_doc.py site`, named by its `manifest.json`) | no, synced |
+| `src/assets/` | `<lang>/panels` (WebP, every pixel of the 64 x 64 matrix as a round dot, made by the sync; cell size and dot size are constants in `scripts/sync-media.mjs`) and `<lang>/phone` (web UI pictures with text, one folder per language; `tablet_*.png` are the page at 820 px, scaled to half size), `photos/`. All but `photos/` from `docs/design/site-pictures` of the gamiq repository (made there by `ui_doc.py site`, named by its `manifest.json`) | no, synced |
 | `scripts/` | `sync-tokens.mjs` and `sync-media.mjs` (copy from `../gamiq`), `check-i18n.mjs` and `check-site.mjs` (checks of `npm run check`) | yes |
 | `.github/` | Workflows `check.yml` (checks on every push) and `pages.yml` (deployment to GitHub Pages), `dependabot.yml` | yes |
 | `eleventy.config.js` | Eleventy settings: input `src`, output `_site`, `src/assets` and `src/css` copied as they are | yes |
@@ -52,5 +54,4 @@ Every `.njk` file starts with a comment that names its task, its inputs and wher
 - `src/css/site.css` format: one selector and one declaration per line, a blank line between rules, no line above 120 characters;
   sections in page order, each with a header comment naming the area and the template that uses it; a media query stands directly after the rules it changes.
 - Paths are language-neutral below `/<lang>/` (`/de/`, `/en/`); the folder name is `meta.lang` of the language file.
-- Status: skeleton with the home page in German and English; imprint, privacy and the open page are stubs until the preconditions of #472 are settled. Contact address is `TBD`.
 - Licence of the code: GPL-3.0-or-later, see [`LICENSE`](LICENSE). Pictures from the gamiq repository: CC BY-SA 4.0, see [`LICENSE-pictures`](LICENSE-pictures).
