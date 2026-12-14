@@ -1,4 +1,4 @@
-// What the sync takes from the gamiq repository, and the fingerprints of it. gamiq (ship/sitecheck.py) computes the same two
+// What the sync takes from the gamiq repository, and the fingerprints of it. gamiq (ship/sitecheck.py) computes the same
 // fingerprints from its own tree and compares them with src/sync.json of this repository: that is how a change of gamiq
 // that the site has not taken yet is found (gamiq#546). Change a rule here and there together.
 import { createHash } from "node:crypto";
