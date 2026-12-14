@@ -9,7 +9,7 @@
 {% endfor %}<link rel="stylesheet" href="../../css/tokens.css?v={{ build }}"><link rel="stylesheet" href="../../css/site.css?v={{ build }}">
 </head><body>
 {% set bgcourt = true %}{% include "bg.njk" %}
-{% set t = P.L.t %}{% set up = "../" %}{% set langhref = "../../" + t.nav.other_lang_code + "/" + P.slug + "/" %}{% include "nav.njk" %}
+{% set t = P.L.t %}{% set up = "../" %}{% set langpath = P.slug + "/" %}{% include "nav.njk" %}
 {{ content | safe }}
 {% include "footer.njk" %}
 {% if P.slug == "hardware" %}<script src="../../js/drawing.js?v={{ build }}" defer></script>
