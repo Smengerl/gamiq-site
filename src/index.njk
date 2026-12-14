@@ -1,0 +1,18 @@
+---
+permalink: index.html
+eleventyExcludeFromCollections: true
+---
+{#- The root page sends on to a language: the browser's, else English, else the first; without script to German, else the first. Every language of
+    src/_data/i18n/ is linked. -#}
+{%- set fallback = languages[0].lang %}{% for X in languages %}{% if X.lang == "de" %}{% set fallback = "de" %}{% endif %}{% endfor %}<!doctype html>
+<html lang="{{ fallback }}"><head><meta charset="utf-8"><title>GAMiq</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url={{ fallback }}/">
+<script>
+(function () {
+  var have = [{% for X in languages %}"{{ X.lang }}"{% if not loop.last %},{% endif %}{% endfor %}], want = (navigator.language || "").slice(0, 2).toLowerCase();
+  location.replace((have.indexOf(want) >= 0 ? want : have.indexOf("en") >= 0 ? "en" : have[0]) + "/");
+})();
+</script>
+<link rel="canonical" href="{{ fallback }}/"></head>
+<body><p>{% for X in languages %}<a href="{{ X.lang }}/">{{ X.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p></body></html>
