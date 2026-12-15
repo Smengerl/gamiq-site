@@ -5,13 +5,23 @@
    Included from: base.njk and base-sub.njk.
 -#}
 <nav><div class="wrap"><a class="logo" href="{{ up or "./" }}"><i></i>GAMiq</a>
-<div class="links"><a href="{{ up }}features/"{% if langpath == "features/" %} aria-current="page"{% endif %}>{{ t.nav.features }}</a><div class="dd"><button type="button" class="dd-t" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</button><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/"{% if langpath == g.slug + "/" %} aria-current="page"{% endif %}>{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}system/"{% if langpath == "system/" %} aria-current="page"{% endif %}>{{ t.nav.system }}</a><a href="{{ up }}hardware/"{% if langpath == "hardware/" %} aria-current="page"{% endif %}>{{ t.nav.hardware }}</a><a href="{{ up }}manual/"{% if langpath == "manual/" %} aria-current="page"{% endif %}>{{ t.nav.manual }}</a><a href="{{ up }}updates/"{% if langpath == "updates/" %} aria-current="page"{% endif %}>{{ t.nav.updates }}</a></div>
+<div class="row"><button type="button" class="more-l" tabindex="-1" aria-hidden="true">«</button><div class="links"><a href="{{ up }}features/"{% if langpath == "features/" %} aria-current="page"{% endif %}>{{ t.nav.features }}</a><div class="dd"><button type="button" class="dd-t" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</button><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/"{% if langpath == g.slug + "/" %} aria-current="page"{% endif %}>{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}system/"{% if langpath == "system/" %} aria-current="page"{% endif %}>{{ t.nav.system }}</a><a href="{{ up }}hardware/"{% if langpath == "hardware/" %} aria-current="page"{% endif %}>{{ t.nav.hardware }}</a><a href="{{ up }}manual/"{% if langpath == "manual/" %} aria-current="page"{% endif %}>{{ t.nav.manual }}</a><a href="{{ up }}updates/"{% if langpath == "updates/" %} aria-current="page"{% endif %}>{{ t.nav.updates }}</a></div><button type="button" class="more-r" tabindex="-1" aria-hidden="true">»</button></div>
 {% for X in languages %}{% if X.lang != t.meta.lang %}<a class="lang" href="../{{ up }}{{ X.lang }}/{{ langpath }}">{{ X.name }}</a>{% endif %}{% endfor %}<a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>
 <script>
-// Narrow windows: the row of entries scrolls sideways; show the entry of the open page.
+// Narrow windows: the row of entries scrolls sideways. The entry of the open page is shown; » and « say there is more and scroll there.
 (function () {
-  var c = document.querySelector("nav .links [aria-current]"), row = document.querySelector("nav .links");
+  var row = document.querySelector("nav .links"), c = row.querySelector("[aria-current]");
+  var l = document.querySelector("nav .more-l"), r = document.querySelector("nav .more-r");
+  function marks() {
+    l.classList.toggle("on", row.scrollLeft > 4);
+    r.classList.toggle("on", row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }
+  l.addEventListener("click", function () { row.scrollBy({ left: -row.clientWidth * 0.7, behavior: "smooth" }); });
+  r.addEventListener("click", function () { row.scrollBy({ left: row.clientWidth * 0.7, behavior: "smooth" }); });
+  row.addEventListener("scroll", marks, { passive: true });
+  addEventListener("resize", marks);
   if (c) row.scrollLeft = c.getBoundingClientRect().right - row.getBoundingClientRect().right + 24;
+  marks();
 })();
 // Touch screens have no hover: a tap on "Game types" opens and closes the menu, a tap elsewhere closes it.
 document.querySelectorAll(".dd").forEach(function (d) {
