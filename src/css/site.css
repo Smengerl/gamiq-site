@@ -27,6 +27,16 @@
   box-sizing: border-box;
 }
 
+:root {
+  --navh: 67px;   /* the height of the title bar */
+}
+
+@media(max-width: 980px) {
+  :root {
+    --navh: 99px;   /* two rows */
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -152,6 +162,23 @@ nav .dd:has([aria-current]) > .dd-t {
   color: #fff;
 }
 
+nav .links .dd {
+  align-items: stretch;
+}
+
+nav .dd-t {
+  position: relative;
+}
+
+nav .row {
+  display: contents;
+}
+
+nav .more-l,
+nav .more-r {
+  display: none;
+}
+
 /* The entry of the open page: an accent bar on the line under the header, the same as on the release site. The stroke thickens the
    letters without changing their width, so nothing moves from page to page. */
 nav .links > a,
@@ -172,7 +199,7 @@ nav .dd:has([aria-current]) > .dd-t {
 }
 
 nav .links > a[aria-current]::after,
-nav .dd:has([aria-current])::after {
+nav .dd:has([aria-current]) > .dd-t::before {
   content: "";
   position: absolute;
   left: 0;
@@ -266,6 +293,7 @@ nav .btn {
 /* Narrow windows: the entries take a row of their own that scrolls sideways; the drop-down hangs on the header, so the row does not clip it. */
 @media(max-width: 980px) {
   nav .wrap {
+    padding-top: var(--sp-3);
     flex-wrap: wrap;
     row-gap: 0;
     column-gap: var(--sp-3);
@@ -275,9 +303,44 @@ nav .btn {
     margin-left: auto;
   }
 
-  nav .links {
+  nav .row {
+    display: flex;
     order: 3;
     flex-basis: 100%;
+    min-width: 0;
+  }
+
+  /* the marks keep their place, so the entries do not move when one appears */
+  nav .more-l,
+  nav .more-r {
+    display: block;
+    flex: none;
+    width: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: 800 var(--fs-18) var(--font-ui);
+    visibility: hidden;
+    cursor: pointer;
+  }
+
+  nav .more-l {
+    margin-left: calc(-1 * var(--sp-2));
+  }
+
+  nav .more-r {
+    margin-right: calc(-1 * var(--sp-2));
+  }
+
+  nav .more-l.on,
+  nav .more-r.on {
+    visibility: visible;
+  }
+
+  nav .links {
+    flex: 1;
+    min-width: 0;
     margin-left: 0;
     min-height: var(--touch);
     overflow-x: auto;
@@ -1065,6 +1128,13 @@ header.pghead {
   padding: var(--sp-12) 0 var(--sp-6);
 }
 
+/* narrow windows: the content starts close under the title bar */
+@media(max-width: 980px) {
+  header.pghead {
+    padding-top: var(--sp-6);
+  }
+}
+
 .legal {
   max-width: 46em;
 }
@@ -1162,7 +1232,7 @@ html::-webkit-scrollbar {
 
 html.snap {
   scroll-snap-type: y proximity;
-  scroll-padding-top: 67px;
+  scroll-padding-top: var(--navh);
 }
 
 .snap .hero,
@@ -1185,7 +1255,7 @@ html.snap {
   .snap .hero,
   .snap .pghead,
   .snap section {
-    min-height: calc(100svh - 67px);
+    min-height: calc(100svh - var(--navh));
     display: grid;
     align-content: center;
   }
@@ -1218,7 +1288,7 @@ html.snap {
 
 /* the last chapter and the footer fill the window together: scrolled to the end, only that chapter shows, not the rest of the one before (--fh: footer height, chapters.js) */
 .snap > body > section:last-of-type {
-  min-height: calc(100svh - 67px - var(--fh, 0px));
+  min-height: calc(100svh - var(--navh) - var(--fh, 0px));
 }
 
 .rail {
@@ -1444,17 +1514,17 @@ html.stepped .build {
   padding: 0;
   align-content: normal;
   min-height: 0;
-  height: calc(var(--steps) * (100vh - 67px));
-  height: calc(var(--steps) * (100svh - 67px));
+  height: calc(var(--steps) * (100vh - var(--navh)));
+  height: calc(var(--steps) * (100svh - var(--navh)));
   position: relative;
   scroll-snap-align: none;
 }
 
 html.stepped .build .stage {
   position: sticky;
-  top: 67px;
-  height: calc(100vh - 67px);
-  height: calc(100svh - 67px);
+  top: var(--navh);
+  height: calc(100vh - var(--navh));
+  height: calc(100svh - var(--navh));
   display: grid;
   align-content: center;
 }
@@ -1472,8 +1542,8 @@ html.stepped .build .anchors {
 
 html.stepped .build .anchors i {
   display: block;
-  height: calc(100vh - 67px);
-  height: calc(100svh - 67px);
+  height: calc(100vh - var(--navh));
+  height: calc(100svh - var(--navh));
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
@@ -1796,8 +1866,8 @@ html.stepped .dt .dsheet .co.on {
     grid-template-columns: minmax(220px, 34%) 1fr;
     grid-template-rows: auto auto 1fr;
     column-gap: var(--sp-6);
-    height: calc(100vh - 67px);
-    height: calc(100svh - 67px);
+    height: calc(100vh - var(--navh));
+    height: calc(100svh - var(--navh));
     padding-top: var(--sp-6);
     padding-bottom: var(--sp-4);
     box-sizing: border-box;
@@ -1963,8 +2033,8 @@ html.stepped .dt .dsheet .co.on {
     display: block;
     position: relative;
     overflow: hidden;
-    height: min(calc((100vw - 32px) * 1.04), calc(100vh - 67px - 250px));
-    height: min(calc((100vw - 32px) * 1.04), calc(100svh - 67px - 250px));
+    height: min(calc((100vw - 32px) * 1.04), calc(100vh - var(--navh) - 250px));
+    height: min(calc((100vw - 32px) * 1.04), calc(100svh - var(--navh) - 250px));
   }
 
   html.stepped .dt .dsheet .co {
@@ -1978,8 +2048,8 @@ html.stepped .dt .dsheet .co.on {
   html.stepped .dt.d3on .stage > .wrap {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 67px);
-    height: calc(100svh - 67px);
+    height: calc(100vh - var(--navh));
+    height: calc(100svh - var(--navh));
     padding-top: var(--sp-4);
     padding-bottom: var(--sp-4);
     box-sizing: border-box;
@@ -2088,17 +2158,7 @@ footer a {
   white-space: nowrap;
 }
 
-/* Updates page: heading, hint box and note above the embedded release notes, in the width of their column. */
-.upd {
-  max-width: 702px;
-  margin: 0 auto;
-}
-
-.upd .note p {
-  margin: 0;
-}
-
-.upd .sub {
-  margin: var(--sp-4) 0 0;
-  font-size: var(--fs-15);
+/* Manual and Updates: the same page head as every sub page; below it the embedded page starts at the left edge of the text. */
+section.embed {
+  padding-top: 0;
 }

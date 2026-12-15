@@ -109,7 +109,7 @@
         var cur = anchors.length - 1;
         if (on) {
           cur = 0;
-          anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= 67 + (innerHeight - 67) / 2) cur = i; });
+          anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= parseInt(getComputedStyle(de).getPropertyValue("--navh"), 10) + (innerHeight - parseInt(getComputedStyle(de).getPropertyValue("--navh"), 10)) / 2) cur = i; });
         }
         setStep(cur);
       }

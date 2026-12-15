@@ -941,15 +941,14 @@
   "pg_manual": {
     "title": "Manual",
     "src": "https://smengerl.github.io/gamiq-releases/en/index.html",
-    "open": "Open the manual on its own"
+    "head": "GAMiq manual",
+    "lead": "How to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game."
   },
   "pg_updates": {
     "title": "Updates",
     "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
-    "open": "Open the release notes on their own",
     "head": "What's new",
-    "box_t": "Updates come over WiFi.",
-    "box": "Your displays can download and install them by themselves: switch on “Update automatically” in the settings.",
-    "note": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first; then they work together again. You start this step yourself for each display."
+    "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first; then they work together again. You start this step yourself for each display.",
+    "auto": "Updates come over WiFi. Your displays can download and install them by themselves: switch on “Update automatically” in the settings."
   }
 }
