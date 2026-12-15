@@ -8,16 +8,15 @@
   "nav": {
     "steps": "Game day",
     "types": "Game types",
-    "build": "Full build",
+    "system": "System",
     "operate": "Operation",
     "hardware": "Hardware",
-    "open": "Downloads",
     "contact": "Contact",
     "manual": "Manual",
+    "updates": "Updates",
     "imprint": "Imprint",
     "privacy": "Privacy",
     "features": "Features",
-    "faq": "FAQ",
     "licences": "Licences"
   },
   "hero": {
@@ -60,7 +59,7 @@
     ],
     "manual": {
       "l": "With pictures in the manual →",
-      "href": "https://smengerl.github.io/gamiq-releases/en/#every-start"
+      "href": "manual/#every-start"
     }
   },
   "core": {
@@ -69,7 +68,7 @@
     "items": [
       {
         "t": "Five game types, one system",
-        "d": "Basketball, judo, circuit training, stopwatch and interval timer are available now. More are planned and can be added to the same hardware through online updates. All units are identical and can take on any task. Start with one display and add up to four more."
+        "d": "Basketball, judo, circuit training, stopwatch and interval timer. Updates add more."
       },
       {
         "t": "No app, no server, no recurring licence fees",
@@ -84,8 +83,8 @@
         "d": "Up to three phones or tablets operate at the same time, each with its own task."
       },
       {
-        "t": "Flexible set-up",
-        "d": "On a table, on the wall or from the ceiling: the picture is always the right way up."
+        "t": "Scales from 1 to 5",
+        "d": "One to five displays per system, and several systems can run at the same time on match day."
       },
       {
         "t": "Repair instead of replace",
@@ -640,25 +639,6 @@
     "alt": "Exploded view of a GAMiq unit: back cover, frame, corners, dampers, corner covers and feet",
     "more": "Learn more →"
   },
-  "open": {
-    "eyebrow": "Downloads",
-    "title": "For the club's tinkerers: build and repair it yourself",
-    "sub": "GAMiq has no recurring licence fees. We provide the files needed to build and repair a unit on request.",
-    "cards": [
-      {
-        "t": "Updates",
-        "d": "Updates reach the displays over Wi-Fi, automatically if you like. See here what every update brings.",
-        "l": "To the release notes →",
-        "href": "https://smengerl.github.io/gamiq-releases/official/index.html"
-      },
-      {
-        "t": "Source repository and build files",
-        "d": "The source-code repository is private. We provide print files and the bill of materials on request.",
-        "l": "To the contact →",
-        "href": "#kontakt"
-      }
-    ]
-  },
   "contact": {
     "eyebrow": "Contact",
     "title": "For your questions: talk to us",
@@ -673,7 +653,7 @@
     "btn": "Prepare e-mail",
     "subject": "GAMiq enquiry",
     "address": "gerlx.studio@gmail.com",
-    "faq": "Answers to common questions first: to the FAQ →"
+    "faq": "Answers to common questions first: in the manual →"
   },
   "stub": {
     "text": "TBD: this page follows once the preconditions of issue 472 are settled."
@@ -682,7 +662,7 @@
     "title": "The display",
     "open_title": "Build it yourself",
     "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
-    "open_btn": "To the downloads →",
+    "open_btn": "To the contact →",
     "details_title": "Made for everyday club life",
     "details_sub": "Scroll to explore the build",
     "details": [
@@ -895,63 +875,6 @@
     "cta_text": "Tell us briefly about your club and your hall.",
     "cta_btn": "Get in touch"
   },
-  "pg_faq": {
-    "eyebrow": "FAQ",
-    "title": "Frequently asked questions",
-    "sub": "Answers for clubs and hall operators.",
-    "need_title": "What you need",
-    "need": [
-      "One or more displays, each with power (USB or built-in power supply). Up to five displays per game, two are the normal case.",
-      "A 2.4 GHz Wi-Fi that the displays and phones are in. A phone hotspot works too.",
-      "A phone or tablet with a browser. No app needed."
-    ],
-    "faq_title": "Questions and answers",
-    "faq": [
-      {
-        "q": "Do we need internet in the hall?",
-        "a": "No. Day-to-day operation runs on the displays without an internet connection, server or cloud. Displays fetch updates over Wi-Fi."
-      },
-      {
-        "q": "How do updates get onto the displays?",
-        "a": "Over Wi-Fi, right in the settings of the control page, with no technician and without opening the enclosure. The Wi-Fi needs internet for that. If an update fails, the old version keeps running.",
-        "l": "How an update works →",
-        "href": "https://smengerl.github.io/gamiq-releases/en/#update"
-      },
-      {
-        "q": "How many phones can operate at once?",
-        "a": "Up to three. They share the work, for example shot clock, game clock and score. A tablet can also operate everything alone."
-      },
-      {
-        "q": "Which game types are available?",
-        "a": "Basketball, judo, circuit training, stopwatch and interval timer are available now. More are planned and can be added to existing hardware through online updates. Tell us which game type you need."
-      },
-      {
-        "q": "Is it approved for league games?",
-        "a": "No game type is officially approved for league play. Basketball is designed for training and leagues that do not require equipment at FIBA's highest level."
-      },
-      {
-        "q": "Several courts in one hall?",
-        "a": "Yes. Several systems can run on the same Wi-Fi network, for example one per court. Give each system a distinct name on the control page to keep them separate."
-      },
-      {
-        "q": "German or English?",
-        "a": "Both. The operating page and the texts on the displays can be switched."
-      },
-      {
-        "q": "What does it cost?",
-        "a": "That depends on what you need: a kit, finished units or something in between. Write to us and we work it out together."
-      },
-      {
-        "q": "What if something does not work?",
-        "a": "The manual says what to do in the most common cases: lost connection, pairing, sound and power.",
-        "l": "To troubleshooting →",
-        "href": "https://smengerl.github.io/gamiq-releases/en/#troubleshooting"
-      }
-    ],
-    "cta_title": "Does that fit your club?",
-    "cta_text": "Tell us briefly about your club and your hall.",
-    "cta_btn": "Get in touch"
-  },
   "pg_licences": {
     "eyebrow": "Legal",
     "title": "Licences",
@@ -1011,5 +934,22 @@
     "cta_text": "Tell us the sport, the hall and how many displays you have in mind. We work out the set-up together.",
     "cta_btn": "Get in touch",
     "all": "All game types"
+  },
+  "pg_system": {
+    "title": "System"
+  },
+  "pg_manual": {
+    "title": "Manual",
+    "src": "https://smengerl.github.io/gamiq-releases/en/index.html",
+    "open": "Open the manual on its own"
+  },
+  "pg_updates": {
+    "title": "Updates",
+    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
+    "open": "Open the release notes on their own",
+    "head": "What's new",
+    "box_t": "Updates come over WiFi.",
+    "box": "Your displays can download and install them by themselves: switch on “Update automatically” in the settings.",
+    "note": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first; then they work together again. You start this step yourself for each display."
   }
 }

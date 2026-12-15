@@ -8,16 +8,15 @@
   "nav": {
     "steps": "Spieltag",
     "types": "Spielarten",
-    "build": "Ausbau",
+    "system": "System",
     "operate": "Bedienung",
     "hardware": "Hardware",
-    "open": "Downloads",
     "contact": "Kontakt",
     "manual": "Anleitung",
+    "updates": "Updates",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "features": "Funktionen",
-    "faq": "FAQ",
     "licences": "Lizenzen"
   },
   "hero": {
@@ -60,7 +59,7 @@
     ],
     "manual": {
       "l": "Mit Bildern im Handbuch →",
-      "href": "https://smengerl.github.io/gamiq-releases/de/#every-start"
+      "href": "manual/#every-start"
     }
   },
   "core": {
@@ -69,7 +68,7 @@
     "items": [
       {
         "t": "Fünf Spielarten, ein System",
-        "d": "Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall sind schon verfügbar. Weitere Spielarten sind geplant und lassen sich per Online-Update auf derselben Hardware ergänzen. Alle Geräte sind baugleich und übernehmen jede Aufgabe. Starten Sie mit einer Anzeige und erweitern Sie auf bis zu fünf."
+        "d": "Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Neue kommen per Update dazu."
       },
       {
         "t": "Ohne App, Server und laufende Kosten",
@@ -84,8 +83,8 @@
         "d": "Bis zu drei Handys oder Tablets steuern gleichzeitig, jedes mit seiner Aufgabe."
       },
       {
-        "t": "Flexibel aufstellen",
-        "d": "Auf den Tisch, an die Wand oder unter die Decke: Die Anzeige steht immer richtig herum."
+        "t": "Von 1 bis 5 skalierbar",
+        "d": "Ein bis fünf Anzeigen pro System, und am Spieltag laufen mehrere Systeme gleichzeitig."
       },
       {
         "t": "Reparieren statt ersetzen",
@@ -640,25 +639,6 @@
     "alt": "Explosionszeichnung einer GAMiq-Einheit: Rückwand, Rahmen, Ecken, Dämpfer, Eckabdeckungen und Füße",
     "more": "Mehr erfahren →"
   },
-  "open": {
-    "eyebrow": "Downloads",
-    "title": "Für Bastler im Verein: selbst bauen und reparieren",
-    "sub": "Für GAMiq fallen keine laufenden Lizenzkosten an. Unterlagen für Selbstbau und Reparaturen geben wir auf Anfrage heraus.",
-    "cards": [
-      {
-        "t": "Updates",
-        "d": "Updates kommen per WLAN auf die Anzeigen, auf Wunsch automatisch. Hier können Sie die Funktionen aller Updates einsehen.",
-        "l": "Zu den Release-Notes →",
-        "href": "https://smengerl.github.io/gamiq-releases/official/index.html"
-      },
-      {
-        "t": "Quellcode und Bauunterlagen",
-        "d": "Das Quellcode-Repository ist nicht öffentlich. Druckdateien und Stückliste geben wir auf Anfrage heraus.",
-        "l": "Zum Kontakt →",
-        "href": "#kontakt"
-      }
-    ]
-  },
   "contact": {
     "eyebrow": "Kontakt",
     "title": "Für Ihre Fragen: sprechen Sie uns an",
@@ -673,7 +653,7 @@
     "btn": "E-Mail vorbereiten",
     "subject": "Anfrage GAMiq",
     "address": "gerlx.studio@gmail.com",
-    "faq": "Vorab Antworten auf häufige Fragen: zu den FAQ →"
+    "faq": "Vorab Antworten auf häufige Fragen: in der Anleitung →"
   },
   "stub": {
     "text": "TBD: diese Seite folgt, sobald die Vorbedingungen aus Issue 472 geklärt sind."
@@ -682,7 +662,7 @@
     "title": "Die Anzeige",
     "open_title": "Selbst bauen",
     "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
-    "open_btn": "Zu den Downloads →",
+    "open_btn": "Zum Kontakt →",
     "details_title": "Gemacht für den Vereinsalltag",
     "details_sub": "Scrollen, um den Aufbau zu entdecken",
     "details": [
@@ -895,63 +875,6 @@
     "cta_text": "Erzählen Sie kurz von Ihrem Verein und Ihrer Halle.",
     "cta_btn": "Kontakt aufnehmen"
   },
-  "pg_faq": {
-    "eyebrow": "FAQ",
-    "title": "Häufige Fragen",
-    "sub": "Antworten für Vereine und Hallenbetreiber.",
-    "need_title": "Das brauchen Sie",
-    "need": [
-      "Eine oder mehrere Anzeigen, je mit Strom (USB oder eingebautes Netzteil). Bis zu fünf Anzeigen pro Spiel, zwei sind der Normalfall.",
-      "Ein WLAN mit 2,4 GHz, in dem Anzeigen und Handys sind. Ein Handy-Hotspot geht auch.",
-      "Ein Handy oder Tablet mit Browser. Eine App ist nicht nötig."
-    ],
-    "faq_title": "Fragen und Antworten",
-    "faq": [
-      {
-        "q": "Brauchen wir Internet in der Halle?",
-        "a": "Nein. Im laufenden Betrieb läuft alles auf den Anzeigen, ohne Server oder Cloud. Für Updates holt sich die Anzeige die neue Version über WLAN."
-      },
-      {
-        "q": "Wie kommen Updates auf die Anzeigen?",
-        "a": "Über das WLAN, direkt in den Einstellungen auf der Bedienseite, ohne Techniker und ohne das Gehäuse zu öffnen. Dafür braucht das WLAN Internet. Schlägt ein Update fehl, läuft die alte Version weiter.",
-        "l": "So läuft ein Update →",
-        "href": "https://smengerl.github.io/gamiq-releases/de/#update"
-      },
-      {
-        "q": "Wie viele Handys können gleichzeitig bedienen?",
-        "a": "Bis zu drei. Sie teilen sich die Arbeit, etwa Wurfuhr, Spielzeit und Punkte. Ein Tablet kann auch alles allein bedienen."
-      },
-      {
-        "q": "Welche Sportarten gibt es?",
-        "a": "Aktuell gibt es Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und sollen per Online-Update auf der vorhandenen Hardware ergänzt werden. Schreiben Sie uns, welche Spielart Sie brauchen."
-      },
-      {
-        "q": "Ist es für Ligaspiele zugelassen?",
-        "a": "Jede Spielart folgt den Regeln ihrer Sportart, soweit eine Anzeige das kann. Keine ist offiziell zugelassen. Basketball ist gedacht für Training und für Ligen ohne die Vorgaben der höchsten FIBA-Stufe."
-      },
-      {
-        "q": "Mehrere Spielfelder in einer Halle?",
-        "a": "Ja. Mehrere Systeme können im selben WLAN laufen, zum Beispiel eines pro Spielfeld. Auf der Seite lassen sie sich benennen und trennen."
-      },
-      {
-        "q": "Deutsch oder Englisch?",
-        "a": "Beides. Die Bedienseite und die Texte auf den Anzeigen lassen sich umstellen."
-      },
-      {
-        "q": "Was kostet es?",
-        "a": "Das hängt davon ab, was Sie brauchen: Bausatz, fertige Geräte oder etwas dazwischen. Schreiben Sie uns, dann klären wir das gemeinsam."
-      },
-      {
-        "q": "Was tun, wenn etwas nicht klappt?",
-        "a": "Das Handbuch zeigt zu den häufigsten Fällen, was zu tun ist: Verbindung unterbrochen, Koppeln, Ton und Strom.",
-        "l": "Zur Fehlersuche →",
-        "href": "https://smengerl.github.io/gamiq-releases/de/#troubleshooting"
-      }
-    ],
-    "cta_title": "Passt das zu Ihrem Verein?",
-    "cta_text": "Erzählen Sie kurz von Ihrem Verein und Ihrer Halle.",
-    "cta_btn": "Kontakt aufnehmen"
-  },
   "pg_licences": {
     "eyebrow": "Rechtliches",
     "title": "Lizenzen",
@@ -1011,5 +934,22 @@
     "cta_text": "Nennen Sie uns Sportart, Halle und wie viele Anzeigen Sie sich vorstellen. Wir erarbeiten den Aufbau gemeinsam.",
     "cta_btn": "Kontakt aufnehmen",
     "all": "Alle Spielarten"
+  },
+  "pg_system": {
+    "title": "System"
+  },
+  "pg_manual": {
+    "title": "Anleitung",
+    "src": "https://smengerl.github.io/gamiq-releases/de/index.html",
+    "open": "Anleitung allein öffnen"
+  },
+  "pg_updates": {
+    "title": "Updates",
+    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
+    "open": "Alle Neuerungen allein öffnen (auf Englisch)",
+    "head": "Neu bei GAMiq",
+    "box_t": "Updates kommen über das WLAN.",
+    "box": "Ihre Anzeigen können sie selbst herunterladen und einspielen: Schalten Sie dazu in den Einstellungen „Automatisch aktualisieren“ ein.",
+    "note": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle, dann arbeiten sie wieder zusammen. Diesen Schritt starten Sie selbst an jeder Anzeige."
   }
 }
