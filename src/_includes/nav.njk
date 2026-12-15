@@ -1,21 +1,24 @@
-{#- Title bar: logo, links to the chapters and sub pages (Game types is a drop-down with one link per game type, games.json), language switch, contact button.
-   On touch screens the first tap on Game types opens the drop-down (script at the end); without script the entries are plain links and the menu opens on hover and focus.
+{#- Title bar: logo, links to the sub pages (Game types is a drop-down with one link per game type, games.json), language switch, contact button.
+   Game types is no page of its own: it only opens the drop-down (hover, focus; on touch screens a tap, script at the end).
    Inputs: t (texts of the page language), games, languages, up (path to the language root: empty on the landing page, ../ on sub pages), langpath (the page's path under
-   its language root: empty on the landing page), so every other language gets a link to the same page.
+   its language root: empty on the landing page), so every other language gets a link to the same page and the page's own entry is marked as current.
    Included from: base.njk and base-sub.njk.
 -#}
 <nav><div class="wrap"><a class="logo" href="{{ up or "./" }}"><i></i>GAMiq</a>
-<div class="links"><a href="{{ up }}features/">{{ t.nav.features }}</a><div class="dd"><a class="dd-t" href="{{ up }}#spielarten" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</a><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/">{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}#ausbau">{{ t.nav.build }}</a><a href="{{ up }}hardware/">{{ t.nav.hardware }}</a><a href="{{ up }}#downloads">{{ t.nav.open }}</a><a href="{{ up }}faq/">{{ t.nav.faq }}</a></div>
+<div class="links"><a href="{{ up }}features/"{% if langpath == "features/" %} aria-current="page"{% endif %}>{{ t.nav.features }}</a><div class="dd"><button type="button" class="dd-t" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</button><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/"{% if langpath == g.slug + "/" %} aria-current="page"{% endif %}>{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}system/"{% if langpath == "system/" %} aria-current="page"{% endif %}>{{ t.nav.system }}</a><a href="{{ up }}hardware/"{% if langpath == "hardware/" %} aria-current="page"{% endif %}>{{ t.nav.hardware }}</a><a href="{{ up }}manual/"{% if langpath == "manual/" %} aria-current="page"{% endif %}>{{ t.nav.manual }}</a><a href="{{ up }}updates/"{% if langpath == "updates/" %} aria-current="page"{% endif %}>{{ t.nav.updates }}</a></div>
 {% for X in languages %}{% if X.lang != t.meta.lang %}<a class="lang" href="../{{ up }}{{ X.lang }}/{{ langpath }}">{{ X.name }}</a>{% endif %}{% endfor %}<a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>
 <script>
-// Touch screens have no hover: the first tap on "Game types" opens the menu, the second follows the link.
+// Narrow windows: the row of entries scrolls sideways; show the entry of the open page.
+(function () {
+  var c = document.querySelector("nav .links [aria-current]"), row = document.querySelector("nav .links");
+  if (c) row.scrollLeft = c.getBoundingClientRect().right - row.getBoundingClientRect().right + 24;
+})();
+// Touch screens have no hover: a tap on "Game types" opens and closes the menu, a tap elsewhere closes it.
 document.querySelectorAll(".dd").forEach(function (d) {
-  var a = d.firstElementChild;
-  a.addEventListener("click", function (e) {
-    if (matchMedia("(hover: none)").matches && !d.classList.contains("open")) { e.preventDefault(); d.classList.add("open"); show(); }
-  });
-  document.addEventListener("click", function (e) { if (!d.contains(e.target)) { d.classList.remove("open"); a.setAttribute("aria-expanded", "false"); } });
-  var show = function () { a.setAttribute("aria-expanded", "true"); }, hide = function () { a.setAttribute("aria-expanded", String(d.classList.contains("open"))); };
+  var b = d.firstElementChild;
+  var show = function () { b.setAttribute("aria-expanded", "true"); }, hide = function () { b.setAttribute("aria-expanded", String(d.classList.contains("open"))); };
+  b.addEventListener("click", function () { if (matchMedia("(hover: none)").matches) { d.classList.toggle("open"); b.setAttribute("aria-expanded", String(d.classList.contains("open"))); } });
+  document.addEventListener("click", function (e) { if (!d.contains(e.target)) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
   d.addEventListener("mouseenter", show); d.addEventListener("focusin", show);
   d.addEventListener("mouseleave", hide); d.addEventListener("focusout", hide);
 });

@@ -7,7 +7,6 @@
      phone(n, alt) phone screenshot in the phone frame, src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
    Hero: headline, call to action, the film strip of all panel pictures (src/_data/strip.js; chapters.js moves it), chips of the game types. -#}
 {%- import "frames.njk" as f -%}
-{%- import "setup.njk" as s -%}
 {%- import "drawing.njk" as dr -%}
 {%- macro pnl(n, alt) %}{{ f.panel("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {%- macro phone(n, alt) %}{{ f.screen("../assets/", L.lang, n, alt) }}{% endmacro -%}
@@ -38,8 +37,6 @@
   {% for g in games %}{% set i = t.games[g.slug].card %}<div class="card go"><b><a class="more" href="{{ g.slug }}/">{{ i.t }}</a></b><div class="pair">{{ pnl(g.pair[0], "") }}{{ pnl(g.pair[1], "") }}</div><p>{{ i.d }}</p><span class="to">{{ t.types.more }}</span></div>{% endfor %}
   <div class="card soon"><b>{{ t.types.soon_t }}</b><p>{{ t.types.soon_d }}</p><div class="chips">{% for c in t.types.soon_chips %}<span class="chip">{{ c }}</span>{% endfor %}</div><p style="margin-top:auto">{{ t.types.soon_ask }} <a href="#kontakt">{{ t.types.soon_link }}</a></p></div>
  </div></div></section>
-{# Chapter Full build (#ausbau): t.build; the set-ups of the first game type (basketball: Mini, Midi and Maxi) as the scrolling build-up stage (setup.njk, macro stage). #}
-{{ s.stage(t, L.lang, "../assets/", t.games[games[0].slug].page, games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}
 {# Chapter Operation (#bedienung): t.operate; three phone screenshots (pairing, roles, score). #}
 <section id="bedienung" class="alt"><div class="wrap">
  <div class="split"><div><div class="eyebrow">{{ t.operate.eyebrow }}</div><h2>{{ t.operate.title }}</h2>
@@ -51,14 +48,10 @@
  <div class="split"><div><div class="eyebrow">{{ t.hardware.eyebrow }}</div><h2>{{ t.hardware.title }}</h2><p class="sub">{{ t.hardware.sub }}</p>
   <ul class="tick">{% for i in t.hardware.ticks %}<li>{{ i }}</li>{% endfor %}</ul><a class="btn s" href="hardware/">{{ t.hardware.more }}</a></div>
   <div class="expl-box">{{ dr.exploded(stills, t.hardware.alt) }}</div></div></div></section>
-{# Chapter Open and manual (#downloads): t.open.cards; link targets come from the language file. #}
-<section id="downloads" class="alt"><div class="wrap">
- <div class="eyebrow">{{ t.open.eyebrow }}</div><h2>{{ t.open.title }}</h2><p class="sub">{{ t.open.sub }}</p>
- <div class="grid two">{% for c in t.open.cards %}{% if c.l %}<div class="card go"><b><a class="more" href="{{ c.href }}">{{ c.t }}</a></b><p>{{ c.d }}</p><span class="to">{{ c.l }}</span></div>{% else %}<div class="card"><b>{{ c.t }}</b><p>{{ c.d }}</p></div>{% endif %}{% endfor %}</div></div></section>
 {# Chapter Contact (#kontakt): t.contact; form that prepares a mail in the visitor's mail program (script at the end of this file). #}
 <section id="kontakt"><div class="wrap contact">
  <div><div class="eyebrow">{{ t.contact.eyebrow }}</div><h2>{{ t.contact.title }}</h2><p class="sub">{{ t.contact.sub }}</p>
-  <ul class="tick">{% for i in t.contact.ticks %}<li>{{ i }}</li>{% endfor %}</ul><p><a href="faq/">{{ t.contact.faq }}</a></p></div>
+  <ul class="tick">{% for i in t.contact.ticks %}<li>{{ i }}</li>{% endfor %}</ul><p><a href="manual/#faq">{{ t.contact.faq }}</a></p></div>
  <form class="bub pad" id="cf" data-to="{{ t.contact.address }}" data-subject="{{ t.contact.subject }}">
   <label for="f1">{{ t.contact.f_club }}</label><input id="f1" name="club"><label for="f2">{{ t.contact.f_fields }}</label><input id="f2" name="fields">
   <label for="f3">{{ t.contact.f_wish }}</label><textarea id="f3" name="wish"></textarea>

@@ -1,0 +1,3 @@
+{#- Sub page updates: the page of the release site (pg.src, repository gamiq-releases) inside this site's frame; src/js/embed.js fits its height.
+   Inputs: pg. Included from: page.njk. -#}
+<section class="embed"><div class="wrap"><div class="upd"><h1 style="font-size:var(--fs-36)">{{ pg.head }}</h1><div class="bub pad note"><p><b>{{ pg.box_t }}</b> {{ pg.box }}</p></div><p class="sub">{{ pg.note }}</p></div><iframe class="rel" src="{{ pg.src }}" title="{{ pg.title }}"></iframe><p><a href="{{ pg.src }}">{{ pg.open }} →</a></p></div></section>
