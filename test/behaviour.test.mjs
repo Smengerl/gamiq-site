@@ -13,6 +13,7 @@ const MANUAL = `<!doctype html><html lang="de"><head><title>m</title></head><bod
 <p class="lead intro">Intro of the release site</p>
 <section class="sec" id="every-start"><div class="sh"><b>Every start</b></div><p>a</p></section>
 <section class="sec" id="faq"><div class="sh"><b>Questions</b></div><p><a href="https://example.org/">away</a></p></section>
+<section class="bub" id="written-offer"><div class="body"><b>Offer</b><p>the legal text</p></div></section>
 </main></div></body></html>`;
 
 let browser;
@@ -100,6 +101,18 @@ test("the manual in its frame: chapter buttons, no second head, the height of it
   assert.equal(await inner.locator(".intro").isVisible(), false);
   assert.equal(await inner.locator("a").getAttribute("target"), "_top");
   await t.page.waitForFunction(() => { const f = document.querySelector("iframe.rel"); return Math.abs(f.getBoundingClientRect().height - f.contentDocument.body.getBoundingClientRect().height) <= 1; });
+  await t.close();
+});
+
+test("below the versions: the hint about the first number, then the written offer, folded", async () => {
+  const t = await open("de/updates/");
+  const frame = t.page.frameLocator("iframe.rel");
+  const offer = frame.locator("#written-offer");
+  await frame.locator(".hint + #written-offer").waitFor();
+  assert.match(await frame.locator(".hint").innerText(), /MAJOR.*\n+.*erste Zahl/s);
+  assert.equal(await offer.getByText("the legal text").isVisible(), false);
+  await offer.locator("summary").click();
+  await offer.getByText("the legal text").waitFor();
   await t.close();
 });
 
