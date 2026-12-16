@@ -5,22 +5,23 @@
    Macros:
      pnl(n, alt)   panel picture in the GAMiq frame (frames.njk), src/assets/<lang>/panels/<n>.webp (round-dot picture of the 64 x 64 matrix of a display, 512 x 512); n is a key of the panels list in scripts/sync-media.mjs, alt "" for decorative pictures.
      phone(n, alt) phone screenshot in the phone frame, src/assets/<lang>/phone/<n>.png (top part, 585 x 900), n is a key of the phone list in scripts/sync-media.mjs.
-   Hero: headline, call to action, the film strip of all panel pictures (src/_data/strip.js; chapters.js moves it), chips of the game types. -#}
+   Hero: headline and call to action beside the stage: one display per game type (src/_data/games.json), which stage.js turns. -#}
 {%- import "frames.njk" as f -%}
 {%- import "drawing.njk" as dr -%}
 {%- macro pnl(n, alt) %}{{ f.panel("../assets/", L.lang, n, alt) }}{% endmacro -%}
 {%- macro phone(n, alt) %}{{ f.screen("../assets/", L.lang, n, alt) }}{% endmacro -%}
-{{ f.defs() }}<header class="hero"><div class="wrap">
+{{ f.defs() }}<header class="hero"><div class="wrap hx">
  <div><div class="eyebrow">{{ t.hero.eyebrow }}</div>
  <h1>{{ t.hero.h1 }}</h1>
  <p class="lead">{{ t.hero.lead }}</p>
- <div class="cta"><a class="btn p" href="#kontakt">{{ t.hero.cta1 }}</a></div>
- <small>{{ t.hero.note }}</small></div>
-</div>
-<div class="strip" data-strip><div class="strip-in">{% for e in strip %}{% set G = t.games[e.slug] %}{% set role = G.roles.rows[e.r].t %}{% set cap = G.card.t if role == G.card.t else G.card.t + " · " + role %}
- <figure>{{ pnl(e.n, cap) }}<figcaption class="cap">{{ cap }}</figcaption></figure>{% endfor %}
-</div></div>
-<div class="wrap"><div class="also"><span class="alsolbl">{{ t.hero.same }}</span><div class="chiprow">{% for c in t.hero.chips %}<span class="chip a">{{ c }}</span>{% endfor %}<span class="chip">{{ t.hero.planned }}</span></div></div>
+ <div class="cta"><a class="btn p" href="#kontakt">{{ t.hero.cta1 }}</a></div></div>
+{#- data-pics: the game type's pictures, the states its display runs through #}
+ <div class="stage" data-stage>
+  <ul>{% for g in games %}{% set name = t.games[g.slug].card.t %}
+   <li><a href="{{ g.slug }}/" data-pics="{% for r in g.roles %}{% for n in r.p %}{{ n }} {% endfor %}{% endfor %}">{{ pnl(g.pair[0], "") }}<span>{{ name }}</span></a></li>{% endfor %}
+  </ul>
+  <button type="button" class="pause" aria-label="{{ t.hero.pause }}" aria-pressed="false" hidden></button>
+ </div>
 </div></header>
 {# Chapter Game day (#spieltag): t.steps, numbered timeline, no pictures. #}
 <section id="spieltag"><div class="wrap">

@@ -376,7 +376,7 @@ iframe.rel {
 
 /* ======================================================================
  * Hero
- * Landing page opening: headline, call to action, the court drawing behind it and the three display pictures.
+ * Landing page opening: headline and call to action beside the stage of the displays, the court drawing behind.
  * Used by: home-blocks.njk, court.njk.
  * ====================================================================== */
 
@@ -385,71 +385,159 @@ iframe.rel {
   padding: var(--sp-16) 0 var(--sp-12);
 }
 
-/* the text, then the film strip of the display pictures over the whole width, then the chips of the game types */
+/* headline and button beside the stage */
+.hero h1 {
+  text-wrap: balance;
+}
+
 .hero .wrap {
   position: relative;
 }
 
-.hero .wrap > div:first-child {
-  max-width: 54em;
+.hx {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--sp-12);
+  align-items: center;
 }
 
-.hero .lead {
-  max-width: none;   /* the whole width of the text column: fewer lines, so the hero with the strip fits the window */
-}
-
-/* the chips of the game types in the line of their label, where there is room */
-@media(min-width: 900px) {
-  .hero .also {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-3);
-  }
-
-  .hero .alsolbl {
-    margin-bottom: 0;
-    white-space: nowrap;
+@media(max-width: 899px) {
+  .hx {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Film strip: every panel picture in one row (src/_data/strip.js). chapters.js scrolls it slowly and endlessly (a copy of the row behind it),
-   stops while the pointer is on it or a finger moves it; without script, or with reduced motion, it is a row to scroll by hand. */
-.strip {
+/* The stage: one display per game type (js/stage.js adds .on and data-d, the place behind the front one); without the script a grid. */
+.stage {
   position: relative;
-  min-width: 0;
-  margin-top: var(--sp-6);
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  container-type: inline-size;
+  --card: min(340px, 54cqi);
 }
 
-.strip::-webkit-scrollbar {
+.stage ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stage a {
+  display: block;
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  font: 700 var(--fs-18)/1.6 var(--font-num);
+}
+
+/* each game type's display glows in the colour of its pictures */
+.stage li {
+  --glow: var(--accent);
+}
+
+.stage li:has([href="basketball/"]) {
+  --glow: #ff3b30;
+}
+
+.stage li:has([href="judo/"]) {
+  --glow: #ffd60a;
+}
+
+.stage li:has([href="circuit-training/"]) {
+  --glow: #3b6cff;
+}
+
+.stage li:has([href="interval-timer/"]) {
+  --glow: #34c759;
+}
+
+.stage .gq {
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--glow) 45%, transparent));
+}
+
+.stage .gq::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  background: var(--bg);
+}
+
+.stage.on ul {
+  display: block;
+  position: relative;
+  height: calc(var(--card) + var(--touch) + var(--sp-4));
+}
+
+.stage.on li {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--card) / 2);
+  width: var(--card);
+  transition: transform .6s, filter .6s;
+  z-index: 3;
+}
+
+.stage.on li[data-d="1"], .stage.on li[data-d="-1"] {
+  z-index: 2;
+  filter: brightness(.6);
+}
+
+.stage.on li[data-d="2"], .stage.on li[data-d="-2"] {
+  z-index: 1;
+  filter: brightness(.35);
+}
+
+.stage.on li[data-d="1"] {
+  transform: translateX(calc(var(--card) * .5)) scale(.62);
+}
+
+.stage.on li[data-d="-1"] {
+  transform: translateX(calc(var(--card) * -.5)) scale(.62);
+}
+
+.stage.on li[data-d="2"] {
+  transform: translateX(calc(var(--card) * .72)) scale(.44);
+}
+
+.stage.on li[data-d="-2"] {
+  transform: translateX(calc(var(--card) * -.72)) scale(.44);
+}
+
+.stage.on li:not([data-d="0"]) span {
+  visibility: hidden;
+}
+
+.stage .pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: var(--stroke) solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  font: var(--fs-12) var(--font-ui);
+  cursor: pointer;
+}
+
+.stage .pause::before {
+  content: "❚❚";
+}
+
+.stage .pause[aria-pressed="true"]::before {
+  content: "▶";
+}
+
+.stage .pause[hidden] {
   display: none;
 }
 
-.strip-in {
-  display: flex;
-  gap: var(--sp-6);
-  width: max-content;
-  padding: var(--sp-2) var(--sp-6);
-}
-
-.strip figure {
-  margin: 0;
-  width: clamp(112px, 17svh, 168px);   /* lower windows: smaller pictures, so the hero with the strip still fits the window */
-}
-
-.strip .gq {
-  filter: var(--bubble-shadow);
-}
-
-@media(max-width: 560px) {
-  .strip-in {
-    gap: var(--sp-4);
-  }
-
-  .strip figure {
-    width: 124px;
+@media(prefers-reduced-motion: reduce) {
+  .stage.on li {
+    transition: none;
   }
 }
 
@@ -540,45 +628,6 @@ h1 {
   display: flex;
   gap: var(--sp-3);
   flex-wrap: wrap;
-}
-
-.hero small {
-  display: block;
-  margin-top: var(--sp-4);
-  color: var(--muted);
-  font-size: var(--fs-14);
-}
-
-
-
-
-/* "also supported" block under the pictures: a label line and a row of chips */
-.also {
-  margin-top: var(--sp-4);
-  display: block;
-  color: var(--muted);
-  font-size: var(--fs-14);
-}
-
-.alsolbl {
-  display: block;
-  margin-bottom: var(--sp-2);
-}
-
-.chiprow {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: var(--sp-2);
-}
-
-.chiprow .chip {
-  white-space: nowrap;
-}
-
-@media(max-width: 600px) {
-  .chiprow {
-    flex-wrap: wrap;
-  }
 }
 
 /* ======================================================================
@@ -1270,22 +1319,7 @@ html.snap {
   }
 
   .snap .hero {
-    padding: var(--sp-8) 0;   /* the chapter centres its content; the hero with its film strip needs the height */
-  }
-}
-
-/* low windows (720 px): the hero closes up further, so text, strip and chips fit */
-@media(min-width: 900px) and (min-height: 640px) and (max-height: 780px) {
-  .snap .hero {
-    padding: var(--sp-4) 0;
-  }
-
-  .hero .lead {
-    margin-bottom: var(--sp-4);
-  }
-
-  .strip {
-    margin-top: var(--sp-4);
+    padding: var(--sp-8) 0;   /* the chapter centres its content */
   }
 }
 

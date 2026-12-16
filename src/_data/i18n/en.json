@@ -18,18 +18,9 @@
   "hero": {
     "eyebrow": "The display system for halls and clubs",
     "h1": "One system. Five game types.",
-    "lead": "Game time, scores and training rhythm, visible to everyone in your hall: basketball, judo, circuit training, stopwatch and interval timer. You run it from your phone, with no app, server or ongoing licence fees. More game types are planned and arrive by update on the displays you already have.",
+    "lead": "Game time, score and training beat, visible to everyone in your hall. Run it from a phone, with no app, server or ongoing licence fees.",
     "cta1": "Get in touch",
-    "note": "We work out together what fits your club: a kit, finished units or something in between.",
-    "same": "Same hardware, other game type:",
-    "chips": [
-      "Basketball",
-      "Judo",
-      "Circuit training",
-      "Stopwatch",
-      "Interval timer"
-    ],
-    "planned": "More planned"
+    "pause": "Pause the animation"
   },
   "steps": {
     "eyebrow": "For clubs",
