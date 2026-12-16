@@ -14,5 +14,6 @@
 {% include "footer.njk" %}
 {% if P.slug == "hardware" %}<script src="../../js/drawing.js?v={{ build }}" defer></script>
 {% endif %}{% if P.slug == "manual" or P.slug == "updates" %}<script src="../../js/embed.js?v={{ build }}" defer></script>
+{% endif %}{% if P.gi != null %}<script src="../../js/note.js?v={{ build }}" defer></script>
 {% endif %}<script src="../../js/chapters.js?v={{ build }}" defer></script>
 </body></html>
