@@ -108,3 +108,19 @@ test("the address of a version opens its page in the frame of the updates", asyn
   await t.page.waitForFunction(() => location.hash === "#v2.1.0");
   await t.close();
 });
+
+test("the explanation at a federation's name opens by click and by hovering, and closes again", async () => {
+  const t = await open("de/basketball/");
+  const term = t.page.locator(".note-t"), tip = t.page.locator(".note-tip:popover-open");
+  assert.equal(await tip.count(), 0);
+  await term.click();
+  await tip.waitFor();
+  await t.page.keyboard.press("Escape");
+  await tip.waitFor({ state: "detached" });
+  await t.page.mouse.move(0, 0);
+  await term.hover();
+  await tip.waitFor();
+  await t.page.mouse.move(0, 700);
+  await tip.waitFor({ state: "detached" });
+  await t.close();
+});
