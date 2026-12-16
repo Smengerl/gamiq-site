@@ -18,18 +18,9 @@
   "hero": {
     "eyebrow": "Das Anzeigesystem für Hallen und Vereine",
     "h1": "Ein System. Fünf Spielarten.",
-    "lead": "Spielzeit, Punkte und Trainingstakt, für alle in Ihrer Halle sichtbar: Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Bedient wird mit dem Handy, ohne App, Server oder laufende Lizenzkosten. Weitere Spielarten sind geplant und kommen per Update auf Ihre vorhandenen Anzeigen.",
+    "lead": "Spielzeit, Punkte und Trainingstakt, für alle in Ihrer Halle sichtbar. Bedient wird mit dem Handy, ohne App, Server oder laufende Lizenzkosten.",
     "cta1": "Kontakt aufnehmen",
-    "note": "Wir klären gemeinsam, was für Ihren Verein passt: Bausatz, fertige Geräte oder etwas dazwischen.",
-    "same": "Gleiche Hardware, andere Spielart:",
-    "chips": [
-      "Basketball",
-      "Judo",
-      "Zirkeltraining",
-      "Stoppuhr",
-      "Intervall"
-    ],
-    "planned": "Weitere in Planung"
+    "pause": "Bewegung anhalten"
   },
   "steps": {
     "eyebrow": "Für Vereine",

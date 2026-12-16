@@ -54,6 +54,28 @@ test("the contact form prepares a mail with what was typed and sends nothing its
   await t.close();
 });
 
+test("the stage turns, stops on the pause button, and a display behind comes to the front before it opens", async () => {
+  const t = await open("de/", { reducedMotion: "no-preference" });
+  const front = t.page.locator('.stage li[data-d="0"] a');
+  const first = await front.getAttribute("href");
+  await t.page.waitForFunction((h) => document.querySelector('.stage li[data-d="0"] a').getAttribute("href") !== h, first);
+  await t.page.locator(".stage .pause").click();
+  await t.page.mouse.move(0, 0);
+  const held = await front.getAttribute("href");
+  await t.page.waitForTimeout(3500);
+  assert.equal(await front.getAttribute("href"), held);
+  const behind = t.page.locator('.stage li[data-d="1"] a');
+  const href = await behind.getAttribute("href");
+  const box = await behind.boundingBox();
+  await t.page.mouse.click(box.x + box.width - 8, box.y + box.height / 3);   // its free edge, beside the front one
+  assert.equal(await front.getAttribute("href"), href);
+  assert.match(t.page.url(), /\/de\/$/);
+  await t.page.waitForTimeout(700);
+  await front.click();
+  await t.page.waitForURL(`**/de/${href}`);
+  await t.close();
+});
+
 test("a narrow title bar says that there is more and scrolls there", async () => {
   const t = await open("de/", { viewport: { width: 360, height: 740 } });
   const right = t.page.locator("nav .more-r"), left = t.page.locator("nav .more-l"), row = t.page.locator("nav .links");

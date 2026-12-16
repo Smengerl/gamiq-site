@@ -18,18 +18,9 @@
   "hero": {
     "eyebrow": "L’affichage pour les gymnases et les clubs",
     "h1": "Un système. Cinq types de jeu.",
-    "lead": "Temps de jeu, score et rythme d’entraînement, visibles par toute la salle : basket, judo, circuit training, chronomètre et minuteur d’intervalles. Vous commandez depuis votre téléphone, sans application, sans serveur et sans frais de licence. D’autres types de jeu sont prévus et arrivent par mise à jour sur les écrans que vous avez déjà.",
+    "lead": "Temps de jeu, score et rythme d’entraînement, visibles par toute la salle. La commande se fait au téléphone, sans application, sans serveur ni frais de licence.",
     "cta1": "Nous contacter",
-    "note": "Nous voyons ensemble ce qui convient à votre club : un kit, des appareils finis ou un entre-deux.",
-    "same": "Même matériel, autre type de jeu :",
-    "chips": [
-      "Basket",
-      "Judo",
-      "Circuit training",
-      "Chronomètre",
-      "Intervalles"
-    ],
-    "planned": "Et bientôt d’autres"
+    "pause": "Mettre l’animation en pause"
   },
   "steps": {
     "eyebrow": "Pour les clubs",
