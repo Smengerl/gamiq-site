@@ -797,6 +797,25 @@ h2 {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* nine reasons fit one screen: the number stands beside its text */
+.grid.reasons {
+  gap: var(--sp-3);
+}
+
+.reasons .card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  column-gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.reasons .ic {
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+}
+
 @media(max-width: 700px) {
   .grid.two {
     grid-template-columns: 1fr;

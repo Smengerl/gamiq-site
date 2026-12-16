@@ -1,5 +1,0 @@
-{#- Sub page System: the build-up from a first set to the full set-up, shown with the first game type (basketball: Mini, Midi and Maxi).
-   Inputs: t, P, games. Included from: page.njk. -#}
-{% import "frames.njk" as f %}{% import "setup.njk" as s %}{{ f.defs() }}
-<h1 class="vh">{{ pg.title }}</h1>
-{{ s.stage(t, P.L.lang, "../../assets/", t.games[games[0].slug].page, games[0], { id: "ausbau", eyebrow: t.build.eyebrow, title: t.build.title, sub: t.build.sub }) }}

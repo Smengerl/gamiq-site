@@ -1,0 +1,17 @@
+---
+permalink: 404.html
+eleventyExcludeFromCollections: true
+---
+{#- The error page GitHub Pages shows for every address that does not exist: the text in every language, a way back to each home page.
+    Served at any depth, so its links start with the site's path. Inputs: languages (texts t.notfound), build. Included from: nowhere. -#}
+{%- set site = "/gamiq-site/" -%}
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 – GAMiq</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ site }}css/tokens.css?v={{ build }}"><link rel="stylesheet" href="{{ site }}css/site.css?v={{ build }}">
+</head><body>
+<main><section><div class="wrap legal">
+{% for X in languages | reverse %}{% if X.lang == "de" %}<h1>{{ X.t.notfound.title }}</h1><p>{{ X.t.notfound.text }}</p><p><a class="btn p" href="{{ site }}{{ X.lang }}/">{{ X.t.notfound.home }}</a></p>{% endif %}{% endfor %}
+{% for X in languages %}{% if X.lang != "de" %}<div lang="{{ X.lang }}"><h2>{{ X.t.notfound.title }}</h2><p>{{ X.t.notfound.text }}</p><p><a class="btn s" href="{{ site }}{{ X.lang }}/">{{ X.t.notfound.home }}</a></p></div>{% endif %}{% endfor %}
+</div></section></main>
+</body></html>

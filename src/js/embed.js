@@ -2,11 +2,16 @@
 // Needs the same origin (both are on the owner's github.io); elsewhere the frame keeps its height from site.css and scrolls.
 (function () {
   var frame = document.querySelector("iframe.rel");
+  // A version page has its own address: …/updates/#v4.9.0 opens it, and opening it in the frame sets the address.
+  var VERSION = /\/(\d+\.\d+\.\d+)\/notes\.html$/, wanted = /^#v(\d+\.\d+\.\d+)$/.exec(location.hash);
+  if (wanted && /\/official\//.test(frame.src)) frame.src = frame.src.replace(/index\.html$|$/, "") + wanted[1] + "/notes.html";
   function fit() {
     var doc;
     try { doc = frame.contentDocument; } catch (e) { return; }
     if (!doc || !doc.body || doc.location.href === "about:blank" || doc.documentElement.dataset.fitted) return;
     doc.documentElement.dataset.fitted = "1";
+    var version = VERSION.exec(doc.location.pathname);
+    if (/\/official\//.test(doc.location.pathname)) history.replaceState(null, "", version ? "#v" + version[1] : location.pathname);
     var style = doc.createElement("style");
     // no own head, edges or heading size: the site's page head stands above, the text starts where the site's text starts
     style.textContent = "[id]{scroll-margin-top:112px}html,body{background:transparent!important}.pg{min-height:0!important}"
