@@ -1,0 +1,10 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- The sitemap: the landing page and every sub page of pagelist.js, in every language. Inputs: site, languages, pagelist. Included from: Eleventy builds it directly. -#}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for X in languages %}<url><loc>{{ site.url }}{{ X.lang }}/</loc></url>
+{% endfor %}{% for P in pagelist %}<url><loc>{{ site.url }}{{ P.L.lang }}/{{ P.slug }}/</loc></url>
+{% endfor %}</urlset>

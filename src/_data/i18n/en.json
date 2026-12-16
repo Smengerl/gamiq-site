@@ -170,6 +170,7 @@
         ]
       },
       "page": {
+        "desc": "Shot clock, game time and score for training and match day, run by your table officials or coach from a tablet or phone.",
         "title": "Basketball",
         "sub": "For club practice and game day: shot clock, game time and score on identical displays, run by your table crew or coach from a tablet or phone.",
         "how": [
@@ -258,6 +259,7 @@
         ]
       },
       "page": {
+        "desc": "Circuit training with two to five stations: each has its colour, and after the countdown the group moves on.",
         "title": "Circuit training",
         "sub": "For coaches who want several stations under control at once: every station has its colour, and when the countdown ends your group moves on to the next. Two to five stations.",
         "how": [
@@ -392,6 +394,7 @@
         ]
       },
       "page": {
+        "desc": "A stopwatch for warm-up, endurance and relays: start it on the phone, everyone in the hall sees it.",
         "title": "Stopwatch",
         "sub": "Warm-up, endurance, relays: you start the time on your phone, and everyone in the hall can see it.",
         "how": [
@@ -490,6 +493,7 @@
         ]
       },
       "page": {
+        "desc": "Interval timer for HIIT, Tabata, EMOM and boxing rounds: set it once on the phone, the display gives the beat.",
         "title": "Interval timer",
         "sub": "HIIT, Tabata, EMOM or boxing rounds: set work, rest and rounds once on your phone, the display keeps the pace, and your attention stays on your athletes.",
         "how": [
@@ -620,6 +624,7 @@
         ]
       },
       "page": {
+        "desc": "Contest time and scores for club tournaments, championships and training: one display per mat, or several.",
         "title": "Judo",
         "sub": "For club tournaments, championships and training: one display per mat when many contests run at once, or several for the big stage.",
         "how": [
@@ -740,6 +745,7 @@
     "faq": "Answers to common questions first: in the manual →"
   },
   "pg_hardware": {
+    "desc": "How the GAMiq display is built, step by step from the lit panel to the mounting.",
     "title": "The display",
     "open_title": "Build it yourself",
     "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
@@ -790,6 +796,7 @@
     ]
   },
   "pg_imprint": {
+    "desc": "Legal notice of the GAMiq website.",
     "eyebrow": "Legal",
     "title": "Imprint",
     "sections": [
@@ -823,6 +830,7 @@
     ]
   },
   "pg_privacy": {
+    "desc": "Privacy on the GAMiq website: no cookies, no tracking.",
     "eyebrow": "Legal",
     "title": "Privacy",
     "sections": [
@@ -859,6 +867,7 @@
     ]
   },
   "pg_licences": {
+    "desc": "Licences of the website and of the software inside GAMiq, with the written offer for the source code.",
     "eyebrow": "Legal",
     "title": "Licences",
     "sections": [
@@ -928,6 +937,7 @@
     "zoom": "Tap a picture to enlarge it"
   },
   "pg_manual": {
+    "desc": "How to put GAMiq up, set up the display and find help when something does not work.",
     "title": "Manual",
     "src": "https://smengerl.github.io/gamiq-releases/en/index.html",
     "head": "GAMiq manual",
@@ -942,6 +952,7 @@
     }
   },
   "pg_updates": {
+    "desc": "What is new in the versions of GAMiq and how your displays get their updates.",
     "title": "Updates",
     "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
     "head": "What's new",

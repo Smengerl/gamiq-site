@@ -1,0 +1,8 @@
+---
+permalink: robots.txt
+eleventyExcludeFromCollections: true
+---
+{#- Crawlers read this at the root of a domain only: it takes effect with an own domain (gamiq#473). Inputs: site. Included from: Eleventy builds it directly. -#}
+User-agent: *
+Allow: /
+Sitemap: {{ site.url }}sitemap.xml
