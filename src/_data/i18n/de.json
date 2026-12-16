@@ -956,7 +956,7 @@
     "title": "Updates",
     "src": "https://smengerl.github.io/gamiq-releases/official/de/index.html",
     "head": "Neu bei GAMiq",
-    "lead": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle, dann arbeiten sie wieder zusammen. Diesen Schritt starten Sie selbst an jeder Anzeige.",
+    "hint": "Mehrere Anzeigen? Erste Zahl vergleichen", "offer": "Rechtliches: Schriftliches Angebot (LGPL) zum Quelltext", "lead": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle. Diesen Schritt starten Sie selbst an jeder Anzeige.",
     "auto": "Updates kommen über das WLAN. Ihre Anzeigen können sie selbst herunterladen und einspielen: Schalten Sie dazu in den Einstellungen „Automatisch aktualisieren“ ein."
   },
   "notfound": {

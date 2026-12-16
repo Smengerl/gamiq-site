@@ -34,6 +34,21 @@
     addEventListener("resize", size);
     size();
   }
+  // The updates page: below the versions, what a club has to know (the hint) and, apart from it, the legal text (the written offer), folded.
+  function boxes(doc, style) {
+    var offer = doc.getElementById("written-offer"), hint = document.getElementById("rel-hint");
+    if (!offer || !hint) return;
+    offer.before(doc.importNode(hint.content, true));
+    var fold = doc.createElement("details");
+    fold.open = location.hash === "#written-offer";
+    fold.append(doc.importNode(document.getElementById("rel-offer").content, true), offer.querySelector(".body"));
+    offer.replaceChildren(fold);
+    var title = fold.querySelector(".body > b");
+    if (title) title.remove();   // the summary names it
+    style.textContent += ".pg .hint{margin-top:32px}.pg .hint .body>b{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);color:var(--text);font-size:var(--fs-18)}"
+      + ".pg .hint .chip{margin:0}.pg #written-offer{border-top:var(--stroke) solid var(--panel-line);background:var(--bg)}"
+      + "#written-offer summary{box-sizing:border-box;min-height:var(--touch);padding:var(--sp-3) var(--sp-4);cursor:pointer;color:var(--muted);font-size:var(--fs-15)}";
+  }
   function fit() {
     var doc;
     try { doc = frame.contentDocument; } catch (e) { return; }
@@ -48,6 +63,7 @@
       + ".pg main{max-width:none!important;margin:0!important;padding:0!important}.pg main:not(.rel)>*{max-width:46em}"
       + ".pg .sec .sh b{font:800 " + getComputedStyle(document.documentElement).getPropertyValue("--fs-36") + "/1.15 var(--font-num)}";
     doc.head.appendChild(style);
+    boxes(doc, style);
     contents(doc);
     [].forEach.call(doc.links, function (a) { if (a.origin !== doc.location.origin || a.pathname.indexOf("/gamiq-releases/") !== 0) a.target = "_top"; });
     new ResizeObserver(function () { frame.style.height = Math.ceil(doc.body.getBoundingClientRect().height) + "px"; }).observe(doc.body);

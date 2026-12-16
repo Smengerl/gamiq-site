@@ -956,7 +956,7 @@
     "title": "Updates",
     "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
     "head": "What's new",
-    "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first; then they work together again. You start this step yourself for each display.",
+    "hint": "Several displays? Compare the first number", "offer": "Legal: written offer (LGPL) for the source code", "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first. You start this step yourself for each display.",
     "auto": "Updates come over WiFi. Your displays can download and install them by themselves: switch on “Update automatically” in the settings."
   },
   "notfound": {
