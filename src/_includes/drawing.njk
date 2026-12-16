@@ -13,6 +13,7 @@
 {%- macro details(pg, dr, st) %}{% set D = pg.details | length %}
 <section id="details" class="alt build dt" style="--steps:{{ D }}"><div class="stage"><div class="wrap">
  <h1 style="font-size:var(--fs-36)">{{ pg.details_title }}</h1><p class="sub">{{ pg.details_sub }}</p>
+ <div class="rtabs">{% for x in pg.details %}<a class="{{ 'on' if loop.last }}" href="#details" data-step="{{ loop.index0 }}"><i>{{ loop.index }}</i><span>{{ x.s }}</span></a>{% endfor %}</div>
  <div class="dsheet">
   <div class="dsvg" data-scene='{{ dr | dump | safe }}' data-stills="../../drawing/step-" data-model="../../model/unit.glb" data-label="{{ pg.details_title }}"><img class="dfall" src="../../drawing/step-{{ D - 1 }}.webp" width="{{ st.w }}" height="{{ st.h }}" alt="{{ pg.details_title }}"></div>
   {% for x in pg.details %}<div class="card co{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}"><b>{{ x.t }}</b><p>{{ x.d }}</p></div>{% endfor %}

@@ -232,6 +232,24 @@
             "claim": "5 GAMiq + 3 phones",
             "device": "Phones"
           }
+        ],
+        "facts": [
+          {
+            "t": "By FIBA rules",
+            "d": "for practice and games"
+          },
+          {
+            "t": "Game time and possession",
+            "d": "both at a glance"
+          },
+          {
+            "t": "24 and 14 seconds",
+            "d": "shot clock warns before it expires"
+          },
+          {
+            "t": "For youth teams too",
+            "d": "quarters or eighths, length adjustable"
+          }
         ]
       }
     },
@@ -345,6 +363,24 @@
               }
             ]
           }
+        ],
+        "facts": [
+          {
+            "t": "One colour per station",
+            "d": "each group finds its next one"
+          },
+          {
+            "t": "Changes run by themselves",
+            "d": "no stopwatch to reset"
+          },
+          {
+            "t": "2 to 5 stations",
+            "d": "5 seconds to 60 minutes"
+          },
+          {
+            "t": "Next station",
+            "d": "change earlier with one tap"
+          }
         ]
       }
     },
@@ -421,6 +457,24 @@
                 "p": "tb_timer"
               }
             ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Elapsed or remaining",
+            "d": "for any kind of practice"
+          },
+          {
+            "t": "Bar display",
+            "d": "progress at a glance"
+          },
+          {
+            "t": "Warning before the end",
+            "d": "the remaining time turns red"
+          },
+          {
+            "t": "Signal at the end",
+            "d": "sound from the phone, if you like"
           }
         ]
       }
@@ -527,6 +581,24 @@
               }
             ]
           }
+        ],
+        "facts": [
+          {
+            "t": "Ready-made presets",
+            "d": "Tabata, HIIT, EMOM, boxing"
+          },
+          {
+            "t": "A colour per phase",
+            "d": "work or rest at a glance"
+          },
+          {
+            "t": "Up to 99 rounds",
+            "d": "with a round counter"
+          },
+          {
+            "t": "Flexible",
+            "d": "skip a phase at any time"
+          }
         ]
       }
     },
@@ -616,6 +688,24 @@
               }
             ]
           }
+        ],
+        "facts": [
+          {
+            "t": "IJF and DJB rules",
+            "d": "U11 to U18 with one tap"
+          },
+          {
+            "t": "Hold-down counted",
+            "d": "the score follows by itself"
+          },
+          {
+            "t": "Golden score",
+            "d": "with yuko and shido limit"
+          },
+          {
+            "t": "Japanese terms",
+            "d": "as used at the officials' table"
+          }
         ]
       }
     }
@@ -674,35 +764,43 @@
     "details": [
       {
         "t": "Repair it yourself",
-        "d": "If something breaks, you swap just that one part, with simple tools."
+        "d": "If something breaks, you swap just that one part, with simple tools.",
+        "s": "Repair"
       },
       {
         "t": "Built for the hall",
-        "d": "The sturdy housing stands up to transport, set-up and take-down."
+        "d": "The sturdy housing stands up to transport, set-up and take-down.",
+        "s": "Sturdy"
       },
       {
         "t": "Power wherever you need it",
-        "d": "From the wall socket or from a power bank."
+        "d": "From the wall socket or from a power bank.",
+        "s": "Power"
       },
       {
         "t": "Readable from far away",
-        "d": "Large, bright digits, even from mid-hall."
+        "d": "Large, bright digits, even from mid-hall.",
+        "s": "Readable"
       },
       {
         "t": "Stands securely",
-        "d": "Rubber feet and rubber corners absorb knocks."
+        "d": "Rubber feet and rubber corners absorb knocks.",
+        "s": "Stable"
       },
       {
         "t": "Tell them apart at a glance",
-        "d": "With their own corner colours, your helpers know which display goes where."
+        "d": "With their own corner colours, your helpers know which display goes where.",
+        "s": "Colours"
       },
       {
         "t": "Flexible mounting",
-        "d": "Hooks for hanging, stands in every direction. The display aligns itself automatically."
+        "d": "Hooks for hanging, stands in every direction. The display aligns itself automatically.",
+        "s": "Mounting"
       },
       {
         "t": "Stackable",
-        "d": "The units stack, for easy transport and space-saving storage."
+        "d": "The units stack, for easy transport and space-saving storage.",
+        "s": "Stacking"
       }
     ],
     "draw": {
@@ -848,13 +946,23 @@
     "cta_title": "Planning a set-up for your hall?",
     "cta_text": "Tell us the sport, the hall and how many displays you have in mind. We work out the set-up together.",
     "cta_btn": "Get in touch",
-    "all": "All game types"
+    "all": "All game types",
+    "more": "How it works at your club",
+    "zoom": "Tap a picture to enlarge it"
   },
   "pg_manual": {
     "title": "Manual",
     "src": "https://smengerl.github.io/gamiq-releases/en/index.html",
     "head": "GAMiq manual",
-    "lead": "How to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game."
+    "lead": "How to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
+    "short": {
+      "what-you-need": "You need",
+      "first-start": "Set-up",
+      "every-start": "Before play",
+      "update": "Update",
+      "troubleshooting": "Problems",
+      "faq": "Questions"
+    }
   },
   "pg_updates": {
     "title": "Updates",

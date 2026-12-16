@@ -19,76 +19,27 @@
     while (cl.children.length > need) cl.removeChild(cl.lastElementChild);
   }
 
-  // Stages of the game type pages (setup.njk): the set-up build-up (.bd) and the roles (.rbox). While scrolled, every anchor step is one step of the stage
-  // (html.stepped: windows at least 560 px high, otherwise the last step shows). A change of step: the description crosses over at once, the pictures fade out,
-  // are swapped while invisible and fade in again. In the build-up the Wi-Fi line is as wide as the wider row of the step (--lw) and eases to the new width;
-  // the rows get the height of the tallest step (--uh, --dh), so the frame keeps its size.
+  // Stages: the roles of a game type page (.rs) and the technical drawing of the Hardware page (.dt). While scrolled, every anchor step is
+  // one step of the stage (html.stepped: windows at least 560 px high, otherwise the last step shows).
   var big = matchMedia("(min-width: 320px) and (min-height: 560px)");   // large windows and phones in portrait; landscape phones show the last step
-  var resized = true;
 
   function makeStage(stage) {
     var anchors = [].slice.call(stage.querySelectorAll(".anchors i"));
-    var bd = stage.querySelector(".bd");
-    var ur = stage.querySelector(".urow");
-    var dr = stage.querySelector(".drow");
-    var step = -1, want = 0, swap = 0;
+    var step = -1;
 
     // data-step is one step or, in the technical drawing, a list of steps ("2 3 4 5")
     function has(e, n) { return (" " + e.getAttribute("data-step") + " ").indexOf(" " + n + " ") >= 0; }
 
-    function text(n) {
-      [].forEach.call(stage.querySelectorAll(".sinfo .v, .rtabs [data-step], .dt [data-step]"), function (e) { e.classList.toggle("on", has(e, n)); });
-    }
+    function mark(sel, n) { [].forEach.call(stage.querySelectorAll(sel), function (e) { e.classList.toggle("on", has(e, n)); }); }
 
-
-    // Technical drawing (drawing.njk, class dt): drawing.js draws the unit; show(n) shows step n at once, go(n) moves the parts to it (without script the page shows the picture of the last step).
+    // Technical drawing (drawing.njk, class dt): drawing.js draws the unit; go(n) moves the parts to step n (without script the page shows the picture of the last step).
     var dtc = stage.classList.contains("dt") && window.gamiqDrawing ? window.gamiqDrawing(stage, rm) : null;
 
-    function apply(n) {
-      step = n;
-      if (dtc) { dtc.show(n); return; }
-      [].forEach.call(stage.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
-      [].forEach.call(stage.querySelectorAll(".stk .v, .rstack .v"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
-      text(n);
-      if (!bd) return;
-      if (!de.classList.contains("stepped")) { bd.style.removeProperty("--lw"); return; }
-      var w = 0;
-      [ur, dr].forEach(function (r) {
-        var sum = 0;
-        [].forEach.call(r.querySelectorAll(".slot.in"), function (e) { sum += e.offsetWidth; });
-        w = Math.max(w, sum);
-      });
-      bd.style.setProperty("--lw", Math.max(0, w - 16) + "px");
-    }
-
-    function measure() {
-      if (!bd) return;
-      if (!de.classList.contains("stepped")) { bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh"); return; }
-      var keep = step, uh = 0, dh = 0, an = de.classList.contains("anim");
-      de.classList.remove("anim");
-      bd.style.removeProperty("--uh"); bd.style.removeProperty("--dh");
-      for (var n = 0; n < anchors.length; n++) {
-        apply(n);
-        uh = Math.max(uh, ur.offsetHeight); dh = Math.max(dh, dr.offsetHeight);
-      }
-      bd.style.setProperty("--uh", uh + "px"); bd.style.setProperty("--dh", dh + "px");
-      apply(keep < 0 ? 0 : keep);
-      bd.offsetWidth;
-      if (an) de.classList.add("anim");
-    }
-
     function setStep(n) {
-      want = n;
-      if (dtc) { step = n; dtc.go(n); return; }
-      if (n === step || swap) return;
-      if (step < 0 || stage.classList.contains("rs") || stage.classList.contains("dt") || rm || !de.classList.contains("stepped") || !de.classList.contains("anim")) return apply(n);
-      text(n);
-      stage.classList.add("swap");
-      swap = setTimeout(function () {
-        swap = 0;
-        apply(want);
-        requestAnimationFrame(function () { stage.classList.remove("swap"); });
-      }, 400);
+      if (dtc) { step = n; mark(".rtabs a", n); dtc.go(n); return; }
+      if (n === step) return;
+      step = n;
+      mark(".rstack .v, .rtabs [data-step], .dt [data-step]", n);
     }
 
     // the tabs of the roles stage scroll to the step of their role (the anchor of the step, or the role itself when the page is not stepped)
@@ -104,7 +55,6 @@
 
     return {
       el: stage,
-      measure: measure,
       frame: function (on) {
         var cur = anchors.length - 1;
         if (on) {
@@ -118,12 +68,55 @@
 
   var stages = [].slice.call(document.querySelectorAll(".build")).map(makeStage);
 
+  // Set-ups of a game type page (.tb): the buttons switch in place.
+  [].forEach.call(document.querySelectorAll(".tb"), function (tb) {
+    function show(n) {
+      [].forEach.call(tb.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
+      [].forEach.call(tb.querySelectorAll(".stk .v, .sinfo .v, .rtabs a"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+    }
+    [].forEach.call(tb.querySelectorAll(".rtabs a"), function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); show(+a.getAttribute("data-step")); fitTabs(); });
+    });
+    tb.classList.add("js");
+    show(0);
+  });
+
+  // A button bar that does not fit in one row shows numbers only, and the title of the active button. Its width changes with the
+  // layout of its chapter (the scroll stage sets in after the first paint), so every bar is watched.
+  function fitTabs() {
+    [].forEach.call(document.querySelectorAll(".rtabs:not(.toc)"), function (bar) {
+      bar.classList.remove("short");
+      if (bar.scrollWidth > bar.clientWidth) bar.classList.add("short");
+    });
+  }
+
+  // Pictures of the game type pages open large on a tap (they keep their frame).
+  var zoomable = [].slice.call(document.querySelectorAll(".tb .gq, .tb .dev, .rstack .gq, .rstack .dev"));
+  if (zoomable.length) {
+    var box = document.createElement("dialog");
+    box.className = "zoom";
+    document.body.appendChild(box);
+    box.addEventListener("click", function () { box.close(); });
+    zoomable.forEach(function (el) {
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      function open() {
+        var c = el.cloneNode(true), b = document.createElement("button");
+        c.removeAttribute("tabindex"); c.removeAttribute("role");
+        b.textContent = "×"; b.autofocus = true; b.setAttribute("aria-label", "Close");
+        box.replaceChildren(b, c);
+        box.showModal();
+      }
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
   function stageFrame() {
     var on = big.matches && de.classList.contains("snap");
     var was = de.classList.contains("stepped");
     de.classList.toggle("stepped", on);
     if (on !== was) tile();   // the stepped chapters change the page height
-    if (on !== was || resized) { resized = false; stages.forEach(function (g) { g.measure(); }); }
     stages.forEach(function (g) { g.frame(on); });
     // a stage fills the screen: snapping becomes mandatory (CSS on phones), so that a swipe moves exactly one step
     var fill = on && stages.some(function (g) { var r = g.el.getBoundingClientRect(); return r.top <= 70 && r.bottom >= innerHeight - 2; });
@@ -207,7 +200,8 @@
 
   // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
   var foot = document.querySelector("footer");
-  function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); resized = true; tile(); onScroll(); }
+  function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); fitTabs(); tile(); onScroll(); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(fitTabs); [].forEach.call(document.querySelectorAll(".rtabs:not(.toc)"), function (b) { ro.observe(b); }); }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);
