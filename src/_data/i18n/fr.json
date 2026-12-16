@@ -170,6 +170,7 @@
         ]
       },
       "page": {
+        "desc": "24 secondes, temps de jeu et score pour l’entraînement et le match, commandés depuis une tablette ou un téléphone.",
         "title": "Basket",
         "sub": "Pour l’entraînement et le jour de match : 24 secondes, chrono et score sur des écrans identiques, commandés par votre table de marque ou votre entraîneur depuis une tablette ou un téléphone.",
         "how": [
@@ -258,6 +259,7 @@
         ]
       },
       "page": {
+        "desc": "Circuit de deux à cinq ateliers : chacun a sa couleur, et après le décompte le groupe passe au suivant.",
         "title": "Circuit training",
         "sub": "Pour les entraîneurs qui veulent garder plusieurs ateliers en main : chaque atelier a sa couleur, et à la fin du décompte le groupe passe au suivant. De deux à cinq ateliers.",
         "how": [
@@ -392,6 +394,7 @@
         ]
       },
       "page": {
+        "desc": "Un chronomètre pour l’échauffement, l’endurance et les relais : lancé au téléphone, vu par toute la salle.",
         "title": "Chronomètre",
         "sub": "Échauffement, endurance, relais : vous lancez le temps au téléphone et toute la salle le voit.",
         "how": [
@@ -490,6 +493,7 @@
         ]
       },
       "page": {
+        "desc": "Intervalles pour HIIT, Tabata, EMOM et boxe : réglés une fois au téléphone, l’écran donne le rythme.",
         "title": "Minuteur d’intervalles",
         "sub": "HIIT, Tabata, EMOM ou rounds de boxe : réglez une fois effort, repos et séries au téléphone, l’écran donne le rythme et votre attention reste sur vos athlètes.",
         "how": [
@@ -620,6 +624,7 @@
         ]
       },
       "page": {
+        "desc": "Temps de combat et points pour tournois, championnats et entraînement : un écran par tatami, ou plusieurs.",
         "title": "Judo",
         "sub": "Pour les tournois de club, les championnats et l’entraînement : un écran par tatami quand beaucoup de combats se déroulent à la fois, ou plusieurs pour la grande scène.",
         "how": [
@@ -740,6 +745,7 @@
     "faq": "D’abord les réponses aux questions courantes : dans le manuel →"
   },
   "pg_hardware": {
+    "desc": "Comment l’écran GAMiq est construit, étape par étape, du panneau lumineux à la fixation.",
     "title": "L’écran",
     "open_title": "Le construire soi-même",
     "open_text": "Les fichiers d’impression et la nomenclature ne sont pas publics. Nous les fournissons sur demande pour l’autoconstruction et les réparations.",
@@ -790,6 +796,7 @@
     ]
   },
   "pg_imprint": {
+    "desc": "Mentions légales du site GAMiq.",
     "eyebrow": "Informations légales",
     "title": "Mentions légales",
     "sections": [
@@ -823,6 +830,7 @@
     ]
   },
   "pg_privacy": {
+    "desc": "Confidentialité sur le site GAMiq : ni cookies ni suivi.",
     "eyebrow": "Informations légales",
     "title": "Confidentialité",
     "sections": [
@@ -859,6 +867,7 @@
     ]
   },
   "pg_licences": {
+    "desc": "Licences du site et du logiciel de GAMiq, avec l’offre écrite du code source.",
     "eyebrow": "Informations légales",
     "title": "Licences",
     "sections": [
@@ -928,6 +937,7 @@
     "zoom": "Touchez une image pour l’agrandir"
   },
   "pg_manual": {
+    "desc": "Comment poser et configurer GAMiq et trouver de l’aide quand quelque chose ne marche pas.",
     "title": "Manuel",
     "src": "https://smengerl.github.io/gamiq-releases/fr/index.html",
     "head": "Manuel GAMiq",
@@ -942,6 +952,7 @@
     }
   },
   "pg_updates": {
+    "desc": "Les nouveautés des versions de GAMiq et comment vos écrans reçoivent leurs mises à jour.",
     "title": "Mises à jour",
     "src": "https://smengerl.github.io/gamiq-releases/official/fr/index.html",
     "head": "Nouveautés",
