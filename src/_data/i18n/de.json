@@ -226,7 +226,8 @@
         "facts": [
           {
             "t": "Nach FIBA-Regeln",
-            "d": "für Training und Spiel"
+            "d": "für Training und Spiel",
+            "note": "GAMiq setzt die Regeln der FIBA um, so weit es geht. Die FIBA hat GAMiq aber weder geprüft noch offiziell akkreditiert."
           },
           {
             "t": "Spielzeit und Ballbesitz",
@@ -678,7 +679,8 @@
         "facts": [
           {
             "t": "IJF- und DJB-Regeln",
-            "d": "U11 bis U18 mit einem Tipp"
+            "d": "U11 bis U18 mit einem Tipp",
+            "note": "GAMiq setzt die Regeln von IJF und DJB um, so weit es geht. Keiner der beiden Verbände hat GAMiq geprüft oder offiziell akkreditiert."
           },
           {
             "t": "Haltegriff zählt mit",

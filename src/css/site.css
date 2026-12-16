@@ -2215,3 +2215,9 @@ html.stepped .build .stage {
     padding-inline: var(--sp-1);
   }
 }
+
+/* A term with an explanation, shown on hover or tap: the rules of a federation, not accredited by it */
+.note-t { cursor: help; text-decoration: underline dotted; text-underline-offset: 4px; }
+.note-t i { font-style: normal; color: var(--accent); }
+.note-tip { display: block; visibility: hidden; transition: visibility 0s .2s; position: absolute; z-index: 2; box-sizing: border-box; width: max-content; max-width: min(20em, calc(100vw - 80px)); padding: var(--sp-3) var(--sp-4); background: var(--panel); color: var(--muted); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
+.note:hover .note-tip, .note:focus-within .note-tip { visibility: visible; transition-delay: 0s; }

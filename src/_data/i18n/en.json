@@ -226,7 +226,8 @@
         "facts": [
           {
             "t": "By FIBA rules",
-            "d": "for practice and games"
+            "d": "for practice and games",
+            "note": "GAMiq follows the FIBA rules as far as it can. FIBA has neither tested nor officially accredited it."
           },
           {
             "t": "Game time and possession",
@@ -678,7 +679,8 @@
         "facts": [
           {
             "t": "IJF and DJB rules",
-            "d": "U11 to U18 with one tap"
+            "d": "U11 to U18 with one tap",
+            "note": "GAMiq follows the IJF and DJB rules as far as it can. Neither federation has tested or officially accredited it."
           },
           {
             "t": "Hold-down counted",
