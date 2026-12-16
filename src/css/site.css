@@ -14,7 +14,6 @@
   --sp-8: 32px;
   --sp-12: 48px;
   --sp-16: 64px;
-  --sp-24: 96px;
 }
 
 /* ======================================================================
@@ -587,12 +586,6 @@ h1 {
   overflow: hidden;
 }
 
-.panels {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--sp-6);
-}
-
 .cap {
   font-size: var(--fs-13);
   color: var(--muted);
@@ -793,10 +786,6 @@ h2 {
   }
 }
 
-.grid.two {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 /* nine reasons fit one screen: the number stands beside its text */
 .grid.reasons {
   gap: var(--sp-3);
@@ -817,9 +806,6 @@ h2 {
 }
 
 @media(max-width: 700px) {
-  .grid.two {
-    grid-template-columns: 1fr;
-  }
 }
 
 .card a {
@@ -1083,13 +1069,6 @@ ul.tick li:before {
   }
 }
 
-.foot {
-  text-align: center;
-  color: var(--muted);
-  font-size: var(--fs-13);
-  margin: var(--sp-6) 0 0;
-}
-
 /* ======================================================================
  * Contact
  * Contact block with form.
@@ -1228,10 +1207,6 @@ header.pghead {
 }
 
 /* a linked card in a plain grid (Downloads chapter): the link line sits at the foot */
-.grid .go .to {
-  padding-top: var(--sp-3);
-}
-
 /* a phone as controlling device in a set-up row is narrower than the tablet */
 
 /* ======================================================================
@@ -1831,7 +1806,6 @@ html.stepped .dt .dsheet .co.on {
     scroll-snap-type: y mandatory;
   }
 
-  html.stepped .build .eyebrow,
   html.stepped .build:not(.dt) .sub {
     display: none;
   }
@@ -2015,15 +1989,6 @@ footer a {
 }
 
 /* for screen readers only: the embedded page brings its own visible title */
-.vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* Manual and Updates: the same page head as every sub page; below it the embedded page starts at the left edge of the text. */
 section.embed {
   padding-top: 0;

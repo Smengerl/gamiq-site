@@ -43,8 +43,8 @@
   <div class="rtabs">{% for r in box.rows %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}"><i>{{ loop.index }}</i><span>{{ r.t }}</span></a>{% endfor %}</div>
   <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" id="{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">
    <div class="rt"><p>{{ r.d }}</p></div>
-   <div class="rp"><small>{{ t.roles.th[1] }}</small>{{ f.screen(base, lang, m.w, r.t) }}</div>
-   <div class="rd"><small>{{ t.roles.th[2] }}</small><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
+   <div class="rp"><small>{{ t.roles.th[0] }}</small>{{ f.screen(base, lang, m.w, r.t) }}</div>
+   <div class="rd"><small>{{ t.roles.th[1] }}</small><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
   </div>{% endfor %}</div>
  </div></div></div>
  <div class="anchors" aria-hidden="true">{% for r in box.rows %}<i></i>{% endfor %}</div>

@@ -62,7 +62,6 @@
 document.getElementById("cf").addEventListener("submit", function (e) {
   e.preventDefault();
   var f = e.target, to = f.dataset.to;
-  if (to === "TBD") return;
   var body = f.club.value + "\n" + f.fields.value + "\n\n" + f.wish.value;
   location.href = "mailto:" + to + "?subject=" + encodeURIComponent(f.dataset.subject) + "&body=" + encodeURIComponent(body);
 });

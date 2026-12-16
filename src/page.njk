@@ -6,12 +6,11 @@ pagination:
 permalink: "/{{ P.L.lang }}/{{ P.slug }}/index.html"
 layout: base-sub.njk
 eleventyComputed:
-  title: "{{ P.pg.title if P.pg else P.L.t.stub[P.slug] }}"
-  noindex: "{{ '' if P.pg else 'yes' }}"
+  title: "{{ P.pg.title }}"
 ---
-{#- Sub pages: one page per language and slug of pagelist.js at /<lang>/<slug>/. Uses _includes/pages/<slug>.njk (or pages/<tpl>.njk, e.g. game.njk for the game type pages) when the language file has its texts (P.pg: pg_<slug>, of a game type games.<slug>.page), otherwise a stub page marked noindex.
+{#- Sub pages: one page per language and slug of pagelist.js at /<lang>/<slug>/. Uses _includes/pages/<slug>.njk (or pages/<tpl>.njk, e.g. game.njk for the game type pages) with its texts P.pg (pg_<slug>, of a game type games.<slug>.page).
    Inputs: P (L, slug, pg), t (texts of the page language), pg (P.pg).
    Included from: Eleventy builds it directly; layout base-sub.njk.
 -#}
 {% set t = P.L.t %}{% set pg = P.pg %}
-{% if pg %}{% include "pages/" + (P.tpl or P.slug) + ".njk" %}{% else %}<section><div class="wrap"><h1 style="font-size:var(--fs-36)">{{ t.stub[P.slug] }}</h1><p class="sub">{{ t.stub.text }}</p></div></section>{% endif %}
+{% include "pages/" + (P.tpl or P.slug) + ".njk" %}
