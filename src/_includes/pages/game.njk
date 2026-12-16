@@ -4,7 +4,7 @@
 {% import "frames.njk" as f %}{% import "setup.njk" as s %}{{ f.defs() }}
 {% set g = games[P.gi] %}{% set gp = t.gamepage %}{% set box = t.games[g.slug].roles %}{% set lang = P.L.lang %}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p>
-<ul class="facts">{% for x in pg.facts %}<li><b>{{ x.t }}</b>{{ x.d }}</li>{% endfor %}</ul>
+<ul class="facts">{% for x in pg.facts %}<li><b>{% if x.note %}<button type="button" class="note-t" aria-describedby="note-{{ loop.index }}">{{ x.t }} <i aria-hidden="true">ⓘ</i></button>{% else %}{{ x.t }}{% endif %}</b>{{ x.d }}{% if x.note %}<span class="note-tip" id="note-{{ loop.index }}" popover>{{ x.note }}</span>{% endif %}</li>{% endfor %}</ul>
 <details class="more"><summary>{{ gp.more }}</summary>{% for x in pg.how %}<p>{{ x }}</p>{% endfor %}</details></div></header>
 {{ s.stage(t, lang, "../../assets/", pg, g, { id: "setups", title: gp.setups_title, sub: gp.setups_sub, zoom: gp.zoom }) }}
 {% if box.rows | length > 1 %}{{ s.roles(t, lang, "../../assets/", g, box, { id: "roles", title: gp.roles_title, sub: gp.roles_sub }) }}{% endif %}
