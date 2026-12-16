@@ -1,0 +1,967 @@
+{
+  "meta": {
+    "lang": "pl",
+    "name": "Polski",
+    "title": "GAMiq – system wyświetlaczy dla hal sportowych i klubów",
+    "description": "Połączone wyświetlacze LED do pięciu rodzajów gier. Bez serwera, bez aplikacji, bez stałych opłat licencyjnych."
+  },
+  "nav": {
+    "types": "Rodzaje gier",
+    "hardware": "Wyświetlacz",
+    "contact": "Kontakt",
+    "manual": "Instrukcja",
+    "updates": "Aktualizacje",
+    "imprint": "Nota prawna",
+    "privacy": "Prywatność",
+    "licences": "Licencje"
+  },
+  "hero": {
+    "eyebrow": "System wyświetlaczy dla hal i klubów",
+    "h1": "Jeden system. Pięć rodzajów gier.",
+    "lead": "Czas gry, wynik i rytm treningu widoczne dla całej hali: koszykówka, judo, trening obwodowy, stoper i timer interwałowy. Obsługa z telefonu, bez aplikacji, serwera i opłat licencyjnych. Planowane są kolejne rodzaje gier; trafią w aktualizacji na wyświetlacze, które już macie.",
+    "cta1": "Skontaktuj się",
+    "note": "Razem ustalimy, co pasuje do Waszego klubu: zestaw do złożenia, gotowe urządzenia albo coś pośredniego.",
+    "same": "To samo urządzenie, inna gra:",
+    "chips": [
+      "Koszykówka",
+      "Judo",
+      "Trening obwodowy",
+      "Stoper",
+      "Timer interwałowy"
+    ],
+    "planned": "Planowane kolejne"
+  },
+  "steps": {
+    "eyebrow": "Dla klubów",
+    "title": "W dniu meczu: gotowe w czterech krokach",
+    "sub": "Ustawić, włączyć, zeskanować kod QR, grać. Bez instalacji i bez technika.",
+    "items": [
+      {
+        "t": "Ustawić",
+        "d": "Na stole, na ścianie lub pod sufitem. Zasilanie przez USB lub wbudowany zasilacz."
+      },
+      {
+        "t": "Włączyć",
+        "d": "Wyświetlacze łączą się z Wi-Fi i same się synchronizują."
+      },
+      {
+        "t": "Zeskanować kod QR",
+        "d": "Telefon otwiera stronę sterowania z wyświetlacza."
+      },
+      {
+        "t": "Grać",
+        "d": "Sterujcie wszystkimi wyświetlaczami z tabletu lub telefonu, nawet z 3 urządzeń naraz."
+      }
+    ],
+    "manual": {
+      "l": "Z obrazkami w instrukcji →",
+      "href": "manual/#every-start"
+    }
+  },
+  "core": {
+    "eyebrow": "Co się liczy",
+    "title": "Dla Waszego klubu: dziewięć dobrych powodów",
+    "items": [
+      {
+        "t": "Pięć rodzajów gier, jeden system",
+        "d": "Koszykówka, judo, trening obwodowy, stoper i timer interwałowy. Aktualizacje dodają kolejne."
+      },
+      {
+        "t": "Bez aplikacji i stałych opłat",
+        "d": "Wystarczy telefon lub tablet, który już macie. Bez abonamentu i bez instalowania."
+      },
+      {
+        "t": "Bez serwera i internetu",
+        "d": "Wszystko działa na samych wyświetlaczach, bez chmury."
+      },
+      {
+        "t": "Bezprzewodowo zamiast kabli",
+        "d": "Żadnych kabli między wyświetlaczami: pracują równo przez Wi-Fi."
+      },
+      {
+        "t": "Kilka telefonów naraz",
+        "d": "Steruje do trzech telefonów lub tabletów, każdy ze swoim zadaniem."
+      },
+      {
+        "t": "Od jednego do pięciu wyświetlaczy",
+        "d": "Zacznijcie od małego i dokładajcie. Kilka boisk działa obok siebie."
+      },
+      {
+        "t": "Każdy wyświetlacz umie wszystko",
+        "d": "Zadania zamienia się jednym dotknięciem. Gdy jeden wyświetlacz padnie, przejmuje go inny."
+      },
+      {
+        "t": "Stworzone do hali",
+        "d": "Duże, jasne cyfry. Stoi lub wisi, można układać w stos, z gumowymi narożnikami."
+      },
+      {
+        "t": "Naprawa zamiast wymiany",
+        "d": "Gdy coś się zepsuje, wymienia się tylko tę część."
+      }
+    ]
+  },
+  "types": {
+    "eyebrow": "Rodzaje gier",
+    "title": "Dla pięciu rodzajów gier: planowane są kolejne",
+    "sub": "Nowy rodzaj gry trafia na wyświetlacze w aktualizacji. Nie trzeba nic kupować.",
+    "soon_t": "Planowane",
+    "soon_d": "Planowane są kolejne rodzaje gier; terminu jeszcze nie ma.",
+    "soon_chips": [
+      "Siatkówka",
+      "Tenis stołowy",
+      "Badminton",
+      "Piłka ręczna",
+      "Piłka nożna"
+    ],
+    "soon_ask": "Konkretny sport w Waszym klubie?",
+    "soon_link": "Dajcie nam znać.",
+    "more": "Więcej informacji →"
+  },
+  "build": {
+    "units": [
+      {
+        "t": "Zegar akcji"
+      },
+      {
+        "t": "Punkty gospodarzy"
+      },
+      {
+        "t": "Czas gry + posiadanie"
+      },
+      {
+        "t": "Punkty gości"
+      },
+      {
+        "t": "Zegar akcji"
+      }
+    ],
+    "officials": [
+      "Sędzia 1",
+      "Sędzia 2",
+      "Sędzia 3"
+    ]
+  },
+  "roles": {
+    "th": [
+      "Obsługa",
+      "Wyświetlacz"
+    ]
+  },
+  "games": {
+    "basketball": {
+      "card": {
+        "t": "Koszykówka",
+        "d": "Od treningu po mecz: Wasz stolik sędziowski dostaje zegar akcji, czas gry i wynik, a wielkość zestawu wybieracie za każdym razem."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Zegar akcji",
+            "d": "Zegar akcji odlicza 24 sekundy, a po zbiórce w ataku 14. W ostatnich pięciu sekundach ostrzega, aby zawodnicy i sędziowie wiedzieli, ile czasu zostało."
+          },
+          {
+            "t": "Czas gry + posiadanie",
+            "d": "Czas gry, bieżąca kwarta lub ósemka i strzałka następnego wprowadzenia piłki na jednym wyświetlaczu. Trenerzy, zawodnicy i widzowie widzą od razu, jak stoi mecz."
+          },
+          {
+            "t": "Wynik",
+            "d": "Punkty gospodarzy i gości na jednym wspólnym wyświetlaczu lub po jednym dla drużyny. Stolik wpisuje punkty w telefonie, a cała hala widzi je od razu."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Zegar akcji, czas gry i wynik na trening i mecz, obsługiwane przez stolik lub trenera z tabletu lub telefonu.",
+        "title": "Koszykówka",
+        "sub": "Na trening i dzień meczu: zegar akcji, czas gry i wynik na takich samych wyświetlaczach, obsługiwane przez stolik lub trenera z tabletu lub telefonu.",
+        "how": [
+          "Sami decydujecie, ile wyświetlaczy ustawić: na treningu tablet z czasem gry i wynikiem; w dniu meczu dwa zegary akcji, czas gry ze strzałką posiadania i punkty obu drużyn. Każdy wyświetlacz ma rolę, którą można zmienić w każdej chwili.",
+          "Stolik obsługuje wszystko z jednego tabletu albo nawet trzech telefonów naraz; sterowanie otwiera się kodem QR, bez aplikacji. W telefonie ustawia się kwarty lub ósemki, długość części i dogrywkę; zegar akcji ma 24 s oraz 14 s po zbiórce w ataku."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "Jeden tablet prowadzi czas gry z posiadaniem oraz punkty gospodarzy i gości.",
+            "claim": "2 GAMiq + 1 tablet",
+            "device": "Tablet",
+            "units": [
+              {
+                "t": "Czas gry + posiadanie",
+                "p": "clock_run"
+              },
+              {
+                "t": "Wynik",
+                "p": "score"
+              }
+            ]
+          },
+          {
+            "name": "Midi",
+            "d": "Jeden tablet i zegar akcji dla każdej drużyny.",
+            "claim": "4 GAMiq + 1 tablet",
+            "device": "Tablet",
+            "units": [
+              {
+                "t": "Zegar akcji gospodarzy",
+                "p": "shot_run"
+              },
+              {
+                "t": "Wynik",
+                "p": "score"
+              },
+              {
+                "t": "Czas gry + posiadanie",
+                "p": "clock_run"
+              },
+              {
+                "t": "Zegar akcji gości",
+                "p": "shot_run"
+              }
+            ]
+          },
+          {
+            "name": "Maxi",
+            "d": "Pięć urządzeń: zegar akcji przy każdym koszu, punkty obu drużyn i czas gry pośrodku. Stolik może używać do trzech telefonów.",
+            "claim": "5 GAMiq + 3 telefony"
+          }
+        ],
+        "facts": [
+          {
+            "t": "Według przepisów FIBA",
+            "d": "na trening i mecze",
+            "note": "GAMiq stosuje przepisy FIBA na tyle, na ile to możliwe. FIBA nie testowała go ani oficjalnie nie akredytowała."
+          },
+          {
+            "t": "Czas gry i posiadanie",
+            "d": "widoczne od razu"
+          },
+          {
+            "t": "24 i 14 sekund",
+            "d": "zegar ostrzega przed końcem"
+          },
+          {
+            "t": "Także dla młodzieży",
+            "d": "kwarty lub ósemki, długość ustawiana"
+          }
+        ]
+      }
+    },
+    "circuit-training": {
+      "card": {
+        "t": "Trening obwodowy",
+        "d": "Koniec ze stoperem i gwizdkiem: ustawcie stacje, uruchomcie z telefonu, a obwód sam trzyma tempo."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Trening obwodowy",
+            "d": "Przy każdej stacji stoi jeden GAMiq. Odliczanie prowadzi do zmiany, potem kolor przechodzi na następną stację. W telefonie koło kolorów pokazuje, która stacja ma który kolor."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Trening obwodowy z dwiema do pięciu stacji: każda ma swój kolor, a po odliczaniu grupa przechodzi dalej.",
+        "title": "Trening obwodowy",
+        "sub": "Dla trenerów, którzy chcą panować nad kilkoma stacjami naraz: każda ma swój kolor, a gdy odliczanie się kończy, grupa przechodzi dalej. Od dwóch do pięciu stacji.",
+        "how": [
+          "Przy każdej stacji wisi jeden GAMiq, od dwóch do pięciu, każdy w swoim kolorze. Wyświetlacze odliczają razem. Przy zerze kolory przechodzą na następną stację, a z nimi grupy: nie trzeba zerować stopera, a uwaga zostaje przy zawodnikach.",
+          "W telefonie ustawia się czas każdej stacji (od 5 sekund do 60 minut), przygotowanie i liczbę zmian, albo obwód działa bez końca. „Następna stacja” zmienia wcześniej; koło kolorów w telefonie pokazuje, który kolor należy do której stacji."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "2 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Niebieski i czerwony zamieniają się miejscami przy każdym kroku. Trener prowadzi obwód z jednego telefonu.",
+            "units": [
+              {
+                "t": "Stacja 1 · niebieska",
+                "p": "cc1"
+              },
+              {
+                "t": "Stacja 2 · czerwona",
+                "p": "cc2"
+              }
+            ]
+          },
+          {
+            "name": "Trzy stacje",
+            "claim": "3 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Dochodzi cyjan; kolejność kolorów jest stała: niebieski, czerwony, cyjan, fioletowy, szary.",
+            "units": [
+              {
+                "t": "Stacja 1 · niebieska",
+                "p": "cc1"
+              },
+              {
+                "t": "Stacja 2 · czerwona",
+                "p": "cc2"
+              },
+              {
+                "t": "Stacja 3 · cyjan",
+                "p": "cc3"
+              }
+            ]
+          },
+          {
+            "name": "Cztery stacje",
+            "claim": "4 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Dochodzi fiolet. Każda stacja ma swój kolor, więc zawodnicy od razu znajdują swoje miejsce.",
+            "units": [
+              {
+                "t": "Stacja 1 · niebieska",
+                "p": "cc1"
+              },
+              {
+                "t": "Stacja 2 · czerwona",
+                "p": "cc2"
+              },
+              {
+                "t": "Stacja 3 · cyjan",
+                "p": "cc3"
+              },
+              {
+                "t": "Stacja 4 · fioletowa",
+                "p": "cc4"
+              }
+            ]
+          },
+          {
+            "name": "Pięć stacji",
+            "claim": "5 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Pełny obwód ze wszystkimi pięcioma kolorami, nadal z jednego telefonu.",
+            "units": [
+              {
+                "t": "Stacja 1 · niebieska",
+                "p": "cc1"
+              },
+              {
+                "t": "Stacja 2 · czerwona",
+                "p": "cc2"
+              },
+              {
+                "t": "Stacja 3 · cyjan",
+                "p": "cc3"
+              },
+              {
+                "t": "Stacja 4 · fioletowa",
+                "p": "cc4"
+              },
+              {
+                "t": "Stacja 5 · szara",
+                "p": "cc5"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Jeden kolor na stację",
+            "d": "każda grupa znajduje następną"
+          },
+          {
+            "t": "Zmiany dzieją się same",
+            "d": "bez zerowania stopera"
+          },
+          {
+            "t": "Od 2 do 5 stacji",
+            "d": "od 5 sekund do 60 minut"
+          },
+          {
+            "t": "Następna stacja",
+            "d": "wcześniejsza zmiana jednym dotknięciem"
+          }
+        ]
+      }
+    },
+    "stopwatch": {
+      "card": {
+        "t": "Stoper",
+        "d": "Wszechstronny pomocnik na treningi i imprezy klubowe: czas gry, sztafety i zabawy na czas, na jednym lub kilku wyświetlaczach w hali."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Czas, który upłynął",
+            "d": "Zegar liczy w górę do ustawionego czasu, a pasek się wypełnia. Na rozgrzewce lub w bloku wytrzymałościowym zawodnicy widzą, ile już za nimi."
+          },
+          {
+            "t": "Pozostały czas",
+            "d": "Pozostały czas maleje, pasek się opróżnia, a ostatnie dziesięć sekund świeci na czerwono. Cała hala wie, kiedy kończy się ćwiczenie, bez Waszego wołania."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Stoper na rozgrzewkę, wytrzymałość i sztafety: uruchamiany z telefonu, widzi go cała hala.",
+        "title": "Stoper",
+        "sub": "Rozgrzewka, wytrzymałość, sztafety: uruchamiacie czas z telefonu i widzi go cała hala.",
+        "how": [
+          "W telefonie wybiera się czas: gotowe wartości od jednej minuty do godziny lub kroki co minutę. Jako czas, który upłynął, zegar liczy w górę, a pasek się wypełnia; jako pozostały czas liczy w dół, pasek się opróżnia, a ostatnie dziesięć sekund świeci na czerwono.",
+          "Kilka wyświetlaczy pokazuje ten sam czas w różnych miejscach hali albo łączycie czas upływający i pozostały tego samego zegara. Zawodnicy widzą czas, a Wy poprawiacie i motywujecie. Na koniec telefon może dać sygnał."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "Jeden GAMiq na ścianie, obsługiwany z telefonu.",
+            "claim": "1 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "units": [
+              {
+                "t": "Czas, który upłynął",
+                "p": "tb_timer"
+              }
+            ]
+          },
+          {
+            "name": "Dwa wyświetlacze",
+            "d": "Czas upływający i pozostały obok siebie, na przykład dla dwóch grup z różnymi zadaniami.",
+            "claim": "2 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "units": [
+              {
+                "t": "Czas, który upłynął",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Pozostały czas",
+                "p": "tb_countdown"
+              }
+            ]
+          },
+          {
+            "name": "Trzy wyświetlacze",
+            "claim": "3 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Czas, który upłynął, trzy razy w trzech miejscach hali, widoczny z każdej strony.",
+            "units": [
+              {
+                "t": "Czas, który upłynął",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Czas, który upłynął",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Czas, który upłynął",
+                "p": "tb_timer"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "W górę lub w dół",
+            "d": "na każdy trening"
+          },
+          {
+            "t": "Pasek postępu",
+            "d": "postęp widoczny od razu"
+          },
+          {
+            "t": "Ostrzeżenie przed końcem",
+            "d": "pozostały czas świeci na czerwono"
+          },
+          {
+            "t": "Sygnał na koniec",
+            "d": "dźwięk z telefonu, jeśli chcecie"
+          }
+        ]
+      }
+    },
+    "interval-timer": {
+      "card": {
+        "t": "Timer interwałowy",
+        "d": "Zajęcia w rytmie: wybierzcie gotowe ustawienie i start, aby każdy trener mógł od razu zacząć."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Łączony",
+            "d": "Trener prowadzi interwały z telefonu i ma całe zajęcia przed oczami. Zawodnicy widzą naraz fazę, pozostały czas i rundę; pierścień opróżnia się podczas pracy i wypełnia w przerwie."
+          },
+          {
+            "t": "Czas",
+            "d": "Tylko czas, dużymi cyframi na polu w kolorze fazy. Nawet z końca hali od razu widać, czy to praca, czy przerwa."
+          },
+          {
+            "t": "Rundy",
+            "d": "Bieżąca runda dużą cyfrą, z paskiem wszystkich rund. Grupa widzi, ile rund za nią i ile jeszcze przed nią."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Timer interwałowy do HIIT, Tabaty, EMOM i rund bokserskich: ustawiany raz w telefonie, wyświetlacz nadaje rytm.",
+        "title": "Timer interwałowy",
+        "sub": "HIIT, Tabata, EMOM lub rundy bokserskie: ustawcie raz pracę, przerwę i rundy w telefonie, wyświetlacz trzyma tempo, a uwaga zostaje przy zawodnikach.",
+        "how": [
+          "W telefonie wybiera się gotowe ustawienie (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boks, Rundy 3/1) albo samemu ustawia pracę, przerwę, rundy i przygotowanie, do 99 rund. Wyświetlacz zmienia kolor z każdą fazą, pierścień pokazuje, ile zostało, a pasek, ile rund już za nami.",
+          "Jeden wyświetlacz dla zawodników i trenera albo trzy rozstawione po hali: łączony, sam czas dużymi cyframi lub licznik rund. Chcecie przejść dalej wcześniej? Jeden przycisk przeskakuje do następnej fazy, a telefon może dawać dźwięk przy każdej zmianie."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "1 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Jeden GAMiq z czasem, rundą i pierścieniem, obsługiwany z telefonu.",
+            "units": [
+              {
+                "t": "Łączony",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Dwa wyświetlacze",
+            "claim": "2 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Czas na jednym wyświetlaczu, runda na drugim, zawieszone osobno.",
+            "units": [
+              {
+                "t": "Czas",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rundy",
+                "p": "iv_work_rounds"
+              }
+            ]
+          },
+          {
+            "name": "Trzy wyświetlacze",
+            "claim": "3 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Wyświetlacz łączony trzy razy, rozstawiony po hali, aby każda grupa widziała czas, rundę i pierścień.",
+            "units": [
+              {
+                "t": "Łączony",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Łączony",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Łączony",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Cztery wyświetlacze",
+            "claim": "4 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Dwie pary czasu i rundy po dwóch stronach hali.",
+            "units": [
+              {
+                "t": "Czas",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rundy",
+                "p": "iv_work_rounds"
+              },
+              {
+                "t": "Czas",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rundy",
+                "p": "iv_work_rounds"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Gotowe ustawienia",
+            "d": "Tabata, HIIT, EMOM, boks"
+          },
+          {
+            "t": "Kolor dla każdej fazy",
+            "d": "praca czy przerwa widać od razu"
+          },
+          {
+            "t": "Do 99 rund",
+            "d": "z licznikiem rund"
+          },
+          {
+            "t": "Elastycznie",
+            "d": "fazę można pominąć w każdej chwili"
+          }
+        ]
+      }
+    },
+    "judo": {
+      "card": {
+        "t": "Judo",
+        "d": "Od turnieju klubowego na wielu matach po wielki finał: czas walki, trzymanie i punkty według przepisów IJF, DJB lub własnych."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Pełny",
+            "d": "Wszystko, czego potrzebuje mata, na jednym wyświetlaczu: obaj zawodnicy z punktami i karami, czas walki i czas trzymania."
+          },
+          {
+            "t": "Czas",
+            "d": "Czas dużymi cyframi, widoczny dla zawodników, trenerów i widzów. Kolor trzymania od razu pokazuje, kto trzyma."
+          },
+          {
+            "t": "Punkty",
+            "d": "Punkty obu zawodników dużymi cyframi, dla trybun i brzegu maty."
+          },
+          {
+            "t": "Biały",
+            "d": "Osobny wyświetlacz dla białego: kibic i trener widzą wynik bez szukania."
+          },
+          {
+            "t": "Niebieski",
+            "d": "To samo dla niebieskiego, po drugiej stronie maty."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Czas walki i punkty na turnieje klubowe, mistrzostwa i treningi: jeden wyświetlacz na matę lub kilka.",
+        "title": "Judo",
+        "sub": "Na turnieje klubowe, mistrzostwa i treningi: jeden wyświetlacz na matę, gdy toczy się wiele walk naraz, lub kilka na dużą scenę.",
+        "how": [
+          "W dniu turnieju liczy się każda mata: jeden wyświetlacz i jeden telefon to już pełny stolik sędziowski. Kilka mat działa niezależnie w tej samej sieci Wi-Fi. Na finały i wieczory drużynowe te same urządzenia łączycie w jedną dużą tablicę, do pięciu na czas, punkty i stronę każdego zawodnika.",
+          "Wasze przepisy są wbudowane: IJF lub DJB U18, U15, U13 i U11 jednym dotknięciem, a czas walki, Golden Score, Yuko i limit Shido można dostosować do własnych zawodów. GAMiq sam przyznaje punkty za trzymanie, więc stolik patrzy na zawodników. Obsługa w przeglądarce, bez aplikacji, ze znanymi japońskimi terminami."
+        ],
+        "setups": [
+          {
+            "name": "Jeden na matę",
+            "claim": "1 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Cała walka na jednym wyświetlaczu. Idealnie, gdy działa wiele mat naraz.",
+            "units": [
+              {
+                "t": "Pełny",
+                "p": "ju_full"
+              }
+            ]
+          },
+          {
+            "name": "Dwa wyświetlacze",
+            "claim": "2 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Czas i wynik osobno i duże, na matę główną.",
+            "units": [
+              {
+                "t": "Czas",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Punkty",
+                "p": "ju_score"
+              }
+            ]
+          },
+          {
+            "name": "Trzy wyświetlacze",
+            "claim": "3 GAMiq + 1 telefon",
+            "device": "Telefon",
+            "d": "Czas pośrodku, każdy zawodnik po swojej stronie.",
+            "units": [
+              {
+                "t": "Biały",
+                "p": "ju_white"
+              },
+              {
+                "t": "Czas",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Niebieski",
+                "p": "ju_blue"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Przepisy IJF i DJB",
+            "d": "od U11 do U18 jednym dotknięciem",
+            "note": "GAMiq stosuje przepisy IJF i DJB na tyle, na ile to możliwe. Żaden z tych związków go nie testował ani oficjalnie nie akredytował."
+          },
+          {
+            "t": "Trzymanie liczone",
+            "d": "punkt zapisuje się sam"
+          },
+          {
+            "t": "Golden score",
+            "d": "z yuko i limitem shido"
+          },
+          {
+            "t": "Japońskie terminy",
+            "d": "jak przy stoliku sędziowskim"
+          }
+        ]
+      }
+    }
+  },
+  "operate": {
+    "eyebrow": "Obsługa",
+    "title": "Dla sędziów: wszystko z telefonu",
+    "ticks": [
+      "Kilka boisk naraz, wszystko pod kontrolą",
+      "Przy stoliku każdy widzi tylko przyciski do swojego zadania",
+      "Sterują tylko zatwierdzone telefony, nikt nie przeszkodzi",
+      "W kilku językach"
+    ]
+  },
+  "hardware": {
+    "eyebrow": "Wyświetlacz",
+    "title": "Do hali: wytrzymałe, do układania w stos, do montażu na ścianie lub suficie",
+    "sub": "Stworzone na co dzień w klubie: łatwe do przechowania, proste w naprawie, z Waszym logo.",
+    "ticks": [
+      "Solidna obudowa, którą można naprawić",
+      "Do układania w stos na transport",
+      "Jakkolwiek je ustawicie, obraz jest we właściwą stronę",
+      "Można zawiesić lub postawić",
+      "Wymiana zepsutych części zamiast zakupu nowych",
+      "Z logo Waszego klubu"
+    ],
+    "alt": "Widok rozstrzelony urządzenia GAMiq: tylna pokrywa, rama, narożniki, amortyzatory, osłony narożników i nóżki",
+    "more": "Dowiedz się więcej →"
+  },
+  "contact": {
+    "eyebrow": "Kontakt",
+    "title": "Macie pytania? Porozmawiajmy",
+    "sub": "Napiszcie krótko o klubie i hali. Potem omówimy, czego potrzebujecie.",
+    "ticks": [
+      "Odpowiedź e-mailem, bez przekazywania danych i bez reklam",
+      "Wiadomość powstaje w Waszym programie pocztowym"
+    ],
+    "f_club": "Klub / hala",
+    "f_fields": "Ile boisk, jaki sport?",
+    "f_wish": "Czego potrzebujecie?",
+    "btn": "Przygotuj e-mail",
+    "subject": "Zapytanie o GAMiq",
+    "address": "gerlx.studio@gmail.com",
+    "faq": "Najpierw odpowiedzi na częste pytania: w instrukcji →"
+  },
+  "pg_hardware": {
+    "desc": "Jak zbudowany jest wyświetlacz GAMiq, krok po kroku od panelu świetlnego po montaż.",
+    "title": "Wyświetlacz",
+    "open_title": "Zbudujcie sami",
+    "open_text": "Pliki do druku i lista części nie są publiczne. Udostępniamy je na prośbę do budowy i napraw.",
+    "open_btn": "Do kontaktu →",
+    "details_title": "Stworzone na co dzień w klubie",
+    "details_sub": "Przewiń, aby zobaczyć budowę",
+    "details": [
+      {
+        "t": "Napraw samodzielnie",
+        "d": "Gdy coś się zepsuje, wymienia się tylko tę część, prostymi narzędziami.",
+        "s": "Naprawa"
+      },
+      {
+        "t": "Zbudowane do hali",
+        "d": "Solidna obudowa znosi transport, rozkładanie i składanie.",
+        "s": "Wytrzymałe"
+      },
+      {
+        "t": "Prąd tam, gdzie potrzeba",
+        "d": "Z gniazdka lub z powerbanku.",
+        "s": "Zasilanie"
+      },
+      {
+        "t": "Czytelne z daleka",
+        "d": "Duże, jasne cyfry, także ze środka hali.",
+        "s": "Czytelne"
+      },
+      {
+        "t": "Stoi stabilnie",
+        "d": "Gumowe nóżki i narożniki tłumią uderzenia.",
+        "s": "Stabilne"
+      },
+      {
+        "t": "Łatwe do odróżnienia",
+        "d": "Dzięki własnym kolorom narożników pomocnicy wiedzą, który wyświetlacz gdzie idzie.",
+        "s": "Kolory"
+      },
+      {
+        "t": "Elastyczny montaż",
+        "d": "Haki do zawieszenia, stoi w każdym kierunku. Obraz sam się obraca.",
+        "s": "Montaż"
+      },
+      {
+        "t": "Do układania w stos",
+        "d": "Urządzenia układa się w stos, co ułatwia transport i oszczędza miejsce.",
+        "s": "Stos"
+      }
+    ]
+  },
+  "pg_imprint": {
+    "desc": "Nota prawna witryny GAMiq.",
+    "eyebrow": "Informacje prawne",
+    "title": "Nota prawna",
+    "sections": [
+      {
+        "t": "Informacje zgodnie z § 5 DDG",
+        "p": [
+          "gerlX Studio",
+          "c/o Simon Gerlach",
+          "Ahornring 28",
+          "38553 Wasbüttel, Niemcy"
+        ]
+      },
+      {
+        "t": "Kontakt",
+        "p": [
+          "E-mail: gerlx.studio@gmail.com"
+        ]
+      },
+      {
+        "t": "Odpowiedzialność za treści i odnośniki",
+        "p": [
+          "Treść tej witryny przygotowano starannie. Za zewnętrzne strony, do których prowadzą odnośniki, odpowiadają wyłącznie ich właściciele."
+        ]
+      },
+      {
+        "t": "Prawa autorskie",
+        "p": [
+          "Oprogramowanie GAMiq jest na licencji GPL-3.0-or-later, pliki do druku i obrazy na CC BY-SA 4.0."
+        ]
+      }
+    ]
+  },
+  "pg_privacy": {
+    "desc": "Prywatność w witrynie GAMiq: bez plików cookie i bez śledzenia.",
+    "eyebrow": "Informacje prawne",
+    "title": "Prywatność",
+    "sections": [
+      {
+        "t": "Administrator",
+        "p": [
+          "gerlX Studio, Ahornring 28, 38553 Wasbüttel, Niemcy, e-mail: gerlx.studio@gmail.com"
+        ]
+      },
+      {
+        "t": "Co ta witryna robi, a czego nie",
+        "p": [
+          "Witryna nie zapisuje plików cookie, nie używa usług analitycznych ani śledzących i nie pobiera czcionek, skryptów ani obrazów z obcych serwerów. Nie ma formularza, który wysyłałby dane na serwer."
+        ]
+      },
+      {
+        "t": "Hosting",
+        "p": [
+          "Witryna działa na GitHub Pages (GitHub Inc., spółka zależna Microsoft Corporation, USA). Przy otwieraniu strony dostawca przetwarza technicznie niezbędne dane połączenia, głównie adres IP, datę i godzinę oraz żądaną stronę. Służy to dostarczeniu strony (art. 6 ust. 1 lit. f RODO). Nie mam dostępu do tych danych. Szczegóły w polityce prywatności GitHub."
+        ]
+      },
+      {
+        "t": "Kontakt e-mailem",
+        "p": [
+          "Przycisk w części kontaktowej otwiera tylko Wasz program pocztowy z przygotowaną wiadomością. Witryna niczego nie wysyła ani nie zapisuje. Jeśli do mnie napiszecie, przetwarzam dane, aby odpowiedzieć (art. 6 ust. 1 lit. b lub f RODO), i usuwam je po załatwieniu sprawy, o ile nie ma obowiązku przechowywania."
+        ]
+      },
+      {
+        "t": "Wasze prawa",
+        "p": [
+          "Macie prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych i sprzeciwu. Napiszcie na adres podany wyżej. Skargę można złożyć do organu ochrony danych; w Dolnej Saksonii jest to krajowy pełnomocnik ds. ochrony danych."
+        ]
+      }
+    ]
+  },
+  "pg_licences": {
+    "desc": "Licencje witryny i oprogramowania w GAMiq, z pisemną ofertą kodu źródłowego.",
+    "eyebrow": "Informacje prawne",
+    "title": "Licencje",
+    "sections": [
+      {
+        "t": "Przegląd",
+        "p": [
+          "Oprogramowanie, pliki do druku i obrazy GAMiq mają wolne licencje. Ta strona podaje licencję każdej części."
+        ]
+      },
+      {
+        "t": "Oprogramowanie GAMiq (firmware i strona na telefon)",
+        "p": [
+          "GNU General Public License, wersja 3 lub nowsza (GPL-3.0-or-later). Oprogramowanie można używać, przekazywać i zmieniać, o ile zmienione wersje pozostają otwarte na tej samej licencji."
+        ]
+      },
+      {
+        "t": "Części firmware od innych autorów",
+        "p": [
+          "Zachowują własne licencje, na przykład OFL-1.1 (czcionki), LGPL-2.1 lub nowsza (rdzeń Arduino dla ESP32), Apache-2.0 (ESP-IDF, Mbed TLS), MIT i BSD (biblioteki Adafruit, FreeRTOS, lwIP i inne). Każdy wyświetlacz pokazuje pełną listę z tekstami licencji na swojej stronie /licenses."
+        ]
+      },
+      {
+        "t": "Pisemna oferta (LGPL)",
+        "p": [
+          "Poniższy tekst angielski jest prawnie wiążący.",
+          "This GAMiq unit contains libraries under the GNU Lesser General Public License (Arduino core for the ESP32: LGPL-2.1 or later), linked statically. For at least three years after you received this firmware, the owner provides on written request, for no more than the cost of providing it, the object files of the application, the link script and a recipe, so that you can relink it with a changed version of these libraries and install it on your unit (RELINK.md). Ask through the issues of https://github.com/Smengerl/gamiq-releases. The GAMiq firmware itself is free software under the GNU General Public License, version 3 or later. For the same three years the owner provides on request, the same way and at no more than the cost of providing it, the complete corresponding source of the version you received."
+        ]
+      },
+      {
+        "t": "Pliki do druku",
+        "p": [
+          "Obudowa i lista części: Creative Commons Uznanie autorstwa-Na tych samych warunkach 4.0 (CC BY-SA 4.0)."
+        ]
+      },
+      {
+        "t": "Obrazy",
+        "p": [
+          "Obrazy w tej witrynie (zdjęcia, wizualizacje wyświetlaczy i strony na telefon) pochodzą z projektu GAMiq i są na licencji CC BY-SA 4.0."
+        ]
+      },
+      {
+        "t": "Ta witryna",
+        "p": [
+          "Kod źródłowy witryny jest na licencji GPL-3.0-or-later. Bez plików cookie, śledzenia i zewnętrznych czcionek czy skryptów. Widok 3D na stronie wyświetlacza używa Three.js (licencja MIT), dostarczanego z witryną."
+        ]
+      },
+      {
+        "t": "Kod źródłowy i pliki do druku",
+        "p": [
+          "Repozytorium z kodem źródłowym jest prywatne. Pliki do druku i listę części udostępniamy na prośbę do budowy i napraw. Napiszcie przez formularz."
+        ]
+      }
+    ],
+    "contact": "Do formularza kontaktowego →"
+  },
+  "gamepage": {
+    "eyebrow": "Rodzaj gry",
+    "setups_title": "Przykładowe zestawy",
+    "setups_sub": "Wszystkie urządzenia są w tej samej sieci Wi-Fi i przez nią pracują równo. Role ustawia się dowolnie, a wyświetlacz można dołożyć w każdej chwili.",
+    "roles_title": "Role i obsługa",
+    "roles_sub": "Każdy wyświetlacz ma jedną rolę. W telefonie trener lub stolik widzi dokładnie przyciski dla tej roli.",
+    "cta_title": "Planujecie zestaw do swojej hali?",
+    "cta_text": "Podajcie sport, halę i liczbę wyświetlaczy, o której myślicie. Razem dopracujemy zestaw.",
+    "cta_btn": "Skontaktuj się",
+    "all": "Wszystkie rodzaje gier",
+    "more": "Jak to działa w Waszym klubie",
+    "zoom": "Dotknij obrazka, aby go powiększyć"
+  },
+  "pg_manual": {
+    "desc": "Jak zawiesić GAMiq, ustawić wyświetlacz i znaleźć pomoc, gdy coś nie działa.",
+    "title": "Instrukcja",
+    "src": "https://smengerl.github.io/gamiq-releases/pl/index.html",
+    "head": "Instrukcja GAMiq",
+    "lead": "Jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
+    "short": {
+      "what-you-need": "Potrzebne",
+      "first-start": "Instalacja",
+      "every-start": "Przed grą",
+      "update": "Aktualizacja",
+      "troubleshooting": "Problemy",
+      "faq": "Pytania"
+    }
+  },
+  "pg_updates": {
+    "desc": "Co nowego w wersjach GAMiq i jak wyświetlacze dostają aktualizacje.",
+    "title": "Aktualizacje",
+    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
+    "head": "Co nowego",
+    "lead": "Wyświetlacze działają razem, gdy pierwsza liczba ich wersji jest taka sama, na przykład 4 w 4.9.0. Jeśli się zmienia, a macie kilka wyświetlaczy, najpierw zaktualizujcie wszystkie; potem znów działają razem. Ten krok uruchamiacie sami na każdym wyświetlaczu.",
+    "auto": "Aktualizacje przychodzą przez Wi-Fi. Wyświetlacze mogą je same pobierać i instalować: włączcie „Aktualizuj automatycznie” w ustawieniach."
+  },
+  "notfound": {
+    "title": "Nie znaleziono strony",
+    "text": "Pod tym adresem nic nie ma. Strona mogła zostać przeniesiona.",
+    "home": "Do strony głównej"
+  }
+}

@@ -1,0 +1,967 @@
+{
+  "meta": {
+    "lang": "es",
+    "name": "Español",
+    "title": "GAMiq – El marcador para pabellones y clubes deportivos",
+    "description": "Pantallas LED conectadas para cinco tipos de juego. Sin servidor, sin aplicación y sin cuotas de licencia."
+  },
+  "nav": {
+    "types": "Tipos de juego",
+    "hardware": "La pantalla",
+    "contact": "Contacto",
+    "manual": "Manual",
+    "updates": "Actualizaciones",
+    "imprint": "Aviso legal",
+    "privacy": "Privacidad",
+    "licences": "Licencias"
+  },
+  "hero": {
+    "eyebrow": "El marcador para pabellones y clubes",
+    "h1": "Un sistema. Cinco tipos de juego.",
+    "lead": "Tiempo de juego, puntos y ritmo de entrenamiento a la vista de todo el pabellón: baloncesto, judo, circuito, cronómetro y temporizador de intervalos. Se maneja con el teléfono, sin aplicación, sin servidor y sin cuotas. Hay más tipos de juego previstos, que llegan por actualización a las pantallas que ya tiene.",
+    "cta1": "Contactar",
+    "note": "Vemos juntos qué encaja en su club: un kit, aparatos terminados o algo intermedio.",
+    "same": "El mismo aparato, otro tipo de juego:",
+    "chips": [
+      "Baloncesto",
+      "Judo",
+      "Circuito",
+      "Cronómetro",
+      "Intervalos"
+    ],
+    "planned": "Hay más previstos"
+  },
+  "steps": {
+    "eyebrow": "Para clubes",
+    "title": "El día del partido: listo en cuatro pasos",
+    "sub": "Colocar, encender, escanear el código QR y jugar. Sin instalación y sin técnico.",
+    "items": [
+      {
+        "t": "Colocar",
+        "d": "Sobre una mesa, en la pared o en el techo. Alimentación por USB o fuente integrada."
+      },
+      {
+        "t": "Encender",
+        "d": "Las pantallas entran en el Wi-Fi y se sincronizan solas."
+      },
+      {
+        "t": "Escanear el código QR",
+        "d": "El teléfono abre el control desde la pantalla."
+      },
+      {
+        "t": "Jugar",
+        "d": "Maneje todas las pantallas desde una tableta o un teléfono, hasta con 3 aparatos a la vez."
+      }
+    ],
+    "manual": {
+      "l": "Con imágenes en el manual →",
+      "href": "manual/#every-start"
+    }
+  },
+  "core": {
+    "eyebrow": "Lo que importa",
+    "title": "Para su club: nueve buenas razones",
+    "items": [
+      {
+        "t": "Cinco tipos de juego, un sistema",
+        "d": "Baloncesto, judo, circuito, cronómetro e intervalos. Las actualizaciones añaden más."
+      },
+      {
+        "t": "Sin aplicación ni cuotas",
+        "d": "Basta el teléfono o la tableta que ya tiene. Sin suscripción y sin instalar nada."
+      },
+      {
+        "t": "Sin servidor ni internet",
+        "d": "Todo funciona en las propias pantallas, sin nube."
+      },
+      {
+        "t": "Sin cables entre pantallas",
+        "d": "No hay cables de una pantalla a otra: van sincronizadas por Wi-Fi."
+      },
+      {
+        "t": "Varios teléfonos a la vez",
+        "d": "Manejan hasta tres teléfonos o tabletas, cada uno con su tarea."
+      },
+      {
+        "t": "De una a cinco pantallas",
+        "d": "Empiece con pocas y amplíe. Varias pistas funcionan en paralelo."
+      },
+      {
+        "t": "Cada pantalla lo puede todo",
+        "d": "Cambie las tareas con un toque. Si una pantalla falla, otra la sustituye."
+      },
+      {
+        "t": "Hecho para el pabellón",
+        "d": "Cifras grandes y luminosas. De pie o colgada, apilable, con esquinas de goma."
+      },
+      {
+        "t": "Reparar en vez de sustituir",
+        "d": "Si algo se rompe, se cambia solo esa pieza."
+      }
+    ]
+  },
+  "types": {
+    "eyebrow": "Tipos de juego",
+    "title": "Para cinco tipos de juego: hay más previstos",
+    "sub": "Un tipo de juego nuevo llega a sus pantallas por actualización. No hay que comprar nada.",
+    "soon_t": "Previstos",
+    "soon_d": "Hay más tipos de juego previstos; aún no hay fecha.",
+    "soon_chips": [
+      "Voleibol",
+      "Tenis de mesa",
+      "Bádminton",
+      "Balonmano",
+      "Fútbol"
+    ],
+    "soon_ask": "¿Un deporte concreto en su club?",
+    "soon_link": "Cuéntenoslo.",
+    "more": "Más información →"
+  },
+  "build": {
+    "units": [
+      {
+        "t": "24 segundos"
+      },
+      {
+        "t": "Puntos local"
+      },
+      {
+        "t": "Tiempo + posesión"
+      },
+      {
+        "t": "Puntos visitante"
+      },
+      {
+        "t": "24 segundos"
+      }
+    ],
+    "officials": [
+      "Oficial 1",
+      "Oficial 2",
+      "Oficial 3"
+    ]
+  },
+  "roles": {
+    "th": [
+      "Manejo",
+      "Pantalla"
+    ]
+  },
+  "games": {
+    "basketball": {
+      "card": {
+        "t": "Baloncesto",
+        "d": "Del entrenamiento al partido: su mesa tiene los 24 segundos, el tiempo de juego y el marcador, y usted elige cada vez el tamaño del montaje."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "24 segundos",
+            "d": "El reloj de tiro descuenta 24 segundos, o 14 tras un rebote ofensivo. Avisa en los últimos cinco segundos, para que jugadores y árbitros sepan cuánto queda."
+          },
+          {
+            "t": "Tiempo + posesión",
+            "d": "El tiempo de juego, el cuarto u octavo en curso y la flecha del próximo saque en una sola pantalla. Entrenadores, jugadores y público ven de un vistazo cómo va el partido."
+          },
+          {
+            "t": "Marcador",
+            "d": "Puntos de local y visitante, en una pantalla común o una por equipo. La mesa anota en el teléfono y todo el pabellón lo ve al momento."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Reloj de 24 segundos, tiempo de juego y marcador para entrenamiento y partido, manejados por la mesa o el entrenador desde una tableta o un teléfono.",
+        "title": "Baloncesto",
+        "sub": "Para el entrenamiento y el partido: 24 segundos, tiempo de juego y marcador en pantallas iguales, manejados por la mesa o el entrenador desde una tableta o un teléfono.",
+        "how": [
+          "Usted decide cuántas pantallas monta: para entrenar, una tableta con tiempo de juego y marcador; para el partido, dos relojes de 24 segundos, el tiempo con flecha de posesión y los puntos de cada equipo. Cada pantalla tiene una función que se puede cambiar cuando quiera.",
+          "La mesa lo maneja todo desde una tableta o hasta tres teléfonos a la vez; el control se abre con un código QR, sin aplicación. En el teléfono se eligen cuartos u octavos, duración del periodo y prórroga; el reloj de tiro admite 24 s y 14 s tras un rebote ofensivo."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "Una tableta lleva el tiempo de juego con la posesión y los puntos de local y visitante.",
+            "claim": "2 GAMiq + 1 tableta",
+            "device": "Tableta",
+            "units": [
+              {
+                "t": "Tiempo + posesión",
+                "p": "clock_run"
+              },
+              {
+                "t": "Marcador",
+                "p": "score"
+              }
+            ]
+          },
+          {
+            "name": "Midi",
+            "d": "Una tableta, más un reloj de 24 segundos para cada equipo.",
+            "claim": "4 GAMiq + 1 tableta",
+            "device": "Tableta",
+            "units": [
+              {
+                "t": "24 segundos local",
+                "p": "shot_run"
+              },
+              {
+                "t": "Marcador",
+                "p": "score"
+              },
+              {
+                "t": "Tiempo + posesión",
+                "p": "clock_run"
+              },
+              {
+                "t": "24 segundos visitante",
+                "p": "shot_run"
+              }
+            ]
+          },
+          {
+            "name": "Maxi",
+            "d": "Cinco aparatos: un reloj de 24 segundos en cada canasta, los puntos de cada equipo y el tiempo de juego en el centro. La mesa puede usar hasta tres teléfonos.",
+            "claim": "5 GAMiq + 3 teléfonos"
+          }
+        ],
+        "facts": [
+          {
+            "t": "Según las reglas FIBA",
+            "d": "para entrenar y competir",
+            "note": "GAMiq sigue las reglas de la FIBA en lo posible. La FIBA no ha probado ni acreditado oficialmente GAMiq."
+          },
+          {
+            "t": "Tiempo y posesión",
+            "d": "de un vistazo"
+          },
+          {
+            "t": "24 y 14 segundos",
+            "d": "el reloj avisa antes de acabar"
+          },
+          {
+            "t": "También para la base",
+            "d": "cuartos u octavos, duración ajustable"
+          }
+        ]
+      }
+    },
+    "circuit-training": {
+      "card": {
+        "t": "Circuito",
+        "d": "Se acabaron el cronómetro y el silbato: monte las estaciones, inicie desde el teléfono y el circuito marca solo el ritmo."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Circuito",
+            "d": "Coloque un GAMiq en cada estación. Una cuenta atrás lleva al cambio de estación y el color pasa a la siguiente. En el teléfono, una rueda de colores muestra qué estación tiene cada color."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Circuito con entre dos y cinco estaciones: cada una tiene su color y, al acabar la cuenta atrás, el grupo avanza.",
+        "title": "Circuito",
+        "sub": "Para entrenadores que quieren controlar varias estaciones a la vez: cada estación tiene su color y, cuando acaba la cuenta atrás, el grupo pasa a la siguiente. De dos a cinco estaciones.",
+        "how": [
+          "En cada estación cuelga un GAMiq, de dos a cinco en total, cada uno con su color. Las pantallas descuentan a la vez. Al llegar a cero, los colores pasan a la siguiente estación y los grupos con ellos: no hay cronómetro que reiniciar y usted sigue atento a sus deportistas.",
+          "En el teléfono se ajustan la duración de cada estación (de 5 segundos a 60 minutos), la preparación y el número de cambios, o el circuito corre sin fin. Toque «Estación siguiente» para cambiar antes; la rueda de colores del teléfono muestra qué color tiene cada estación."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "2 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Azul y rojo se intercambian en cada paso. El entrenador lleva el circuito desde un teléfono.",
+            "units": [
+              {
+                "t": "Estación 1 · azul",
+                "p": "cc1"
+              },
+              {
+                "t": "Estación 2 · rojo",
+                "p": "cc2"
+              }
+            ]
+          },
+          {
+            "name": "Tres estaciones",
+            "claim": "3 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Se suma el cian; el orden de los colores es fijo: azul, rojo, cian, violeta, gris.",
+            "units": [
+              {
+                "t": "Estación 1 · azul",
+                "p": "cc1"
+              },
+              {
+                "t": "Estación 2 · rojo",
+                "p": "cc2"
+              },
+              {
+                "t": "Estación 3 · cian",
+                "p": "cc3"
+              }
+            ]
+          },
+          {
+            "name": "Cuatro estaciones",
+            "claim": "4 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Se suma el violeta. Cada estación tiene su color y los deportistas encuentran su sitio de un vistazo.",
+            "units": [
+              {
+                "t": "Estación 1 · azul",
+                "p": "cc1"
+              },
+              {
+                "t": "Estación 2 · rojo",
+                "p": "cc2"
+              },
+              {
+                "t": "Estación 3 · cian",
+                "p": "cc3"
+              },
+              {
+                "t": "Estación 4 · violeta",
+                "p": "cc4"
+              }
+            ]
+          },
+          {
+            "name": "Cinco estaciones",
+            "claim": "5 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "El circuito completo con los cinco colores, todavía desde un solo teléfono.",
+            "units": [
+              {
+                "t": "Estación 1 · azul",
+                "p": "cc1"
+              },
+              {
+                "t": "Estación 2 · rojo",
+                "p": "cc2"
+              },
+              {
+                "t": "Estación 3 · cian",
+                "p": "cc3"
+              },
+              {
+                "t": "Estación 4 · violeta",
+                "p": "cc4"
+              },
+              {
+                "t": "Estación 5 · gris",
+                "p": "cc5"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Un color por estación",
+            "d": "cada grupo encuentra la siguiente"
+          },
+          {
+            "t": "Los cambios van solos",
+            "d": "sin reiniciar cronómetros"
+          },
+          {
+            "t": "De 2 a 5 estaciones",
+            "d": "de 5 segundos a 60 minutos"
+          },
+          {
+            "t": "Estación siguiente",
+            "d": "cambiar antes con un toque"
+          }
+        ]
+      }
+    },
+    "stopwatch": {
+      "card": {
+        "t": "Cronómetro",
+        "d": "El comodín para entrenamientos y fiestas del club: tiempos de juego, relevos y juegos contrarreloj, en una o varias pantallas del pabellón."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Tiempo transcurrido",
+            "d": "El reloj cuenta hasta el tiempo fijado y una barra se llena. En el calentamiento o en un bloque de resistencia, sus deportistas ven cuánto llevan."
+          },
+          {
+            "t": "Tiempo restante",
+            "d": "El tiempo que queda va bajando, la barra se vacía y los últimos diez segundos se ponen en rojo. Todo el pabellón sabe cuándo termina el ejercicio sin que usted tenga que avisar."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Un cronómetro para calentamiento, resistencia y relevos: se inicia en el teléfono y lo ve todo el pabellón.",
+        "title": "Cronómetro",
+        "sub": "Calentamiento, resistencia, relevos: usted inicia el tiempo en el teléfono y lo ve todo el pabellón.",
+        "how": [
+          "En el teléfono se elige el tiempo, con valores preparados de un minuto a una hora o en pasos de un minuto. Como tiempo transcurrido, el reloj cuenta hacia arriba y una barra se llena; como tiempo restante, cuenta hacia abajo, la barra se vacía y los últimos diez segundos se ponen en rojo.",
+          "Varias pantallas muestran el mismo tiempo en distintos puntos del pabellón, o combine tiempo transcurrido y restante del mismo reloj. Sus deportistas no pierden de vista el tiempo mientras usted corrige y anima. Si quiere, el teléfono da una señal al final."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "Un GAMiq en la pared, manejado desde el teléfono.",
+            "claim": "1 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "units": [
+              {
+                "t": "Tiempo transcurrido",
+                "p": "tb_timer"
+              }
+            ]
+          },
+          {
+            "name": "Dos pantallas",
+            "d": "Tiempo transcurrido y restante juntos, por ejemplo para dos grupos con tareas distintas.",
+            "claim": "2 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "units": [
+              {
+                "t": "Tiempo transcurrido",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Tiempo restante",
+                "p": "tb_countdown"
+              }
+            ]
+          },
+          {
+            "name": "Tres pantallas",
+            "claim": "3 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "El tiempo transcurrido tres veces, en tres puntos del pabellón, para que se vea desde todas partes.",
+            "units": [
+              {
+                "t": "Tiempo transcurrido",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Tiempo transcurrido",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Tiempo transcurrido",
+                "p": "tb_timer"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Transcurrido o restante",
+            "d": "para cualquier entrenamiento"
+          },
+          {
+            "t": "Barra de avance",
+            "d": "el progreso de un vistazo"
+          },
+          {
+            "t": "Aviso antes del final",
+            "d": "el tiempo restante se pone rojo"
+          },
+          {
+            "t": "Señal al final",
+            "d": "sonido del teléfono, si quiere"
+          }
+        ]
+      }
+    },
+    "interval-timer": {
+      "card": {
+        "t": "Intervalos",
+        "d": "Sus clases al compás: toque un modelo y adelante, para que cada entrenador empiece enseguida."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Combinado",
+            "d": "El entrenador lleva los intervalos desde el teléfono y tiene toda la sesión a la vista. Los deportistas ven a la vez la fase, el tiempo restante y la serie; un anillo se vacía en el trabajo y se llena en el descanso."
+          },
+          {
+            "t": "Tiempo",
+            "d": "Solo el tiempo, en cifras grandes sobre el color de la fase. Incluso desde el fondo del pabellón se ve enseguida si toca trabajo o descanso."
+          },
+          {
+            "t": "Series",
+            "d": "La serie en curso en grande, con una franja de todas las series. El grupo ve cuántas lleva y cuántas faltan."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Temporizador de intervalos para HIIT, Tabata, EMOM y asaltos de boxeo: se ajusta una vez en el teléfono y la pantalla marca el ritmo.",
+        "title": "Intervalos",
+        "sub": "HIIT, Tabata, EMOM o asaltos de boxeo: ajuste trabajo, descanso y series una vez en el teléfono, la pantalla marca el ritmo y usted sigue atento a sus deportistas.",
+        "how": [
+          "En el teléfono elija un modelo (Tabata, HIIT 30/30, Circuito 45/15, EMOM, Boxeo, Asaltos 3/1) o ajuste usted mismo trabajo, descanso, series y preparación, hasta 99 series. La pantalla cambia de color en cada fase, un anillo muestra cuánto queda y una franja las series hechas.",
+          "Una pantalla que ven deportistas y entrenador, o tres repartidas por el pabellón: combinada, solo el tiempo en cifras grandes o el contador de series. ¿Quiere avanzar antes? Un botón salta a la fase siguiente y, si quiere, el teléfono suena en cada cambio."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "1 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Un GAMiq con tiempo, serie y anillo, manejado desde el teléfono.",
+            "units": [
+              {
+                "t": "Combinado",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Dos pantallas",
+            "claim": "2 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "El tiempo en una pantalla y la serie en otra, colgadas por separado.",
+            "units": [
+              {
+                "t": "Tiempo",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Series",
+                "p": "iv_work_rounds"
+              }
+            ]
+          },
+          {
+            "name": "Tres pantallas",
+            "claim": "3 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "La pantalla combinada tres veces, repartida por el pabellón, para que cada grupo vea tiempo, serie y anillo.",
+            "units": [
+              {
+                "t": "Combinado",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Combinado",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Combinado",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Cuatro pantallas",
+            "claim": "4 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Dos parejas de tiempo y serie, separadas en dos lados del pabellón.",
+            "units": [
+              {
+                "t": "Tiempo",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Series",
+                "p": "iv_work_rounds"
+              },
+              {
+                "t": "Tiempo",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Series",
+                "p": "iv_work_rounds"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Modelos preparados",
+            "d": "Tabata, HIIT, EMOM, boxeo"
+          },
+          {
+            "t": "Un color por fase",
+            "d": "trabajo o descanso de un vistazo"
+          },
+          {
+            "t": "Hasta 99 series",
+            "d": "con contador de series"
+          },
+          {
+            "t": "Flexible",
+            "d": "saltar una fase en cualquier momento"
+          }
+        ]
+      }
+    },
+    "judo": {
+      "card": {
+        "t": "Judo",
+        "d": "Del torneo del club con muchos tatamis a la gran final: tiempo de combate, inmovilización y puntos, con reglas IJF, DJB o propias."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Completo",
+            "d": "Todo lo que necesita un tatami en una pantalla: los dos judokas con puntos y sanciones, el tiempo de combate y el de inmovilización."
+          },
+          {
+            "t": "Tiempo",
+            "d": "El tiempo en cifras grandes, a la vista de judokas, entrenadores y público. El color de una inmovilización muestra enseguida quién sujeta."
+          },
+          {
+            "t": "Puntos",
+            "d": "Los puntos de los dos judokas en cifras grandes, para la grada y el borde del tatami."
+          },
+          {
+            "t": "Blanco",
+            "d": "Una pantalla propia para el blanco: quien anima o entrena ve el resultado sin buscar."
+          },
+          {
+            "t": "Azul",
+            "d": "Lo mismo para el azul, al otro lado del tatami."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Tiempo de combate y puntos para torneos de club, campeonatos y entrenamiento: una pantalla por tatami, o varias.",
+        "title": "Judo",
+        "sub": "Para torneos de club, campeonatos y entrenamiento: una pantalla por tatami cuando hay muchos combates a la vez, o varias para el gran escenario.",
+        "how": [
+          "El día del torneo cuenta cada tatami: una pantalla y un teléfono ya forman una mesa completa. Varios tatamis funcionan por separado en el mismo Wi-Fi. Para finales y veladas por equipos, los mismos aparatos se combinan en un gran marcador, con hasta cinco para tiempo, puntos y el lado de cada judoka.",
+          "Sus reglas vienen incluidas: elija IJF o DJB U18, U15, U13 y U11 con un toque, y adapte a sus torneos el tiempo de combate, el Golden Score, el Yuko y el límite de Shido. GAMiq otorga solo los puntos de inmovilización y la mesa no aparta la vista de los judokas. Se maneja en el navegador, sin aplicación, con los términos japoneses de siempre."
+        ],
+        "setups": [
+          {
+            "name": "Uno por tatami",
+            "claim": "1 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Todo el combate en una pantalla. Ideal cuando hay muchos tatamis a la vez.",
+            "units": [
+              {
+                "t": "Completo",
+                "p": "ju_full"
+              }
+            ]
+          },
+          {
+            "name": "Dos pantallas",
+            "claim": "2 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "Tiempo y puntos separados y en grande, para el tatami principal.",
+            "units": [
+              {
+                "t": "Tiempo",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Puntos",
+                "p": "ju_score"
+              }
+            ]
+          },
+          {
+            "name": "Tres pantallas",
+            "claim": "3 GAMiq + 1 teléfono",
+            "device": "Teléfono",
+            "d": "El tiempo en el centro y cada judoka en su lado.",
+            "units": [
+              {
+                "t": "Blanco",
+                "p": "ju_white"
+              },
+              {
+                "t": "Tiempo",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Azul",
+                "p": "ju_blue"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Reglas IJF y DJB",
+            "d": "de U11 a U18 con un toque",
+            "note": "GAMiq sigue las reglas de la IJF y de la DJB en lo posible. Ninguna de las dos federaciones ha probado ni acreditado oficialmente GAMiq."
+          },
+          {
+            "t": "Inmovilización contada",
+            "d": "el punto se anota solo"
+          },
+          {
+            "t": "Golden score",
+            "d": "con yuko y límite de shido"
+          },
+          {
+            "t": "Términos japoneses",
+            "d": "como en la mesa del tatami"
+          }
+        ]
+      }
+    }
+  },
+  "operate": {
+    "eyebrow": "Manejo",
+    "title": "Para la mesa: todo desde el teléfono",
+    "ticks": [
+      "Varias pistas a la vez, todo bajo control",
+      "En la mesa cada uno ve solo los botones de su tarea",
+      "Solo manejan los teléfonos autorizados, nadie puede interferir",
+      "En varios idiomas"
+    ]
+  },
+  "hardware": {
+    "eyebrow": "La pantalla",
+    "title": "Para el pabellón: robusta, apilable y para pared o techo",
+    "sub": "Hecha para el día a día del club: fácil de guardar, sencilla de reparar y con su logotipo.",
+    "ticks": [
+      "Carcasa robusta que se puede reparar",
+      "Apilable para el transporte",
+      "La coloque como la coloque, la imagen queda derecha",
+      "Se usa colgada o de pie",
+      "Se cambian las piezas rotas en vez de comprar de nuevo",
+      "Personalizable con el logotipo de su club"
+    ],
+    "alt": "Despiece de un aparato GAMiq: tapa trasera, marco, esquinas, amortiguadores, cubiertas de esquina y patas",
+    "more": "Más información →"
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Para sus preguntas: hable con nosotros",
+    "sub": "Cuéntenos en pocas palabras cómo son su club y su pabellón. Después vemos qué necesita.",
+    "ticks": [
+      "Respuesta por correo, sin ceder datos y sin publicidad",
+      "El mensaje se escribe en su propio programa de correo"
+    ],
+    "f_club": "Club / pabellón",
+    "f_fields": "¿Cuántas pistas y qué deporte?",
+    "f_wish": "¿Qué le gustaría?",
+    "btn": "Preparar el correo",
+    "subject": "Consulta sobre GAMiq",
+    "address": "gerlx.studio@gmail.com",
+    "faq": "Antes, las respuestas a las preguntas habituales: en el manual →"
+  },
+  "pg_hardware": {
+    "desc": "Cómo está hecha la pantalla GAMiq, paso a paso desde el panel luminoso hasta el montaje.",
+    "title": "La pantalla",
+    "open_title": "Constrúyala usted",
+    "open_text": "Los archivos de impresión y la lista de materiales no son públicos. Los facilitamos bajo petición para construir y reparar.",
+    "open_btn": "Ir a contacto →",
+    "details_title": "Hecha para el día a día del club",
+    "details_sub": "Desplácese para ver cómo está hecha",
+    "details": [
+      {
+        "t": "Repárela usted mismo",
+        "d": "Si algo se rompe, se cambia solo esa pieza, con herramientas sencillas.",
+        "s": "Reparar"
+      },
+      {
+        "t": "Hecha para el pabellón",
+        "d": "La carcasa robusta aguanta el transporte, el montaje y el desmontaje.",
+        "s": "Robusta"
+      },
+      {
+        "t": "Corriente donde la necesite",
+        "d": "Del enchufe o de una batería externa.",
+        "s": "Corriente"
+      },
+      {
+        "t": "Se lee desde lejos",
+        "d": "Cifras grandes y luminosas, incluso desde el centro del pabellón.",
+        "s": "Legible"
+      },
+      {
+        "t": "Se sostiene firme",
+        "d": "Las patas y esquinas de goma amortiguan los golpes.",
+        "s": "Estable"
+      },
+      {
+        "t": "Distinguirlas de un vistazo",
+        "d": "Con sus colores en las esquinas, sus ayudantes saben qué pantalla va en cada sitio.",
+        "s": "Colores"
+      },
+      {
+        "t": "Montaje flexible",
+        "d": "Ganchos para colgar, apoyo en todas las posiciones. La pantalla se orienta sola.",
+        "s": "Montaje"
+      },
+      {
+        "t": "Apilable",
+        "d": "Los aparatos se apilan, para transportarlos con facilidad y guardarlos en poco espacio.",
+        "s": "Apilado"
+      }
+    ]
+  },
+  "pg_imprint": {
+    "desc": "Aviso legal del sitio web de GAMiq.",
+    "eyebrow": "Legal",
+    "title": "Aviso legal",
+    "sections": [
+      {
+        "t": "Información según el § 5 DDG",
+        "p": [
+          "gerlX Studio",
+          "c/o Simon Gerlach",
+          "Ahornring 28",
+          "38553 Wasbüttel, Alemania"
+        ]
+      },
+      {
+        "t": "Contacto",
+        "p": [
+          "Correo electrónico: gerlx.studio@gmail.com"
+        ]
+      },
+      {
+        "t": "Responsabilidad sobre contenidos y enlaces",
+        "p": [
+          "El contenido de este sitio se ha preparado con cuidado. De los sitios externos enlazados responden exclusivamente sus titulares."
+        ]
+      },
+      {
+        "t": "Derechos de autor",
+        "p": [
+          "El software GAMiq se publica bajo GPL-3.0-or-later; los archivos de impresión y las imágenes bajo CC BY-SA 4.0."
+        ]
+      }
+    ]
+  },
+  "pg_privacy": {
+    "desc": "Privacidad en el sitio web de GAMiq: sin cookies y sin rastreo.",
+    "eyebrow": "Legal",
+    "title": "Privacidad",
+    "sections": [
+      {
+        "t": "Responsable",
+        "p": [
+          "gerlX Studio, Ahornring 28, 38553 Wasbüttel, Alemania, correo electrónico: gerlx.studio@gmail.com"
+        ]
+      },
+      {
+        "t": "Qué hace y qué no hace este sitio",
+        "p": [
+          "Este sitio no pone cookies, no usa servicios de análisis ni de rastreo y no carga fuentes, scripts ni imágenes de servidores de terceros. No hay ningún formulario que envíe datos a un servidor."
+        ]
+      },
+      {
+        "t": "Alojamiento",
+        "p": [
+          "El sitio está alojado en GitHub Pages (GitHub Inc., filial de Microsoft Corporation, EE. UU.). Al abrir una página, el proveedor trata los datos de conexión técnicamente necesarios, sobre todo la dirección IP, la fecha y hora y la página solicitada. Esto sirve para entregar la página (art. 6.1.f del RGPD). Yo no tengo acceso a estos datos. Más detalles en la declaración de privacidad de GitHub."
+        ]
+      },
+      {
+        "t": "Contacto por correo electrónico",
+        "p": [
+          "El botón del bloque de contacto solo abre su propio programa de correo con un mensaje preparado. El sitio no envía ni guarda nada. Si me escribe por correo, trato sus datos para responder a la consulta (art. 6.1.b o f del RGPD) y los borro cuando el asunto está resuelto y no hay obligación de conservarlos."
+        ]
+      },
+      {
+        "t": "Sus derechos",
+        "p": [
+          "Tiene derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. Escriba a la dirección indicada arriba. Puede reclamar ante una autoridad de protección de datos; en Baja Sajonia es el comisionado regional de protección de datos."
+        ]
+      }
+    ]
+  },
+  "pg_licences": {
+    "desc": "Licencias del sitio web y del software de GAMiq, con la oferta escrita del código fuente.",
+    "eyebrow": "Legal",
+    "title": "Licencias",
+    "sections": [
+      {
+        "t": "Resumen",
+        "p": [
+          "El software, los archivos de impresión y las imágenes de GAMiq usan licencias libres. Esta página indica la licencia de cada parte."
+        ]
+      },
+      {
+        "t": "Software GAMiq (firmware y página del teléfono)",
+        "p": [
+          "Licencia Pública General de GNU, versión 3 o posterior (GPL-3.0-or-later). El software puede usarse, compartirse y modificarse, siempre que las versiones modificadas sigan abiertas bajo la misma licencia."
+        ]
+      },
+      {
+        "t": "Componentes de terceros del firmware",
+        "p": [
+          "Conservan sus propias licencias, por ejemplo OFL-1.1 (fuentes), LGPL-2.1 o posterior (núcleo Arduino para ESP32), Apache-2.0 (ESP-IDF, Mbed TLS), MIT y BSD (bibliotecas Adafruit, FreeRTOS, lwIP y otras). Cada pantalla muestra la lista completa con los textos de las licencias en su página /licenses."
+        ]
+      },
+      {
+        "t": "Oferta escrita (LGPL)",
+        "p": [
+          "El texto en inglés que sigue es el jurídicamente vinculante.",
+          "This GAMiq unit contains libraries under the GNU Lesser General Public License (Arduino core for the ESP32: LGPL-2.1 or later), linked statically. For at least three years after you received this firmware, the owner provides on written request, for no more than the cost of providing it, the object files of the application, the link script and a recipe, so that you can relink it with a changed version of these libraries and install it on your unit (RELINK.md). Ask through the issues of https://github.com/Smengerl/gamiq-releases. The GAMiq firmware itself is free software under the GNU General Public License, version 3 or later. For the same three years the owner provides on request, the same way and at no more than the cost of providing it, the complete corresponding source of the version you received."
+        ]
+      },
+      {
+        "t": "Archivos de impresión",
+        "p": [
+          "Carcasa y lista de materiales: Creative Commons Atribución-CompartirIgual 4.0 (CC BY-SA 4.0)."
+        ]
+      },
+      {
+        "t": "Imágenes",
+        "p": [
+          "Las imágenes de este sitio (fotos, representaciones de las pantallas y de la página del teléfono) proceden del proyecto GAMiq y están bajo CC BY-SA 4.0."
+        ]
+      },
+      {
+        "t": "Este sitio web",
+        "p": [
+          "El código fuente del sitio está bajo GPL-3.0-or-later. No usa cookies, ni rastreo, ni fuentes o scripts externos. La vista 3D de la página de la pantalla usa Three.js (licencia MIT), servido con el propio sitio."
+        ]
+      },
+      {
+        "t": "Código fuente y archivos de impresión",
+        "p": [
+          "El repositorio del código fuente es privado. Facilitamos los archivos de impresión y la lista de materiales bajo petición, para construir y reparar. Contáctenos mediante el formulario."
+        ]
+      }
+    ],
+    "contact": "Ir al formulario de contacto →"
+  },
+  "gamepage": {
+    "eyebrow": "Tipo de juego",
+    "setups_title": "Ejemplos de montaje",
+    "setups_sub": "Todos los aparatos están en el mismo Wi-Fi y van sincronizados. Las funciones se asignan libremente y se puede añadir una pantalla en cualquier momento.",
+    "roles_title": "Funciones y manejo",
+    "roles_sub": "Cada pantalla tiene una función. En el teléfono, el entrenador o la mesa ven justo los controles de esa función.",
+    "cta_title": "¿Piensa en un montaje para su pabellón?",
+    "cta_text": "Díganos el deporte, el pabellón y cuántas pantallas tiene pensadas. Preparamos el montaje juntos.",
+    "cta_btn": "Contactar",
+    "all": "Todos los tipos de juego",
+    "more": "Cómo funciona en su club",
+    "zoom": "Toque una imagen para ampliarla"
+  },
+  "pg_manual": {
+    "desc": "Cómo colocar GAMiq, ajustar la pantalla y encontrar ayuda cuando algo no funciona.",
+    "title": "Manual",
+    "src": "https://smengerl.github.io/gamiq-releases/es/index.html",
+    "head": "Manual de GAMiq",
+    "lead": "Cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
+    "short": {
+      "what-you-need": "Material",
+      "first-start": "Instalar",
+      "every-start": "Antes de jugar",
+      "update": "Actualizar",
+      "troubleshooting": "Problemas",
+      "faq": "Preguntas"
+    }
+  },
+  "pg_updates": {
+    "desc": "Las novedades de las versiones de GAMiq y cómo se actualizan sus pantallas.",
+    "title": "Actualizaciones",
+    "src": "https://smengerl.github.io/gamiq-releases/official/es/index.html",
+    "head": "Novedades",
+    "lead": "Las pantallas funcionan juntas cuando el primer número de su versión es el mismo, por ejemplo el 4 de 4.9.0. Si cambia y tiene varias pantallas, actualícelas primero todas; entonces vuelven a funcionar juntas. Este paso lo inicia usted mismo en cada pantalla.",
+    "auto": "Las actualizaciones llegan por Wi-Fi. Sus pantallas pueden descargarlas e instalarlas solas: active «Actualización automática» en los ajustes."
+  },
+  "notfound": {
+    "title": "Página no encontrada",
+    "text": "No hay nada en esta dirección. Puede que la página se haya movido.",
+    "home": "Ir al inicio"
+  }
+}
