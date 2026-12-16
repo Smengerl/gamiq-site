@@ -51,11 +51,11 @@
 {# Chapter Contact (#kontakt): t.contact; form that prepares a mail in the visitor's mail program (script at the end of this file). #}
 <section id="kontakt"><div class="wrap contact">
  <div><div class="eyebrow">{{ t.contact.eyebrow }}</div><h2>{{ t.contact.title }}</h2><p class="sub">{{ t.contact.sub }}</p>
-  <ul class="tick">{% for i in t.contact.ticks %}<li>{{ i }}</li>{% endfor %}</ul><p><a href="manual/#faq">{{ t.contact.faq }}</a></p></div>
+  <ul class="tick">{% for i in t.contact.ticks %}<li>{{ i }}</li>{% endfor %}</ul></div>
  <form class="bub pad" id="cf" data-to="{{ t.contact.address }}" data-subject="{{ t.contact.subject }}">
   <label for="f1">{{ t.contact.f_club }}</label><input id="f1" name="club"><label for="f2">{{ t.contact.f_fields }}</label><input id="f2" name="fields">
   <label for="f3">{{ t.contact.f_wish }}</label><textarea id="f3" name="wish"></textarea>
-  <p style="margin:var(--sp-4) 0 0"><button class="btn p" type="submit">{{ t.contact.btn }}</button></p></form>
+  <p style="margin:var(--sp-4) 0 0"><button class="btn p" type="submit">{{ t.contact.btn }}</button></p><p><small><a href="manual/#faq">{{ t.contact.faq }}</a></small></p></form>
 </div></section>
 <script>
 // The mail is prepared in the visitor's own mail program: nothing is sent to or stored by this site.

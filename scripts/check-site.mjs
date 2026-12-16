@@ -1,4 +1,4 @@
-// Checks of the build: internal links and their #anchors resolve, images exist, every page has lang and one h1, size budget of the page without images.
+// Checks of the build: internal links and their #anchors resolve, images exist, every page has lang, one h1, no skipped heading level and a description, size budget of the page without images.
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { buildSync } from "esbuild";
@@ -34,6 +34,12 @@ for (const p of pages) {
     const known = target?.includes('<iframe class="rel"') ? EMBEDDED.includes(name) : target?.includes(`id="${name}"`);
     if (target !== undefined && !known) err(`${p}: no target for ${u}#${name}`);
   }
+  // headings go down one level at a time, and every page of a language says what it is (search results, shared links)
+  let level = 0;
+  for (const m of h.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<h([1-6])[ >]/g)) { if (level && +m[1] > level + 1) err(`${p}: heading h${m[1]} follows h${level}`); level = +m[1]; }
+  if (p !== join(root, "index.html") && p !== join(root, "404.html") && !/<meta name="description" content="[^"]+">/.test(h)) err(`${p}: no description`);
+  const og = /<meta property="og:image" content="[^"]*\/(preview\/[^"]+)">/.exec(h);
+  if (og && !existsSync(join(root, og[1]))) err(`${p}: no ${og[1]}; run npm run build:preview`);
   const kb = Buffer.byteLength(h) / 1024;
   if (kb > 100) err(`${p}: ${kb.toFixed(0)} KB of HTML, budget 100`);
 }

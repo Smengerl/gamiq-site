@@ -1,0 +1,10 @@
+{#- What a search result, a shared link and the browser tab show: description, favicon, link preview (Open Graph).
+   Inputs: site, lang, title, desc, path ("de/", "de/manual/"), up (path from the page to the site's root). Included from: base.njk, base-sub.njk. -#}
+<meta name="description" content="{{ desc }}">
+<link rel="icon" href="{{ up }}favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{{ site.url }}{{ path }}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GAMiq">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ site.url }}{{ path }}">
+<meta property="og:image" content="{{ site.url }}preview/{{ lang }}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">

@@ -170,6 +170,7 @@
         ]
       },
       "page": {
+        "desc": "Wurfuhr, Spielzeit und Punkte für Training und Spieltag, bedient vom Kampfgericht oder Trainer per Tablet oder Handy.",
         "title": "Basketball",
         "sub": "Für Training und Spieltag im Verein: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht oder Ihr Trainer vom Tablet oder Handy bedient.",
         "how": [
@@ -258,6 +259,7 @@
         ]
       },
       "page": {
+        "desc": "Zirkeltraining mit zwei bis fünf Stationen: Jede hat ihre Farbe, nach dem Countdown wechselt die Gruppe.",
         "title": "Zirkeltraining",
         "sub": "Für Trainer, die mehrere Stationen gleichzeitig im Griff haben wollen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten. Zwei bis fünf Stationen.",
         "how": [
@@ -392,6 +394,7 @@
         ]
       },
       "page": {
+        "desc": "Stoppuhr für Aufwärmen, Ausdauer und Staffeln: am Handy starten, in der ganzen Halle sehen.",
         "title": "Stoppuhr",
         "sub": "Aufwärmen, Ausdauer, Staffeln: Sie starten die Zeit am Handy, und jeder in der Halle sieht sie.",
         "how": [
@@ -490,6 +493,7 @@
         ]
       },
       "page": {
+        "desc": "Intervalluhr für HIIT, Tabata, EMOM und Boxrunden: einmal am Handy einstellen, die Anzeige gibt den Takt vor.",
         "title": "Intervall",
         "sub": "HIIT, Tabata, EMOM oder Boxrunden: Sie stellen Arbeit, Pause und Runden einmal am Handy ein, die Anzeige gibt den Takt vor, und Sie haben den Kopf frei für Ihre Sportler.",
         "how": [
@@ -620,6 +624,7 @@
         ]
       },
       "page": {
+        "desc": "Kampfzeit und Wertungen für Vereinsturnier, Meisterschaft und Training: eine Anzeige pro Matte oder mehrere.",
         "title": "Judo",
         "sub": "Für Vereinsturnier, Meisterschaft und Training: eine Anzeige pro Matte, wenn viele Kämpfe gleichzeitig laufen, oder mehrere für den großen Auftritt.",
         "how": [
@@ -740,6 +745,7 @@
     "faq": "Vorab Antworten auf häufige Fragen: in der Anleitung →"
   },
   "pg_hardware": {
+    "desc": "Wie die GAMiq-Anzeige aufgebaut ist, Schritt für Schritt von der Leuchtfläche bis zur Aufhängung.",
     "title": "Die Anzeige",
     "open_title": "Selbst bauen",
     "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
@@ -790,6 +796,7 @@
     ]
   },
   "pg_imprint": {
+    "desc": "Impressum der Website von GAMiq.",
     "eyebrow": "Rechtliches",
     "title": "Impressum",
     "sections": [
@@ -823,6 +830,7 @@
     ]
   },
   "pg_privacy": {
+    "desc": "Datenschutz auf der Website von GAMiq: keine Cookies, kein Tracking.",
     "eyebrow": "Rechtliches",
     "title": "Datenschutz",
     "sections": [
@@ -859,6 +867,7 @@
     ]
   },
   "pg_licences": {
+    "desc": "Lizenzen der Website und der Software, die in GAMiq steckt, mit dem schriftlichen Angebot zum Quelltext.",
     "eyebrow": "Rechtliches",
     "title": "Lizenzen",
     "sections": [
@@ -928,6 +937,7 @@
     "zoom": "Bild antippen: groß ansehen"
   },
   "pg_manual": {
+    "desc": "So bauen Sie GAMiq auf, richten die Anzeige ein und finden Hilfe, wenn etwas nicht klappt.",
     "title": "Anleitung",
     "src": "https://smengerl.github.io/gamiq-releases/de/index.html",
     "head": "GAMiq Handbuch",
@@ -942,6 +952,7 @@
     }
   },
   "pg_updates": {
+    "desc": "Was in den Versionen von GAMiq neu ist und wie Ihre Anzeigen ihre Updates bekommen.",
     "title": "Updates",
     "src": "https://smengerl.github.io/gamiq-releases/official/de/index.html",
     "head": "Neu bei GAMiq",
