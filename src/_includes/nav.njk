@@ -1,12 +1,12 @@
-{#- Title bar: logo, links to the sub pages (Game types is a drop-down with one link per game type, games.json), language switch, contact button.
+{#- Title bar: logo, links to the sub pages (Game types is a drop-down with one link per game type, games.json), language menu, contact button.
    Game types is no page of its own: it only opens the drop-down (hover, focus; on touch screens a tap, script at the end).
    Inputs: t (texts of the page language), games, languages, up (path to the language root: empty on the landing page, ../ on sub pages), langpath (the page's path under
-   its language root: empty on the landing page), so every other language gets a link to the same page and the page's own entry is marked as current.
+   its language root: empty on the landing page), so every language gets a link to the same page; the page's own entry and language are marked as current.
    Included from: base.njk and base-sub.njk.
 -#}
 <nav><div class="wrap"><a class="logo" href="{{ up or "./" }}"><i></i>GAMiq</a>
 <div class="row"><button type="button" class="more-l" tabindex="-1" aria-hidden="true">«</button><div class="links"><div class="dd"><button type="button" class="dd-t" aria-haspopup="true" aria-expanded="false">{{ t.nav.types }}</button><ul class="dd-m">{% for g in games %}<li><a href="{{ up }}{{ g.slug }}/"{% if langpath == g.slug + "/" %} aria-current="page"{% endif %}>{{ t.games[g.slug].card.t }}</a></li>{% endfor %}</ul></div><a href="{{ up }}hardware/"{% if langpath == "hardware/" %} aria-current="page"{% endif %}>{{ t.nav.hardware }}</a><a href="{{ up }}manual/"{% if langpath == "manual/" %} aria-current="page"{% endif %}>{{ t.nav.manual }}</a><a href="{{ up }}updates/"{% if langpath == "updates/" %} aria-current="page"{% endif %}>{{ t.nav.updates }}</a></div><button type="button" class="more-r" tabindex="-1" aria-hidden="true">»</button></div>
-{% for X in languages %}{% if X.lang != t.meta.lang %}<a class="lang" href="../{{ up }}{{ X.lang }}/{{ langpath }}">{{ X.name }}</a>{% endif %}{% endfor %}<a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>
+<div class="dd lang-dd"><button type="button" class="dd-t" aria-haspopup="true" aria-expanded="false" aria-label="{{ t.meta.lang | upper }}: {{ t.nav.language }}">{{ t.meta.lang | upper }}</button><ul class="dd-m">{% for X in languages %}<li><a href="../{{ up }}{{ X.lang }}/{{ langpath }}" lang="{{ X.lang }}" hreflang="{{ X.lang }}"{% if X.lang == t.meta.lang %} aria-current="true"{% endif %}>{{ X.name }}</a></li>{% endfor %}</ul></div><a class="btn p" href="{{ up }}#kontakt">{{ t.nav.contact }}</a></div></nav>
 <script>
 // Narrow windows: the row of entries scrolls sideways. The entry of the open page is shown; » and « say there is more and scroll there.
 (function () {
