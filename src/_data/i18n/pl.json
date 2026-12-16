@@ -13,23 +13,15 @@
     "updates": "Aktualizacje",
     "imprint": "Nota prawna",
     "privacy": "Prywatność",
-    "licences": "Licencje"
+    "licences": "Licencje",
+    "language": "wybierz język"
   },
   "hero": {
     "eyebrow": "System wyświetlaczy dla hal i klubów",
     "h1": "Jeden system. Pięć rodzajów gier.",
-    "lead": "Czas gry, wynik i rytm treningu widoczne dla całej hali: koszykówka, judo, trening obwodowy, stoper i timer interwałowy. Obsługa z telefonu, bez aplikacji, serwera i opłat licencyjnych. Planowane są kolejne rodzaje gier; trafią w aktualizacji na wyświetlacze, które już macie.",
+    "lead": "Czas gry, wynik i rytm treningu widoczne dla całej hali. Obsługa z telefonu, bez aplikacji, serwera i opłat licencyjnych.",
     "cta1": "Skontaktuj się",
-    "note": "Razem ustalimy, co pasuje do Waszego klubu: zestaw do złożenia, gotowe urządzenia albo coś pośredniego.",
-    "same": "To samo urządzenie, inna gra:",
-    "chips": [
-      "Koszykówka",
-      "Judo",
-      "Trening obwodowy",
-      "Stoper",
-      "Timer interwałowy"
-    ],
-    "planned": "Planowane kolejne"
+    "pause": "Zatrzymaj animację"
   },
   "steps": {
     "eyebrow": "Dla klubów",
@@ -954,10 +946,12 @@
   "pg_updates": {
     "desc": "Co nowego w wersjach GAMiq i jak wyświetlacze dostają aktualizacje.",
     "title": "Aktualizacje",
-    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
+    "src": "https://smengerl.github.io/gamiq-releases/official/pl/index.html",
     "head": "Co nowego",
-    "lead": "Wyświetlacze działają razem, gdy pierwsza liczba ich wersji jest taka sama, na przykład 4 w 4.9.0. Jeśli się zmienia, a macie kilka wyświetlaczy, najpierw zaktualizujcie wszystkie; potem znów działają razem. Ten krok uruchamiacie sami na każdym wyświetlaczu.",
-    "auto": "Aktualizacje przychodzą przez Wi-Fi. Wyświetlacze mogą je same pobierać i instalować: włączcie „Aktualizuj automatycznie” w ustawieniach."
+    "lead": "Wyświetlacze działają razem, gdy pierwsza liczba ich wersji jest taka sama, na przykład 4 w 4.9.0. Jeśli się zmienia, a macie kilka wyświetlaczy, najpierw zaktualizujcie wszystkie. Ten krok uruchamiacie sami na każdym wyświetlaczu.",
+    "auto": "Aktualizacje przychodzą przez Wi-Fi. Wyświetlacze mogą je same pobierać i instalować: włączcie „Aktualizuj automatycznie” w ustawieniach.",
+    "hint": "Kilka wyświetlaczy? Porównajcie pierwszą liczbę",
+    "offer": "Informacje prawne: pisemna oferta (LGPL) kodu źródłowego"
   },
   "notfound": {
     "title": "Nie znaleziono strony",

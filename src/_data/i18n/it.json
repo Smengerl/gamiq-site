@@ -13,23 +13,15 @@
     "updates": "Aggiornamenti",
     "imprint": "Note legali",
     "privacy": "Privacy",
-    "licences": "Licenze"
+    "licences": "Licenze",
+    "language": "scegli la lingua"
   },
   "hero": {
     "eyebrow": "Il tabellone per palestre e società",
     "h1": "Un sistema. Cinque tipi di gioco.",
-    "lead": "Tempo di gioco, punteggio e ritmo dell’allenamento, visibili a tutta la palestra: basket, judo, circuit training, cronometro e timer a intervalli. Si comanda dal telefono, senza app, senza server e senza canoni. Altri tipi di gioco sono previsti e arrivano con un aggiornamento sui pannelli che avete già.",
+    "lead": "Tempo di gioco, punteggio e ritmo di allenamento visibili a tutta la palestra. Si comanda dal telefono, senza app, server o canoni.",
     "cta1": "Contattaci",
-    "note": "Vediamo insieme cosa va bene per la vostra società: un kit, apparecchi pronti o una via di mezzo.",
-    "same": "Stesso apparecchio, altro tipo di gioco:",
-    "chips": [
-      "Basket",
-      "Judo",
-      "Circuit training",
-      "Cronometro",
-      "Intervalli"
-    ],
-    "planned": "Altri in programma"
+    "pause": "Metti in pausa l’animazione"
   },
   "steps": {
     "eyebrow": "Per le società",
@@ -956,8 +948,10 @@
     "title": "Aggiornamenti",
     "src": "https://smengerl.github.io/gamiq-releases/official/it/index.html",
     "head": "Novità",
-    "lead": "I pannelli funzionano insieme quando il primo numero della versione è lo stesso, per esempio il 4 di 4.9.0. Se cambia e avete più pannelli, aggiornateli prima tutti; poi funzionano di nuovo insieme. Questo passo lo avviate voi su ogni pannello.",
-    "auto": "Gli aggiornamenti arrivano via Wi-Fi. I pannelli possono scaricarli e installarli da soli: attivate «Aggiorna automaticamente» nelle impostazioni."
+    "lead": "I pannelli funzionano insieme quando il primo numero della loro versione è uguale, per esempio il 4 di 4.9.0. Se cambia e avete più pannelli, aggiornateli prima tutti. Questo passaggio lo avviate voi su ogni pannello.",
+    "auto": "Gli aggiornamenti arrivano via Wi-Fi. I pannelli possono scaricarli e installarli da soli: attivate «Aggiorna automaticamente» nelle impostazioni.",
+    "hint": "Più pannelli? Confrontate il primo numero",
+    "offer": "Note legali: offerta scritta (LGPL) del codice sorgente"
   },
   "notfound": {
     "title": "Pagina non trovata",

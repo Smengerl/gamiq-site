@@ -13,23 +13,15 @@
     "updates": "Actualizaciones",
     "imprint": "Aviso legal",
     "privacy": "Privacidad",
-    "licences": "Licencias"
+    "licences": "Licencias",
+    "language": "elegir idioma"
   },
   "hero": {
     "eyebrow": "El marcador para pabellones y clubes",
     "h1": "Un sistema. Cinco tipos de juego.",
-    "lead": "Tiempo de juego, puntos y ritmo de entrenamiento a la vista de todo el pabellón: baloncesto, judo, circuito, cronómetro y temporizador de intervalos. Se maneja con el teléfono, sin aplicación, sin servidor y sin cuotas. Hay más tipos de juego previstos, que llegan por actualización a las pantallas que ya tiene.",
+    "lead": "Tiempo de juego, puntos y ritmo de entrenamiento a la vista de todo el pabellón. Se maneja con el teléfono, sin aplicación, sin servidor y sin cuotas.",
     "cta1": "Contactar",
-    "note": "Vemos juntos qué encaja en su club: un kit, aparatos terminados o algo intermedio.",
-    "same": "El mismo aparato, otro tipo de juego:",
-    "chips": [
-      "Baloncesto",
-      "Judo",
-      "Circuito",
-      "Cronómetro",
-      "Intervalos"
-    ],
-    "planned": "Hay más previstos"
+    "pause": "Pausar la animación"
   },
   "steps": {
     "eyebrow": "Para clubes",
@@ -956,8 +948,10 @@
     "title": "Actualizaciones",
     "src": "https://smengerl.github.io/gamiq-releases/official/es/index.html",
     "head": "Novedades",
-    "lead": "Las pantallas funcionan juntas cuando el primer número de su versión es el mismo, por ejemplo el 4 de 4.9.0. Si cambia y tiene varias pantallas, actualícelas primero todas; entonces vuelven a funcionar juntas. Este paso lo inicia usted mismo en cada pantalla.",
-    "auto": "Las actualizaciones llegan por Wi-Fi. Sus pantallas pueden descargarlas e instalarlas solas: active «Actualización automática» en los ajustes."
+    "lead": "Las pantallas funcionan juntas cuando el primer número de su versión es el mismo, por ejemplo el 4 de 4.9.0. Si cambia y tiene varias pantallas, actualícelas primero todas. Este paso lo inicia usted mismo en cada pantalla.",
+    "auto": "Las actualizaciones llegan por Wi-Fi. Sus pantallas pueden descargarlas e instalarlas solas: active «Actualización automática» en los ajustes.",
+    "hint": "¿Varias pantallas? Compare el primer número",
+    "offer": "Legal: oferta escrita (LGPL) del código fuente"
   },
   "notfound": {
     "title": "Página no encontrada",

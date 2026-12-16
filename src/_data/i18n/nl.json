@@ -13,23 +13,15 @@
     "updates": "Updates",
     "imprint": "Colofon",
     "privacy": "Privacy",
-    "licences": "Licenties"
+    "licences": "Licenties",
+    "language": "taal kiezen"
   },
   "hero": {
     "eyebrow": "Het displaysysteem voor hallen en verenigingen",
     "h1": "Eén systeem. Vijf speltypen.",
-    "lead": "Speeltijd, stand en trainingsritme, zichtbaar voor iedereen in uw hal: basketbal, judo, circuittraining, stopwatch en intervaltimer. U bedient het met uw telefoon, zonder app, server of licentiekosten. Er zijn meer speltypen gepland; die komen per update op de displays die u al hebt.",
+    "lead": "Speeltijd, stand en trainingsritme, zichtbaar voor iedereen in uw hal. U bedient het met een telefoon, zonder app, server of licentiekosten.",
     "cta1": "Neem contact op",
-    "note": "Samen kijken we wat bij uw vereniging past: een bouwpakket, kant-en-klare apparaten of iets ertussenin.",
-    "same": "Zelfde apparaat, ander speltype:",
-    "chips": [
-      "Basketbal",
-      "Judo",
-      "Circuittraining",
-      "Stopwatch",
-      "Intervaltimer"
-    ],
-    "planned": "Meer gepland"
+    "pause": "Animatie pauzeren"
   },
   "steps": {
     "eyebrow": "Voor verenigingen",
@@ -954,10 +946,12 @@
   "pg_updates": {
     "desc": "Wat er nieuw is in de versies van GAMiq en hoe uw displays hun updates krijgen.",
     "title": "Updates",
-    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
+    "src": "https://smengerl.github.io/gamiq-releases/official/nl/index.html",
     "head": "Wat is nieuw",
-    "lead": "Displays werken samen als het eerste cijfer van hun versie gelijk is, bijvoorbeeld de 4 in 4.9.0. Verandert dat en hebt u meerdere displays, werk ze dan eerst allemaal bij; daarna werken ze weer samen. Deze stap start u zelf bij elk display.",
-    "auto": "Updates komen via wifi. Uw displays kunnen ze zelf downloaden en installeren: zet “Automatisch bijwerken” aan in de instellingen."
+    "lead": "Displays werken samen als het eerste cijfer van hun versie gelijk is, bijvoorbeeld de 4 in 4.9.0. Verandert dat en hebt u meerdere displays, werk ze dan eerst allemaal bij. Deze stap start u zelf bij elk display.",
+    "auto": "Updates komen via wifi. Uw displays kunnen ze zelf downloaden en installeren: zet “Automatisch bijwerken” aan in de instellingen.",
+    "hint": "Meerdere displays? Vergelijk het eerste cijfer",
+    "offer": "Juridisch: schriftelijk aanbod (LGPL) van de broncode"
   },
   "notfound": {
     "title": "Pagina niet gevonden",

@@ -76,6 +76,10 @@ test("the stage turns, stops on the pause button, and a display behind comes to 
   await t.close();
 });
 
+// every language of gamiq's list, by its own name
+const json = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const languageNames = json("../src/_data/gamiq-languages.json").codes.map((c) => json(`../src/_data/i18n/${c}.json`).meta.name);
+
 test("the language menu names every language, marks the page's own and leads to the same page", async () => {
   const t = await open("de/hardware/", { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   const button = t.page.locator("nav .lang-dd .dd-t"), menu = t.page.locator("nav .lang-dd ul");
@@ -83,7 +87,7 @@ test("the language menu names every language, marks the page's own and leads to 
   assert.ok((await t.page.locator("nav").first().boundingBox()).height < 130, "the title bar takes two rows");
   await button.tap();
   await menu.waitFor({ state: "visible" });
-  assert.deepEqual(await menu.locator("a").allInnerTexts(), ["Deutsch", "English", "Français"]);
+  assert.deepEqual(await menu.locator("a").allInnerTexts(), languageNames);
   assert.equal(await menu.locator("[aria-current]").innerText(), "Deutsch");
   const box = await menu.boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= 390, "the menu stays on the screen");
