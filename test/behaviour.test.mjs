@@ -31,7 +31,10 @@ async function open(path, options = {}) {
     let file = join("_site", url.pathname.replace(/^\/gamiq-site\//, ""));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({ contentType: TYPES[extname(file)] || "application/octet-stream", body: readFileSync(file) });
+    let body = readFileSync(file);
+    // a real navigation to mailto: opens the mail program of the computer the test runs on: the page keeps the address instead
+    if (extname(file) === ".html") body = body.toString().replace('location.href = "mailto:', 'window.mail = "mailto:');
+    return route.fulfill({ contentType: TYPES[extname(file)] || "application/octet-stream", body });
   });
   await page.goto(`${ORIGIN}/gamiq-site/${path}`);
   return { page, errors, close: async () => { assert.deepEqual(errors, []); await context.close(); } };
@@ -39,14 +42,12 @@ async function open(path, options = {}) {
 
 test("the contact form prepares a mail with what was typed and sends nothing itself", async () => {
   const t = await open("de/");
-  const cdp = await t.page.context().newCDPSession(t.page);
-  await cdp.send("Page.enable");
-  const asked = new Promise((ok) => cdp.on("Page.frameRequestedNavigation", (e) => ok(e.url)));
+  assert.ok((await t.page.content()).includes('window.mail = "mailto:'), "the form's script is not the one this test knows: it would open the mail program");
   await t.page.fill("#f1", "TSV Test");
   await t.page.fill("#f2", "2");
   await t.page.fill("#f3", "a & b");
   await t.page.click("#cf button[type=submit]");
-  const url = await asked;
+  const url = await t.page.evaluate(() => window.mail);
   assert.match(url, /^mailto:[^?]+@[^?]+\?subject=/);
   assert.ok(decodeURIComponent(url).endsWith("&body=TSV Test\n2\n\na & b"), url);
   await t.close();
