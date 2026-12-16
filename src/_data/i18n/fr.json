@@ -6,6 +6,7 @@
     "description": "Écrans LED en réseau pour cinq types de jeu. Sans serveur, sans application, sans frais de licence récurrents."
   },
   "nav": {
+    "language": "choisir la langue",
     "types": "Types de jeu",
     "hardware": "Matériel",
     "contact": "Contact",

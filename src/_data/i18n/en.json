@@ -6,6 +6,7 @@
     "description": "Networked LED displays for five game types. No server, no app, no recurring licence fees."
   },
   "nav": {
+    "language": "choose language",
     "types": "Game types",
     "hardware": "Hardware",
     "contact": "Contact",

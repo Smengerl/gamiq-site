@@ -76,6 +76,22 @@ test("the stage turns, stops on the pause button, and a display behind comes to 
   await t.close();
 });
 
+test("the language menu names every language, marks the page's own and leads to the same page", async () => {
+  const t = await open("de/hardware/", { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  const button = t.page.locator("nav .lang-dd .dd-t"), menu = t.page.locator("nav .lang-dd ul");
+  assert.equal(await button.innerText(), "DE");
+  assert.ok((await t.page.locator("nav").first().boundingBox()).height < 130, "the title bar takes two rows");
+  await button.tap();
+  await menu.waitFor({ state: "visible" });
+  assert.deepEqual(await menu.locator("a").allInnerTexts(), ["Deutsch", "English", "Français"]);
+  assert.equal(await menu.locator("[aria-current]").innerText(), "Deutsch");
+  const box = await menu.boundingBox();
+  assert.ok(box.x >= 0 && box.x + box.width <= 390, "the menu stays on the screen");
+  await menu.getByText("English").tap();
+  await t.page.waitForURL("**/en/hardware/");
+  await t.close();
+});
+
 test("a narrow title bar says that there is more and scrolls there", async () => {
   const t = await open("de/", { viewport: { width: 360, height: 740 } });
   const right = t.page.locator("nav .more-r"), left = t.page.locator("nav .more-l"), row = t.page.locator("nav .links");
@@ -89,8 +105,8 @@ test("a narrow title bar says that there is more and scrolls there", async () =>
 
 test("on a touch screen a tap opens the menu of the game types and a tap elsewhere closes it", async () => {
   const t = await open("de/", { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
-  const button = t.page.locator("nav .dd-t");
-  const menu = t.page.locator("nav .dd ul");
+  const button = t.page.locator("nav .links .dd-t");
+  const menu = t.page.locator("nav .links .dd ul");
   assert.equal(await menu.isVisible(), false);
   await button.tap();
   await menu.waitFor({ state: "visible" });

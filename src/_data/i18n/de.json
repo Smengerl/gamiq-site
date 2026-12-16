@@ -6,6 +6,7 @@
     "description": "Vernetzte LED-Anzeigen für fünf Spielarten. Ohne Server, ohne App, ohne laufende Lizenzkosten."
   },
   "nav": {
+    "language": "Sprache wählen",
     "types": "Spielarten",
     "hardware": "Hardware",
     "contact": "Kontakt",
