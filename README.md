@@ -12,7 +12,8 @@ The checked-in assets can be used without syncing or having a gamiq checkout.
 npm install
 npm run sync     # copy tokens and media from ../gamiq (or GAMIQ_REPO=<path>) and record what they came from (src/sync.json); commit the result
 npm run serve    # local preview
-npm run check    # i18n parity, build, links, one h1 per page, size budget
+npm run check    # i18n parity, build, links and anchors, one h1 per page, size budget
+npm test         # what the pages do in a browser (the installed Google Chrome), after npm run check
 ```
 
 ## Is the site current with gamiq?
