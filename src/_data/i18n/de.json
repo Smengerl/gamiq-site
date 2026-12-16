@@ -232,6 +232,24 @@
             "claim": "5 Anzeigen + 3 Handys",
             "device": "Handys"
           }
+        ],
+        "facts": [
+          {
+            "t": "Nach FIBA-Regeln",
+            "d": "für Training und Spiel"
+          },
+          {
+            "t": "Spielzeit und Ballbesitz",
+            "d": "beides auf einen Blick"
+          },
+          {
+            "t": "24 und 14 Sekunden",
+            "d": "Wurfuhr mit Warnung vor Ablauf"
+          },
+          {
+            "t": "Auch für die Jugend",
+            "d": "Viertel oder Achtel, Länge einstellbar"
+          }
         ]
       }
     },
@@ -345,6 +363,24 @@
               }
             ]
           }
+        ],
+        "facts": [
+          {
+            "t": "Eine Farbe je Station",
+            "d": "jede Gruppe findet ihre nächste"
+          },
+          {
+            "t": "Wechsel läuft von selbst",
+            "d": "keine Stoppuhr neu stellen"
+          },
+          {
+            "t": "2 bis 5 Stationen",
+            "d": "5 Sekunden bis 60 Minuten"
+          },
+          {
+            "t": "Nächste Station",
+            "d": "mit einem Tipp früher wechseln"
+          }
         ]
       }
     },
@@ -421,6 +457,24 @@
                 "p": "tb_timer"
               }
             ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Abgelaufen oder Restzeit",
+            "d": "für jede Art von Training"
+          },
+          {
+            "t": "Balkenanzeige",
+            "d": "Fortschritt auf einen Blick"
+          },
+          {
+            "t": "Warnung vor Ablauf",
+            "d": "die Restzeit wird rot"
+          },
+          {
+            "t": "Signal am Ende",
+            "d": "Ton vom Handy, auf Wunsch"
           }
         ]
       }
@@ -527,6 +581,24 @@
               }
             ]
           }
+        ],
+        "facts": [
+          {
+            "t": "Fertige Vorlagen",
+            "d": "Tabata, HIIT, EMOM, Boxen"
+          },
+          {
+            "t": "Farbe je Phase",
+            "d": "Arbeit oder Pause auf einen Blick"
+          },
+          {
+            "t": "Bis zu 99 Runden",
+            "d": "mit Rundenzähler"
+          },
+          {
+            "t": "Flexibel",
+            "d": "Phase jederzeit überspringbar"
+          }
         ]
       }
     },
@@ -616,6 +688,24 @@
               }
             ]
           }
+        ],
+        "facts": [
+          {
+            "t": "IJF- und DJB-Regeln",
+            "d": "U11 bis U18 mit einem Tipp"
+          },
+          {
+            "t": "Haltegriff zählt mit",
+            "d": "Wertung kommt von selbst"
+          },
+          {
+            "t": "Golden Score",
+            "d": "mit Yuko und Shido-Grenze"
+          },
+          {
+            "t": "Japanische Begriffe",
+            "d": "wie am Kampfrichtertisch gewohnt"
+          }
         ]
       }
     }
@@ -674,35 +764,43 @@
     "details": [
       {
         "t": "Selbst reparieren",
-        "d": "Geht etwas kaputt, tauschen Sie nur das eine Teil, mit einfachem Werkzeug."
+        "d": "Geht etwas kaputt, tauschen Sie nur das eine Teil, mit einfachem Werkzeug.",
+        "s": "Reparieren"
       },
       {
         "t": "Gebaut für die Halle",
-        "d": "Das stabile Gehäuse macht Transport, Auf- und Abbau mit."
+        "d": "Das stabile Gehäuse macht Transport, Auf- und Abbau mit.",
+        "s": "Robust"
       },
       {
         "t": "Strom, wo Sie ihn brauchen",
-        "d": "Aus der Steckdose oder von der Powerbank."
+        "d": "Aus der Steckdose oder von der Powerbank.",
+        "s": "Strom"
       },
       {
         "t": "Auch von weitem lesbar",
-        "d": "Große, leuchtende Ziffern, sogar aus der Hallenmitte."
+        "d": "Große, leuchtende Ziffern, sogar aus der Hallenmitte.",
+        "s": "Lesbar"
       },
       {
         "t": "Sicherer Stand",
-        "d": "Gummifüße und Gummiecken fangen Stöße ab."
+        "d": "Gummifüße und Gummiecken fangen Stöße ab.",
+        "s": "Standfest"
       },
       {
         "t": "Auf einen Blick unterscheiden",
-        "d": "Mit eigenen Eckfarben wissen Ihre Helfer, welche Anzeige wohin gehört."
+        "d": "Mit eigenen Eckfarben wissen Ihre Helfer, welche Anzeige wohin gehört.",
+        "s": "Farben"
       },
       {
         "t": "Vielseitige Befestigungsmöglichkeiten",
-        "d": "Haken zum Aufhängen, aufstellbar in jeder Richtung. Die Anzeige richtet sich automatisch aus."
+        "d": "Haken zum Aufhängen, aufstellbar in jeder Richtung. Die Anzeige richtet sich automatisch aus.",
+        "s": "Montage"
       },
       {
         "t": "Stapelbar",
-        "d": "Die Anzeigen lassen sich stapeln für einfachen Transport und platzsparende Lagerung."
+        "d": "Die Anzeigen lassen sich stapeln für einfachen Transport und platzsparende Lagerung.",
+        "s": "Stapeln"
       }
     ],
     "draw": {
@@ -848,13 +946,23 @@
     "cta_title": "Einen Aufbau für Ihre Halle planen?",
     "cta_text": "Nennen Sie uns Sportart, Halle und wie viele Anzeigen Sie sich vorstellen. Wir erarbeiten den Aufbau gemeinsam.",
     "cta_btn": "Kontakt aufnehmen",
-    "all": "Alle Spielarten"
+    "all": "Alle Spielarten",
+    "more": "So läuft es im Verein",
+    "zoom": "Bild antippen: groß ansehen"
   },
   "pg_manual": {
     "title": "Anleitung",
     "src": "https://smengerl.github.io/gamiq-releases/de/index.html",
     "head": "GAMiq Handbuch",
-    "lead": "Aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy."
+    "lead": "Aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy.",
+    "short": {
+      "what-you-need": "Bedarf",
+      "first-start": "Einrichten",
+      "every-start": "Vor dem Spiel",
+      "update": "Update",
+      "troubleshooting": "Probleme",
+      "faq": "Fragen"
+    }
   },
   "pg_updates": {
     "title": "Updates",

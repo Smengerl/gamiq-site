@@ -1373,10 +1373,8 @@ html.snap {
 }
 
 /* ======================================================================
- * Build-up stage of the game type pages (setup.njk, macro stage; chapters.js)
- * One stage with GAMiq units on top, the Wi-Fi symbol and the tablet/phones below. While scrolling (html.stepped, large windows with script)
- * the stage stays put and every snap step adds a unit or a device and changes the screen pictures; the heading and the text above stay.
- * Without script or on small windows: the last step is shown and the texts of all steps are listed above it.
+ * Set-ups of the game type pages (setup.njk, macro stage; chapters.js)
+ * GAMiq units on top, the Wi-Fi symbol and the tablet/phones below; buttons switch the set-up.
  * Used by: pages/game.njk.
  * ====================================================================== */
 
@@ -1509,25 +1507,6 @@ html.snap {
   display: none;
 }
 
-.anim .bd .slot,
-.anim .bd .stk .v,
-.anim .bd .sinfo .v {
-  transition: flex-basis .5s ease, opacity .45s ease, transform .5s ease;
-}
-
-html.stepped.anim .bd .slot,
-html.stepped.anim .bd .stk .v {
-  transition: none;
-}
-
-@media(prefers-reduced-motion: reduce) {
-  .anim .bd .slot,
-  .anim .bd .stk .v,
-  .anim .bd .sinfo .v {
-    transition: none;
-  }
-}
-
 html.stepped .build {
   display: block;
   padding: 0;
@@ -1567,25 +1546,6 @@ html.stepped .build .anchors i {
   scroll-snap-stop: always;
 }
 
-html.stepped .bd {
-  padding: var(--sp-4) var(--sp-6);
-}
-
-html.stepped .bd .sinfo {
-  display: grid;
-  min-height: 5.5em;
-}
-
-html.stepped .bd .sinfo .v {
-  grid-area: 1 / 1;
-  margin: 0;
-  opacity: 0;
-}
-
-html.stepped .bd .sinfo .v.on {
-  opacity: 1;
-}
-
 html.stepped .build h2 {
   margin-bottom: var(--sp-2);
 }
@@ -1594,83 +1554,11 @@ html.stepped .build .sub {
   margin-bottom: var(--sp-4);
 }
 
-html.stepped .bd .sinfo p {
-  font-size: var(--fs-14);
-}
-
-/* fixed slot widths, so that the gaps between the units are the same in every step and the row stays centred */
-html.stepped .bd .slot:not(.in) {
-  display: none;
-}
-
-html.stepped .bd .slot.in {
-  flex: 0 0 var(--sw);
-  transform: none;
-}
-
-html.stepped .bd .urow {
-  --sw: 176px;
-}
-
-html.stepped .bd .dslot {
-  --sw: calc(max(104px, min(130px, 10svh)) + 2 * var(--sp-2));
-}
-
-html.stepped .bd .dslot.wide:has(.v.tablet.on) {
-  --sw: calc(min(420px, 27svh) + 2 * var(--sp-2));
-}
-
-html.stepped .bd .urow,
-html.stepped .bd .drow {
-  transition: opacity .4s ease;
-}
-
-html.stepped .bd .urow {
-  min-height: var(--uh, 0);
-}
-
-html.stepped .bd .drow {
-  min-height: var(--dh, 0);
-}
-
-html.stepped.anim .bd .hubr::before {
-  transition: width .6s ease;
-}
-
-html.stepped .build.swap .urow,
-html.stepped .build.swap .drow {
-  opacity: 0;
-}
-
-html.stepped .bd .gq {
-  max-width: min(200px, 16svh);
-}
-
-html.stepped .bd .v.phone .dev {
-  max-width: min(130px, 10svh);
-}
-
-html.stepped .bd .v.tablet .dev {
-  max-width: min(420px, 27svh);
-}
-
-html.stepped .bd .hubr {
-  margin: var(--sp-2) 0 var(--sp-3);
-}
-
-html.stepped .bd figcaption {
-  margin-top: var(--sp-1);
-  white-space: nowrap;
-}
-
 @media(max-height: 700px) {
   html.stepped .build h2 {
     font-size: var(--fs-28);
   }
 
-  html.stepped .bd .gq {
-    max-width: 13svh;
-  }
 }
 
 /* Roles stage (setup.njk, macro roles): tabs with the roles, below them the stack of the roles (name and text, phone page, panel pictures).
@@ -1682,12 +1570,26 @@ html.stepped .bd figcaption {
 .rtabs {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sp-2) var(--sp-3);
   margin-bottom: var(--sp-4);
 }
 
-.rtabs a[data-step] {
+.rtabs a i {
+  font-style: normal;
+  font-weight: 800;
+  margin-right: var(--sp-2);
+}
+
+.rtabs.short a:not(.on) i {
+  margin: 0;
+}
+
+.rtabs.short a:not(.on) span {
+  display: none;
+}
+
+.rtabs a {
   text-decoration: none;
   cursor: pointer;
   padding: var(--sp-1) var(--sp-3);
@@ -1698,16 +1600,16 @@ html.stepped .bd figcaption {
   transition: color .3s, border-color .3s;
 }
 
-.rtabs a[data-step]:hover {
+.rtabs a:hover {
   color: #fff;
 }
 
-.rtabs a[data-step]:focus-visible {
+.rtabs a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.rtabs a[data-step].on {
+.rtabs a.on {
   color: #fff;
   border-color: var(--accent);
 }
@@ -1758,7 +1660,7 @@ html.stepped .rstack {
 }
 
 html.stepped.anim .rstack .v {
-  transition: opacity .55s ease;
+  transition: opacity .55s ease, visibility .55s;
 }
 
 html.stepped .rstack .v {
@@ -1945,61 +1847,6 @@ html.stepped .dt .dsheet .co.on {
     font-size: var(--fs-15);
   }
 
-  /* build-up */
-  html.stepped .bd {
-    padding: var(--sp-3);
-  }
-
-  html.stepped .bd .sinfo {
-    min-height: 0;
-  }
-
-  html.stepped .bd .sinfo p {
-    font-size: var(--fs-13);
-  }
-
-  html.stepped .bd .urow {
-    --sw: calc(100% / var(--n));
-  }
-
-  html.stepped .bd .urow {
-    align-items: flex-start;
-  }
-
-  html.stepped .bd .stk {
-    padding: 0 3px;
-  }
-
-  html.stepped .bd .gq {
-    max-width: none;
-  }
-
-  html.stepped .bd figcaption {
-    white-space: normal;
-    font-size: 11px;
-    line-height: 1.2;
-  }
-
-  html.stepped .bd .dslot {
-    --sw: 92px;
-  }
-
-  html.stepped .bd .dslot.wide:has(.v.tablet.on) {
-    --sw: 216px;
-  }
-
-  html.stepped .bd .v.phone .dev {
-    max-width: 78px;
-  }
-
-  html.stepped .bd .v.tablet .dev {
-    max-width: 200px;
-  }
-
-  html.stepped .bd .hubr {
-    margin: var(--sp-2) 0;
-  }
-
   /* roles */
   html.stepped .rbox2 {
     padding: var(--sp-3);
@@ -2009,7 +1856,7 @@ html.stepped .dt .dsheet .co.on {
     margin-bottom: var(--sp-2);
   }
 
-  html.stepped .rtabs a[data-step] {
+  html.stepped .rtabs a {
     padding: 2px var(--sp-3);
     font-size: var(--fs-13);
   }
@@ -2180,4 +2027,226 @@ footer a {
 /* Manual and Updates: the same page head as every sub page; below it the embedded page starts at the left edge of the text. */
 section.embed {
   padding-top: 0;
+}
+
+/* ======================================================================
+ * Game type pages: key facts, set-ups switched by buttons; manual contents; enlarged picture
+ * ====================================================================== */
+
+.facts {
+  list-style: none;
+  margin: var(--sp-6) 0 var(--sp-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-15);
+}
+
+.facts li {
+  border-left: var(--rule) solid var(--accent);
+  padding-left: var(--sp-3);
+}
+
+.facts b {
+  display: block;
+  color: #fff;
+}
+
+.more summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.more p {
+  color: var(--muted);
+  max-width: 40em;
+}
+
+.tb.js .sinfo .v:not(.on),
+.tb.js .slot:not(.in),
+.tb .stk .v:not(.on) {
+  display: none;
+}
+
+.tb .sinfo h3 {
+  display: inline;
+}
+
+.tb .bd .urow,
+.tb .bd .drow {
+  flex-wrap: wrap;
+}
+
+.tb .bd .slot.in {
+  flex: 0 0 min(220px, 100% / var(--n));
+}
+
+.tb .bd .dslot.in {
+  flex: 0 0 min(28%, 170px);
+}
+
+.tb .bd .dslot.wide.in {
+  flex: 0 0 min(100%, 520px);
+}
+
+.tb .bd .gq,
+.tb .bd .v.phone .dev {
+  max-width: 100%;
+}
+
+.tb .bd .v.phone .dev {
+  max-width: 150px;
+}
+
+@media(max-width: 700px) {
+  .tb .bd {
+    padding: var(--sp-3);
+  }
+
+  .tb .bd .slot.in {
+    flex-basis: 50%;
+    margin-bottom: var(--sp-3);
+  }
+
+  .tb .bd .dslot.in {
+    flex-basis: 33%;
+  }
+
+  .tb .bd .dslot.wide.in {
+    flex-basis: 100%;
+  }
+}
+
+.zhint {
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--fs-13);
+}
+
+.tb .gq,
+.tb .dev,
+.rstack .gq,
+.rstack .dev {
+  cursor: zoom-in;
+}
+
+dialog.zoom {
+  width: min(92vw, 80svh, 640px);
+  padding: var(--sp-4);
+  background: var(--bg);
+  border: var(--stroke) solid var(--accent);
+  border-radius: var(--radius);
+  text-align: right;
+}
+
+dialog.zoom::backdrop {
+  background: rgb(0 0 0 / .85);
+}
+
+dialog.zoom button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: var(--fs-28);
+  cursor: pointer;
+}
+
+dialog.zoom .gq,
+dialog.zoom .dev {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.rtabs.toc {
+  position: sticky;
+  top: var(--navh);
+  z-index: 4;
+  margin: 0;
+  padding: var(--sp-3) 0;
+  background: var(--bg);
+}
+
+.rtabs.toc[hidden] {
+  display: none;
+}
+
+/* the bar of the Hardware chapter stays clickable above the 3D view */
+.dt .rtabs {
+  pointer-events: auto;
+}
+
+@media(min-width: 701px) {
+  html.stepped .dt .stage > .wrap {
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  html.stepped .dt .rtabs {
+    grid-column: 1;
+  }
+
+  html.stepped .dt .dsvg {
+    grid-area: 1 / 2 / 5 / 3;
+  }
+
+  html.stepped .dt .dsheet .co {
+    grid-area: 4 / 1;
+  }
+}
+
+.rtabs.short {
+  gap: var(--sp-1);
+}
+
+.rtabs.short a:not(.on) {
+  padding-inline: var(--sp-2);
+  min-width: 28px;
+  text-align: center;
+}
+
+/* a role that is faded out takes no tap and no focus */
+html.stepped .rstack .v:not(.on) {
+  visibility: hidden;
+}
+
+/* the button bar is always one row: opaque buttons (the 3D view runs behind them), the active title is cut off when it still does not fit */
+.rtabs {
+  flex-wrap: nowrap;
+}
+
+.rtabs a {
+  flex: none;
+  white-space: nowrap;
+  background: var(--bg);
+}
+
+.rtabs.short a.on {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* the one-row bar never widens its chapter */
+html.stepped .build .stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rtabs {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media(max-width: 420px) {
+  .rtabs.short {
+    gap: 3px;
+  }
+
+  .rtabs.short a:not(.on) {
+    min-width: 26px;
+    padding-inline: var(--sp-1);
+  }
 }
