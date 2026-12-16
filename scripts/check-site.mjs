@@ -16,7 +16,8 @@ for (const p of pages) {
   for (const m of h.matchAll(/(?:src|href)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
     const u = m[1];
     if (/^(https?:|mailto:)/.test(u)) continue;
-    let t = resolve(dirname(p), u);
+    // the error page is served at any depth: its links start with the path of the site
+    let t = u.startsWith("/gamiq-site/") ? resolve(root, u.slice("/gamiq-site/".length)) : resolve(dirname(p), u);
     if (existsSync(t) && statSync(t).isDirectory()) t = join(t, "index.html");
     if (!existsSync(t)) err(`${p}: broken link ${u}`);
   }

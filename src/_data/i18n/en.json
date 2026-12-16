@@ -8,7 +8,6 @@
   "nav": {
     "steps": "Game day",
     "types": "Game types",
-    "system": "System",
     "operate": "Operation",
     "hardware": "Hardware",
     "contact": "Contact",
@@ -16,7 +15,6 @@
     "updates": "Updates",
     "imprint": "Imprint",
     "privacy": "Privacy",
-    "features": "Features",
     "licences": "Licences"
   },
   "hero": {
@@ -64,34 +62,45 @@
   },
   "core": {
     "eyebrow": "What matters",
-    "title": "For your club: six good reasons",
+    "title": "For your club: nine good reasons",
     "items": [
       {
         "t": "Five game types, one system",
         "d": "Basketball, judo, circuit training, stopwatch and interval timer. Updates add more."
       },
       {
-        "t": "No app, no server, no recurring licence fees",
-        "d": "The phone or tablet you already have is enough. Nothing to install."
+        "t": "No app, no recurring fees",
+        "d": "The phone or tablet you already have is enough. No subscription, nothing to install."
+      },
+      {
+        "t": "No server, no internet",
+        "d": "Everything runs on the displays themselves, without a cloud."
       },
       {
         "t": "Wireless instead of cables",
-        "d": "No cables from display to display: they find each other on the WiFi and stay in step."
+        "d": "No cables from display to display: they stay in step over WiFi."
       },
       {
-        "t": "Several devices at once",
-        "d": "Up to three phones or tablets operate at the same time, each with its own task."
+        "t": "Several phones at once",
+        "d": "Up to three phones or tablets operate, each with its own task."
       },
       {
-        "t": "Scales from 1 to 5",
-        "d": "One to five displays per system, and several systems can run at the same time on match day."
+        "t": "One to five displays",
+        "d": "Start small and add more. Several courts run side by side."
+      },
+      {
+        "t": "Every display can do it all",
+        "d": "Swap tasks with a tap. If one display fails, another takes over."
+      },
+      {
+        "t": "Made for the hall",
+        "d": "Large, bright digits. Stands or hangs, stacks, with rubber corners."
       },
       {
         "t": "Repair instead of replace",
         "d": "If something breaks, you swap just that one part."
       }
-    ],
-    "more": "Learn more →"
+    ]
   },
   "types": {
     "eyebrow": "Game types",
@@ -111,9 +120,6 @@
     "more": "More information →"
   },
   "build": {
-    "eyebrow": "From a first set to the full basketball set-up",
-    "title": "For halls of every size: from Mini to Maxi",
-    "sub": "The build-up using basketball as the example: every step adds a display or a device, all on the same Wi-Fi and in sync. Examples for the other game types are on their own game type pages.",
     "units": [
       {
         "t": "Shot clock",
@@ -777,104 +783,6 @@
       }
     ]
   },
-  "pg_features": {
-    "eyebrow": "Features",
-    "title": "Features at a glance",
-    "sub": "What GAMiq can do, sorted by topic.",
-    "groups": [
-      {
-        "t": "One system, every game type",
-        "items": [
-          {
-            "t": "One platform, five game types",
-            "d": "Basketball, judo, circuit training, stopwatch and interval timer are available now. More are planned and can be added to existing displays through online updates."
-          },
-          {
-            "t": "Any task on any display",
-            "d": "In every game type each display can take on any task, switched with a click."
-          },
-          {
-            "t": "All units identical",
-            "d": "If one display fails, another takes over its task."
-          },
-          {
-            "t": "From one display to five",
-            "d": "Start with a single display and extend to up to five."
-          },
-          {
-            "t": "New game types by update",
-            "d": "New game types and changed rules reach your existing displays by update over Wi-Fi. Update instead of replace."
-          }
-        ]
-      },
-      {
-        "t": "No app, no server, no running costs",
-        "items": [
-          {
-            "t": "No app",
-            "d": "A phone or tablet is enough; control runs in the browser."
-          },
-          {
-            "t": "No server, no cloud",
-            "d": "Works even without internet in the hall."
-          },
-          {
-            "t": "No running costs",
-            "d": "No subscription, no contract and no running costs."
-          },
-          {
-            "t": "Control with devices you bring",
-            "d": "Up to three phones or tablets operate at the same time, each with its own task."
-          }
-        ]
-      },
-      {
-        "t": "Flexible set-up",
-        "items": [
-          {
-            "t": "Wi-Fi between the units",
-            "d": "The displays connect over Wi-Fi; no cables between the units are needed."
-          },
-          {
-            "t": "Stackable",
-            "d": "The housings can be stacked for space-saving storage."
-          },
-          {
-            "t": "Standing or hanging",
-            "d": "Standing on a table or hanging from hooks on a wall or ceiling."
-          },
-          {
-            "t": "Rubber buffers",
-            "d": "Rubber feet and buffers on the impact edges at all four corners for a secure stand and protection."
-          },
-          {
-            "t": "Automatic alignment",
-            "d": "The display turns its picture automatically to match its position."
-          }
-        ]
-      },
-      {
-        "t": "Display and standard parts",
-        "items": [
-          {
-            "t": "Bright LED display",
-            "d": "Large, bright digits, readable from far away."
-          },
-          {
-            "t": "Standard components",
-            "d": "Common off-the-shelf parts instead of custom-made ones."
-          },
-          {
-            "t": "Easy to repair",
-            "d": "Housing parts can be printed again."
-          }
-        ]
-      }
-    ],
-    "cta_title": "Does that fit your club?",
-    "cta_text": "Tell us briefly about your club and your hall.",
-    "cta_btn": "Get in touch"
-  },
   "pg_licences": {
     "eyebrow": "Legal",
     "title": "Licences",
@@ -942,9 +850,6 @@
     "cta_btn": "Get in touch",
     "all": "All game types"
   },
-  "pg_system": {
-    "title": "System"
-  },
   "pg_manual": {
     "title": "Manual",
     "src": "https://smengerl.github.io/gamiq-releases/en/index.html",
@@ -957,5 +862,10 @@
     "head": "What's new",
     "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first; then they work together again. You start this step yourself for each display.",
     "auto": "Updates come over WiFi. Your displays can download and install them by themselves: switch on “Update automatically” in the settings."
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "There is nothing at this address. The page may have moved.",
+    "home": "To the home page"
   }
 }

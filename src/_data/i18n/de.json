@@ -8,7 +8,6 @@
   "nav": {
     "steps": "Spieltag",
     "types": "Spielarten",
-    "system": "System",
     "operate": "Bedienung",
     "hardware": "Hardware",
     "contact": "Kontakt",
@@ -16,7 +15,6 @@
     "updates": "Updates",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
-    "features": "Funktionen",
     "licences": "Lizenzen"
   },
   "hero": {
@@ -64,34 +62,45 @@
   },
   "core": {
     "eyebrow": "Das Wichtigste",
-    "title": "Für Ihren Verein: sechs gute Gründe",
+    "title": "Für Ihren Verein: neun gute Gründe",
     "items": [
       {
         "t": "Fünf Spielarten, ein System",
         "d": "Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Neue kommen per Update dazu."
       },
       {
-        "t": "Ohne App, Server und laufende Kosten",
-        "d": "Handy oder Tablet, die Sie schon haben, reichen. Nichts zu installieren."
+        "t": "Ohne App und laufende Kosten",
+        "d": "Handy oder Tablet, die Sie schon haben, reichen. Kein Abo, nichts zu installieren."
+      },
+      {
+        "t": "Ohne Server und Internet",
+        "d": "Alles läuft auf den Anzeigen selbst, ohne Cloud."
       },
       {
         "t": "Funk statt Kabel",
-        "d": "Keine Kabel von Anzeige zu Anzeige: Sie finden sich im WLAN und laufen im Gleichtakt."
+        "d": "Keine Kabel von Anzeige zu Anzeige: Sie laufen im WLAN im Gleichtakt."
       },
       {
         "t": "Mehrere Handys gleichzeitig",
-        "d": "Bis zu drei Handys oder Tablets steuern gleichzeitig, jedes mit seiner Aufgabe."
+        "d": "Bis zu drei Handys oder Tablets steuern, jedes mit seiner Aufgabe."
       },
       {
         "t": "Eine bis fünf Anzeigen",
-        "d": "Ein bis fünf Anzeigen pro System, und am Spieltag laufen mehrere Systeme gleichzeitig."
+        "d": "Klein anfangen und erweitern. Mehrere Spielfelder laufen nebeneinander."
+      },
+      {
+        "t": "Jede Anzeige kann alles",
+        "d": "Aufgaben per Klick tauschen. Fällt eine Anzeige aus, übernimmt eine andere."
+      },
+      {
+        "t": "Gemacht für die Halle",
+        "d": "Große, leuchtende Ziffern. Stehend oder hängend, stapelbar, mit Gummiecken."
       },
       {
         "t": "Reparieren statt ersetzen",
         "d": "Geht etwas kaputt, tauschen Sie nur das eine Teil."
       }
-    ],
-    "more": "Mehr erfahren →"
+    ]
   },
   "types": {
     "eyebrow": "Spielarten",
@@ -111,9 +120,6 @@
     "more": "Mehr Informationen →"
   },
   "build": {
-    "eyebrow": "Vom Einstieg bis zum Maximalausbau · Beispiel Basketball",
-    "title": "Für jede Hallengröße: von Mini bis Maxi",
-    "sub": "Der Ausbau am Beispiel Basketball: Mit jedem Schritt kommt eine Anzeige oder ein Handy dazu, alle im selben WLAN und synchron. Beispiele für die anderen Spielarten finden Sie auf den jeweiligen Spielart-Seiten.",
     "units": [
       {
         "t": "Wurfuhr",
@@ -777,104 +783,6 @@
       }
     ]
   },
-  "pg_features": {
-    "eyebrow": "Funktionen",
-    "title": "Funktionen im Überblick",
-    "sub": "Was GAMiq kann, nach Themen sortiert.",
-    "groups": [
-      {
-        "t": "Ein System, jede Spielart",
-        "items": [
-          {
-            "t": "Ein System, fünf Spielarten",
-            "d": "Aktuell gibt es Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
-          },
-          {
-            "t": "Jede Aufgabe auf jeder Anzeige",
-            "d": "In jeder Spielart kann jede Anzeige beliebige Aufgaben übernehmen, per Klick umgestellt."
-          },
-          {
-            "t": "Alle Anzeigen baugleich",
-            "d": "Fällt eine Anzeige aus, übernimmt eine andere ihre Aufgabe."
-          },
-          {
-            "t": "Von einer bis fünf Anzeigen",
-            "d": "Starten Sie mit einer einzigen Anzeige und erweitern Sie auf bis zu fünf."
-          },
-          {
-            "t": "Neue Spielarten per Update",
-            "d": "Neue Spielarten und geänderte Regeln kommen per Update über das WLAN auf Ihre vorhandenen Anzeigen. Aktualisieren statt ersetzen."
-          }
-        ]
-      },
-      {
-        "t": "Ohne App, Server und laufende Kosten",
-        "items": [
-          {
-            "t": "Keine App",
-            "d": "Handy oder Tablet genügen; die Bedienung läuft im Browser."
-          },
-          {
-            "t": "Kein Server, keine Cloud",
-            "d": "Funktioniert auch ohne Internet in der Halle."
-          },
-          {
-            "t": "Keine laufenden Kosten",
-            "d": "Kein Abonnement, kein Vertrag und keine laufenden Kosten."
-          },
-          {
-            "t": "Mit Ihren eigenen Handys und Tablets",
-            "d": "Bis zu drei Handys oder Tablets steuern gleichzeitig, jedes mit seiner Aufgabe."
-          }
-        ]
-      },
-      {
-        "t": "Flexibel aufstellen",
-        "items": [
-          {
-            "t": "Ohne Kabel zwischen den Anzeigen",
-            "d": "Die Anzeigen verbinden sich per WLAN, Kabel zwischen ihnen sind nicht nötig."
-          },
-          {
-            "t": "Stapelbar",
-            "d": "Die Gehäuse lassen sich stapeln für platzsparende Aufbewahrung."
-          },
-          {
-            "t": "Stehend oder hängend",
-            "d": "Auf dem Tisch stehend oder mit Haken an Wand oder Decke hängend."
-          },
-          {
-            "t": "Gummipuffer",
-            "d": "Füße und Puffer an den Stoßkanten aus Gummi an allen vier Ecken für sicheren Stand und Schutz."
-          },
-          {
-            "t": "Automatische Ausrichtung",
-            "d": "Die Anzeige richtet ihr Bild automatisch nach ihrer Lage aus."
-          }
-        ]
-      },
-      {
-        "t": "Anzeige und Bauteile",
-        "items": [
-          {
-            "t": "Helle Leuchtanzeige",
-            "d": "Große, leuchtende Ziffern, auch von weitem zu lesen."
-          },
-          {
-            "t": "Teile aus dem Handel",
-            "d": "Gängige Teile aus dem Handel statt Spezialanfertigungen."
-          },
-          {
-            "t": "Reparaturfreundlich",
-            "d": "Gehäuseteile lassen sich nachdrucken."
-          }
-        ]
-      }
-    ],
-    "cta_title": "Passt das zu Ihrem Verein?",
-    "cta_text": "Erzählen Sie kurz von Ihrem Verein und Ihrer Halle.",
-    "cta_btn": "Kontakt aufnehmen"
-  },
   "pg_licences": {
     "eyebrow": "Rechtliches",
     "title": "Lizenzen",
@@ -942,9 +850,6 @@
     "cta_btn": "Kontakt aufnehmen",
     "all": "Alle Spielarten"
   },
-  "pg_system": {
-    "title": "System"
-  },
   "pg_manual": {
     "title": "Anleitung",
     "src": "https://smengerl.github.io/gamiq-releases/de/index.html",
@@ -953,9 +858,14 @@
   },
   "pg_updates": {
     "title": "Updates",
-    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
+    "src": "https://smengerl.github.io/gamiq-releases/official/de/index.html",
     "head": "Neu bei GAMiq",
     "lead": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle, dann arbeiten sie wieder zusammen. Diesen Schritt starten Sie selbst an jeder Anzeige.",
     "auto": "Updates kommen über das WLAN. Ihre Anzeigen können sie selbst herunterladen und einspielen: Schalten Sie dazu in den Einstellungen „Automatisch aktualisieren“ ein."
+  },
+  "notfound": {
+    "title": "Seite nicht gefunden",
+    "text": "Unter dieser Adresse gibt es nichts. Vielleicht wurde die Seite verschoben.",
+    "home": "Zur Startseite"
   }
 }
