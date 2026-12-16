@@ -10,6 +10,7 @@
     "build": "eleventy",
     "serve": "eleventy --serve",
     "check": "node scripts/check-i18n.mjs && npm run build && node scripts/check-site.mjs",
+    "test": "node --test test/*.test.mjs",
     "build:scene": "esbuild scripts/scene3d.src.js --bundle --minify --format=iife --legal-comments=none --outfile=src/js/scene3d.js",
     "build:model": "node scripts/build-model.mjs",
     "build:stills": "node scripts/build-stills.mjs"

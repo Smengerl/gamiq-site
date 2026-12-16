@@ -1,0 +1,110 @@
+// What the pages do in a browser. The built site (_site, `npm run build` first) is served at the address it has live, so that the frame
+// pages are on the same origin as the release pages, as in production; those are replaced by a small stand-in with the structure
+// src/js/embed.js relies on (gamiq: ship/tests/test_site_contract.py holds the real pages to the same structure).
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { extname, join } from "node:path";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright-core";
+
+const ORIGIN = "https://smengerl.github.io";
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png" };
+const MANUAL = `<!doctype html><html lang="de"><head><title>m</title></head><body><div class="pg"><main>
+<p class="lead intro">Intro of the release site</p>
+<section class="sec" id="every-start"><div class="sh"><b>Every start</b></div><p>a</p></section>
+<section class="sec" id="faq"><div class="sh"><b>Questions</b></div><p><a href="https://example.org/">away</a></p></section>
+</main></div></body></html>`;
+
+let browser;
+before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
+after(async () => { await browser?.close(); });
+
+async function open(path, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce", ...options });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await context.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== ORIGIN) return route.abort();
+    if (url.pathname.startsWith("/gamiq-releases/")) return route.fulfill({ contentType: TYPES[".html"], body: MANUAL });
+    let file = join("_site", url.pathname.replace(/^\/gamiq-site\//, ""));
+    if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
+    return route.fulfill({ contentType: TYPES[extname(file)] || "application/octet-stream", body: readFileSync(file) });
+  });
+  await page.goto(`${ORIGIN}/gamiq-site/${path}`);
+  return { page, errors, close: async () => { assert.deepEqual(errors, []); await context.close(); } };
+}
+
+test("the contact form prepares a mail with what was typed and sends nothing itself", async () => {
+  const t = await open("de/");
+  const cdp = await t.page.context().newCDPSession(t.page);
+  await cdp.send("Page.enable");
+  const asked = new Promise((ok) => cdp.on("Page.frameRequestedNavigation", (e) => ok(e.url)));
+  await t.page.fill("#f1", "TSV Test");
+  await t.page.fill("#f2", "2");
+  await t.page.fill("#f3", "a & b");
+  await t.page.click("#cf button[type=submit]");
+  const url = await asked;
+  assert.match(url, /^mailto:[^?]+@[^?]+\?subject=/);
+  assert.ok(decodeURIComponent(url).endsWith("&body=TSV Test\n2\n\na & b"), url);
+  await t.close();
+});
+
+test("a narrow title bar says that there is more and scrolls there", async () => {
+  const t = await open("de/", { viewport: { width: 360, height: 740 } });
+  const right = t.page.locator("nav .more-r"), left = t.page.locator("nav .more-l"), row = t.page.locator("nav .links");
+  await t.page.waitForSelector("nav .more-r.on");
+  assert.equal(await left.evaluate((e) => e.classList.contains("on")), false);
+  await right.click();
+  await t.page.waitForSelector("nav .more-l.on");
+  assert.ok((await row.evaluate((e) => e.scrollLeft)) > 0);
+  await t.close();
+});
+
+test("on a touch screen a tap opens the menu of the game types and a tap elsewhere closes it", async () => {
+  const t = await open("de/", { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  const button = t.page.locator("nav .dd-t");
+  const menu = t.page.locator("nav .dd ul");
+  assert.equal(await menu.isVisible(), false);
+  await button.tap();
+  await menu.waitFor({ state: "visible" });
+  assert.equal(await button.getAttribute("aria-expanded"), "true");
+  await t.page.touchscreen.tap(20, 780);   // below the open menu
+  await menu.waitFor({ state: "hidden" });
+  assert.equal(await button.getAttribute("aria-expanded"), "false");
+  await t.close();
+});
+
+test("a picture of a game type page opens large, by tap and by keyboard, and closes again", async () => {
+  const t = await open("de/basketball/");
+  const picture = t.page.locator('[role="button"].gq:visible, [role="button"].dev:visible').first();
+  await picture.click();
+  await t.page.waitForSelector("dialog.zoom[open]");
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForSelector("dialog.zoom[open]", { state: "detached" });
+  await picture.press("Enter");
+  await t.page.waitForSelector("dialog.zoom[open]");
+  await t.page.locator("dialog.zoom button").click();
+  await t.page.waitForSelector("dialog.zoom[open]", { state: "detached" });
+  await t.close();
+});
+
+test("the manual in its frame: chapter buttons, no second head, the height of its content, links away leave the frame", async () => {
+  const t = await open("de/manual/");
+  await t.page.waitForSelector(".rtabs.toc a");
+  assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#every-start", "#faq"]);
+  const inner = t.page.frameLocator("iframe.rel");
+  assert.equal(await inner.locator(".intro").isVisible(), false);
+  assert.equal(await inner.locator("a").getAttribute("target"), "_top");
+  await t.page.waitForFunction(() => { const f = document.querySelector("iframe.rel"); return Math.abs(f.getBoundingClientRect().height - f.contentDocument.body.getBoundingClientRect().height) <= 1; });
+  await t.close();
+});
+
+test("the address of a version opens its page in the frame of the updates", async () => {
+  const t = await open("de/updates/#v2.1.0");
+  await t.page.waitForFunction(() => document.querySelector("iframe.rel").contentDocument?.location.pathname.endsWith("/official/de/2.1.0/notes.html"));
+  await t.page.waitForFunction(() => location.hash === "#v2.1.0");
+  await t.close();
+});

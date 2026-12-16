@@ -1,14 +1,17 @@
-// Checks of the build: internal links resolve, images exist, every page has lang and one h1, size budget of the page without images.
+// Checks of the build: internal links and their #anchors resolve, images exist, every page has lang and one h1, size budget of the page without images.
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { buildSync } from "esbuild";
 import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
 const root = "_site";
 const pages = [];
+// Chapters of the release site that links of this site name; they live inside its frame pages (gamiq: ship/tests/test_site_contract.py holds them).
+const EMBEDDED = ["every-start", "faq"];
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && pages.push(p); } };
 walk(root);
 let bad = 0;
 const err = (m) => { console.error(m); bad++; };
+const html = new Map(pages.map((p) => [resolve(p), readFileSync(p, "utf8")]));
 for (const p of pages) {
   const h = readFileSync(p, "utf8");
   if (!/<html lang="[a-z]{2}"/.test(h)) err(`${p}: no lang`);
@@ -20,6 +23,16 @@ for (const p of pages) {
     let t = u.startsWith("/gamiq-site/") ? resolve(root, u.slice("/gamiq-site/".length)) : resolve(dirname(p), u);
     if (existsSync(t) && statSync(t).isDirectory()) t = join(t, "index.html");
     if (!existsSync(t)) err(`${p}: broken link ${u}`);
+  }
+  // a link with #name has a target of that name on the page it goes to (pages of this site only; "#v4.9.0" is read by embed.js)
+  for (const m of h.matchAll(/<a\b[^>]*?\bhref="([^"#?]*)(?:\?[^"#]*)?#([^"]+)"/g)) {
+    const [, u, name] = m;
+    if (/^(https?:|mailto:)/.test(u) || /^v\d/.test(name)) continue;
+    let t = u === "" ? resolve(p) : u.startsWith("/gamiq-site/") ? resolve(root, u.slice("/gamiq-site/".length)) : resolve(dirname(p), u);
+    if (existsSync(t) && statSync(t).isDirectory()) t = join(t, "index.html");
+    const target = html.get(t);
+    const known = target?.includes('<iframe class="rel"') ? EMBEDDED.includes(name) : target?.includes(`id="${name}"`);
+    if (target !== undefined && !known) err(`${p}: no target for ${u}#${name}`);
   }
   const kb = Buffer.byteLength(h) / 1024;
   if (kb > 100) err(`${p}: ${kb.toFixed(0)} KB of HTML, budget 100`);
