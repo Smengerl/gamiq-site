@@ -1,7 +1,10 @@
 // Key parity of all language files, like firmware/lang of the gamiq repository: same keys, same array lengths, no empty text.
 import { readdirSync, readFileSync } from "node:fs";
 const dir = "src/_data/i18n";
-const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
+const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
+const wanted = JSON.parse(readFileSync("src/_data/gamiq-languages.json", "utf8")).codes.map((c) => `${c}.json`);
+const stray = [...wanted.filter((f) => !files.includes(f)).map((f) => `${f} is missing`), ...files.filter((f) => !wanted.includes(f)).map((f) => `${f} is of a language gamiq does not list`)];
+if (stray.length) { console.error(`i18n: ${stray.join(", ")}`); process.exit(1); }
 const flat = (o, p = "", acc = {}) => {
   if (Array.isArray(o)) { acc[p + ".#"] = o.length; o.forEach((v, i) => flat(v, `${p}[${i}]`, acc)); }
   else if (o && typeof o === "object") for (const k of Object.keys(o)) flat(o[k], p ? `${p}.${k}` : k, acc);

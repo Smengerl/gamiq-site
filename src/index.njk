@@ -2,9 +2,9 @@
 permalink: index.html
 eleventyExcludeFromCollections: true
 ---
-{#- The root page sends on to a language: the browser's, else English, else the first; without script to German, else the first. Every language of
+{#- The root page sends on to a language: the browser's, else English, else the default; without script to the default. Every language of
     src/_data/i18n/ is linked. -#}
-{%- set fallback = languages[0].lang %}{% for X in languages %}{% if X.lang == "de" %}{% set fallback = "de" %}{% endif %}{% endfor %}<!doctype html>
+{%- set fallback = languages[0].lang %}<!doctype html>
 <html lang="{{ fallback }}"><head><meta charset="utf-8"><title>GAMiq</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
