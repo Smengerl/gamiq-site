@@ -50,11 +50,11 @@
       },
       {
         "t": "QR-Code scannen",
-        "d": "Das Handy öffnet die Bedienseite direkt von der Anzeige."
+        "d": "Das Handy öffnet die Bedienung direkt von der Anzeige."
       },
       {
         "t": "Spielen",
-        "d": "Steuern Sie alle verbundenen Anzeigen vom Tablet oder Handy, mit bis zu 3 Geräten gleichzeitig."
+        "d": "Steuern Sie alle verbundenen Anzeigen vom Tablet oder Handy, mit bis zu drei Handys oder Tablets gleichzeitig."
       }
     ],
     "manual": {
@@ -79,11 +79,11 @@
         "d": "Keine Kabel von Anzeige zu Anzeige: Sie finden sich im WLAN und laufen im Gleichtakt."
       },
       {
-        "t": "Mehrere Geräte gleichzeitig",
+        "t": "Mehrere Handys gleichzeitig",
         "d": "Bis zu drei Handys oder Tablets steuern gleichzeitig, jedes mit seiner Aufgabe."
       },
       {
-        "t": "Von 1 bis 5 skalierbar",
+        "t": "Eine bis fünf Anzeigen",
         "d": "Ein bis fünf Anzeigen pro System, und am Spieltag laufen mehrere Systeme gleichzeitig."
       },
       {
@@ -95,7 +95,7 @@
   },
   "types": {
     "eyebrow": "Spielarten",
-    "title": "Für fünf Spielarten: weitere in Planung",
+    "title": "Fünf Spielarten, weitere in Planung",
     "sub": "Eine neue Spielart holen Sie per Update auf Ihre Anzeigen. Sie kaufen nichts neu.",
     "soon_t": "In Planung",
     "soon_d": "Weitere Spielarten sind geplant; einen Termin gibt es noch nicht.",
@@ -107,13 +107,13 @@
       "Fußball"
     ],
     "soon_ask": "Eine bestimmte Sportart im Verein?",
-    "soon_link": "Sagt es uns.",
+    "soon_link": "Sagen Sie es uns.",
     "more": "Mehr Informationen →"
   },
   "build": {
     "eyebrow": "Vom Einstieg bis zum Maximalausbau · Beispiel Basketball",
     "title": "Für jede Hallengröße: von Mini bis Maxi",
-    "sub": "Der Ausbau am Beispiel Basketball: Mit jedem Schritt kommt eine Anzeige oder ein Gerät dazu, alle im selben WLAN und synchron. Beispiele für die anderen Spielarten finden Sie auf den jeweiligen Spielart-Seiten.",
+    "sub": "Der Ausbau am Beispiel Basketball: Mit jedem Schritt kommt eine Anzeige oder ein Handy dazu, alle im selben WLAN und synchron. Beispiele für die anderen Spielarten finden Sie auf den jeweiligen Spielart-Seiten.",
     "units": [
       {
         "t": "Wurfuhr",
@@ -177,13 +177,13 @@
         "sub": "Für Training und Spieltag im Verein: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht oder Ihr Trainer vom Tablet oder Handy bedient.",
         "how": [
           "Sie entscheiden, wie viele Anzeigen Sie aufstellen: im Training ein Tablet mit Spielzeit und Punkten, am Spieltag zwei Wurfuhren, die Spielzeit mit Ballbesitzpfeil und die Punkte für Heim und Gast. Jede Anzeige übernimmt eine Rolle, die Sie jederzeit ändern.",
-          "Das Kampfgericht bedient alles über ein Tablet oder bis zu drei Handys gleichzeitig; die Bedienseite öffnet sich per QR-Code, ohne App. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
+          "Das Kampfgericht bedient alles über ein Tablet oder bis zu drei Handys gleichzeitig; die Bedienung öffnet sich per QR-Code, ohne App. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
         ],
         "setups": [
           {
             "name": "Mini",
             "d": "Ein Tablet bedient Spielzeit mit Ballbesitz sowie die Punkte für Heim und Gast.",
-            "claim": "2 GAMiq + 1 Tablet",
+            "claim": "2 Anzeigen + 1 Tablet",
             "device": "Tablet",
             "units": [
               {
@@ -199,7 +199,7 @@
           {
             "name": "Midi",
             "d": "Ein Tablet, dazu je eine Wurfuhr für Heim und Gast.",
-            "claim": "4 GAMiq + 1 Tablet",
+            "claim": "4 Anzeigen + 1 Tablet",
             "device": "Tablet",
             "units": [
               {
@@ -222,8 +222,8 @@
           },
           {
             "name": "Maxi",
-            "d": "Fünf Einheiten: Wurfuhr an jedem Korb, Punkte für Heim und Gast, Spielzeit in der Mitte. Das Kampfgericht bedient mit bis zu drei Handys.",
-            "claim": "5 GAMiq + 3 Handys",
+            "d": "Fünf Anzeigen: Wurfuhr an jedem Korb, Punkte für Heim und Gast, Spielzeit in der Mitte. Das Kampfgericht bedient mit bis zu drei Handys.",
+            "claim": "5 Anzeigen + 3 Handys",
             "device": "Handys"
           }
         ]
@@ -235,11 +235,11 @@
         "d": "Schluss mit Stoppuhr und Trillerpfeife: Stationen aufbauen, am Handy starten, und Ihr Zirkel gibt sich den Takt selbst."
       },
       "roles": {
-        "d": "Ein GAMiq an jeder Station, dann kann es losgehen!",
+        "d": "Eine Anzeige an jeder Station, dann kann es losgehen!",
         "rows": [
           {
             "t": "Zirkeltraining",
-            "d": "An jeder Station ein GAMiq platzieren. Countdown bis zum Wechsel der Stationen, dann wandert die Farbe zur nächsten Station. Am Handy zeigt ein Farbrad, welche Station welche Farbe hat."
+            "d": "An jeder Station eine Anzeige platzieren. Countdown bis zum Wechsel der Stationen, dann wandert die Farbe zur nächsten Station. Am Handy zeigt ein Farbrad, welche Station welche Farbe hat."
           }
         ]
       },
@@ -247,13 +247,13 @@
         "title": "Zirkeltraining",
         "sub": "Für Trainer, die mehrere Stationen gleichzeitig im Griff haben wollen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten. Zwei bis fünf Stationen.",
         "how": [
-          "An jeder Station hängt ein GAMiq, zwei bis fünf insgesamt, jedes in einer eigenen Farbe. Alle Anzeigen zählen gemeinsam herunter. Bei null wechseln die Farben zur nächsten Station und die Gruppen gehen mit: Sie stellen keine Stoppuhr neu und haben den Kopf frei für Ihre Sportler.",
+          "An jeder Station hängt eine Anzeige, zwei bis fünf insgesamt, jede in einer eigenen Farbe. Alle Anzeigen zählen gemeinsam herunter. Bei null wechseln die Farben zur nächsten Station und die Gruppen gehen mit: Sie stellen keine Stoppuhr neu und haben den Kopf frei für Ihre Sportler.",
           "Am Handy legen Sie die Dauer jeder Station fest (5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel, oder Sie lassen den Zirkel endlos laufen. Ein Tipp auf „Nächste Station“ schaltet sofort weiter; das Farbrad am Handy zeigt, welche Farbe zu welcher Station gehört."
         ],
         "setups": [
           {
             "name": "Mini",
-            "claim": "2 GAMiq + 1 Handy",
+            "claim": "2 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Blau und Rot tauschen bei jedem Schritt die Plätze. Der Trainer steuert den Zirkel mit einem Handy.",
             "units": [
@@ -269,7 +269,7 @@
           },
           {
             "name": "Drei Stationen",
-            "claim": "3 GAMiq + 1 Handy",
+            "claim": "3 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Türkis kommt dazu; die Reihenfolge der Farben bleibt fest: Blau, Rot, Türkis, Violett, Grau.",
             "units": [
@@ -289,7 +289,7 @@
           },
           {
             "name": "Vier Stationen",
-            "claim": "4 GAMiq + 1 Handy",
+            "claim": "4 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Violett kommt dazu. Jede Station hat ihre Farbe, die Sportler finden ihren Platz auf einen Blick.",
             "units": [
@@ -313,7 +313,7 @@
           },
           {
             "name": "Fünf Stationen",
-            "claim": "5 GAMiq + 1 Handy",
+            "claim": "5 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Der volle Zirkel mit allen fünf Farben, weiter mit einem Handy bedient.",
             "units": [
@@ -370,8 +370,8 @@
         "setups": [
           {
             "name": "Mini",
-            "d": "Ein GAMiq an der Wand, bedient vom Handy.",
-            "claim": "1 GAMiq + 1 Handy",
+            "d": "Eine Anzeige an der Wand, bedient vom Handy.",
+            "claim": "1 Anzeige + 1 Handy",
             "device": "Handy",
             "units": [
               {
@@ -383,7 +383,7 @@
           {
             "name": "Zwei Anzeigen",
             "d": "Abgelaufene Zeit und Restzeit nebeneinander, zum Beispiel für zwei Gruppen mit verschiedenen Aufgaben.",
-            "claim": "2 GAMiq + 1 Handy",
+            "claim": "2 Anzeigen + 1 Handy",
             "device": "Handy",
             "units": [
               {
@@ -398,7 +398,7 @@
           },
           {
             "name": "Drei Anzeigen",
-            "claim": "3 GAMiq + 1 Handy",
+            "claim": "3 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Dreimal die abgelaufene Zeit, an drei Stellen der Halle, damit sie von überall zu sehen ist.",
             "units": [
@@ -451,9 +451,9 @@
         "setups": [
           {
             "name": "Mini",
-            "claim": "1 GAMiq + 1 Handy",
+            "claim": "1 Anzeige + 1 Handy",
             "device": "Handy",
-            "d": "Ein GAMiq mit Zeit, Runde und Ring, bedient vom Handy.",
+            "d": "Eine Anzeige mit Zeit, Runde und Ring, bedient vom Handy.",
             "units": [
               {
                 "t": "Kombiniert",
@@ -463,7 +463,7 @@
           },
           {
             "name": "Zwei Anzeigen",
-            "claim": "2 GAMiq + 1 Handy",
+            "claim": "2 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Die Zeit auf der einen, die Runde auf der anderen Anzeige, jede getrennt aufgehängt.",
             "units": [
@@ -479,7 +479,7 @@
           },
           {
             "name": "Drei Anzeigen",
-            "claim": "3 GAMiq + 1 Handy",
+            "claim": "3 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Dreimal die kombinierte Anzeige, verteilt in der Halle, damit jede Gruppe Zeit, Runde und Ring sieht.",
             "units": [
@@ -499,7 +499,7 @@
           },
           {
             "name": "Vier Anzeigen",
-            "claim": "4 GAMiq + 1 Handy",
+            "claim": "4 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Zwei Paare aus Zeit und Runde, getrennt auf zwei Seiten der Halle.",
             "units": [
@@ -558,13 +558,13 @@
         "title": "Judo",
         "sub": "Für Vereinsturnier, Meisterschaft und Training: eine Anzeige pro Matte, wenn viele Kämpfe gleichzeitig laufen, oder mehrere für den großen Auftritt.",
         "how": [
-          "Am Turniertag zählt jede Matte: Schon eine Anzeige und ein Handy ergeben einen vollständigen Kampfrichtertisch. Mehrere Matten laufen unabhängig nebeneinander im selben WLAN. Für Finale und Mannschaftsabend stellen Sie dieselben Geräte zu einer großen Anzeige zusammen, mit bis zu fünf Einheiten für Zeit, Wertung und jede Kämpferseite.",
+          "Am Turniertag zählt jede Matte: Schon eine Anzeige und ein Handy ergeben einen vollständigen Kampfrichtertisch. Mehrere Matten laufen unabhängig nebeneinander im selben WLAN. Für Finale und Mannschaftsabend stellen Sie dieselben Anzeigen zu einer großen Anzeige zusammen, mit bis zu fünf Anzeigen für Zeit, Wertung und jede Kämpferseite.",
           "Ihre Regeln sind schon dabei: IJF und DJB U18, U15, U13 und U11 wählen Sie mit einem Tipp, Kampfzeit, Golden Score, Yuko und Shido-Grenze passen Sie für eigene Turniere an. Haltegriff-Wertungen vergibt GAMiq selbst, so bleibt der Blick am Tisch bei den Kämpfern. Bedient wird im Browser, ohne App, mit den vertrauten japanischen Begriffen."
         ],
         "setups": [
           {
             "name": "Eine pro Matte",
-            "claim": "1 GAMiq + 1 Handy",
+            "claim": "1 Anzeige + 1 Handy",
             "device": "Handy",
             "d": "Der komplette Kampf auf einer Anzeige. Ideal, wenn viele Matten gleichzeitig laufen.",
             "units": [
@@ -576,7 +576,7 @@
           },
           {
             "name": "Zwei Anzeigen",
-            "claim": "2 GAMiq + 1 Handy",
+            "claim": "2 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Zeit und Wertung getrennt und groß, für die Hauptmatte.",
             "units": [
@@ -592,7 +592,7 @@
           },
           {
             "name": "Drei Anzeigen",
-            "claim": "3 GAMiq + 1 Handy",
+            "claim": "3 Anzeigen + 1 Handy",
             "device": "Handy",
             "d": "Die Zeit in der Mitte, jeder Kämpfer auf seiner Seite.",
             "units": [
@@ -636,12 +636,12 @@
       "Defekte Teile tauschen statt neu kaufen",
       "Mit dem Logo Ihres Vereins personalisierbar"
     ],
-    "alt": "Explosionszeichnung einer GAMiq-Einheit: Rückwand, Rahmen, Ecken, Dämpfer, Eckabdeckungen und Füße",
+    "alt": "Explosionszeichnung einer GAMiq-Anzeige: Rückwand, Rahmen, Ecken, Dämpfer, Eckabdeckungen und Füße",
     "more": "Mehr erfahren →"
   },
   "contact": {
     "eyebrow": "Kontakt",
-    "title": "Für Ihre Fragen: sprechen Sie uns an",
+    "title": "Fragen Sie uns",
     "sub": "Erzählen Sie kurz von Ihrem Verein und Ihrer Halle. Dann besprechen wir, was Sie brauchen.",
     "ticks": [
       "Antwort per E-Mail, keine Weitergabe, keine Werbung",
@@ -696,14 +696,14 @@
       },
       {
         "t": "Stapelbar",
-        "d": "Die Einheiten lassen sich stapeln für einfachen Transport und platzsparende Lagerung."
+        "d": "Die Anzeigen lassen sich stapeln für einfachen Transport und platzsparende Lagerung."
       }
     ],
     "draw": {
       "view": "Isometrische Darstellung",
       "note": "Schematisch, nicht maßstäblich",
       "label": "Detail",
-      "sheet": "GAMiq · Einheit",
+      "sheet": "GAMiq · Anzeige",
       "hook": "D-Ring-Haken",
       "sensor": "Lagesensor"
     }
@@ -786,7 +786,7 @@
         "t": "Ein System, jede Spielart",
         "items": [
           {
-            "t": "Eine Plattform, fünf Spielarten",
+            "t": "Ein System, fünf Spielarten",
             "d": "Aktuell gibt es Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Weitere Spielarten sind geplant und kommen per Online-Update auf die vorhandenen Anzeigen."
           },
           {
@@ -794,7 +794,7 @@
             "d": "In jeder Spielart kann jede Anzeige beliebige Aufgaben übernehmen, per Klick umgestellt."
           },
           {
-            "t": "Alle Geräte baugleich",
+            "t": "Alle Anzeigen baugleich",
             "d": "Fällt eine Anzeige aus, übernimmt eine andere ihre Aufgabe."
           },
           {
@@ -823,7 +823,7 @@
             "d": "Kein Abonnement, kein Vertrag und keine laufenden Kosten."
           },
           {
-            "t": "Steuerung durch mitgebrachte Geräte",
+            "t": "Mit Ihren eigenen Handys und Tablets",
             "d": "Bis zu drei Handys oder Tablets steuern gleichzeitig, jedes mit seiner Aufgabe."
           }
         ]
@@ -832,8 +832,8 @@
         "t": "Flexibel aufstellen",
         "items": [
           {
-            "t": "WLAN zwischen den Einheiten",
-            "d": "Die Anzeigen verbinden sich per WLAN, Kabel zwischen den Einheiten sind nicht nötig."
+            "t": "Ohne Kabel zwischen den Anzeigen",
+            "d": "Die Anzeigen verbinden sich per WLAN, Kabel zwischen ihnen sind nicht nötig."
           },
           {
             "t": "Stapelbar",
@@ -854,14 +854,14 @@
         ]
       },
       {
-        "t": "Anzeige und Standardteile",
+        "t": "Anzeige und Bauteile",
         "items": [
           {
-            "t": "Leuchtstarkes LED Display",
+            "t": "Helle Leuchtanzeige",
             "d": "Große, leuchtende Ziffern, auch von weitem zu lesen."
           },
           {
-            "t": "Standardkomponenten",
+            "t": "Teile aus dem Handel",
             "d": "Gängige Teile aus dem Handel statt Spezialanfertigungen."
           },
           {
@@ -934,7 +934,7 @@
   "gamepage": {
     "eyebrow": "Spielart",
     "setups_title": "Beispielaufbauten",
-    "setups_sub": "Alle Einheiten und Geräte hängen im selben WLAN und bleiben darüber im Gleichtakt. Die Rollen sind frei einstellbar, eine Anzeige lässt sich jederzeit ergänzen.",
+    "setups_sub": "Alle Anzeigen und Handys sind im selben WLAN und bleiben darüber im Gleichtakt. Die Rollen sind frei einstellbar, eine Anzeige lässt sich jederzeit ergänzen.",
     "roles_title": "Rollen und Bedienung",
     "roles_sub": "Jede Anzeige übernimmt eine Rolle. Am Handy hat der Trainer oder das Kampfgericht genau die Bedienelemente dieser Rolle vor sich.",
     "cta_title": "Einen Aufbau für Ihre Halle planen?",
