@@ -44,7 +44,7 @@
     var style = doc.createElement("style");
     // no own head, edges or heading size: the site's page head stands above, the text starts where the site's text starts
     style.textContent = "[id]{scroll-margin-top:112px}html,body{background:transparent!important}.pg{min-height:0!important}"
-      + ".pg .top,.pg .intro,.pg main>p.lead,.pg main>h1:has(+p.lead),.pg main>h1:has(+div.lead),.pg main>h1+div.lead{display:none!important}"
+      + ".pg .intro,.pg main>p.lead,.pg main>h1:has(+p.lead),.pg main>h1:has(+div.lead),.pg main>h1+div.lead{display:none!important}"
       + ".pg main{max-width:none!important;margin:0!important;padding:0!important}.pg main:not(.rel)>*{max-width:46em}"
       + ".pg .sec .sh b{font:800 " + getComputedStyle(document.documentElement).getPropertyValue("--fs-36") + "/1.15 var(--font-num)}";
     doc.head.appendChild(style);

@@ -6,9 +6,7 @@
     "description": "Networked LED displays for five game types. No server, no app, no recurring licence fees."
   },
   "nav": {
-    "steps": "Game day",
     "types": "Game types",
-    "operate": "Operation",
     "hardware": "Hardware",
     "contact": "Contact",
     "manual": "Manual",
@@ -122,24 +120,19 @@
   "build": {
     "units": [
       {
-        "t": "Shot clock",
-        "d": "Left basket"
+        "t": "Shot clock"
       },
       {
-        "t": "Score home",
-        "d": "Home team"
+        "t": "Score home"
       },
       {
-        "t": "Game time + possession",
-        "d": "Centre"
+        "t": "Game time + possession"
       },
       {
-        "t": "Score guest",
-        "d": "Guest team"
+        "t": "Score guest"
       },
       {
-        "t": "Shot clock",
-        "d": "Right basket"
+        "t": "Shot clock"
       }
     ],
     "officials": [
@@ -150,7 +143,6 @@
   },
   "roles": {
     "th": [
-      "Role",
       "Operation",
       "Display"
     ]
@@ -162,7 +154,6 @@
         "d": "From practice to game day: your officials' table gets shot clock, game time and score, and you choose how big the setup is this time."
       },
       "roles": {
-        "d": "Shot clock, game time and score: each task on its own display",
         "rows": [
           {
             "t": "Shot clock",
@@ -229,8 +220,7 @@
           {
             "name": "Maxi",
             "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
-            "claim": "5 GAMiq + 3 phones",
-            "device": "Phones"
+            "claim": "5 GAMiq + 3 phones"
           }
         ],
         "facts": [
@@ -259,7 +249,6 @@
         "d": "No more stopwatch and whistle: set up the stations, start on your phone, and your circuit keeps its own pace."
       },
       "roles": {
-        "d": "Place one GAMiq at each station to get started.",
         "rows": [
           {
             "t": "Circuit training",
@@ -390,7 +379,6 @@
         "d": "The all-rounder for training and club events: playing times, relays and games against the clock, on one or several displays in the hall."
       },
       "roles": {
-        "d": "For warm-up, fitness and cardio",
         "rows": [
           {
             "t": "Elapsed time",
@@ -485,7 +473,6 @@
         "d": "Your classes on the beat: tap a preset and go, so every coach is ready to start at once."
       },
       "roles": {
-        "d": "For HIIT, Tabata, EMOM and boxing rounds",
         "rows": [
           {
             "t": "Combined",
@@ -608,7 +595,6 @@
         "d": "From a club tournament with many mats to the big final: contest time, hold-down and scores, by IJF, DJB or your own rules."
       },
       "roles": {
-        "d": "One display per mat, or up to five for the big contest",
         "rows": [
           {
             "t": "Full",
@@ -751,9 +737,6 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Answers to common questions first: in the manual →"
   },
-  "stub": {
-    "text": "TBD: this page follows once the preconditions of issue 472 are settled."
-  },
   "pg_hardware": {
     "title": "The display",
     "open_title": "Build it yourself",
@@ -802,15 +785,7 @@
         "d": "The units stack, for easy transport and space-saving storage.",
         "s": "Stacking"
       }
-    ],
-    "draw": {
-      "view": "Isometric view",
-      "note": "Schematic, not to scale",
-      "label": "Detail",
-      "sheet": "GAMiq · unit",
-      "hook": "D-ring hook",
-      "sensor": "Orientation sensor"
-    }
+    ]
   },
   "pg_imprint": {
     "eyebrow": "Legal",
