@@ -17,10 +17,11 @@ export function tokenBlock(src) {
   return start < 0 || lastToken < 0 || end < 0 ? null : src.slice(start, end + 1);
 }
 
-/** One hash over every file of the folder (dot files such as .DS_Store left out: gamiq counts the tracked files): "relative/path sha256-of-content" per line, sorted by path. */
+/** One hash over every file of the folder (left out: dot files such as .DS_Store, gamiq counts the tracked files; site.sha, the stamp of the sources the pictures
+ * were made from, which changes while they stay, gamiq#789): "relative/path sha256-of-content" per line, sorted by path. */
 export function picturesHash(dir) {
   const lines = [];
-  const walk = (d) => { for (const f of readdirSync(d).sort()) { if (f.startsWith(".")) continue; const p = join(d, f); statSync(p).isDirectory() ? walk(p) : lines.push(`${p.slice(dir.length + 1).split("\\").join("/")} ${sha256(readFileSync(p))}`); } };
+  const walk = (d) => { for (const f of readdirSync(d).sort()) { if (f.startsWith(".") || f === "site.sha") continue; const p = join(d, f); statSync(p).isDirectory() ? walk(p) : lines.push(`${p.slice(dir.length + 1).split("\\").join("/")} ${sha256(readFileSync(p))}`); } };
   walk(dir);
   return sha256(lines.sort().join("\n") + "\n");
 }
