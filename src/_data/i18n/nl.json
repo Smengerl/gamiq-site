@@ -1,0 +1,961 @@
+{
+  "meta": {
+    "lang": "nl",
+    "name": "Nederlands",
+    "title": "GAMiq – Het displaysysteem voor sporthallen en verenigingen",
+    "description": "Verbonden LED-displays voor vijf speltypen. Geen server, geen app, geen terugkerende licentiekosten."
+  },
+  "nav": {
+    "types": "Speltypen",
+    "hardware": "Het display",
+    "contact": "Contact",
+    "manual": "Handleiding",
+    "updates": "Updates",
+    "imprint": "Colofon",
+    "privacy": "Privacy",
+    "licences": "Licenties",
+    "language": "taal kiezen"
+  },
+  "hero": {
+    "eyebrow": "Het displaysysteem voor hallen en verenigingen",
+    "h1": "Eén systeem. Vijf speltypen.",
+    "lead": "Speeltijd, stand en trainingsritme, zichtbaar voor iedereen in uw hal. U bedient het met een telefoon, zonder app, server of licentiekosten.",
+    "cta1": "Neem contact op",
+    "pause": "Animatie pauzeren"
+  },
+  "steps": {
+    "eyebrow": "Voor verenigingen",
+    "title": "Wedstrijddag: klaar in vier stappen",
+    "sub": "Neerzetten, aanzetten, QR-code scannen, spelen. Geen installatie, geen technicus.",
+    "items": [
+      {
+        "t": "Neerzetten",
+        "d": "Op een tafel, aan de wand of aan het plafond. Voeding via USB of ingebouwde netvoeding."
+      },
+      {
+        "t": "Aanzetten",
+        "d": "De displays gaan op de wifi en synchroniseren vanzelf met elkaar."
+      },
+      {
+        "t": "QR-code scannen",
+        "d": "De telefoon opent de bediening vanaf het display."
+      },
+      {
+        "t": "Spelen",
+        "d": "Bedien alle displays met een tablet of telefoon, met tot 3 toestellen tegelijk."
+      }
+    ],
+    "manual": {
+      "l": "Met plaatjes in de handleiding →",
+      "href": "manual/#every-start"
+    }
+  },
+  "core": {
+    "eyebrow": "Waar het om gaat",
+    "title": "Voor uw vereniging: negen goede redenen",
+    "items": [
+      {
+        "t": "Vijf speltypen, één systeem",
+        "d": "Basketbal, judo, circuittraining, stopwatch en intervaltimer. Updates voegen meer toe."
+      },
+      {
+        "t": "Geen app, geen vaste kosten",
+        "d": "De telefoon of tablet die u al hebt is genoeg. Geen abonnement, niets te installeren."
+      },
+      {
+        "t": "Geen server, geen internet",
+        "d": "Alles draait op de displays zelf, zonder cloud."
+      },
+      {
+        "t": "Draadloos in plaats van kabels",
+        "d": "Geen kabels van display naar display: ze lopen gelijk via wifi."
+      },
+      {
+        "t": "Meerdere telefoons tegelijk",
+        "d": "Tot drie telefoons of tablets bedienen, elk met een eigen taak."
+      },
+      {
+        "t": "Eén tot vijf displays",
+        "d": "Begin klein en breid uit. Meerdere velden draaien naast elkaar."
+      },
+      {
+        "t": "Elk display kan alles",
+        "d": "Wissel taken met één tik. Valt een display uit, dan neemt een ander het over."
+      },
+      {
+        "t": "Gemaakt voor de hal",
+        "d": "Grote, heldere cijfers. Staand of hangend, stapelbaar, met rubberen hoeken."
+      },
+      {
+        "t": "Repareren in plaats van vervangen",
+        "d": "Gaat er iets kapot, dan vervangt u alleen dat onderdeel."
+      }
+    ]
+  },
+  "types": {
+    "eyebrow": "Speltypen",
+    "title": "Voor vijf speltypen: er zijn er meer gepland",
+    "sub": "Een nieuw speltype komt per update op uw displays. U hoeft niets te kopen.",
+    "soon_t": "Gepland",
+    "soon_d": "Er zijn meer speltypen gepland; een datum is er nog niet.",
+    "soon_chips": [
+      "Volleybal",
+      "Tafeltennis",
+      "Badminton",
+      "Handbal",
+      "Voetbal"
+    ],
+    "soon_ask": "Een bepaalde sport in uw vereniging?",
+    "soon_link": "Vertel het ons.",
+    "more": "Meer informatie →"
+  },
+  "build": {
+    "units": [
+      {
+        "t": "Schotklok"
+      },
+      {
+        "t": "Score thuis"
+      },
+      {
+        "t": "Speeltijd + balbezit"
+      },
+      {
+        "t": "Score gasten"
+      },
+      {
+        "t": "Schotklok"
+      }
+    ],
+    "officials": [
+      "Official 1",
+      "Official 2",
+      "Official 3"
+    ]
+  },
+  "roles": {
+    "th": [
+      "Bediening",
+      "Display"
+    ]
+  },
+  "games": {
+    "basketball": {
+      "card": {
+        "t": "Basketbal",
+        "d": "Van training tot wedstrijd: uw jurytafel krijgt schotklok, speeltijd en score, en u kiest steeds hoe groot de opstelling wordt."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Schotklok",
+            "d": "De schotklok telt 24 seconden af, of 14 na een aanvallende rebound. In de laatste vijf seconden waarschuwt hij, zodat spelers en scheidsrechters weten hoeveel tijd er nog is."
+          },
+          {
+            "t": "Speeltijd + balbezit",
+            "d": "Speeltijd, het lopende kwart of achtste en de pijl voor de volgende inworp op één display. Coaches, spelers en publiek zien in één oogopslag hoe de wedstrijd ervoor staat."
+          },
+          {
+            "t": "Score",
+            "d": "Punten van thuis en gasten, op één gedeeld display of één per team. De jurytafel voert de punten in op de telefoon en de hele hal ziet ze meteen."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Schotklok, speeltijd en score voor training en wedstrijd, bediend door de jurytafel of de coach met een tablet of telefoon.",
+        "title": "Basketbal",
+        "sub": "Voor training en wedstrijddag: schotklok, speeltijd en score op gelijke displays, bediend door de jurytafel of de coach met een tablet of telefoon.",
+        "how": [
+          "U bepaalt hoeveel displays u opstelt: bij de training een tablet met speeltijd en score; op wedstrijddag twee schotklokken, de speeltijd met balbezitpijl en de punten van beide teams. Elk display heeft een rol die u altijd kunt wijzigen.",
+          "De jurytafel bedient alles met één tablet of tot drie telefoons tegelijk; de bediening opent met een QR-code, zonder app. Op de telefoon stelt u kwarten of achtsten, periodeduur en verlenging in; de schotklok kent 24 s en 14 s na een aanvallende rebound."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "Eén tablet bedient de speeltijd met balbezit en de punten van thuis en gasten.",
+            "claim": "2 GAMiq + 1 tablet",
+            "device": "Tablet",
+            "units": [
+              {
+                "t": "Speeltijd + balbezit",
+                "p": "clock_run"
+              },
+              {
+                "t": "Score",
+                "p": "score"
+              }
+            ]
+          },
+          {
+            "name": "Midi",
+            "d": "Eén tablet, plus een schotklok voor elk team.",
+            "claim": "4 GAMiq + 1 tablet",
+            "device": "Tablet",
+            "units": [
+              {
+                "t": "Schotklok thuis",
+                "p": "shot_run"
+              },
+              {
+                "t": "Score",
+                "p": "score"
+              },
+              {
+                "t": "Speeltijd + balbezit",
+                "p": "clock_run"
+              },
+              {
+                "t": "Schotklok gasten",
+                "p": "shot_run"
+              }
+            ]
+          },
+          {
+            "name": "Maxi",
+            "d": "Vijf apparaten: een schotklok bij elke basket, de punten van beide teams en de speeltijd in het midden. De jurytafel kan tot drie telefoons gebruiken.",
+            "claim": "5 GAMiq + 3 telefoons"
+          }
+        ],
+        "facts": [
+          {
+            "t": "Volgens de FIBA-regels",
+            "d": "voor training en wedstrijd",
+            "note": "GAMiq volgt de FIBA-regels zo goed als het kan. FIBA heeft het niet getest of officieel erkend."
+          },
+          {
+            "t": "Speeltijd en balbezit",
+            "d": "in één oogopslag"
+          },
+          {
+            "t": "24 en 14 seconden",
+            "d": "de schotklok waarschuwt voor het einde"
+          },
+          {
+            "t": "Ook voor de jeugd",
+            "d": "kwarten of achtsten, duur instelbaar"
+          }
+        ]
+      }
+    },
+    "circuit-training": {
+      "card": {
+        "t": "Circuittraining",
+        "d": "Geen stopwatch en fluitje meer: zet de stations op, start met de telefoon en het circuit houdt zelf het tempo aan."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Circuittraining",
+            "d": "Zet bij elk station een GAMiq. Een aftelling loopt naar de wissel, daarna schuift de kleur door naar het volgende station. Op de telefoon laat een kleurenwiel zien welk station welke kleur heeft."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Circuittraining met twee tot vijf stations: elk heeft een eigen kleur en na de aftelling schuift de groep door.",
+        "title": "Circuittraining",
+        "sub": "Voor coaches die meerdere stations tegelijk in de hand willen houden: elk station heeft een kleur en als de aftelling afloopt, schuift de groep door. Twee tot vijf stations.",
+        "how": [
+          "Bij elk station hangt een GAMiq, twee tot vijf in totaal, elk in een eigen kleur. De displays tellen samen af. Bij nul schuiven de kleuren naar het volgende station en de groepen mee: geen stopwatch om te resetten, en uw aandacht blijft bij de sporters.",
+          "Stel op de telefoon de duur per station in (5 seconden tot 60 minuten), met een voorbereiding en het aantal wissels, of laat het circuit doorlopen. Tik op “Volgend station” om eerder te wisselen; het kleurenwiel op de telefoon toont welke kleur bij welk station hoort."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "2 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Blauw en rood wisselen bij elke stap van plaats. De coach bedient het circuit met één telefoon.",
+            "units": [
+              {
+                "t": "Station 1 · blauw",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · rood",
+                "p": "cc2"
+              }
+            ]
+          },
+          {
+            "name": "Drie stations",
+            "claim": "3 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Cyaan komt erbij; de volgorde van de kleuren blijft vast: blauw, rood, cyaan, violet, grijs.",
+            "units": [
+              {
+                "t": "Station 1 · blauw",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · rood",
+                "p": "cc2"
+              },
+              {
+                "t": "Station 3 · cyaan",
+                "p": "cc3"
+              }
+            ]
+          },
+          {
+            "name": "Vier stations",
+            "claim": "4 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Violet komt erbij. Elk station heeft een kleur, zo vinden de sporters hun plek in één oogopslag.",
+            "units": [
+              {
+                "t": "Station 1 · blauw",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · rood",
+                "p": "cc2"
+              },
+              {
+                "t": "Station 3 · cyaan",
+                "p": "cc3"
+              },
+              {
+                "t": "Station 4 · violet",
+                "p": "cc4"
+              }
+            ]
+          },
+          {
+            "name": "Vijf stations",
+            "claim": "5 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Het volledige circuit met alle vijf kleuren, nog steeds met één telefoon.",
+            "units": [
+              {
+                "t": "Station 1 · blauw",
+                "p": "cc1"
+              },
+              {
+                "t": "Station 2 · rood",
+                "p": "cc2"
+              },
+              {
+                "t": "Station 3 · cyaan",
+                "p": "cc3"
+              },
+              {
+                "t": "Station 4 · violet",
+                "p": "cc4"
+              },
+              {
+                "t": "Station 5 · grijs",
+                "p": "cc5"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Eén kleur per station",
+            "d": "elke groep vindt het volgende"
+          },
+          {
+            "t": "Wissels gaan vanzelf",
+            "d": "geen stopwatch om te resetten"
+          },
+          {
+            "t": "2 tot 5 stations",
+            "d": "5 seconden tot 60 minuten"
+          },
+          {
+            "t": "Volgend station",
+            "d": "met één tik eerder wisselen"
+          }
+        ]
+      }
+    },
+    "stopwatch": {
+      "card": {
+        "t": "Stopwatch",
+        "d": "De alleskunner voor training en verenigingsdagen: speeltijden, estafettes en spellen tegen de klok, op één of meer displays in de hal."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Verstreken tijd",
+            "d": "De klok telt op tot de ingestelde tijd en een balk loopt vol. Bij de warming-up of een duurblok zien uw sporters hoe ver ze zijn."
+          },
+          {
+            "t": "Resterende tijd",
+            "d": "De resterende tijd telt af, de balk loopt leeg en de laatste tien seconden worden rood. Iedereen in de hal weet wanneer de oefening stopt, zonder dat u hoeft te roepen."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Een stopwatch voor warming-up, duurtraining en estafettes: start hem met de telefoon, de hele hal ziet hem.",
+        "title": "Stopwatch",
+        "sub": "Warming-up, duurtraining, estafettes: u start de tijd met de telefoon en iedereen in de hal ziet hem.",
+        "how": [
+          "Op de telefoon kiest u de tijd, met voorkeuzes van één minuut tot een uur of in stappen van een minuut. Als verstreken tijd telt de klok op en loopt een balk vol; als resterende tijd telt hij af, loopt de balk leeg en worden de laatste tien seconden rood.",
+          "Meerdere displays tonen dezelfde tijd op verschillende plekken in de hal, of u combineert verstreken en resterende tijd van dezelfde klok. Uw sporters houden de tijd in het oog terwijl u corrigeert en aanmoedigt. Als u wilt, geeft de telefoon aan het einde een signaal."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "d": "Eén GAMiq aan de wand, bediend met de telefoon.",
+            "claim": "1 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "units": [
+              {
+                "t": "Verstreken tijd",
+                "p": "tb_timer"
+              }
+            ]
+          },
+          {
+            "name": "Twee displays",
+            "d": "Verstreken en resterende tijd naast elkaar, bijvoorbeeld voor twee groepen met verschillende opdrachten.",
+            "claim": "2 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "units": [
+              {
+                "t": "Verstreken tijd",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Resterende tijd",
+                "p": "tb_countdown"
+              }
+            ]
+          },
+          {
+            "name": "Drie displays",
+            "claim": "3 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "De verstreken tijd drie keer, op drie plekken in de hal, zodat hij overal te zien is.",
+            "units": [
+              {
+                "t": "Verstreken tijd",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Verstreken tijd",
+                "p": "tb_timer"
+              },
+              {
+                "t": "Verstreken tijd",
+                "p": "tb_timer"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Oplopend of aflopend",
+            "d": "voor elke training"
+          },
+          {
+            "t": "Voortgangsbalk",
+            "d": "de voortgang in één oogopslag"
+          },
+          {
+            "t": "Waarschuwing voor het einde",
+            "d": "de resterende tijd wordt rood"
+          },
+          {
+            "t": "Signaal aan het einde",
+            "d": "geluid van de telefoon, als u wilt"
+          }
+        ]
+      }
+    },
+    "interval-timer": {
+      "card": {
+        "t": "Intervaltimer",
+        "d": "Uw lessen op de maat: tik op een voorkeuze en start, zodat elke trainer meteen kan beginnen."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Gecombineerd",
+            "d": "De coach bedient de intervallen met de telefoon en houdt het overzicht over de hele les. Sporters zien tegelijk de fase, de resterende tijd en de ronde; een ring loopt leeg tijdens het werk en vol tijdens de rust."
+          },
+          {
+            "t": "Tijd",
+            "d": "Alleen de tijd, in grote cijfers op een vlak in de kleur van de fase. Ook achter in de hal ziet iedereen meteen of het werk of rust is."
+          },
+          {
+            "t": "Rondes",
+            "d": "De huidige ronde groot, met een strook van alle rondes. De groep ziet hoeveel rondes klaar zijn en hoeveel er nog komen."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Intervaltimer voor HIIT, Tabata, EMOM en boksrondes: één keer instellen op de telefoon, het display geeft de maat.",
+        "title": "Intervaltimer",
+        "sub": "HIIT, Tabata, EMOM of boksrondes: stel werk, rust en rondes één keer in op de telefoon, het display houdt het tempo aan en uw aandacht blijft bij de sporters.",
+        "how": [
+          "Op de telefoon kiest u een voorkeuze (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boksen, Rondes 3/1) of stelt u zelf werk, rust, rondes en voorbereiding in, tot 99 rondes. Het display verandert per fase van kleur, een ring toont wat er nog rest en een strook hoeveel rondes klaar zijn.",
+          "Eén display dat sporters en coach beiden zien, of drie verspreid door de hal: gecombineerd, alleen de tijd in grote cijfers of de rondeteller. Eerder verder? Eén knop springt naar de volgende fase, en als u wilt geeft de telefoon bij elke wissel een toon."
+        ],
+        "setups": [
+          {
+            "name": "Mini",
+            "claim": "1 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Eén GAMiq met tijd, ronde en ring, bediend met de telefoon.",
+            "units": [
+              {
+                "t": "Gecombineerd",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Twee displays",
+            "claim": "2 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "De tijd op het ene display, de ronde op het andere, apart opgehangen.",
+            "units": [
+              {
+                "t": "Tijd",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rondes",
+                "p": "iv_work_rounds"
+              }
+            ]
+          },
+          {
+            "name": "Drie displays",
+            "claim": "3 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Het gecombineerde display drie keer, verspreid door de hal, zodat elke groep tijd, ronde en ring ziet.",
+            "units": [
+              {
+                "t": "Gecombineerd",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Gecombineerd",
+                "p": "iv_work_combi"
+              },
+              {
+                "t": "Gecombineerd",
+                "p": "iv_work_combi"
+              }
+            ]
+          },
+          {
+            "name": "Vier displays",
+            "claim": "4 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Twee paren van tijd en ronde, aan twee kanten van de hal.",
+            "units": [
+              {
+                "t": "Tijd",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rondes",
+                "p": "iv_work_rounds"
+              },
+              {
+                "t": "Tijd",
+                "p": "iv_work_time"
+              },
+              {
+                "t": "Rondes",
+                "p": "iv_work_rounds"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "Kant-en-klare voorkeuzes",
+            "d": "Tabata, HIIT, EMOM, boksen"
+          },
+          {
+            "t": "Een kleur per fase",
+            "d": "werk of rust in één oogopslag"
+          },
+          {
+            "t": "Tot 99 rondes",
+            "d": "met rondeteller"
+          },
+          {
+            "t": "Flexibel",
+            "d": "een fase overslaan kan altijd"
+          }
+        ]
+      }
+    },
+    "judo": {
+      "card": {
+        "t": "Judo",
+        "d": "Van een clubtoernooi met veel matten tot de grote finale: wedstrijdtijd, houdgreeptijd en scores, volgens IJF, DJB of eigen regels."
+      },
+      "roles": {
+        "rows": [
+          {
+            "t": "Volledig",
+            "d": "Alles wat een mat nodig heeft op één display: beide judoka's met scores en straffen, wedstrijdtijd en houdgreeptijd."
+          },
+          {
+            "t": "Tijd",
+            "d": "De tijd in grote cijfers, in het zicht van judoka's, coaches en publiek. De kleur van een houdgreep toont meteen wie vasthoudt."
+          },
+          {
+            "t": "Scores",
+            "d": "De scores van beide judoka's in grote cijfers, voor de tribune en de matrand."
+          },
+          {
+            "t": "Wit",
+            "d": "Een eigen display voor wit: wie aanmoedigt of coacht ziet de score zonder te zoeken."
+          },
+          {
+            "t": "Blauw",
+            "d": "Hetzelfde voor blauw, aan de andere kant van de mat."
+          }
+        ]
+      },
+      "page": {
+        "desc": "Wedstrijdtijd en scores voor clubtoernooien, kampioenschappen en training: één display per mat, of meerdere.",
+        "title": "Judo",
+        "sub": "Voor clubtoernooien, kampioenschappen en training: één display per mat als er veel partijen tegelijk lopen, of meerdere voor het grote podium.",
+        "how": [
+          "Op de toernooidag telt elke mat: één display en één telefoon vormen al een complete jurytafel. Meerdere matten draaien onafhankelijk naast elkaar op dezelfde wifi. Voor finales en teamavonden combineert u dezelfde apparaten tot één groot scorebord, met tot vijf apparaten voor tijd, scores en de kant van elke judoka.",
+          "Uw regels zitten erin: kies IJF of DJB U18, U15, U13 en U11 met één tik en pas wedstrijdtijd, Golden Score, Yuko en de Shido-grens aan voor uw eigen toernooien. GAMiq kent de houdgreepscores zelf toe, zodat de tafel op de judoka's kan letten. Bediening in de browser, zonder app, met de vertrouwde Japanse termen."
+        ],
+        "setups": [
+          {
+            "name": "Eén per mat",
+            "claim": "1 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "De hele partij op één display. Ideaal als er veel matten tegelijk lopen.",
+            "units": [
+              {
+                "t": "Volledig",
+                "p": "ju_full"
+              }
+            ]
+          },
+          {
+            "name": "Twee displays",
+            "claim": "2 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "Tijd en score apart en groot, voor de hoofdmat.",
+            "units": [
+              {
+                "t": "Tijd",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Scores",
+                "p": "ju_score"
+              }
+            ]
+          },
+          {
+            "name": "Drie displays",
+            "claim": "3 GAMiq + 1 telefoon",
+            "device": "Telefoon",
+            "d": "De tijd in het midden, elke judoka aan de eigen kant.",
+            "units": [
+              {
+                "t": "Wit",
+                "p": "ju_white"
+              },
+              {
+                "t": "Tijd",
+                "p": "ju_clock"
+              },
+              {
+                "t": "Blauw",
+                "p": "ju_blue"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "t": "IJF- en DJB-regels",
+            "d": "U11 tot U18 met één tik",
+            "note": "GAMiq volgt de regels van IJF en DJB zo goed als het kan. Geen van beide bonden heeft het getest of officieel erkend."
+          },
+          {
+            "t": "Houdgreep geteld",
+            "d": "de score volgt vanzelf"
+          },
+          {
+            "t": "Golden score",
+            "d": "met yuko en shido-grens"
+          },
+          {
+            "t": "Japanse termen",
+            "d": "zoals aan de jurytafel"
+          }
+        ]
+      }
+    }
+  },
+  "operate": {
+    "eyebrow": "Bediening",
+    "title": "Voor officials: alles bedienen met de telefoon",
+    "ticks": [
+      "Meerdere velden tegelijk, alles onder controle",
+      "Aan de jurytafel ziet ieder alleen de knoppen voor de eigen taak",
+      "Alleen goedgekeurde telefoons bedienen, niemand kan storen",
+      "In meerdere talen"
+    ]
+  },
+  "hardware": {
+    "eyebrow": "Het display",
+    "title": "Voor de hal: robuust, stapelbaar en aan wand of plafond te monteren",
+    "sub": "Gemaakt voor het verenigingsleven: makkelijk op te bergen, eenvoudig te repareren, met uw logo.",
+    "ticks": [
+      "Stevige behuizing die te repareren is",
+      "Stapelbaar voor transport",
+      "Hoe u hem ook neerzet, het beeld staat goed",
+      "Hangend of staand te gebruiken",
+      "Kapotte delen vervangen in plaats van nieuw kopen",
+      "Aan te passen met het logo van uw vereniging"
+    ],
+    "alt": "Opengewerkte tekening van een GAMiq-apparaat: achterdeksel, frame, hoeken, dempers, hoekkappen en voeten",
+    "more": "Meer weten →"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Voor uw vragen: praat met ons",
+    "sub": "Vertel kort over uw vereniging en uw hal. Daarna bespreken we wat u nodig hebt.",
+    "ticks": [
+      "Antwoord per e-mail, niets wordt gedeeld, geen reclame",
+      "Het bericht schrijft u in uw eigen e-mailprogramma"
+    ],
+    "f_club": "Vereniging / hal",
+    "f_fields": "Hoeveel velden, welke sport?",
+    "f_wish": "Wat wenst u?",
+    "btn": "E-mail voorbereiden",
+    "subject": "Vraag over GAMiq",
+    "address": "gerlx.studio@gmail.com",
+    "faq": "Eerst de antwoorden op veelgestelde vragen: in de handleiding →"
+  },
+  "pg_hardware": {
+    "desc": "Hoe het GAMiq-display is opgebouwd, stap voor stap van het lichtpaneel tot de montage.",
+    "title": "Het display",
+    "open_title": "Zelf bouwen",
+    "open_text": "De printbestanden en de stuklijst zijn niet openbaar. We leveren ze op aanvraag voor zelfbouw en reparatie.",
+    "open_btn": "Naar contact →",
+    "details_title": "Gemaakt voor het verenigingsleven",
+    "details_sub": "Scroll om de opbouw te bekijken",
+    "details": [
+      {
+        "t": "Zelf repareren",
+        "d": "Gaat er iets kapot, dan vervangt u alleen dat onderdeel, met eenvoudig gereedschap.",
+        "s": "Repareren"
+      },
+      {
+        "t": "Gebouwd voor de hal",
+        "d": "De stevige behuizing kan tegen transport, opbouwen en afbreken.",
+        "s": "Robuust"
+      },
+      {
+        "t": "Stroom waar u die nodig hebt",
+        "d": "Uit het stopcontact of uit een powerbank.",
+        "s": "Stroom"
+      },
+      {
+        "t": "Van ver leesbaar",
+        "d": "Grote, heldere cijfers, ook vanaf het midden van de hal.",
+        "s": "Leesbaar"
+      },
+      {
+        "t": "Staat stevig",
+        "d": "Rubberen voeten en hoeken vangen stoten op.",
+        "s": "Stabiel"
+      },
+      {
+        "t": "In één oogopslag uit elkaar te houden",
+        "d": "Met eigen hoekkleuren weten uw helpers welk display waar hoort.",
+        "s": "Kleuren"
+      },
+      {
+        "t": "Flexibele montage",
+        "d": "Haken om op te hangen, staat in elke richting. Het display richt zich vanzelf uit.",
+        "s": "Montage"
+      },
+      {
+        "t": "Stapelbaar",
+        "d": "De apparaten stapelen, voor makkelijk vervoer en compacte opslag.",
+        "s": "Stapelen"
+      }
+    ]
+  },
+  "pg_imprint": {
+    "desc": "Colofon van de GAMiq-website.",
+    "eyebrow": "Juridisch",
+    "title": "Colofon",
+    "sections": [
+      {
+        "t": "Informatie volgens § 5 DDG",
+        "p": [
+          "gerlX Studio",
+          "c/o Simon Gerlach",
+          "Ahornring 28",
+          "38553 Wasbüttel, Duitsland"
+        ]
+      },
+      {
+        "t": "Contact",
+        "p": [
+          "E-mail: gerlx.studio@gmail.com"
+        ]
+      },
+      {
+        "t": "Aansprakelijkheid voor inhoud en links",
+        "p": [
+          "De inhoud van deze site is met zorg samengesteld. Voor gekoppelde externe sites zijn uitsluitend de beheerders daarvan verantwoordelijk."
+        ]
+      },
+      {
+        "t": "Auteursrecht",
+        "p": [
+          "De GAMiq-software valt onder GPL-3.0-or-later, printbestanden en afbeeldingen onder CC BY-SA 4.0."
+        ]
+      }
+    ]
+  },
+  "pg_privacy": {
+    "desc": "Privacy op de GAMiq-website: geen cookies, geen tracking.",
+    "eyebrow": "Juridisch",
+    "title": "Privacy",
+    "sections": [
+      {
+        "t": "Verantwoordelijke",
+        "p": [
+          "gerlX Studio, Ahornring 28, 38553 Wasbüttel, Duitsland, e-mail: gerlx.studio@gmail.com"
+        ]
+      },
+      {
+        "t": "Wat deze site wel en niet doet",
+        "p": [
+          "Deze site plaatst geen cookies, gebruikt geen analyse- of trackingdiensten en laadt geen lettertypen, scripts of afbeeldingen van servers van derden. Er is geen formulier dat gegevens naar een server stuurt."
+        ]
+      },
+      {
+        "t": "Hosting",
+        "p": [
+          "De site wordt gehost op GitHub Pages (GitHub Inc., een dochter van Microsoft Corporation, VS). Bij het openen van een pagina verwerkt de host technisch noodzakelijke verbindingsgegevens, vooral het IP-adres, datum en tijd en de opgevraagde pagina. Dat is nodig om de pagina te leveren (art. 6 lid 1 f AVG). Ik heb geen toegang tot deze gegevens. Zie de privacyverklaring van GitHub."
+        ]
+      },
+      {
+        "t": "Contact per e-mail",
+        "p": [
+          "De knop in het contactblok opent alleen uw eigen e-mailprogramma met een voorbereid bericht. De site verstuurt en bewaart niets. Als u mij mailt, verwerk ik uw gegevens om de vraag te beantwoorden (art. 6 lid 1 b of f AVG) en wis ik ze zodra de zaak is afgehandeld en er geen bewaarplicht geldt."
+        ]
+      },
+      {
+        "t": "Uw rechten",
+        "p": [
+          "U hebt recht op inzage, rectificatie, wissing, beperking van de verwerking, overdraagbaarheid en bezwaar. Schrijf naar het adres hierboven. U kunt een klacht indienen bij een toezichthouder; in Nedersaksen is dat de deelstaatcommissaris voor gegevensbescherming."
+        ]
+      }
+    ]
+  },
+  "pg_licences": {
+    "desc": "Licenties van de website en van de software in GAMiq, met het schriftelijke aanbod van de broncode.",
+    "eyebrow": "Juridisch",
+    "title": "Licenties",
+    "sections": [
+      {
+        "t": "Overzicht",
+        "p": [
+          "Software, printbestanden en afbeeldingen van GAMiq hebben vrije licenties. Deze pagina noemt de licentie van elk onderdeel."
+        ]
+      },
+      {
+        "t": "GAMiq-software (firmware en telefoonpagina)",
+        "p": [
+          "GNU General Public License, versie 3 of later (GPL-3.0-or-later). De software mag worden gebruikt, doorgegeven en gewijzigd, zolang gewijzigde versies onder dezelfde licentie open blijven."
+        ]
+      },
+      {
+        "t": "Onderdelen van derden in de firmware",
+        "p": [
+          "Die houden hun eigen licenties, bijvoorbeeld OFL-1.1 (lettertypen), LGPL-2.1 of later (Arduino-core voor de ESP32), Apache-2.0 (ESP-IDF, Mbed TLS), MIT en BSD (Adafruit-bibliotheken, FreeRTOS, lwIP en meer). Elk display toont de volledige lijst met licentieteksten op de pagina /licenses."
+        ]
+      },
+      {
+        "t": "Schriftelijk aanbod (LGPL)",
+        "p": [
+          "De Engelse tekst hieronder is juridisch bindend.",
+          "This GAMiq unit contains libraries under the GNU Lesser General Public License (Arduino core for the ESP32: LGPL-2.1 or later), linked statically. For at least three years after you received this firmware, the owner provides on written request, for no more than the cost of providing it, the object files of the application, the link script and a recipe, so that you can relink it with a changed version of these libraries and install it on your unit (RELINK.md). Ask through the issues of https://github.com/Smengerl/gamiq-releases. The GAMiq firmware itself is free software under the GNU General Public License, version 3 or later. For the same three years the owner provides on request, the same way and at no more than the cost of providing it, the complete corresponding source of the version you received."
+        ]
+      },
+      {
+        "t": "Printbestanden",
+        "p": [
+          "Behuizing en stuklijst: Creative Commons Naamsvermelding-GelijkDelen 4.0 (CC BY-SA 4.0)."
+        ]
+      },
+      {
+        "t": "Afbeeldingen",
+        "p": [
+          "De afbeeldingen op deze website (foto's, renders van de displays en van de telefoonpagina) komen uit het GAMiq-project en vallen onder CC BY-SA 4.0."
+        ]
+      },
+      {
+        "t": "Deze website",
+        "p": [
+          "De broncode van de website valt onder GPL-3.0-or-later. Geen cookies, geen tracking en geen externe lettertypen of scripts. De 3D-weergave op de pagina van het display gebruikt Three.js (MIT-licentie), met de site zelf geleverd."
+        ]
+      },
+      {
+        "t": "Broncode en printbestanden",
+        "p": [
+          "De repository met de broncode is privé. Printbestanden en stuklijst leveren we op aanvraag voor zelfbouw en reparatie. Neem contact op via het formulier."
+        ]
+      }
+    ],
+    "contact": "Naar het contactformulier →"
+  },
+  "gamepage": {
+    "eyebrow": "Speltype",
+    "setups_title": "Voorbeeldopstellingen",
+    "setups_sub": "Alle apparaten zitten op dezelfde wifi en blijven daarover gelijklopen. De rollen zijn vrij in te stellen en er kan altijd een display bij.",
+    "roles_title": "Rollen en bediening",
+    "roles_sub": "Elk display heeft een rol. Op de telefoon ziet de coach of jurytafel precies de knoppen voor die rol.",
+    "cta_title": "Een opstelling voor uw hal in gedachten?",
+    "cta_text": "Vertel ons de sport, de hal en hoeveel displays u in gedachten hebt. Samen werken we de opstelling uit.",
+    "cta_btn": "Neem contact op",
+    "all": "Alle speltypen",
+    "more": "Zo werkt het bij uw vereniging",
+    "zoom": "Tik op een afbeelding om te vergroten"
+  },
+  "pg_manual": {
+    "desc": "Hoe u GAMiq ophangt, het display instelt en hulp vindt als iets niet werkt.",
+    "title": "Handleiding",
+    "src": "https://smengerl.github.io/gamiq-releases/nl/index.html",
+    "head": "GAMiq-handleiding",
+    "lead": "Hoe u GAMiq opstelt en instelt, en wat u doet als iets niet werkt. De Tutorial op uw telefoon toont de bediening tijdens de wedstrijd.",
+    "short": {
+      "what-you-need": "Nodig",
+      "first-start": "Installeren",
+      "every-start": "Voor het spelen",
+      "update": "Updaten",
+      "troubleshooting": "Problemen",
+      "faq": "Vragen"
+    }
+  },
+  "pg_updates": {
+    "desc": "Wat er nieuw is in de versies van GAMiq en hoe uw displays hun updates krijgen.",
+    "title": "Updates",
+    "src": "https://smengerl.github.io/gamiq-releases/official/nl/index.html",
+    "head": "Wat is nieuw",
+    "lead": "Displays werken samen als het eerste cijfer van hun versie gelijk is, bijvoorbeeld de 4 in 4.9.0. Verandert dat en hebt u meerdere displays, werk ze dan eerst allemaal bij. Deze stap start u zelf bij elk display.",
+    "auto": "Updates komen via wifi. Uw displays kunnen ze zelf downloaden en installeren: zet “Automatisch bijwerken” aan in de instellingen.",
+    "hint": "Meerdere displays? Vergelijk het eerste cijfer",
+    "offer": "Juridisch: schriftelijk aanbod (LGPL) van de broncode"
+  },
+  "notfound": {
+    "title": "Pagina niet gevonden",
+    "text": "Op dit adres staat niets. Misschien is de pagina verplaatst.",
+    "home": "Naar de startpagina"
+  }
+}

@@ -1,1 +1,1 @@
-{ "codes": ["de", "en", "fr"], "default": "de", "source": "en" }
+{"codes": ["de", "en", "fr", "es", "it", "nl", "pl"], "default": "de", "source": "en"}
