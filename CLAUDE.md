@@ -2,7 +2,7 @@
 
 Static club-facing website of GAMiq (Eleventy). Concept: `docs/design/website.md` in the gamiq repository (#472).
 
-- Texts only in `src/_data/i18n/<lang>.json`, same keys in every language (`npm run check`). A new language is a new file, nothing else names a language.
+- Texts only in `src/_data/i18n/<lang>.json`, same keys in every language (`npm run check`). The languages are those of gamiq's `languages.json`; a new one needs its file here and `npm run sync`.
 - Every text addresses clubs (coaches, referees' tables, board members): lead with the use case and what they get from it, not with how it is built. The site is not technical documentation: no part names, internals, protocols or specs unless they answer a club's question, and then say what it means for the club. This holds for new and changed texts in every language; if a text the user dictates is technical, offer a club-facing wording next to it.
 - One look with the units' web UI and the release site (gamiq `docs/design/design-system.md`): use the design-system tokens, in `site.css` too; no colour, size or shape of its own where a token exists.
 - `src/css/tokens.css` and `src/assets/` are synced from the gamiq repository by `npm run sync`; do not edit them. Site-only additions go to `src/css/site.css`.

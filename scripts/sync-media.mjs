@@ -1,15 +1,17 @@
 // Copies the pictures of the site from the gamiq repository (docs/design/site-pictures, made by `ui_doc.py site`, gamiq#531) and resizes them. Originals stay there.
 // The manifest of that folder names every picture and language; this script keeps no list of its own. Pictures that show text exist per language: src/assets/<lang>/panels
-// (WebP, one round dot per pixel, see CELL/DOT), src/assets/<lang>/phone (web UI at 390 px) and tablet_*.png there (web UI at 820 px, scaled to half size); the languages are the files in src/_data/i18n/.
-// A language of the site that the manifest lacks fails the sync. The picture folders are emptied first, so a picture renamed or removed at the source does not stay.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+// (WebP, one round dot per pixel, see CELL/DOT), src/assets/<lang>/phone (web UI at 390 px) and tablet_*.png there (web UI at 820 px, scaled to half size); the languages are gamiq's languages.json.
+// A language that the manifest lacks fails the sync. The picture folders are emptied first, so a picture renamed or removed at the source does not stay.
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
 const repo = resolve(process.env.GAMIQ_REPO || "../gamiq");
 const out = "src/assets";
 // Panel pictures: every pixel of the 64 x 64 matrix becomes a round dot in a cell of CELL px, DOT is the dot diameter relative to the cell.
 const CELL = 8, DOT = 7 / 8, UNLIT = 14, LIMIT_KB = 40;
-const langs = readdirSync("src/_data/i18n").filter(f => f.endsWith(".json")).map(f => JSON.parse(readFileSync(`src/_data/i18n/${f}`, "utf8")).meta.lang).sort();
+// the languages of the site are gamiq's (docs/dev/languages.md there); the copy is what the build and `npm run check` read
+copyFileSync(`${repo}/languages.json`, "src/_data/gamiq-languages.json");
+const langs = [...JSON.parse(readFileSync(`${repo}/languages.json`, "utf8")).codes].sort();
 const sizes = [];
 async function dots(src, dest) {
   const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });

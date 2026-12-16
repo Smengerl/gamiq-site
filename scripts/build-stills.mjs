@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
 
-const W = 1200, H = 750, DPR = 1, PAGE = "/de/hardware/";
+const W = 1200, H = 750, DPR = 1, PAGE = `/${JSON.parse(readFileSync(new URL("../src/_data/gamiq-languages.json", import.meta.url), "utf8")).default}/hardware/`;
 const N = stepCount();
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".glb": "model/gltf-binary", ".svg": "image/svg+xml", ".png": "image/png" };
 
