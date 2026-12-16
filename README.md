@@ -18,7 +18,7 @@ npm test         # what the pages do in a browser (the installed Google Chrome),
 
 ## Is the site current with gamiq?
 
-`src/sync.json` holds the gamiq commit of the last sync and the fingerprints of the pictures (`docs/design/site-pictures`) and of the token block that were copied (`scripts/lib/gamiq.mjs`). The gamiq repository is private, so this repository's CI cannot read it; gamiq reads this file instead: `python3 -m ship sitecheck` (gate 17 of a release) and a weekly workflow there compare the fingerprints with gamiq's own tree and say when the site has not taken a change yet. Then run `npm run sync` and commit.
+`src/sync.json` holds the gamiq commit of the last sync and the fingerprints of the pictures (`docs/design/site-pictures`) of the token block that were copied and of the STL files the model was built from (`scripts/lib/gamiq.mjs`). The gamiq repository is private, so this repository's CI cannot read it; gamiq reads this file instead: `python3 -m ship sitecheck` (gate 17 of a release) compares the fingerprints with gamiq's own tree and says when the site has not taken a change yet. Then run `npm run sync` and commit.
 
 ## Repository layout
 
