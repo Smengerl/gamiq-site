@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-export const KINDS = { back: "back_cover", side: "side_no_hooks", hook: "side_hooks", corner: "corner", cover: "corner_cover", bufu: "buffer_upper", bufl: "buffer_lower", foot: "foot", ring: "_hooks" };
+export const KINDS = { back: "back_cover", side: "side_no_hooks", hook: "side_hooks", corner: "corner", cover: "corner_cover", bufu: "buffer_upper", bufl: "buffer_lower", foot: "foot", ring: "hooks" };
 
 export function stlHash(repo) {
   const h = createHash("sha256");
