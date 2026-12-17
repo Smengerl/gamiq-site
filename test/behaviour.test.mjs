@@ -96,6 +96,26 @@ test("the language menu names every language, marks the page's own and leads to 
   await t.close();
 });
 
+test("the language menu opens by click only and hangs right under its button, in a one-row and a two-row header", async () => {
+  for (const width of [1280, 800]) {
+    const t = await open("de/hardware/", { viewport: { width, height: 800 } });
+    const button = t.page.locator("nav .lang-dd .dd-t"), menu = t.page.locator("nav .lang-dd ul");
+    await button.hover();
+    await t.page.waitForTimeout(250);
+    assert.equal(await menu.isVisible(), false, `${width}: hovering does not open it`);
+    await button.click();
+    await menu.waitFor({ state: "visible" });
+    const b = await button.boundingBox(), m = await menu.boundingBox();
+    assert.ok(Math.abs(m.y - (b.y + b.height)) <= 2, `${width}: the menu starts at the button's lower edge (${m.y} vs ${b.y + b.height})`);
+    assert.ok(Math.abs(m.x + m.width - (b.x + b.width)) <= 2, `${width}: it ends at the button's right edge`);
+    await t.page.mouse.move(b.x + b.width / 2, b.y + b.height + 40);
+    assert.equal(await menu.isVisible(), true, `${width}: moving down to the menu keeps it open`);
+    await t.page.keyboard.press("Escape");
+    assert.equal(await menu.isVisible(), false, `${width}: Escape closes it`);
+    await t.close();
+  }
+});
+
 test("a narrow title bar says that there is more and scrolls there", async () => {
   const t = await open("de/", { viewport: { width: 360, height: 740 } });
   const right = t.page.locator("nav .more-r"), left = t.page.locator("nav .more-l"), row = t.page.locator("nav .links");

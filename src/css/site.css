@@ -244,8 +244,8 @@ button.dd-t {
   transition: transform 0.15s;
 }
 
-.dd:hover .dd-t::after,
-.dd:focus-within .dd-t::after,
+.dd:not(.lang-dd):hover .dd-t::after,
+.dd:not(.lang-dd):focus-within .dd-t::after,
 .dd.open .dd-t::after {
   margin-bottom: -2px;
   transform: rotate(225deg);
@@ -265,8 +265,8 @@ button.dd-t {
   border-radius: var(--radius);
 }
 
-.dd:hover .dd-m,
-.dd:focus-within .dd-m,
+.dd:not(.lang-dd):hover .dd-m,
+.dd:not(.lang-dd):focus-within .dd-m,
 .dd.open .dd-m {
   display: block;
 }
@@ -283,11 +283,10 @@ button.dd-t {
   background: var(--raised);
 }
 
-/* Language menu: the same drop-down, its button a key with the language's code; the menu hangs on the right edge. */
+/* Language menu: the same drop-down, its button a key with the language's code; it opens by click only and hangs
+   right under the button, on the right edge, whether the header is one row or two. */
 nav .lang-dd {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
+  align-self: center;
 }
 
 nav .lang-dd .dd-t {
@@ -303,7 +302,6 @@ nav .lang-dd .dd-t {
 }
 
 nav .lang-dd:hover .dd-t,
-nav .lang-dd:focus-within .dd-t,
 nav .lang-dd.open .dd-t {
   color: var(--text);
   border-color: var(--accent);
@@ -368,8 +366,6 @@ nav .btn {
 
   nav .lang-dd {
     margin-left: auto;
-    align-self: center;
-    position: relative;
   }
 
   nav .row {
@@ -417,7 +413,7 @@ nav .btn {
     gap: var(--sp-4);
   }
 
-  nav .dd {
+  nav .links .dd {
     position: static;
   }
 
