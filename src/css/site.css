@@ -1343,14 +1343,13 @@ html.snap {
   scroll-snap-align: end;
 }
 
-/* a chapter fills the window below the title bar and centres its content (large windows only) */
+/* a chapter fills the window below the title bar and centres its content (large windows only); the page head stays as high as its content, at the top, as on all pages */
 @media(min-width: 900px) and (min-height: 640px) {
   html.snap {
     scroll-snap-type: y mandatory;
   }
 
   .snap .hero,
-  .snap .pghead,
   .snap section {
     min-height: calc(100svh - var(--navh));
     display: grid;
@@ -1358,7 +1357,6 @@ html.snap {
   }
 
   .snap .hero > .wrap,
-  .snap .pghead > .wrap,
   .snap section > .wrap {
     width: 100%;
   }
@@ -1590,6 +1588,21 @@ html.stepped .build .stage {
   align-content: center;
 }
 
+/* the technical drawing starts at the top like a page head (header.pghead: same padding, same eyebrow and title) */
+html.stepped .dt .stage {
+  align-content: start;
+}
+
+html.stepped .dt .stage > .wrap {
+  padding-top: var(--sp-12);
+}
+
+@media(max-width: 980px) {
+  html.stepped .dt .stage > .wrap {
+    padding-top: var(--sp-6);
+  }
+}
+
 html.stepped .build .stage > .wrap {
   width: 100%;
 }
@@ -1761,6 +1774,14 @@ html.stepped .dt.d3on .d3cv {
   height: 100%;
 }
 
+/* phones: the eyebrow takes a line more, the model starts below it so that it stays clear of the buttons */
+@media(max-width: 700px) {
+  html.stepped .dt.d3on .d3cv {
+    inset: 56px 0 0;
+    height: calc(100% - 56px);
+  }
+}
+
 html.stepped .dt.d3on .stage > .wrap {
   position: relative;
   z-index: 1;
@@ -1817,11 +1838,11 @@ html.stepped .dt .dsheet .co.on {
     column-gap: var(--sp-6);
     height: calc(100vh - var(--navh));
     height: calc(100svh - var(--navh));
-    padding-top: var(--sp-6);
     padding-bottom: var(--sp-4);
     box-sizing: border-box;
   }
 
+  html.stepped .dt .eyebrow,
   html.stepped .dt h1,
   html.stepped .dt .sub {
     grid-column: 1;
@@ -1902,7 +1923,6 @@ html.stepped .dt .dsheet .co.on {
     flex-direction: column;
     height: calc(100vh - var(--navh));
     height: calc(100svh - var(--navh));
-    padding-top: var(--sp-4);
     padding-bottom: var(--sp-4);
     box-sizing: border-box;
   }
@@ -2174,7 +2194,7 @@ dialog.zoom .dev {
 
 @media(min-width: 701px) {
   html.stepped .dt .stage > .wrap {
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
   }
 
   html.stepped .dt .rtabs {
@@ -2182,11 +2202,11 @@ dialog.zoom .dev {
   }
 
   html.stepped .dt .dsvg {
-    grid-area: 1 / 2 / 5 / 3;
+    grid-area: 1 / 2 / 6 / 3;
   }
 
   html.stepped .dt .dsheet .co {
-    grid-area: 4 / 1;
+    grid-area: 5 / 1;
   }
 }
 
