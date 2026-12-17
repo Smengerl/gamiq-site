@@ -24,11 +24,15 @@
   marks();
 })();
 // Touch screens have no hover: a tap on "Game types" opens and closes the menu, a tap elsewhere closes it.
+// The language menu opens by click on every screen, never by hovering; Escape closes it too.
 document.querySelectorAll(".dd").forEach(function (d) {
   var b = d.firstElementChild;
+  var click = d.classList.contains("lang-dd");
   var show = function () { b.setAttribute("aria-expanded", "true"); }, hide = function () { b.setAttribute("aria-expanded", String(d.classList.contains("open"))); };
-  b.addEventListener("click", function () { if (matchMedia("(hover: none)").matches) { d.classList.toggle("open"); b.setAttribute("aria-expanded", String(d.classList.contains("open"))); } });
+  b.addEventListener("click", function () { if (click || matchMedia("(hover: none)").matches) { d.classList.toggle("open"); b.setAttribute("aria-expanded", String(d.classList.contains("open"))); } });
   document.addEventListener("click", function (e) { if (!d.contains(e.target)) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.classList.contains("open")) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); b.focus(); } });
+  if (click) return;
   d.addEventListener("mouseenter", show); d.addEventListener("focusin", show);
   d.addEventListener("mouseleave", hide); d.addEventListener("focusout", hide);
 });
