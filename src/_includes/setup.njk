@@ -1,9 +1,9 @@
 {#- Sections of the game type pages: the set-ups and the roles, styled by "Set-ups" and "Roles stage" in site.css, driven by chapters.js.
-   stage(t, lang, base, pg, g, head)  the set-ups of one game type: GAMiq units on top, the Wi-Fi symbol, tablet/phones below; one button per set-up
+   stage(t, lang, base, pg, g, head)  the set-ups of one game type: GAMiq units on top, the Wi-Fi symbol, tablet/phones below; one button per set-up in the frame
                         (= entry of pg.setups, matching g.setups of games.json) switches in place. head = {id, eyebrow, title, sub} of the section, head.zoom the hint
                         that pictures open large; base = path to the assets folder (../assets/ or ../../assets/); texts t.build.units / t.build.officials for the Maxi set-up.
                         Without script the page shows the last set-up and the texts of all set-ups.
-   roles(t, lang, base, g, box, head)  the roles of one game type as a stage too: one role per step (name and text, phone page, panel pictures); a row of tabs names all roles.
+   roles(t, lang, base, g, box, head)  the roles of one game type as a switcher too: one role at a time (text, phone page, panel pictures) in the frame, its buttons on top; nothing scrolls.
                         box = t.games[g.slug].roles (rows: t names the tab, d the text of the role), g = an entry of games (g.roles: w = phone page, p = panel pictures), head as for stage.
    Included from: pages/game.njk. -#}
 {%- import "frames.njk" as f -%}
@@ -25,27 +25,26 @@
 {%- set N = (nu | sort | last) %}{% set D = (nd | sort | last) %}
 <section id="{{ head.id }}" class="alt tb" style="--n:{{ N }}"><div class="stage"><div class="wrap">
  {% if head.eyebrow %}<div class="eyebrow">{{ head.eyebrow }}</div>{% endif %}<h2>{{ head.title }}</h2><p class="sub">{{ head.sub }}</p>
- <div class="rtabs">{% for x in st %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}" data-step="{{ loop.index0 }}"><i>{{ loop.index }}</i><span>{{ x.c.name }}</span></a>{% endfor %}</div>
  <div class="max bd" data-steps="{{ K }}">
-  <div class="sinfo">{% for x in st %}<div class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}"><div class="ch"><h3>{{ x.c.name }}</h3> <span class="claim">{{ x.c.claim }}</span></div><p>{{ x.c.d }}</p></div>{% endfor %}</div>
+  <div class="rtabs">{% for x in st %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}" data-step="{{ loop.index0 }}"><i>{{ loop.index }}</i><span>{{ x.c.name }}</span></a>{% endfor %}</div>
+  <div class="sinfo">{% for x in st %}<div class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}"><div class="claim">{{ x.c.claim }}</div><p>{{ x.c.d }}</p></div>{% endfor %}</div>
   <div class="urow">{% for i in range(0, N) %}{% set fs = [] %}{% for x in st %}{% if x.us[i] %}{% set _ = fs.push(loop.index0) %}{% endif %}{% endfor %}{% set first = fs[0] %}
    <div class="slot in" data-first="{{ first }}"><div class="stk">{% for x in st %}{% if x.us[i] %}<figure class="v{{ ' on' if loop.last }}" data-step="{{ loop.index0 }}">{{ f.panel(base, lang, x.us[i].p, "") }}<figcaption><b>{{ x.us[i].t }}</b></figcaption></figure>{% endif %}{% endfor %}</div></div>{% endfor %}</div>
   <div class="hubr"><div class="wifi"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1" fill="#ff9a1a"/></svg></div></div>
-  <div class="drow">{% for j in range(0, D) %}{% set fs = [] %}{% set ks = [] %}{% for x in st %}{% if x.ds[j] %}{% set _ = fs.push(loop.index0) %}{% set _ = ks.push(x.ds[j].kind) %}{% endif %}{% endfor %}{% set first = fs[0] %}{% set wide = "tablet" in ks %}
-   <div class="slot dslot{{ ' wide' if wide }} in" data-first="{{ first }}"><div class="stk">{% for x in st %}{% set d = x.ds[j] %}{% if d %}<figure class="v{{ ' on' if loop.last }} {{ d.kind }}" data-step="{{ loop.index0 }}">{% if d.kind == "tablet" %}{{ f.tablet(base + lang + "/phone/" + d.n + ".png", "", d.w, d.h) }}{% else %}{{ f.screen(base, lang, d.n, "") }}{% endif %}<figcaption><b>{{ d.cap }}</b></figcaption></figure>{% endif %}{% endfor %}</div></div>{% endfor %}</div>
+  <div class="drow">{% for j in range(0, D) %}{% set fs = [] %}{% for x in st %}{% if x.ds[j] %}{% set _ = fs.push(loop.index0) %}{% endif %}{% endfor %}{% set first = fs[0] %}
+   <div class="slot dslot in" data-first="{{ first }}"><div class="stk">{% for x in st %}{% set d = x.ds[j] %}{% if d %}<figure class="v{{ ' on' if loop.last }} {{ d.kind }}" data-step="{{ loop.index0 }}">{% if d.kind == "tablet" %}{{ f.tablet(base + lang + "/phone/" + d.n + ".png", "", d.w, d.h) }}{% else %}{{ f.screen(base, lang, d.n, "") }}{% endif %}<figcaption><b>{{ d.cap }}</b></figcaption></figure>{% endif %}{% endfor %}</div></div>{% endfor %}</div>
  </div>{% if head.zoom %}<p class="zhint">{{ head.zoom }}</p>{% endif %}</div></div>
 </section>{% endmacro -%}
 
-{%- macro roles(t, lang, base, g, box, head) %}{% set R = box.rows | length %}
-<section id="{{ head.id }}" class="build rs" style="--steps:{{ R }}"><div class="stage"><div class="wrap">
+{%- macro roles(t, lang, base, g, box, head) %}
+<section id="{{ head.id }}" class="rs"><div class="stage"><div class="wrap">
  <h2>{{ head.title }}</h2><p class="sub">{{ head.sub }}</p>
  <div class="max rbox2">
   <div class="rtabs">{% for r in box.rows %}<a class="{{ 'on' if loop.last }}" href="#{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}"><i>{{ loop.index }}</i><span>{{ r.t }}</span></a>{% endfor %}</div>
   <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" id="{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">
    <div class="rt"><p>{{ r.d }}</p></div>
-   <div class="rp"><small>{{ t.roles.th[0] }}</small>{{ f.screen(base, lang, m.w, r.t) }}</div>
-   <div class="rd"><small>{{ t.roles.th[1] }}</small><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
+   <div class="rp">{{ f.screen(base, lang, m.w, r.t) }}</div>
+   <div class="rd"><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
   </div>{% endfor %}</div>
  </div></div></div>
- <div class="anchors" aria-hidden="true">{% for r in box.rows %}<i></i>{% endfor %}</div>
 </section>{% endmacro -%}
