@@ -71,16 +71,16 @@
         "d": "Aucun câble d’un écran à l’autre : ils restent synchronisés par le Wi-Fi."
       },
       {
-        "t": "Plusieurs téléphones",
-        "d": "Jusqu’à trois téléphones ou tablettes commandent, chacun avec sa tâche."
+        "t": "Commande simultanée",
+        "d": "La table de marque et l’entraîneur commandent chacun leurs tâches, avec jusqu’à trois téléphones et tablettes à la fois."
       },
       {
-        "t": "De un à cinq écrans",
-        "d": "Commencez petit et complétez. Plusieurs terrains fonctionnent côte à côte."
+        "t": "Extensible jusqu’à cinq écrans",
+        "d": "Un seul appareil suffit pour les fonctions de base, à compléter selon vos besoins."
       },
       {
         "t": "Chaque écran sait tout faire",
-        "d": "Échangez les tâches d’une touche. Si un écran tombe en panne, un autre prend le relais."
+        "d": "Nouveau sport, nouvelle installation : d’un simple clic, sans rien démonter."
       },
       {
         "t": "Fait pour la salle",
@@ -167,7 +167,7 @@
         "sub": "Pour l’entraînement et le jour de match : 24 secondes, chrono et score sur des écrans identiques, commandés par votre table de marque ou votre entraîneur depuis une tablette ou un téléphone.",
         "how": [
           "Vous décidez du nombre d’écrans : à l’entraînement, une tablette avec le chrono et le score ; le jour du match, deux chronos des tirs, le temps de jeu avec la flèche de possession et les deux scores. Chaque écran prend un rôle que vous pouvez changer à tout moment.",
-          "La table de marque commande tout depuis une tablette ou jusqu’à trois téléphones à la fois ; la page de commande s’ouvre par un code QR, sans application. Réglez au téléphone les quarts-temps ou huitièmes, la durée des périodes et la prolongation ; le chrono des tirs gère 24 s et 14 s après un rebond offensif."
+          "La page de commande s’ouvre par un code QR, sans application, sur une tablette ou jusqu’à trois téléphones à la fois. Réglez au téléphone les quarts-temps ou huitièmes, la durée des périodes et la prolongation ; le chrono des tirs gère 24 s et 14 s après un rebond offensif."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Circuit training",
         "sub": "Pour les entraîneurs qui veulent garder plusieurs ateliers en main : chaque atelier a sa couleur, et à la fin du décompte le groupe passe au suivant. De deux à cinq ateliers.",
         "how": [
-          "Un GAMiq est placé à chaque atelier, de deux à cinq, chacun avec sa couleur. Les écrans décomptent ensemble. À zéro, les couleurs passent à l’atelier suivant et les groupes les suivent : aucun chronomètre à relancer, votre attention reste sur vos athlètes.",
+          "Chaque atelier a son écran, et tous décomptent ensemble. À zéro, les couleurs avancent et les groupes avec elles : aucun chronomètre à relancer, votre attention reste sur vos athlètes.",
           "Réglez au téléphone la durée de chaque atelier (de 5 secondes à 60 minutes), la préparation et le nombre de changements, ou laissez le circuit tourner en continu. « Atelier suivant » avance plus tôt ; la roue des couleurs montre quelle couleur va à quel atelier."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Minuteur d’intervalles",
         "sub": "HIIT, Tabata, EMOM ou rounds de boxe : réglez une fois effort, repos et séries au téléphone, l’écran donne le rythme et votre attention reste sur vos athlètes.",
         "how": [
-          "Au téléphone, vous choisissez un modèle (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxe, Rounds 3/1) ou réglez vous-même effort, repos, séries et préparation, jusqu’à 99 séries. L’écran change de couleur à chaque phase, un anneau montre ce qui reste et une bande les séries faites.",
+          "Pour cela, vous choisissez un modèle (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxe, Rounds 3/1) ou réglez vous-même la préparation et jusqu’à 99 séries. L’écran change de couleur à chaque phase, un anneau montre ce qui reste et une bande les séries faites.",
           "Un écran pour les athlètes et l’entraîneur, ou trois répartis dans la salle : combiné, temps seul en grands chiffres, ou compteur de séries. Avancer plus tôt ? Une touche passe à la phase suivante, et le téléphone peut sonner à chaque changement."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Dites-nous le sport, la salle et le nombre d’écrans envisagé. Nous préparons l’installation ensemble.",
     "cta_btn": "Nous contacter",
     "all": "Tous les types de jeu",
-    "more": "Comment ça marche dans votre club",
+    "more": "Plus…",
     "zoom": "Touchez une image pour l’agrandir"
   },
   "pg_manual": {

@@ -1110,7 +1110,7 @@ ul.tick li:before {
 
 /* ======================================================================
  * Frame of the set-ups
- * The rounded frame (.max) around the build-up stage and the heading line of a set-up (.ch, .claim).
+ * The rounded frame (.max) around the buttons and the picture of a set-up or a role, and the claim line of a set-up (.claim: devices of the set-up).
  * Used by: setup.njk (macro stage).
  * ====================================================================== */
 
@@ -1122,30 +1122,18 @@ ul.tick li:before {
   padding: var(--sp-8) var(--sp-6);
 }
 
-/* the label next to the network symbol is dropped on narrow screens and the drawing gets smaller */
-
-/* phone row: five phone pages side by side;
-   minmax(0, ...) lets the columns shrink so phones get no horizontal scroll */
-
-.ch {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-4);
-  flex-wrap: wrap;
-  margin-bottom: var(--sp-2);
-}
-
-.ch h3 {
-  /* !important taken over from the old file; check whether it is still needed */
-  margin: 0!important;
-}
-
 .claim {
   color: var(--accent);
   font-size: var(--fs-14);
   font-weight: 700;
   letter-spacing: .04em;
+  margin: 0 0 var(--sp-2);
 }
+
+/* the label next to the network symbol is dropped on narrow screens and the drawing gets smaller */
+
+/* phone row: five phone pages side by side;
+   minmax(0, ...) lets the columns shrink so phones get no horizontal scroll */
 
 /* row of --u units, then the hub with the network symbol, then the tablet;
    minmax(0, ...) lets the columns shrink on phones */
@@ -1355,14 +1343,13 @@ html.snap {
   scroll-snap-align: end;
 }
 
-/* a chapter fills the window below the title bar and centres its content (large windows only) */
+/* a chapter fills the window below the title bar and centres its content (large windows only); the page head stays as high as its content, at the top, as on all pages */
 @media(min-width: 900px) and (min-height: 640px) {
   html.snap {
     scroll-snap-type: y mandatory;
   }
 
   .snap .hero,
-  .snap .pghead,
   .snap section {
     min-height: calc(100svh - var(--navh));
     display: grid;
@@ -1370,7 +1357,6 @@ html.snap {
   }
 
   .snap .hero > .wrap,
-  .snap .pghead > .wrap,
   .snap section > .wrap {
     width: 100%;
   }
@@ -1494,7 +1480,7 @@ html.snap {
   flex-basis: min(28%, 150px);
 }
 
-.bd .dslot.wide.in {
+.bd .dslot.in:has(.v.on.tablet) {
   flex-basis: min(60%, 420px);
 }
 
@@ -1602,6 +1588,21 @@ html.stepped .build .stage {
   align-content: center;
 }
 
+/* the technical drawing starts at the top like a page head (header.pghead: same padding, same eyebrow and title) */
+html.stepped .dt .stage {
+  align-content: start;
+}
+
+html.stepped .dt .stage > .wrap {
+  padding-top: var(--sp-12);
+}
+
+@media(max-width: 980px) {
+  html.stepped .dt .stage > .wrap {
+    padding-top: var(--sp-6);
+  }
+}
+
 html.stepped .build .stage > .wrap {
   width: 100%;
 }
@@ -1636,8 +1637,7 @@ html.stepped .build .sub {
 
 }
 
-/* Roles stage (setup.njk, macro roles): tabs with the roles, below them the stack of the roles (name and text, phone page, panel pictures).
-   Stepped: one role at a time, the stack fades out and in; otherwise all roles one below the other. */
+/* Roles (setup.njk, macro roles): in the frame the buttons with the roles, below them the text of the role, its phone page and its panel pictures. */
 .rbox2 {
   padding: var(--sp-6);
 }
@@ -1701,22 +1701,14 @@ html.stepped .build .sub {
   border-top: var(--stroke) solid var(--line);
 }
 
-.rstack small {
-  display: block;
-  margin-bottom: var(--sp-2);
-  color: var(--muted);
-  font-size: var(--fs-12);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
 .rstack .rt p {
   margin: 0;
   color: var(--muted);
 }
 
 .rstack .rp .dev {
-  max-width: 130px;
+  width: 130px;
+  max-width: 100%;
 }
 
 @media(max-width: 700px) {
@@ -1726,39 +1718,13 @@ html.stepped .build .sub {
   }
 }
 
-html.stepped .rbox2 {
-  padding: var(--sp-4) var(--sp-6);
+/* with script one role at a time (chapters.js), without it all roles one below the other */
+.rs.js .rstack .v:not(.on) {
+  display: none;
 }
 
-html.stepped .rstack {
-  display: grid;
-}
-
-html.stepped.anim .rstack .v {
-  transition: opacity .55s ease, visibility .55s;
-}
-
-html.stepped .rstack .v {
-  grid-area: 1 / 1;
-  opacity: 0;
+.rs.js .rstack .v {
   border-top: 0;
-  padding: var(--sp-2) 0;
-}
-
-html.stepped .rstack .v.on {
-  opacity: 1;
-}
-
-html.stepped .rstack .rp .dev {
-  max-width: min(170px, 17svh);
-}
-
-html.stepped .rstack .sx .gq {
-  width: min(100px, 11svh);
-}
-
-html.stepped .rstack .sx {
-  flex-wrap: nowrap;
 }
 
 /* ======================================================================
@@ -1806,6 +1772,14 @@ html.stepped .dt.d3on .d3cv {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* phones: the eyebrow takes a line more, the model starts below it so that it stays clear of the buttons */
+@media(max-width: 700px) {
+  html.stepped .dt.d3on .d3cv {
+    inset: 56px 0 0;
+    height: calc(100% - 56px);
+  }
 }
 
 html.stepped .dt.d3on .stage > .wrap {
@@ -1864,11 +1838,11 @@ html.stepped .dt .dsheet .co.on {
     column-gap: var(--sp-6);
     height: calc(100vh - var(--navh));
     height: calc(100svh - var(--navh));
-    padding-top: var(--sp-6);
     padding-bottom: var(--sp-4);
     box-sizing: border-box;
   }
 
+  html.stepped .dt .eyebrow,
   html.stepped .dt h1,
   html.stepped .dt .sub {
     grid-column: 1;
@@ -1921,47 +1895,6 @@ html.stepped .dt .dsheet .co.on {
     font-size: var(--fs-15);
   }
 
-  /* roles */
-  html.stepped .rbox2 {
-    padding: var(--sp-3);
-  }
-
-  html.stepped .rtabs {
-    margin-bottom: var(--sp-2);
-  }
-
-  html.stepped .rtabs a {
-    padding: 2px var(--sp-3);
-    font-size: var(--fs-13);
-  }
-
-  html.stepped .rstack .v {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--sp-3);
-    align-items: start;
-  }
-
-  html.stepped .rstack .rt {
-    grid-column: 1 / -1;
-  }
-
-  html.stepped .rstack .rt p {
-    font-size: var(--fs-14);
-  }
-
-  html.stepped .rstack .rp .dev {
-    max-width: 84px;
-  }
-
-  html.stepped .rstack .sx {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  html.stepped .rstack .sx .gq {
-    width: 54px;
-  }
-
   /* technical drawing: the callout below the drawing */
   html.stepped .dt .dsheet {
     display: grid;
@@ -1990,7 +1923,6 @@ html.stepped .dt .dsheet .co.on {
     flex-direction: column;
     height: calc(100vh - var(--navh));
     height: calc(100svh - var(--navh));
-    padding-top: var(--sp-4);
     padding-bottom: var(--sp-4);
     box-sizing: border-box;
   }
@@ -2119,25 +2051,41 @@ section.embed {
   color: #fff;
 }
 
-.more summary {
+/* "More" at the end of the lead paragraph of a game type page unfolds the further paragraphs (chapters.js) */
+.more-i {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
   color: var(--accent);
   font-weight: 700;
 }
 
-.more p {
+.more-i:hover {
+  text-decoration: underline;
+}
+
+.more-i:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.how p {
+  font-size: var(--fs-18);
   color: var(--muted);
-  max-width: 40em;
+  max-width: 34em;
+  margin: 0 0 var(--sp-6);
+}
+
+.how[hidden] {
+  display: none;
 }
 
 .tb.js .sinfo .v:not(.on),
 .tb.js .slot:not(.in),
 .tb .stk .v:not(.on) {
   display: none;
-}
-
-.tb .sinfo h3 {
-  display: inline;
 }
 
 .tb .bd .urow,
@@ -2153,7 +2101,7 @@ section.embed {
   flex: 0 0 min(28%, 170px);
 }
 
-.tb .bd .dslot.wide.in {
+.tb .bd .dslot.in:has(.v.on.tablet) {
   flex: 0 0 min(100%, 520px);
 }
 
@@ -2180,7 +2128,7 @@ section.embed {
     flex-basis: 33%;
   }
 
-  .tb .bd .dslot.wide.in {
+  .tb .bd .dslot.in:has(.v.on.tablet) {
     flex-basis: 100%;
   }
 }
@@ -2246,7 +2194,7 @@ dialog.zoom .dev {
 
 @media(min-width: 701px) {
   html.stepped .dt .stage > .wrap {
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
   }
 
   html.stepped .dt .rtabs {
@@ -2254,11 +2202,11 @@ dialog.zoom .dev {
   }
 
   html.stepped .dt .dsvg {
-    grid-area: 1 / 2 / 5 / 3;
+    grid-area: 1 / 2 / 6 / 3;
   }
 
   html.stepped .dt .dsheet .co {
-    grid-area: 4 / 1;
+    grid-area: 5 / 1;
   }
 }
 

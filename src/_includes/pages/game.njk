@@ -1,11 +1,11 @@
-{#- Sub page of one game type (basketball, circuit training, stopwatch, interval timer): how GAMiq supports it (under the title, no heading of its own), example set-ups, roles with panel pictures and phone page (the roles section only for a game type with more than one role).
+{#- Sub page of one game type (basketball, circuit training, stopwatch, interval timer): how GAMiq supports it (under the title, no heading of its own; the lead paragraph ends in a button that unfolds the further paragraphs, without script they show), example set-ups, roles with panel pictures and phone page (the roles section only for a game type with more than one role).
    Inputs: pg (t.games[slug].page: title, sub, how, setups), P.gi (index of the game type in games, src/_data/games.json; its texts are t.games[slug]), t (texts of the page language incl. t.gamepage), L via P.L.
    Included from: page.njk (tpl "game" of pagelist.js). -#}
 {% import "frames.njk" as f %}{% import "setup.njk" as s %}{{ f.defs() }}
 {% set g = games[P.gi] %}{% set gp = t.gamepage %}{% set box = t.games[g.slug].roles %}{% set lang = P.L.lang %}
-<header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p>
-<ul class="facts">{% for x in pg.facts %}<li><b>{% if x.note %}<button type="button" class="note-t" aria-describedby="note-{{ loop.index }}">{{ x.t }} <i aria-hidden="true">ⓘ</i></button>{% else %}{{ x.t }}{% endif %}</b>{{ x.d }}{% if x.note %}<span class="note-tip" id="note-{{ loop.index }}" popover>{{ x.note }}</span>{% endif %}</li>{% endfor %}</ul>
-<details class="more"><summary>{{ gp.more }}</summary>{% for x in pg.how %}<p>{{ x }}</p>{% endfor %}</details></div></header>
+<header class="pghead"><div class="wrap"><div class="eyebrow">{{ gp.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }} <button type="button" class="more-i" aria-expanded="false" aria-controls="how" hidden>{{ gp.more }}</button></p>
+<div class="how" id="how">{% for x in pg.how %}<p>{{ x }}</p>{% endfor %}</div>
+<ul class="facts">{% for x in pg.facts %}<li><b>{% if x.note %}<button type="button" class="note-t" aria-describedby="note-{{ loop.index }}">{{ x.t }} <i aria-hidden="true">ⓘ</i></button>{% else %}{{ x.t }}{% endif %}</b>{{ x.d }}{% if x.note %}<span class="note-tip" id="note-{{ loop.index }}" popover>{{ x.note }}</span>{% endif %}</li>{% endfor %}</ul></div></header>
 {{ s.stage(t, lang, "../../assets/", pg, g, { id: "setups", title: gp.setups_title, sub: gp.setups_sub, zoom: gp.zoom }) }}
 {% if box.rows | length > 1 %}{{ s.roles(t, lang, "../../assets/", g, box, { id: "roles", title: gp.roles_title, sub: gp.roles_sub }) }}{% endif %}
 <section class="alt"><div class="wrap"><h2>{{ gp.cta_title }}</h2><p class="sub">{{ gp.cta_text }}</p><div class="cta"><a class="btn p" href="../#kontakt">{{ gp.cta_btn }}</a><a class="btn s" href="../#spielarten">{{ gp.all }}</a></div></div></section>

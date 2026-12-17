@@ -71,16 +71,16 @@
         "d": "No hay cables de una pantalla a otra: van sincronizadas por Wi-Fi."
       },
       {
-        "t": "Varios teléfonos a la vez",
-        "d": "Manejan hasta tres teléfonos o tabletas, cada uno con su tarea."
+        "t": "Control simultáneo",
+        "d": "La mesa y el entrenador manejan cada uno sus tareas, con hasta tres teléfonos y tabletas a la vez."
       },
       {
-        "t": "De una a cinco pantallas",
-        "d": "Empiece con pocas y amplíe. Varias pistas funcionan en paralelo."
+        "t": "Ampliable hasta cinco pantallas",
+        "d": "Una sola unidad ya cubre lo básico; amplíe según sus necesidades."
       },
       {
         "t": "Cada pantalla lo puede todo",
-        "d": "Cambie las tareas con un toque. Si una pantalla falla, otra la sustituye."
+        "d": "Nuevos deportes y montajes con un toque, sin reconstruir nada."
       },
       {
         "t": "Hecho para el pabellón",
@@ -167,7 +167,7 @@
         "sub": "Para el entrenamiento y el partido: 24 segundos, tiempo de juego y marcador en pantallas iguales, manejados por la mesa o el entrenador desde una tableta o un teléfono.",
         "how": [
           "Usted decide cuántas pantallas monta: para entrenar, una tableta con tiempo de juego y marcador; para el partido, dos relojes de 24 segundos, el tiempo con flecha de posesión y los puntos de cada equipo. Cada pantalla tiene una función que se puede cambiar cuando quiera.",
-          "La mesa lo maneja todo desde una tableta o hasta tres teléfonos a la vez; el control se abre con un código QR, sin aplicación. En el teléfono se eligen cuartos u octavos, duración del periodo y prórroga; el reloj de tiro admite 24 s y 14 s tras un rebote ofensivo."
+          "El control se abre con un código QR, sin aplicación, en una tableta o en hasta tres teléfonos a la vez. En el teléfono se eligen cuartos u octavos, duración del periodo y prórroga; el reloj de tiro admite 24 s y 14 s tras un rebote ofensivo."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Circuito",
         "sub": "Para entrenadores que quieren controlar varias estaciones a la vez: cada estación tiene su color y, cuando acaba la cuenta atrás, el grupo pasa a la siguiente. De dos a cinco estaciones.",
         "how": [
-          "En cada estación cuelga un GAMiq, de dos a cinco en total, cada uno con su color. Las pantallas descuentan a la vez. Al llegar a cero, los colores pasan a la siguiente estación y los grupos con ellos: no hay cronómetro que reiniciar y usted sigue atento a sus deportistas.",
+          "Cada estación tiene su pantalla y todas descuentan a la vez. Al llegar a cero, los colores avanzan y los grupos con ellos: no hay cronómetro que reiniciar y usted sigue atento a sus deportistas.",
           "En el teléfono se ajustan la duración de cada estación (de 5 segundos a 60 minutos), la preparación y el número de cambios, o el circuito corre sin fin. Toque «Estación siguiente» para cambiar antes; la rueda de colores del teléfono muestra qué color tiene cada estación."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Intervalos",
         "sub": "HIIT, Tabata, EMOM o asaltos de boxeo: ajuste trabajo, descanso y series una vez en el teléfono, la pantalla marca el ritmo y usted sigue atento a sus deportistas.",
         "how": [
-          "En el teléfono elija un modelo (Tabata, HIIT 30/30, Circuito 45/15, EMOM, Boxeo, Asaltos 3/1) o ajuste usted mismo trabajo, descanso, series y preparación, hasta 99 series. La pantalla cambia de color en cada fase, un anillo muestra cuánto queda y una franja las series hechas.",
+          "Para ello elija un modelo (Tabata, HIIT 30/30, Circuito 45/15, EMOM, Boxeo, Asaltos 3/1) o ajuste usted mismo la preparación y hasta 99 series. La pantalla cambia de color en cada fase, un anillo muestra cuánto queda y una franja las series hechas.",
           "Una pantalla que ven deportistas y entrenador, o tres repartidas por el pabellón: combinada, solo el tiempo en cifras grandes o el contador de series. ¿Quiere avanzar antes? Un botón salta a la fase siguiente y, si quiere, el teléfono suena en cada cambio."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Díganos el deporte, el pabellón y cuántas pantallas tiene pensadas. Preparamos el montaje juntos.",
     "cta_btn": "Contactar",
     "all": "Todos los tipos de juego",
-    "more": "Cómo funciona en su club",
+    "more": "Más…",
     "zoom": "Toque una imagen para ampliarla"
   },
   "pg_manual": {

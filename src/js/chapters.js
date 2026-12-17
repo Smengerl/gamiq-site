@@ -1,6 +1,6 @@
 // Landing page and sub pages: parallax of the background layer (dots 0.08, court 0.45 of the scroll), the court tile repeated while it
 // is scrolled out of view, and (html.snap, set on every page) the dots at the right edge. Snapping itself is CSS only (site.css).
-// Build-up stage of the game type pages (html.stepped): the step follows the scroll position. Without this script the page is complete: the layer stands still, the stage shows its last step.
+// Build-up stage of the Hardware page (html.stepped): the step follows the scroll position. Without this script the page is complete: the layer stands still, the stage shows its last step.
 (function () {
   var de = document.documentElement;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,7 +19,7 @@
     while (cl.children.length > need) cl.removeChild(cl.lastElementChild);
   }
 
-  // Stages: the roles of a game type page (.rs) and the technical drawing of the Hardware page (.dt). While scrolled, every anchor step is
+  // Stage: the technical drawing of the Hardware page (.dt). While scrolled, every anchor step is
   // one step of the stage (html.stepped: windows at least 560 px high, otherwise the last step shows).
   var big = matchMedia("(min-width: 320px) and (min-height: 560px)");   // large windows and phones in portrait; landscape phones show the last step
 
@@ -42,7 +42,7 @@
       mark(".rstack .v, .rtabs [data-step], .dt [data-step]", n);
     }
 
-    // the tabs of the roles stage scroll to the step of their role (the anchor of the step, or the role itself when the page is not stepped)
+    // the tabs of the stage scroll to the step (the anchor of the step, or the target itself when the page is not stepped)
     [].forEach.call(stage.querySelectorAll(".rtabs a"), function (a) {
       a.addEventListener("click", function (e) {
         var i = +a.getAttribute("data-step");
@@ -68,11 +68,19 @@
 
   var stages = [].slice.call(document.querySelectorAll(".build")).map(makeStage);
 
-  // Set-ups of a game type page (.tb): the buttons switch in place.
-  [].forEach.call(document.querySelectorAll(".tb"), function (tb) {
+  // Lead paragraph of a game type page: "More" unfolds the further paragraphs and goes away (without script they show).
+  var how = document.getElementById("how"), moreBtn = document.querySelector(".more-i");
+  if (how && moreBtn) {
+    how.hidden = true;
+    moreBtn.hidden = false;
+    moreBtn.addEventListener("click", function () { how.hidden = false; moreBtn.hidden = true; moreBtn.setAttribute("aria-expanded", "true"); });
+  }
+
+  // Set-ups and roles of a game type page (.tb, .rs): the buttons switch in place, the page does not scroll.
+  [].forEach.call(document.querySelectorAll(".tb, .rs"), function (tb) {
     function show(n) {
       [].forEach.call(tb.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
-      [].forEach.call(tb.querySelectorAll(".stk .v, .sinfo .v, .rtabs a"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
+      [].forEach.call(tb.querySelectorAll(".stk .v, .sinfo .v, .rstack .v, .rtabs a"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
     }
     [].forEach.call(tb.querySelectorAll(".rtabs a"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); show(+a.getAttribute("data-step")); fitTabs(); });

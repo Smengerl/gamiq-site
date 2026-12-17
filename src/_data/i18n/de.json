@@ -71,16 +71,16 @@
         "d": "Keine Kabel von Anzeige zu Anzeige: Sie laufen im WLAN im Gleichtakt."
       },
       {
-        "t": "Mehrere Handys gleichzeitig",
-        "d": "Bis zu drei Handys oder Tablets steuern, jedes mit seiner Aufgabe."
+        "t": "Gleichzeitig steuern",
+        "d": "Kampfgericht und Trainer steuern aufgabengerecht mit bis zu drei Handys und Tablets gleichzeitig."
       },
       {
-        "t": "Eine bis fünf Anzeigen",
-        "d": "Klein anfangen und erweitern. Mehrere Spielfelder laufen nebeneinander."
+        "t": "Erweiterbar bis fünf Anzeigen",
+        "d": "Schon eine Einheit reicht für Grundfunktionen, erweiterbar nach Ihrem Bedarf."
       },
       {
         "t": "Jede Anzeige kann alles",
-        "d": "Aufgaben per Klick tauschen. Fällt eine Anzeige aus, übernimmt eine andere."
+        "d": "Neue Spielart und Aufbauten ohne Umbauen per Klick anpassen."
       },
       {
         "t": "Gemacht für die Halle",
@@ -167,7 +167,7 @@
         "sub": "Für Training und Spieltag im Verein: Wurfuhr, Spielzeit und Punkte laufen auf baugleichen Anzeigen, die Ihr Kampfgericht oder Ihr Trainer vom Tablet oder Handy bedient.",
         "how": [
           "Sie entscheiden, wie viele Anzeigen Sie aufstellen: im Training ein Tablet mit Spielzeit und Punkten, am Spieltag zwei Wurfuhren, die Spielzeit mit Ballbesitzpfeil und die Punkte für Heim und Gast. Jede Anzeige übernimmt eine Rolle, die Sie jederzeit ändern.",
-          "Das Kampfgericht bedient alles über ein Tablet oder bis zu drei Handys gleichzeitig; die Bedienung öffnet sich per QR-Code, ohne App. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
+          "Die Bedienung öffnet sich per QR-Code, ohne App, auf einem Tablet oder bis zu drei Handys gleichzeitig. Viertel oder Achtel, die Länge der Abschnitte und die Verlängerung stellen Sie am Handy ein; die Wurfuhr kennt 24 s und 14 s nach Offensivrebound."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Zirkeltraining",
         "sub": "Für Trainer, die mehrere Stationen gleichzeitig im Griff haben wollen: Jede Station hat ihre Farbe, und nach dem Countdown wandert Ihre Gruppe zur nächsten. Zwei bis fünf Stationen.",
         "how": [
-          "An jeder Station hängt eine Anzeige, zwei bis fünf insgesamt, jede in einer eigenen Farbe. Alle Anzeigen zählen gemeinsam herunter. Bei null wechseln die Farben zur nächsten Station und die Gruppen gehen mit: Sie stellen keine Stoppuhr neu und haben den Kopf frei für Ihre Sportler.",
+          "An jeder Station hängt eine Anzeige, und alle zählen gemeinsam herunter. Bei null rücken die Farben weiter und die Gruppen mit: Sie stellen keine Stoppuhr neu und haben den Kopf frei für Ihre Sportler.",
           "Am Handy legen Sie die Dauer jeder Station fest (5 Sekunden bis 60 Minuten), dazu eine kurze Vorlaufzeit und die Anzahl der Wechsel, oder Sie lassen den Zirkel endlos laufen. Ein Tipp auf „Nächste Station“ schaltet sofort weiter; das Farbrad am Handy zeigt, welche Farbe zu welcher Station gehört."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Intervall",
         "sub": "HIIT, Tabata, EMOM oder Boxrunden: Sie stellen Arbeit, Pause und Runden einmal am Handy ein, die Anzeige gibt den Takt vor, und Sie haben den Kopf frei für Ihre Sportler.",
         "how": [
-          "Am Handy wählen Sie eine Vorlage (Tabata, HIIT 30/30, Zirkel 45/15, EMOM, Boxen, Runden 3/1) oder stellen Arbeit, Pause, Runden und Vorlauf selbst ein, bis zu 99 Runden. Die Anzeige wechselt mit jeder Phase die Farbe, ein Ring zeigt, wie viel noch bleibt, und ein Streifen, wie viele Runden geschafft sind.",
+          "Dafür wählen Sie eine Vorlage (Tabata, HIIT 30/30, Zirkel 45/15, EMOM, Boxen, Runden 3/1) oder legen Vorlauf und bis zu 99 Runden selbst fest. Die Anzeige wechselt mit jeder Phase die Farbe, ein Ring zeigt, wie viel noch bleibt, und ein Streifen, wie viele Runden geschafft sind.",
           "Eine Anzeige, die Sportler und Trainer gemeinsam sehen, oder drei in der Halle verteilt: kombiniert, nur die Zeit in großen Ziffern oder der Rundenzähler. Wollen Sie früher wechseln, springt eine Taste zur nächsten Phase; auf Wunsch spielt das Handy bei jedem Wechsel einen Ton."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Nennen Sie uns Sportart, Halle und wie viele Anzeigen Sie sich vorstellen. Wir erarbeiten den Aufbau gemeinsam.",
     "cta_btn": "Kontakt aufnehmen",
     "all": "Alle Spielarten",
-    "more": "So läuft es im Verein",
+    "more": "Mehr…",
     "zoom": "Bild antippen: groß ansehen"
   },
   "pg_manual": {
