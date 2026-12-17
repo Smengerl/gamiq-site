@@ -6,7 +6,8 @@ import { stlHash } from "./lib/parts.mjs";
 import { repo } from "./lib/gamiq.mjs";
 import { inputsHash } from "./lib/drawing-hash.mjs";
 
-const run = (script) => { const r = spawnSync("node", [script], { stdio: "inherit" }); if (r.status) process.exit(r.status); };
+// the repository goes along as argument, else build-model.mjs takes the sibling checkout and ignores GAMIQ_REPO (#118)
+const run = (script) => { const r = spawnSync("node", [script, repo], { stdio: "inherit" }); if (r.status) process.exit(r.status); };
 const json = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : {});
 
 if (json("src/_data/drawing.json").stl !== stlHash(repo) || !existsSync("src/model/unit.glb")) run("scripts/build-model.mjs");
