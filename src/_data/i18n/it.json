@@ -167,7 +167,7 @@
         "sub": "Per l’allenamento e la partita: 24 secondi, tempo di gioco e punteggio su pannelli identici, comandati dal tavolo o dall’allenatore da un tablet o un telefono.",
         "how": [
           "Decidete voi quanti pannelli allestire: per l’allenamento un tablet con tempo di gioco e punteggio; per la partita due cronometri dei 24 secondi, il tempo con la freccia di possesso e i punti di casa e ospiti. Ogni pannello ha un ruolo che si può cambiare in qualsiasi momento.",
-          "Il tavolo comanda tutto da un tablet o da un massimo di tre telefoni insieme; i comandi si aprono con un codice QR, senza app. Sul telefono si impostano quarti o ottavi, durata del periodo e supplementare; il cronometro di tiro gestisce 24 s e 14 s dopo un rimbalzo offensivo."
+          "I comandi si aprono con un codice QR, senza app, su un tablet o su un massimo di tre telefoni insieme. Sul telefono si impostano quarti o ottavi, durata del periodo e supplementare; il cronometro di tiro gestisce 24 s e 14 s dopo un rimbalzo offensivo."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Circuit training",
         "sub": "Per gli allenatori che vogliono tenere sotto controllo più stazioni insieme: ogni stazione ha il suo colore e, quando il conto alla rovescia finisce, il gruppo passa alla successiva. Da due a cinque stazioni.",
         "how": [
-          "A ogni stazione è appeso un GAMiq, da due a cinque in tutto, ognuno con il suo colore. I pannelli contano alla rovescia insieme. Allo zero i colori passano alla stazione successiva e i gruppi con loro: nessun cronometro da azzerare, e la vostra attenzione resta sugli atleti.",
+          "A ogni stazione c’è un pannello e tutti contano alla rovescia insieme. Allo zero i colori avanzano e i gruppi con loro: nessun cronometro da azzerare, e la vostra attenzione resta sugli atleti.",
           "Sul telefono si impostano la durata di ogni stazione (da 5 secondi a 60 minuti), la preparazione e il numero di cambi, oppure il circuito gira senza fine. Toccate «Stazione successiva» per cambiare prima; la ruota dei colori sul telefono mostra quale colore ha ogni stazione."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Intervalli",
         "sub": "HIIT, Tabata, EMOM o round di boxe: impostate lavoro, recupero e serie una volta sul telefono, il pannello tiene il ritmo e la vostra attenzione resta sugli atleti.",
         "how": [
-          "Sul telefono si sceglie un modello (Tabata, HIIT 30/30, Circuito 45/15, EMOM, Boxe, Round 3/1) o si impostano lavoro, recupero, serie e preparazione, fino a 99 serie. Il pannello cambia colore a ogni fase, un anello mostra quanto resta e una striscia le serie fatte.",
+          "Per questo si sceglie un modello (Tabata, HIIT 30/30, Circuito 45/15, EMOM, Boxe, Round 3/1) o si impostano preparazione e fino a 99 serie. Il pannello cambia colore a ogni fase, un anello mostra quanto resta e una striscia le serie fatte.",
           "Un pannello che vedono atleti e allenatore, o tre distribuiti in palestra: combinato, solo il tempo a cifre grandi o il contatore delle serie. Volete andare avanti prima? Un tasto salta alla fase successiva e, se volete, il telefono suona a ogni cambio."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Diteci lo sport, la palestra e quanti pannelli avete in mente. Studiamo insieme l’allestimento.",
     "cta_btn": "Contattaci",
     "all": "Tutti i tipi di gioco",
-    "more": "Come funziona nella vostra società",
+    "more": "Altro…",
     "zoom": "Toccate un’immagine per ingrandirla"
   },
   "pg_manual": {

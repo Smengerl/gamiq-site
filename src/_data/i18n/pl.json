@@ -167,7 +167,7 @@
         "sub": "Na trening i dzień meczu: zegar akcji, czas gry i wynik na takich samych wyświetlaczach, obsługiwane przez stolik lub trenera z tabletu lub telefonu.",
         "how": [
           "Sami decydujecie, ile wyświetlaczy ustawić: na treningu tablet z czasem gry i wynikiem; w dniu meczu dwa zegary akcji, czas gry ze strzałką posiadania i punkty obu drużyn. Każdy wyświetlacz ma rolę, którą można zmienić w każdej chwili.",
-          "Stolik obsługuje wszystko z jednego tabletu albo nawet trzech telefonów naraz; sterowanie otwiera się kodem QR, bez aplikacji. W telefonie ustawia się kwarty lub ósemki, długość części i dogrywkę; zegar akcji ma 24 s oraz 14 s po zbiórce w ataku."
+          "Sterowanie otwiera się kodem QR, bez aplikacji, na jednym tablecie albo na trzech telefonach naraz. W telefonie ustawia się kwarty lub ósemki, długość części i dogrywkę; zegar akcji ma 24 s oraz 14 s po zbiórce w ataku."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Trening obwodowy",
         "sub": "Dla trenerów, którzy chcą panować nad kilkoma stacjami naraz: każda ma swój kolor, a gdy odliczanie się kończy, grupa przechodzi dalej. Od dwóch do pięciu stacji.",
         "how": [
-          "Przy każdej stacji wisi jeden GAMiq, od dwóch do pięciu, każdy w swoim kolorze. Wyświetlacze odliczają razem. Przy zerze kolory przechodzą na następną stację, a z nimi grupy: nie trzeba zerować stopera, a uwaga zostaje przy zawodnikach.",
+          "Przy każdej stacji wisi wyświetlacz i wszystkie odliczają razem. Przy zerze kolory idą dalej, a z nimi grupy: nie trzeba zerować stopera, a uwaga zostaje przy zawodnikach.",
           "W telefonie ustawia się czas każdej stacji (od 5 sekund do 60 minut), przygotowanie i liczbę zmian, albo obwód działa bez końca. „Następna stacja” zmienia wcześniej; koło kolorów w telefonie pokazuje, który kolor należy do której stacji."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Timer interwałowy",
         "sub": "HIIT, Tabata, EMOM lub rundy bokserskie: ustawcie raz pracę, przerwę i rundy w telefonie, wyświetlacz trzyma tempo, a uwaga zostaje przy zawodnikach.",
         "how": [
-          "W telefonie wybiera się gotowe ustawienie (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boks, Rundy 3/1) albo samemu ustawia pracę, przerwę, rundy i przygotowanie, do 99 rund. Wyświetlacz zmienia kolor z każdą fazą, pierścień pokazuje, ile zostało, a pasek, ile rund już za nami.",
+          "Do tego wybiera się gotowe ustawienie (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boks, Rundy 3/1) albo samemu ustawia przygotowanie i do 99 rund. Wyświetlacz zmienia kolor z każdą fazą, pierścień pokazuje, ile zostało, a pasek, ile rund już za nami.",
           "Jeden wyświetlacz dla zawodników i trenera albo trzy rozstawione po hali: łączony, sam czas dużymi cyframi lub licznik rund. Chcecie przejść dalej wcześniej? Jeden przycisk przeskakuje do następnej fazy, a telefon może dawać dźwięk przy każdej zmianie."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Podajcie sport, halę i liczbę wyświetlaczy, o której myślicie. Razem dopracujemy zestaw.",
     "cta_btn": "Skontaktuj się",
     "all": "Wszystkie rodzaje gier",
-    "more": "Jak to działa w Waszym klubie",
+    "more": "Więcej…",
     "zoom": "Dotknij obrazka, aby go powiększyć"
   },
   "pg_manual": {

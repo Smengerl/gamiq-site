@@ -167,7 +167,7 @@
         "sub": "For club practice and game day: shot clock, game time and score on identical displays, run by your table crew or coach from a tablet or phone.",
         "how": [
           "You decide how many displays to set up: for practice, one tablet with game time and score; for game day, two shot clocks, game time with a possession arrow, and home and away scores. Each display takes a role that you can change at any time.",
-          "The table crew controls everything from one tablet or up to three phones at once; the control page opens from a QR code, no app needed. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
+          "The control page opens from a QR code, no app needed, on one tablet or up to three phones at once. Set quarters or eighths, period length and overtime on the phone; the shot clock supports 24 s and 14 s after an offensive rebound."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Circuit training",
         "sub": "For coaches who want several stations under control at once: every station has its colour, and when the countdown ends your group moves on to the next. Two to five stations.",
         "how": [
-          "One GAMiq hangs at each station, two to five in all, each in its own colour. The displays count down together. At zero, the colours move to the next station and the groups move with them: no stopwatch to reset, and your attention stays on your athletes.",
+          "Each station has one display and all of them count down together. At zero, the colours move on and the groups move with them: no stopwatch to reset, and your attention stays on your athletes.",
           "Set each station's duration on the phone (5 seconds to 60 minutes), along with a lead-in and the number of changes, or run the circuit continuously. Tap “Next station” to move on early; the colour wheel on the phone shows which colour belongs to which station."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Interval timer",
         "sub": "HIIT, Tabata, EMOM or boxing rounds: set work, rest and rounds once on your phone, the display keeps the pace, and your attention stays on your athletes.",
         "how": [
-          "On the phone you choose a preset (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxing, Rounds 3/1) or set work, rest, rounds and lead-in yourself, up to 99 rounds. The display changes colour with every phase, a ring shows how much is left, and a strip shows how many rounds are done.",
+          "You choose a preset (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boxing, Rounds 3/1) or set lead-in and up to 99 rounds yourself. The display changes colour with every phase, a ring shows how much is left, and a strip shows how many rounds are done.",
           "One display that athletes and coach both see, or three spread around the hall: combined, time only in big digits, or the round counter. Want to move on early? One key jumps to the next phase, and if you like the phone plays a tone at every change."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Tell us the sport, the hall and how many displays you have in mind. We work out the set-up together.",
     "cta_btn": "Get in touch",
     "all": "All game types",
-    "more": "How it works at your club",
+    "more": "More…",
     "zoom": "Tap a picture to enlarge it"
   },
   "pg_manual": {

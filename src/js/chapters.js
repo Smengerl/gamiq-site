@@ -68,6 +68,14 @@
 
   var stages = [].slice.call(document.querySelectorAll(".build")).map(makeStage);
 
+  // Lead paragraph of a game type page: "More" unfolds the further paragraphs and goes away (without script they show).
+  var how = document.getElementById("how"), moreBtn = document.querySelector(".more-i");
+  if (how && moreBtn) {
+    how.hidden = true;
+    moreBtn.hidden = false;
+    moreBtn.addEventListener("click", function () { how.hidden = false; moreBtn.hidden = true; moreBtn.setAttribute("aria-expanded", "true"); });
+  }
+
   // Set-ups and roles of a game type page (.tb, .rs): the buttons switch in place, the page does not scroll.
   [].forEach.call(document.querySelectorAll(".tb, .rs"), function (tb) {
     function show(n) {

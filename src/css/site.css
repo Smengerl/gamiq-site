@@ -2031,15 +2031,35 @@ section.embed {
   color: #fff;
 }
 
-.more summary {
+/* "More" at the end of the lead paragraph of a game type page unfolds the further paragraphs (chapters.js) */
+.more-i {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
   color: var(--accent);
   font-weight: 700;
 }
 
-.more p {
+.more-i:hover {
+  text-decoration: underline;
+}
+
+.more-i:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.how p {
+  font-size: var(--fs-18);
   color: var(--muted);
-  max-width: 40em;
+  max-width: 34em;
+  margin: 0 0 var(--sp-6);
+}
+
+.how[hidden] {
+  display: none;
 }
 
 .tb.js .sinfo .v:not(.on),

@@ -167,7 +167,7 @@
         "sub": "Voor training en wedstrijddag: schotklok, speeltijd en score op gelijke displays, bediend door de jurytafel of de coach met een tablet of telefoon.",
         "how": [
           "U bepaalt hoeveel displays u opstelt: bij de training een tablet met speeltijd en score; op wedstrijddag twee schotklokken, de speeltijd met balbezitpijl en de punten van beide teams. Elk display heeft een rol die u altijd kunt wijzigen.",
-          "De jurytafel bedient alles met één tablet of tot drie telefoons tegelijk; de bediening opent met een QR-code, zonder app. Op de telefoon stelt u kwarten of achtsten, periodeduur en verlenging in; de schotklok kent 24 s en 14 s na een aanvallende rebound."
+          "De bediening opent met een QR-code, zonder app, op één tablet of tot drie telefoons tegelijk. Op de telefoon stelt u kwarten of achtsten, periodeduur en verlenging in; de schotklok kent 24 s en 14 s na een aanvallende rebound."
         ],
         "setups": [
           {
@@ -255,7 +255,7 @@
         "title": "Circuittraining",
         "sub": "Voor coaches die meerdere stations tegelijk in de hand willen houden: elk station heeft een kleur en als de aftelling afloopt, schuift de groep door. Twee tot vijf stations.",
         "how": [
-          "Bij elk station hangt een GAMiq, twee tot vijf in totaal, elk in een eigen kleur. De displays tellen samen af. Bij nul schuiven de kleuren naar het volgende station en de groepen mee: geen stopwatch om te resetten, en uw aandacht blijft bij de sporters.",
+          "Bij elk station hangt een display en alle tellen samen af. Bij nul schuiven de kleuren door en de groepen mee: geen stopwatch om te resetten, en uw aandacht blijft bij de sporters.",
           "Stel op de telefoon de duur per station in (5 seconden tot 60 minuten), met een voorbereiding en het aantal wissels, of laat het circuit doorlopen. Tik op “Volgend station” om eerder te wisselen; het kleurenwiel op de telefoon toont welke kleur bij welk station hoort."
         ],
         "setups": [
@@ -489,7 +489,7 @@
         "title": "Intervaltimer",
         "sub": "HIIT, Tabata, EMOM of boksrondes: stel werk, rust en rondes één keer in op de telefoon, het display houdt het tempo aan en uw aandacht blijft bij de sporters.",
         "how": [
-          "Op de telefoon kiest u een voorkeuze (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boksen, Rondes 3/1) of stelt u zelf werk, rust, rondes en voorbereiding in, tot 99 rondes. Het display verandert per fase van kleur, een ring toont wat er nog rest en een strook hoeveel rondes klaar zijn.",
+          "Daarvoor kiest u een voorkeuze (Tabata, HIIT 30/30, Circuit 45/15, EMOM, Boksen, Rondes 3/1) of stelt u zelf voorbereiding en tot 99 rondes in. Het display verandert per fase van kleur, een ring toont wat er nog rest en een strook hoeveel rondes klaar zijn.",
           "Eén display dat sporters en coach beiden zien, of drie verspreid door de hal: gecombineerd, alleen de tijd in grote cijfers of de rondeteller. Eerder verder? Eén knop springt naar de volgende fase, en als u wilt geeft de telefoon bij elke wissel een toon."
         ],
         "setups": [
@@ -925,7 +925,7 @@
     "cta_text": "Vertel ons de sport, de hal en hoeveel displays u in gedachten hebt. Samen werken we de opstelling uit.",
     "cta_btn": "Neem contact op",
     "all": "Alle speltypen",
-    "more": "Zo werkt het bij uw vereniging",
+    "more": "Meer…",
     "zoom": "Tik op een afbeelding om te vergroten"
   },
   "pg_manual": {
