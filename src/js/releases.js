@@ -170,10 +170,12 @@
     return localized(version, "manual").then(function (r) {
       if (!r) return say(ui.nomanual);
       var m = r.d, secs = m.chapters.map(function (c) { return chapter(c, version); });
-      var head = el("p", "rd-version", [el("b", "", fmt(ui.manual_for, version)), " · "]);
-      var link = el("a", "", fmt(ui.notes_for, version));
+      // the words "Version X" inside the title are the link to the notes; a language whose title has another inflection links the number only
+      var title = fmt(ui.manual_for, version), word = fmt(ui.notes_for, version), at = title.toLowerCase().indexOf(word.toLowerCase());
+      if (at < 0) { word = version; at = title.indexOf(version); }
+      var link = el("a", "", title.slice(at, at + word.length));
       link.href = "../updates/?v=" + encodeURIComponent(version);
-      head.append(link);
+      var head = el("p", "rd-version", [el("b", "", [title.slice(0, at), link, title.slice(at + word.length)])]);
       show(head, notice(r.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", secs));
       contents(m, secs);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
