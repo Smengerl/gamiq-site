@@ -2264,10 +2264,8 @@ html.stepped .build .stage {
  * ====================================================================== */
 .rd { --ok: #7cff6b; color: var(--text); font: var(--fs-16)/1.6 var(--font-ui); max-width: 46em; }
 .rd.rd[data-rd="updates"] { max-width: 1120px; }
-/* the manual uses the page width like the other pages; running text keeps a readable line length, the items of a chapter sit in columns */
+/* the manual uses the page width like the other pages: the text of a panel too, the items of a chapter sit in columns */
 .rd.rd[data-rd="manual"] { max-width: 1120px; }
-.rd[data-rd="manual"] .rd-lead,
-.rd[data-rd="manual"] .rd-body { max-width: 46em; }
 .rd[data-rd="manual"] [id] { scroll-margin-top: calc(var(--navh) + var(--rb-h, 64px) + var(--sp-3)); }
 .rd[data-rd="manual"] .rd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); align-items: start; gap: var(--sp-3); }
 .rd * { box-sizing: border-box; }
