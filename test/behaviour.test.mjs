@@ -210,6 +210,19 @@ test("the updates: all versions newest first, a row opens the release (without a
   await t.close();
 });
 
+test("the bar of a version is a box in the text and a bar of the whole width once it is docked under the title bar", async () => {
+  const t = await open("de/manual/?v=4.1.0");
+  await t.page.waitForSelector(".rd-cols");
+  assert.equal(await t.page.locator(".rbar.rb-stuck").count(), 0, "at the top it is a box");
+  await t.page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+  await t.page.waitForSelector(".rbar.rb-stuck");
+  assert.equal(await t.page.locator("html.rb-docked").count(), 1, "the title bar gives its strong line to the bar");
+  assert.equal(await t.page.locator(".rbar").evaluate((e) => Math.round(parseFloat(getComputedStyle(e, "::before").width)) === innerWidth), true, "the docked bar spans the window");
+  await t.page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await t.page.waitForSelector(".rbar:not(.rb-stuck)");
+  await t.close();
+});
+
 test("an old address of a version page leads to the manual page; every pill scrolls, none changes the page", async () => {
   const t = await open("de/updates/?v=4.1.0");
   await t.page.waitForURL(/\/de\/manual\/\?v=4\.1\.0/);

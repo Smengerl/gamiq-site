@@ -175,6 +175,11 @@
     function navh() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0; }
     function hide() { return narrow.matches ? toc.offsetTop - 8 : 0; }   // what the bar hides above the pills when it has slid away
     function bar() { return navh() + box.offsetHeight - hide(); }
+    function dock() {   // docked under the title bar the box turns into a bar of the whole width (CSS)
+      var on = scrollY > 0 && box.getBoundingClientRect().top <= (parseFloat(getComputedStyle(box).top) || 0) + 1;
+      box.classList.toggle("rb-stuck", on);
+      document.documentElement.classList.toggle("rb-docked", on);
+    }
     function layout() { rootStyle.setProperty("--rb-hide", hide() + "px"); rootStyle.setProperty("--rb-h", box.offsetHeight - hide() + "px"); }
     pills.forEach(function (a, i) {
       a.addEventListener("click", function (e) {
@@ -189,6 +194,7 @@
       pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short");
       layout();
+      dock();
     }
     function slide() {
       var y = scrollY;
