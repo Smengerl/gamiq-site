@@ -228,8 +228,6 @@
       function pager(v, text) { if (!v) return el("span"); var a = el("a", "", text.replace("{v}", v.version)); a.href = "?v=" + encodeURIComponent(v.version); return a; }
       var aside = el("aside", "", [
         el("div", "rd-wide", [el("p", "rd-eyebrow", ui.notes_for.replace("{v}", "").trim() || "Version"), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
-        n.checks.length ? el("p", "rd-eyebrow", ui.checked) : null,
-        n.checks.length ? el("ul", "rd-chips", n.checks.map(function (c) { return el("li", "", ui.checks[c] || c); })) : null,
         manualLink, el("p", "rd-eyebrow", ui.works), tl]);
       var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
         intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, notice(r.fallback)].concat(cards));

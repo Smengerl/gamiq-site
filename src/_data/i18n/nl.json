@@ -962,15 +962,9 @@
     "to_manual": "Handleiding bij deze versie",
     "latest": "nieuwste",
     "unknown": "Deze versie bestaat niet.",
-    "checked": "Gecontroleerd",
     "works": "Werkt met",
     "all": "Alle versies",
-    "releases": "Versies",
-    "checks": {
-      "simulation": "Simulatie",
-      "hardware": "Test op echte hardware",
-      "manual": "Handmatige controle"
-    }
+    "releases": "Versies"
   },
   "notfound": {
     "title": "Pagina niet gevonden",

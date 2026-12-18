@@ -2311,7 +2311,7 @@ html.stepped .build .stage {
 .rd-date { margin-left: auto; font-weight: 400; font-size: var(--fs-13); color: var(--muted); }
 .rd-tx small { display: block; min-height: 1.4em; font-size: var(--fs-13); line-height: 1.4; color: var(--muted); }
 .rd-open { flex: none; color: var(--muted); }
-/* a release: the text beside a column with version, checks and the releases it works with; on a phone the column follows the text */
+/* a release: the text beside a column with version and the releases it works with; on a phone the column follows the text */
 .rd-cols { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
 .rd-cols article { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: var(--sp-4); }
 .rd-cols aside { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: var(--sp-3); }
@@ -2326,9 +2326,6 @@ html.stepped .build .stage {
 .rd-tick li:last-child { margin-bottom: 0; }
 .rd-tick li::before { top: 1px; font-size: var(--fs-15); }
 .rd-tick b { display: block; color: var(--text); font-size: var(--fs-16); }
-.rd ul.rd-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.rd ul.rd-chips li { margin: 0; padding: 4px 12px; border: var(--stroke) solid var(--ok); border-radius: 99px; font-size: var(--fs-14); }
-.rd ul.rd-chips li::before { content: "\2714"; position: static; margin-right: 6px; font-size: inherit; color: var(--ok); }
 .rd ul.rd-vtl { position: relative; }
 .rd-vtl::before { content: ""; position: absolute; left: 8px; top: 22px; bottom: 22px; width: var(--stroke); background: var(--line); }
 .rd ul.rd-vtl li { --d: 13px; margin: 0; padding: 0; }
