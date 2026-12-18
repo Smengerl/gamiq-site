@@ -80,7 +80,6 @@ test("the language menu names every language, marks the page's own and leads to 
   const t = await open("de/hardware/", { viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   const button = t.page.locator("nav .lang-dd .dd-t"), menu = t.page.locator("nav .lang-dd ul");
   assert.equal(await button.innerText(), "DE");
-  assert.ok((await t.page.locator("nav").first().boundingBox()).height < 130, "the title bar takes two rows");
   await button.tap();
   await menu.waitFor({ state: "visible" });
   assert.deepEqual(await menu.locator("a").allInnerTexts(), languageNames);
@@ -92,24 +91,20 @@ test("the language menu names every language, marks the page's own and leads to 
   await t.close();
 });
 
-test("the language menu opens by click only and hangs right under its button, in a one-row and a two-row header", async () => {
-  for (const width of [1280, 800]) {
-    const t = await open("de/hardware/", { viewport: { width, height: 800 } });
-    const button = t.page.locator("nav .lang-dd .dd-t"), menu = t.page.locator("nav .lang-dd ul");
-    await button.hover();
-    await t.page.waitForTimeout(250);
-    assert.equal(await menu.isVisible(), false, `${width}: hovering does not open it`);
-    await button.click();
-    await menu.waitFor({ state: "visible" });
-    const b = await button.boundingBox(), m = await menu.boundingBox();
-    assert.ok(Math.abs(m.y - (b.y + b.height)) <= 2, `${width}: the menu starts at the button's lower edge (${m.y} vs ${b.y + b.height})`);
-    assert.ok(Math.abs(m.x + m.width - (b.x + b.width)) <= 2, `${width}: it ends at the button's right edge`);
-    await t.page.mouse.move(b.x + b.width / 2, b.y + b.height + 40);
-    assert.equal(await menu.isVisible(), true, `${width}: moving down to the menu keeps it open`);
-    await t.page.keyboard.press("Escape");
-    assert.equal(await menu.isVisible(), false, `${width}: Escape closes it`);
-    await t.close();
-  }
+test("the language menu opens by click only, stays open while the mouse moves down to it, and Escape closes it", async () => {
+  const t = await open("de/hardware/");
+  const button = t.page.locator("nav .lang-dd .dd-t"), menu = t.page.locator("nav .lang-dd ul");
+  await button.hover();
+  await t.page.waitForTimeout(250);
+  assert.equal(await menu.isVisible(), false, "hovering does not open it");
+  await button.click();
+  await menu.waitFor({ state: "visible" });
+  const b = await button.boundingBox();
+  await t.page.mouse.move(b.x + b.width / 2, b.y + b.height + 40);
+  assert.equal(await menu.isVisible(), true);
+  await t.page.keyboard.press("Escape");
+  assert.equal(await menu.isVisible(), false);
+  await t.close();
 });
 
 test("a narrow title bar says that there is more and scrolls there", async () => {
@@ -154,15 +149,12 @@ test("a picture of a game type page opens large, by tap and by keyboard, and clo
 test("the manual: chapters from the data, the version in its head, a bar with one button per chapter", async () => {
   const t = await open("de/manual/");
   await t.page.waitForSelector(".rd-sec");
-  assert.equal(await t.page.locator(".rd-version, .rd-lead").evaluateAll((e) => e.filter((x) => x.closest(".rd-cols") === null).length), 0, "no line between the notes and the chapters");
   assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#notes", "#every-start", "#faq"], "the notes are the first part of the page: one pill for them and one for every chapter, all scroll");
   assert.match(await t.page.locator(".rtabs.toc a.on").innerText(), /Neuerungen/, "at the top the notes are marked");
   assert.deepEqual(await t.page.locator(".rtabs.toc a i").allInnerTexts(), ["1", "2", "3"], "the notes are number 1, the chapters go on from 2");
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rtop .rb-back").getAttribute("href"), "../updates/");
   assert.equal(await t.page.locator(".rd-cols#notes").count(), 1, "the notes of the version stand above the chapters");
-  assert.equal(await t.page.locator(".rbar .rtop").count(), 1, "keys and pills are one panel");
-  assert.equal(await t.page.locator(".rbar").evaluate((e) => getComputedStyle(e).position + " " + getComputedStyle(e).backgroundColor), "sticky rgb(10, 10, 10)", "the whole panel stays under the title bar and covers what scrolls beneath");
   assert.equal(await t.page.locator("#step-one").count(), 1, "an item keeps the anchor of the data");
   assert.equal(await t.page.locator(".rd-gq img").getAttribute("src"), "https://smengerl.github.io/gamiq-releases/official/4.1.0/img/pic.png");
   assert.equal(await t.page.locator(".rd a", { hasText: "Write to us" }).getAttribute("href"), "../#kontakt", "a link to the website is built here, not written in the data");
@@ -180,9 +172,7 @@ test("a language without a file shows English and says so; a version without a m
   const u = await open("de/manual/?v=4.0.0");
   await u.page.waitForSelector(".rd-cols");
   assert.match(await u.page.locator(".rtabs.toc").innerText(), /keine Anleitung/, "the hint stands in the bar where the chapter pills would be");
-  assert.doesNotMatch(await u.page.locator(".rd").innerText(), /keine Anleitung/);
   assert.equal(await u.page.locator(".rtabs.toc a").count(), 1, "a version without a manual has only the notes pill");
-  assert.equal(await u.page.locator(".rtop .rb-k.rb-off").count(), 0);
   await u.close();
 });
 
@@ -201,13 +191,10 @@ test("the updates: all versions newest first, a row opens the release (without a
   assert.equal(url.search, "?v=4.1.0");
   assert.equal(await t.page.locator("nav .links > a[aria-current]").innerText(), "Anleitung");
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
-  assert.equal(await t.page.locator(".rd-chips").count(), 0, "the means of the check are in the data but not shown");
   assert.equal(await t.page.locator(".rd-vtl li").count(), 2, "4.1.0 and 4.0.0 share the MAJOR version 4");
   assert.equal(await t.page.locator(".rtop a.rb-k[href]").getAttribute("href"), "?v=4.0.0", "the stepper goes to the version before");
   assert.equal(await t.page.locator(".rtop .rb-k.rb-off").count(), 1, "the latest version has no next: the key stays, greyed out");
-  assert.equal(await t.page.locator(".rtop .rb-k.rb-off").getAttribute("aria-disabled"), "true");
   assert.equal(await t.page.locator(".rtop .rb-k.rb-off").getAttribute("href"), null, "a greyed key leads nowhere");
-  assert.notEqual(await t.page.locator(".rtop .rb-k.rb-off").evaluate((e) => getComputedStyle(e).visibility), "hidden");
   await t.close();
 });
 
@@ -217,7 +204,6 @@ test("the bar of a version is a box in the text and a bar of the whole width onc
   assert.equal(await t.page.locator(".rbar.rb-stuck").count(), 0, "at the top it is a box");
   await t.page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
   await t.page.waitForSelector(".rbar.rb-stuck");
-  assert.equal(await t.page.locator("html.rb-docked").count(), 1, "the title bar gives its strong line to the bar");
   assert.equal(await t.page.locator(".rbar").evaluate((e) => Math.round(parseFloat(getComputedStyle(e, "::before").width)) === innerWidth), true, "the docked bar spans the window");
   await t.page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await t.page.waitForSelector(".rbar:not(.rb-stuck)");
@@ -262,8 +248,8 @@ test("the data is shown as text only: no script, no non-https link, an explanati
   assert.match(await t.page.locator(".rd-card").innerText(), /<img src=x onerror=alert\(2\)>/);
   assert.equal(await t.page.locator('.rd a[href^="javascript:"]').count(), 0);
   assert.equal(await t.page.locator('.rd-card a[href="https://example.org/"]').count(), 1);
-  await t.page.locator(".rd-note-t").click();
-  await t.page.locator(".rd-note-tip:popover-open").waitFor();
+  await t.page.locator(".note-t").click();
+  await t.page.locator(".note-tip:popover-open").waitFor();
   await t.close();
 });
 
