@@ -14,13 +14,13 @@
     "imprint": "Nota prawna",
     "privacy": "Prywatność",
     "licences": "Licencje",
-    "language": "wybierz język"
+    "language": "wybór języka"
   },
   "hero": {
     "eyebrow": "System wyświetlaczy dla hal i klubów",
     "h1": "Jeden system. Pięć rodzajów gier.",
     "lead": "Czas gry, wynik i rytm treningu widoczne dla całej hali. Obsługa z telefonu, bez aplikacji, serwera i opłat licencyjnych.",
-    "cta1": "Skontaktuj się",
+    "cta1": "Kontakt",
     "pause": "Zatrzymaj animację"
   },
   "steps": {
@@ -718,7 +718,7 @@
       "Z logo Waszego klubu"
     ],
     "alt": "Widok rozstrzelony urządzenia GAMiq: tylna pokrywa, rama, narożniki, amortyzatory, osłony narożników i nóżki",
-    "more": "Dowiedz się więcej →"
+    "more": "Więcej informacji →"
   },
   "contact": {
     "eyebrow": "Kontakt",
@@ -923,7 +923,7 @@
     "roles_sub": "Każdy wyświetlacz ma jedną rolę. W telefonie trener lub stolik widzi dokładnie przyciski dla tej roli.",
     "cta_title": "Planujecie zestaw do swojej hali?",
     "cta_text": "Podajcie sport, halę i liczbę wyświetlaczy, o której myślicie. Razem dopracujemy zestaw.",
-    "cta_btn": "Skontaktuj się",
+    "cta_btn": "Kontakt",
     "all": "Wszystkie rodzaje gier",
     "more": "Więcej…",
     "zoom": "Dotknij obrazka, aby go powiększyć"
@@ -955,7 +955,7 @@
     "loading": "Ładowanie …",
     "failed": "Nie udało się wczytać danych. Spróbuj ponownie później.",
     "nojs": "Ta strona pokazuje treść przy użyciu JavaScriptu. Pisemną ofertę (LGPL) przeczytasz poniżej także bez niego.",
-    "fallback": "Ten tekst nie jest jeszcze dostępny w Twoim języku i jest pokazany po angielsku.",
+    "fallback": "Ten tekst nie jest jeszcze dostępny w Waszym języku i jest pokazany po angielsku.",
     "manual_for": "Instrukcja do wersji {v}",
     "notes_for": "Wersja {v}",
     "nomanual": "Dla tej wersji nie ma instrukcji.",

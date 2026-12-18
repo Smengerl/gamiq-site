@@ -14,13 +14,13 @@
     "imprint": "Note legali",
     "privacy": "Privacy",
     "licences": "Licenze",
-    "language": "scegli la lingua"
+    "language": "scegliere la lingua"
   },
   "hero": {
     "eyebrow": "Il tabellone per palestre e società",
     "h1": "Un sistema. Cinque tipi di gioco.",
     "lead": "Tempo di gioco, punteggio e ritmo di allenamento visibili a tutta la palestra. Si comanda dal telefono, senza app, server o canoni.",
-    "cta1": "Contattaci",
+    "cta1": "Contattateci",
     "pause": "Metti in pausa l’animazione"
   },
   "steps": {
@@ -718,7 +718,7 @@
       "Personalizzabile con il logo della società"
     ],
     "alt": "Vista esplosa di un apparecchio GAMiq: coperchio posteriore, telaio, angoli, ammortizzatori, copriangoli e piedini",
-    "more": "Scopri di più →"
+    "more": "Per saperne di più →"
   },
   "contact": {
     "eyebrow": "Contatti",
@@ -923,7 +923,7 @@
     "roles_sub": "Ogni pannello ha un ruolo. Sul telefono l’allenatore o il tavolo vedono esattamente i comandi di quel ruolo.",
     "cta_title": "State pensando a un allestimento per la vostra palestra?",
     "cta_text": "Diteci lo sport, la palestra e quanti pannelli avete in mente. Studiamo insieme l’allestimento.",
-    "cta_btn": "Contattaci",
+    "cta_btn": "Contattateci",
     "all": "Tutti i tipi di gioco",
     "more": "Altro…",
     "zoom": "Toccate un’immagine per ingrandirla"
