@@ -929,10 +929,10 @@
     "zoom": "Toque una imagen para ampliarla"
   },
   "pg_manual": {
-    "desc": "Cómo colocar GAMiq, ajustar la pantalla y encontrar ayuda cuando algo no funciona.",
+    "desc": "Novedades y manual de cada versión de GAMiq: colocar y ajustar la pantalla y encontrar ayuda cuando algo no funciona.",
     "title": "Manual",
     "head": "Manual de GAMiq",
-    "lead": "Cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
+    "lead": "Aquí encuentra, para cada versión de GAMiq, las novedades y el manual: cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
     "short": {
       "what-you-need": "Material",
       "first-start": "Instalar",
@@ -956,7 +956,6 @@
     "failed": "No se pudieron cargar los datos. Inténtelo de nuevo más tarde.",
     "nojs": "Esta página muestra su contenido con JavaScript. La oferta escrita (LGPL) puede leerla abajo sin él.",
     "fallback": "Este texto aún no está disponible en su idioma y se muestra en inglés.",
-    "manual_for": "Manual de la versión {v}",
     "notes_for": "Versión {v}",
     "nomanual": "No hay manual para esta versión.",
     "tab_notes": "Novedades",

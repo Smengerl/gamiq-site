@@ -154,12 +154,14 @@ test("a picture of a game type page opens large, by tap and by keyboard, and clo
 test("the manual: chapters from the data, the version in its head, a bar with one button per chapter", async () => {
   const t = await open("de/manual/");
   await t.page.waitForSelector(".rd-sec");
-  assert.match(await t.page.locator(".rd-version").innerText(), /Anleitung für Version 4\.1\.0/);
+  assert.equal(await t.page.locator(".rd-version, .rd-lead").evaluateAll((e) => e.filter((x) => x.closest(".rd-cols") === null).length), 0, "no line between the notes and the chapters");
   assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#notes", "#every-start", "#faq"], "the notes are the first part of the page: one pill for them and one for every chapter, all scroll");
   assert.equal(await t.page.locator(".rtabs.toc a.on").innerText(), "Neuerungen", "at the top the notes are marked");
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rtop .rb-back").getAttribute("href"), "../updates/");
   assert.equal(await t.page.locator(".rd-cols#notes").count(), 1, "the notes of the version stand above the chapters");
+  assert.equal(await t.page.locator(".rbar .rtop").count(), 1, "keys and pills are one panel");
+  assert.equal(await t.page.locator(".rbar").evaluate((e) => getComputedStyle(e).position + " " + getComputedStyle(e).backgroundColor), "sticky rgb(10, 10, 10)", "the whole panel stays under the title bar and covers what scrolls beneath");
   assert.equal(await t.page.locator("#step-one").count(), 1, "an item keeps the anchor of the data");
   assert.equal(await t.page.locator(".rd-gq img").getAttribute("src"), "https://smengerl.github.io/gamiq-releases/official/4.1.0/img/pic.png");
   assert.equal(await t.page.locator(".rd a", { hasText: "Write to us" }).getAttribute("href"), "../#kontakt", "a link to the website is built here, not written in the data");
@@ -176,7 +178,8 @@ test("a language without a file shows English and says so; a version without a m
   await t.close();
   const u = await open("de/manual/?v=4.0.0");
   await u.page.waitForSelector(".rd-cols");
-  assert.match(await u.page.locator(".rd").innerText(), /keine Anleitung/);
+  assert.match(await u.page.locator(".rtabs.toc").innerText(), /keine Anleitung/, "the hint stands in the bar where the chapter pills would be");
+  assert.doesNotMatch(await u.page.locator(".rd").innerText(), /keine Anleitung/);
   assert.equal(await u.page.locator(".rtabs.toc a").count(), 1, "a version without a manual has only the notes pill");
   assert.equal(await u.page.locator(".rtop .rb-k.rb-off").count(), 0);
   await u.close();

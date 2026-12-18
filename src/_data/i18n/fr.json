@@ -929,10 +929,10 @@
     "zoom": "Touchez une image pour l’agrandir"
   },
   "pg_manual": {
-    "desc": "Comment poser et configurer GAMiq et trouver de l’aide quand quelque chose ne marche pas.",
+    "desc": "Nouveautés et manuel de chaque version de GAMiq : poser et configurer l’affichage et trouver de l’aide quand quelque chose ne marche pas.",
     "title": "Manuel",
     "head": "Manuel GAMiq",
-    "lead": "Comment installer et configurer GAMiq, et que faire quand quelque chose ne marche pas. Le Tutoriel sur votre téléphone montre la commande pendant un match.",
+    "lead": "Vous trouvez ici, pour chaque version de GAMiq, les nouveautés et le manuel : comment installer et configurer GAMiq, et que faire quand quelque chose ne marche pas. Le Tutoriel sur votre téléphone montre la commande pendant un match.",
     "short": {
       "what-you-need": "Matériel",
       "first-start": "Installation",
@@ -954,7 +954,6 @@
     "failed": "Les données n'ont pas pu être chargées. Veuillez réessayer plus tard.",
     "nojs": "Cette page affiche son contenu avec JavaScript. Vous pouvez lire l'offre écrite (LGPL) ci-dessous sans lui.",
     "fallback": "Ce texte n'existe pas encore dans votre langue et s'affiche en anglais.",
-    "manual_for": "Manuel de la version {v}",
     "notes_for": "Version {v}",
     "nomanual": "Il n'y a pas de manuel pour cette version.",
     "tab_notes": "Nouveautés",

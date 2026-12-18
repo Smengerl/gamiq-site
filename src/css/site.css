@@ -2268,6 +2268,7 @@ html.stepped .build .stage {
 .rd.rd[data-rd="manual"] { max-width: 1120px; }
 .rd[data-rd="manual"] .rd-lead,
 .rd[data-rd="manual"] .rd-body { max-width: 46em; }
+.rd[data-rd="manual"] [id] { scroll-margin-top: calc(var(--navh) + var(--rb-h, 64px) + var(--sp-3)); }
 .rd[data-rd="manual"] .rd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); align-items: start; gap: var(--sp-3); }
 .rd * { box-sizing: border-box; }
 .rd p { margin: 0; }
@@ -2275,9 +2276,7 @@ html.stepped .build .stage {
 .rd code { font-size: var(--fs-13); background: var(--bg); padding: 1px 5px; border-radius: var(--radius); }
 .rd-state { color: var(--muted); }
 .rd-err { color: var(--danger); }
-.rd-version, .rd-fallback, .rd-muted { color: var(--muted); font-size: var(--fs-15); }
-.rd-version { margin: 0 0 var(--sp-4); }
-.rd-version b { color: var(--text); font-size: var(--fs-18); }
+.rd-fallback, .rd-muted { color: var(--muted); font-size: var(--fs-15); }
 .rd-fallback { margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
 .rd-lead { color: var(--muted); font-size: var(--fs-18); display: flex; flex-direction: column; gap: var(--sp-3); }
 .rd [id] { scroll-margin-top: 112px; }
@@ -2340,21 +2339,27 @@ html.stepped .build .stage {
 .rd ul.rd-vtl li.major::before, .rd ul.rd-vtl li.patch::before { background: var(--accent); }
 .rd ul.rd-vtl li.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 /* The bar of a version (notes page and manual page): back and stepper in one row of keys, below it the pills of the notes and of the manual's chapters */
-.rtop { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-4) 0 var(--sp-2); }
-.rtop[hidden] { display: none; }
+/* the bar is one panel like the operating panel of the unit: dark ground, the accent line above, it stays under the title bar; no dot grid shows through */
+.rbar { position: sticky; top: var(--navh); z-index: 4; display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); box-shadow: var(--glow-accent); }
+.rbar[hidden] { display: none; }
+.rbar .rtabs.toc { position: static; margin: 0; padding: 0; background: none; }
+.rtop { display: flex; align-items: center; gap: var(--sp-2); }
 .rb-back, .rb-k { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); min-width: var(--touch); padding: 0 var(--sp-3); border: var(--stroke) solid var(--accent); border-radius: var(--radius); color: var(--accent); font-size: var(--fs-16); font-weight: 700; text-decoration: none; white-space: nowrap; }
-.rb-back { margin-right: auto; }
+.rb-back { margin-right: auto; border-color: transparent; padding-left: 0; justify-content: flex-start; }
 .rb-k.rb-off { visibility: hidden; }
 .rb-v { min-width: 4.5em; text-align: center; font: 800 var(--fs-18) var(--font-num); color: var(--accent); }
 .rb-back:hover, .rb-k:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 .rb-back:focus-visible, .rb-k:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rtabs.short a.nw span { display: inline; }
-.rdpage .rtabs.toc { margin-bottom: var(--sp-3); }
-.rd-cols + .rd-version { margin-top: var(--sp-8); }
-.rb-sep { flex: none; display: flex; align-items: center; align-self: stretch; padding-left: var(--sp-3); border-left: var(--stroke) solid var(--line); color: var(--muted); font-size: var(--fs-13); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-@media(max-width: 560px) {
-  .rb-sep { padding-left: 0; }
-  .rb-sep span { display: none; }
+.rd-cols + .rd-fallback { margin-top: var(--sp-6); }
+.rb-none { flex: 0 1 auto; min-width: 0; align-self: center; margin-left: var(--sp-2); color: var(--muted); font-size: var(--fs-13); line-height: 1.25; }
+/* a phone: the row of keys slides away under the title bar when scrolling down (the sticky offset moves, the layout does not) and comes back when scrolling up */
+@media(max-width: 640px) {
+  .rbar { padding: var(--sp-2) var(--sp-3); margin-top: var(--sp-3); }
+  .rbar.rb-away { top: calc(var(--navh) - var(--rb-hide, 0px)); }
+}
+@media(max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .rbar { transition: top .2s; }
 }
 .rd-vtl a { display: inline-flex; align-items: center; min-height: var(--touch); margin-left: 24px; text-decoration: none; color: var(--text); font-size: var(--fs-15); }
 .rd-vtl b { padding: 0 10px; border-radius: 99px; }

@@ -141,9 +141,9 @@
     return sec;
   }
   // --- the bar of a version: back and stepper (.rtop), then one pill for the notes and one for every chapter of the manual; every pill scrolls to its part of the page ---
-  function versionBar(index, version, items) {
-    var top = document.querySelector(".rtop"), toc = document.querySelector(".rtabs.toc");
-    if (!top || !toc) return null;
+  function versionBar(index, version, items, noManual) {
+    var box = document.querySelector(".rbar"), top = document.querySelector(".rtop"), toc = document.querySelector(".rtabs.toc");
+    if (!box || !top || !toc) return null;
     var at = index.versions.findIndex(function (v) { return v.version === version; });
     function key(v, sign, label) {
       if (!v) { var gap = el("span", "rb-k rb-off", sign); gap.setAttribute("aria-hidden", "true"); return gap; }   // the place stays, so the other keys do not move
@@ -162,16 +162,20 @@
       var a = it.notes ? el("a", "nw", el("span", "", ui.tab_notes)) : el("a", "", [el("i", "", ++chapters), el("span", "", short[it.id] || it.title)]);
       a.href = "#" + it.id;
       return a;
-    }));
+    }).concat(noManual ? el("span", "rb-none", ui.nomanual) : []));   // where the chapters would be
     toc.setAttribute("role", "navigation");
     toc.setAttribute("aria-label", fmt(ui.notes_for, version));
-    top.hidden = toc.hidden = false;
+    box.hidden = false;
     return toc;
   }
-  // a pill scrolls to its part, the pill of the part in view is marked; when the pills do not fit in one row the inactive ones show only their number
+  // a pill scrolls to its part, the pill of the part in view is marked; when the pills do not fit in one row the inactive ones show only their number.
+  // On a phone the keys row slides away under the title bar when scrolling down and comes back when scrolling up; the pills stay.
   function scrollPills(toc, secs) {
-    var pills = [].slice.call(toc.children);
-    function bar() { return toc.getBoundingClientRect().height + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0); }
+    var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style, last = scrollY;
+    function navh() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0; }
+    function hide() { return narrow.matches ? toc.offsetTop - 8 : 0; }   // what the bar hides above the pills when it has slid away
+    function bar() { return navh() + box.offsetHeight - hide(); }
+    function layout() { rootStyle.setProperty("--rb-hide", hide() + "px"); rootStyle.setProperty("--rb-h", box.offsetHeight - hide() + "px"); }
     pills.forEach(function (a, i) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
@@ -184,9 +188,17 @@
       secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 8) cur = i; });
       pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
       toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short");
+      layout();
     }
-    addEventListener("scroll", mark, { passive: true });
-    addEventListener("resize", mark);
+    function slide() {
+      var y = scrollY;
+      if (Math.abs(y - last) < 6) return;
+      box.classList.toggle("rb-away", narrow.matches && y > last && y > 120);
+      last = y;
+    }
+    box.addEventListener("focusin", function () { box.classList.remove("rb-away"); });
+    addEventListener("scroll", function () { mark(); slide(); }, { passive: true });
+    addEventListener("resize", function () { mark(); box.classList.remove("rb-away"); });
     mark();
   }
   function manual(index) {
@@ -196,17 +208,17 @@
       var nr = res[0], mr = res[1], secs = [], items = [], out = [];
       if (!nr && !mr) return say(ui.failed, "rd-state rd-err");
       if (nr) {
-        var nb = notesBlock(index, version, nr, !!mr, !!(mr && mr.fallback));
+        var nb = notesBlock(index, version, nr, !!(mr && mr.fallback));
         secs.push(nb); items.push({ id: "notes", notes: true }); out.push(nb);
       }
       if (mr) {
         var m = mr.d, chapters = m.chapters.map(function (c) { return chapter(c, version); });
         m.chapters.forEach(function (c) { items.push({ id: c.id, title: c.title }); });
         secs = secs.concat(chapters);
-        out.push(el("p", "rd-version", el("b", "", fmt(ui.manual_for, version))), notice(mr.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", chapters));
+        out.push(notice(mr.fallback), el("div", "rd-chapters", chapters));
       }
       show.apply(null, out);
-      var toc = versionBar(index, version, items);
+      var toc = versionBar(index, version, items, !mr);
       if (toc) scrollPills(toc, secs);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
     });
@@ -231,7 +243,7 @@
     show(el("div", "rd-bub", el("div", "rd-tlx", rows)), major, offer);
   }
   // the notes of a version: the first part of its manual page
-  function notesBlock(index, version, r, hasManual, quiet) {   // quiet: the manual below says already that the page is in English
+  function notesBlock(index, version, r, quiet) {   // quiet: the manual below says already that the page is in English
     var n = r.d, intro = n.intro.map(function (p) { return p.slice(); });
     if (intro[0] && typeof intro[0][0] === "string") intro[0][0] = intro[0][0].replace(/^[^]*?\.\s+/, "");   // the first sentence is the headline
     if (intro[0] && intro[0][0] === "") intro.shift();
@@ -249,7 +261,7 @@
     }));
     var aside = el("aside", "", [
       el("div", "rd-wide", [el("p", "rd-eyebrow", ui.notes_for.replace("{v}", "").trim() || "Version"), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
-      hasManual ? null : el("p", "rd-muted", ui.nomanual), el("p", "rd-eyebrow", ui.works), tl]);
+      el("p", "rd-eyebrow", ui.works), tl]);
     var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
       intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, quiet ? null : notice(r.fallback)].concat(cards));
     var block = el("div", "rd-cols", [article, aside]);

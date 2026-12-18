@@ -929,10 +929,10 @@
     "zoom": "Toccate un’immagine per ingrandirla"
   },
   "pg_manual": {
-    "desc": "Come installare GAMiq, configurare il pannello e trovare aiuto quando qualcosa non va.",
+    "desc": "Novità e manuale di ogni versione di GAMiq: installare e configurare il pannello e trovare aiuto quando qualcosa non va.",
     "title": "Manuale",
     "head": "Manuale GAMiq",
-    "lead": "Come installare e configurare GAMiq, e cosa fare quando qualcosa non va. Il Tutorial sul telefono mostra i comandi durante la gara.",
+    "lead": "Qui si trovano le novità e il manuale di ogni versione di GAMiq: come installare e configurare GAMiq, e cosa fare quando qualcosa non va. Il Tutorial sul telefono mostra i comandi durante la gara.",
     "short": {
       "what-you-need": "Occorrente",
       "first-start": "Installare",
@@ -956,7 +956,6 @@
     "failed": "Impossibile caricare i dati. Riprovi più tardi.",
     "nojs": "Questa pagina mostra il contenuto con JavaScript. L'offerta scritta (LGPL) si legge sotto anche senza.",
     "fallback": "Questo testo non è ancora disponibile nella sua lingua e viene mostrato in inglese.",
-    "manual_for": "Manuale della versione {v}",
     "notes_for": "Versione {v}",
     "nomanual": "Per questa versione non c'è un manuale.",
     "tab_notes": "Novità",

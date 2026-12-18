@@ -929,10 +929,10 @@
     "zoom": "Tap a picture to enlarge it"
   },
   "pg_manual": {
-    "desc": "How to put GAMiq up, set up the display and find help when something does not work.",
+    "desc": "What is new and the manual for every version of GAMiq: put up and set up the display, and find help when something does not work.",
     "title": "Manual",
     "head": "GAMiq manual",
-    "lead": "How to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
+    "lead": "For every version of GAMiq you find what is new and the manual here: how to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
     "short": {
       "what-you-need": "You need",
       "first-start": "Set-up",
@@ -954,7 +954,6 @@
     "failed": "The data could not be loaded. Please try again later.",
     "nojs": "This page shows its content with JavaScript. You can read the written offer (LGPL) below without it.",
     "fallback": "This text is not available in your language yet and is shown in English.",
-    "manual_for": "Manual for version {v}",
     "notes_for": "Version {v}",
     "nomanual": "There is no manual for this version.",
     "tab_notes": "What's new",

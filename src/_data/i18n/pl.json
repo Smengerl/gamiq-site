@@ -929,10 +929,10 @@
     "zoom": "Dotknij obrazka, aby go powiększyć"
   },
   "pg_manual": {
-    "desc": "Jak zawiesić GAMiq, ustawić wyświetlacz i znaleźć pomoc, gdy coś nie działa.",
+    "desc": "Nowości i instrukcja do każdej wersji GAMiq: zawiesić i ustawić wyświetlacz oraz znaleźć pomoc, gdy coś nie działa.",
     "title": "Instrukcja",
     "head": "Instrukcja GAMiq",
-    "lead": "Jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
+    "lead": "Tutaj znajdują się nowości i instrukcja do każdej wersji GAMiq: jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
     "short": {
       "what-you-need": "Potrzebne",
       "first-start": "Instalacja",
@@ -956,7 +956,6 @@
     "failed": "Nie udało się wczytać danych. Spróbuj ponownie później.",
     "nojs": "Ta strona pokazuje treść przy użyciu JavaScriptu. Pisemną ofertę (LGPL) przeczytasz poniżej także bez niego.",
     "fallback": "Ten tekst nie jest jeszcze dostępny w Waszym języku i jest pokazany po angielsku.",
-    "manual_for": "Instrukcja do wersji {v}",
     "notes_for": "Wersja {v}",
     "nomanual": "Dla tej wersji nie ma instrukcji.",
     "tab_notes": "Nowości",
