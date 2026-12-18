@@ -35,6 +35,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;   /* no scroll bar on any page; scrolling by wheel, touch, keys and the chapter dots stays */
 }
 
 body {
@@ -844,11 +845,15 @@ h2 {
   gap: var(--sp-6);
 }
 
-.card {
+/* the panel: dark ground, an accent line above (cards, the panels of the release pages, the bar of a version, the explanation of a term) */
+.card, .rd-bub, .rd-card, .rbar, .note-tip {
   background: var(--panel);
   border: var(--stroke) solid var(--panel-line);
   border-top: var(--rule) solid var(--accent);
   border-radius: var(--radius);
+}
+
+.card {
   padding: var(--sp-6);
 }
 
@@ -1304,10 +1309,6 @@ header.pghead {
  * Used by: base.njk (class snap on html), home-blocks.njk.
  * ====================================================================== */
 
-html {
-  scrollbar-width: none;   /* no scroll bar on any page; scrolling by wheel, touch, keys and the chapter dots stays */
-}
-
 html::-webkit-scrollbar {
   display: none;
 }
@@ -1570,6 +1571,7 @@ html.stepped .build .stage {
   height: calc(100vh - var(--navh));
   height: calc(100svh - var(--navh));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* the one-row bar of the roles never widens its chapter */
   align-content: center;
 }
 
@@ -2221,11 +2223,6 @@ html.stepped .rstack .v:not(.on) {
   text-overflow: ellipsis;
 }
 
-/* the one-row bar never widens its chapter */
-html.stepped .build .stage {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 @media(max-width: 420px) {
   .rtabs.short {
     gap: 3px;
@@ -2240,7 +2237,7 @@ html.stepped .build .stage {
 /* A term with an explanation, shown on hover or tap (js/note.js): the rules of a federation, not accredited by it */
 .note-t { font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: help; padding: var(--sp-2) 0; margin: calc(-1 * var(--sp-2)) 0; text-decoration: underline dotted; text-underline-offset: 4px; }
 .note-t i { font-style: normal; color: var(--accent); }
-.note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); background: var(--panel); color: var(--muted); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
+.note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); color: var(--muted); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
 
 /* ======================================================================
  * Manual and release notes, rendered from the raw data of gamiq-releases (src/js/releases.js, #796)
@@ -2259,7 +2256,7 @@ html.stepped .build .stage {
 .rd-fallback { color: var(--muted); font-size: var(--fs-15); margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
 .rd-lead { color: var(--muted); font-size: var(--fs-18); display: flex; flex-direction: column; gap: var(--sp-3); }
 .rd [id] { scroll-margin-top: 112px; }
-.rd-bub { background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); overflow: hidden; }
+.rd-bub { overflow: hidden; }
 .rd-body { padding: var(--sp-4); font-size: var(--fs-15); color: var(--muted); }
 .rd-body > * + *, .rd-it > * + * { margin-top: var(--sp-3); }
 .rd ul { margin: 0; padding: 0; list-style: none; }
@@ -2305,7 +2302,7 @@ html.stepped .build .stage {
 .rd-only { display: none; }
 .rd-big { font: 800 56px/1 var(--font-num); color: var(--accent); }
 .rd-dt { color: var(--muted); font-size: var(--fs-18); }
-.rd-card { padding: 24px; background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); overflow-wrap: anywhere; }
+.rd-card { padding: 24px; overflow-wrap: anywhere; }
 .rd-card h3 { margin: 0 0 var(--sp-4); font: 800 var(--fs-28)/1.2 var(--font-num); }
 .rd-tick li { padding-left: 28px; margin-bottom: var(--sp-4); color: var(--muted); font-size: var(--fs-15); }
 .rd-tick li:last-child { margin-bottom: 0; }
@@ -2317,7 +2314,7 @@ html.stepped .build .stage {
 .rd ul.rd-vtl li::before { content: ""; box-sizing: border-box; position: absolute; left: calc(9px - var(--d) / 2); top: calc(22px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); font-size: 0; }
 /* The bar of a version (notes page and manual page): back and stepper in one row of keys, below it the pills of the notes and of the manual's chapters */
 /* the bar is one panel like the operating panel of the unit: dark ground, the accent line above, it stays under the title bar; no dot grid shows through */
-.rbar { position: sticky; top: var(--navh); z-index: 4; display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); }
+.rbar { position: sticky; top: var(--navh); z-index: 4; display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); }
 /* docked under the title bar the box becomes a bar of the whole width, made like the title bar: the same material and a strong accent line below with its glow */
 .rbar::before { content: ""; display: none; position: absolute; z-index: -1; top: calc(-1 * var(--rule)); bottom: calc(-1 * var(--stroke)); left: calc(50% - 50vw); width: 100vw; box-sizing: border-box; background: rgba(0, 0, 0, .85); backdrop-filter: blur(8px); border-bottom: var(--rule) solid var(--accent); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 27%, transparent); }
 .rbar.rb-stuck { background: none; border-color: transparent; border-radius: 0; }   /* nothing here changes the size: a change of layout while scrolling would move the page and flip the state */
