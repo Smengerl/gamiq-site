@@ -2276,9 +2276,7 @@ html.stepped .build .stage {
 .rd code { font-size: var(--fs-13); background: var(--bg); padding: 1px 5px; border-radius: var(--radius); }
 .rd-state { color: var(--muted); }
 .rd-err { color: var(--danger); }
-.rd-version, .rd-fallback, .rd-muted { color: var(--muted); font-size: var(--fs-15); }
-.rd-version { margin: 0 0 var(--sp-4); }
-.rd-version b { color: var(--text); font-size: var(--fs-18); }
+.rd-fallback, .rd-muted { color: var(--muted); font-size: var(--fs-15); }
 .rd-fallback { margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
 .rd-lead { color: var(--muted); font-size: var(--fs-18); display: flex; flex-direction: column; gap: var(--sp-3); }
 .rd [id] { scroll-margin-top: 112px; }
@@ -2353,7 +2351,7 @@ html.stepped .build .stage {
 .rb-back:hover, .rb-k:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 .rb-back:focus-visible, .rb-k:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rtabs.short a.nw span { display: inline; }
-.rd-cols + .rd-version { margin-top: var(--sp-8); }
+.rd-cols + .rd-fallback { margin-top: var(--sp-6); }
 .rb-none { flex: 0 1 auto; min-width: 0; align-self: center; margin-left: var(--sp-2); color: var(--muted); font-size: var(--fs-13); line-height: 1.25; }
 /* a phone: the row of keys slides away under the title bar when scrolling down (the sticky offset moves, the layout does not) and comes back when scrolling up */
 @media(max-width: 640px) {

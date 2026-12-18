@@ -215,7 +215,7 @@
         var m = mr.d, chapters = m.chapters.map(function (c) { return chapter(c, version); });
         m.chapters.forEach(function (c) { items.push({ id: c.id, title: c.title }); });
         secs = secs.concat(chapters);
-        out.push(el("p", "rd-version", el("b", "", fmt(ui.manual_for, version))), notice(mr.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", chapters));
+        out.push(notice(mr.fallback), el("div", "rd-chapters", chapters));
       }
       show.apply(null, out);
       var toc = versionBar(index, version, items, !mr);

@@ -154,7 +154,7 @@ test("a picture of a game type page opens large, by tap and by keyboard, and clo
 test("the manual: chapters from the data, the version in its head, a bar with one button per chapter", async () => {
   const t = await open("de/manual/");
   await t.page.waitForSelector(".rd-sec");
-  assert.match(await t.page.locator(".rd-version").innerText(), /Anleitung für Version 4\.1\.0/);
+  assert.equal(await t.page.locator(".rd-version, .rd-lead").evaluateAll((e) => e.filter((x) => x.closest(".rd-cols") === null).length), 0, "no line between the notes and the chapters");
   assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#notes", "#every-start", "#faq"], "the notes are the first part of the page: one pill for them and one for every chapter, all scroll");
   assert.equal(await t.page.locator(".rtabs.toc a.on").innerText(), "Neuerungen", "at the top the notes are marked");
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
