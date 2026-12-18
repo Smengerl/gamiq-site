@@ -2327,19 +2327,19 @@ html.stepped .build .stage {
 .rd-tick li::before { top: 1px; font-size: var(--fs-15); }
 .rd-tick b { display: block; color: var(--text); font-size: var(--fs-16); }
 .rd ul.rd-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.rd-chips li { margin: 0; padding: 4px 12px; border: var(--stroke) solid var(--ok); border-radius: 99px; font-size: var(--fs-14); }
-.rd-chips li::before { content: "\2714"; position: static; margin-right: 6px; font-size: inherit; color: var(--ok); }
+.rd ul.rd-chips li { margin: 0; padding: 4px 12px; border: var(--stroke) solid var(--ok); border-radius: 99px; font-size: var(--fs-14); }
+.rd ul.rd-chips li::before { content: "\2714"; position: static; margin-right: 6px; font-size: inherit; color: var(--ok); }
 .rd ul.rd-vtl { position: relative; }
 .rd-vtl::before { content: ""; position: absolute; left: 8px; top: 22px; bottom: 22px; width: var(--stroke); background: var(--line); }
-.rd-vtl li { --d: 13px; margin: 0; padding: 0; }
-.rd-vtl li.major { --d: 17px; }
-.rd-vtl li.patch { --d: 7px; }
-.rd-vtl li::before { content: ""; box-sizing: border-box; position: absolute; left: calc(9px - var(--d) / 2); top: calc(22px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); font-size: 0; }
-.rd-vtl li.major::before, .rd-vtl li.patch::before { background: var(--accent); }
-.rd-vtl li.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+.rd ul.rd-vtl li { --d: 13px; margin: 0; padding: 0; }
+.rd ul.rd-vtl li.major { --d: 17px; }
+.rd ul.rd-vtl li.patch { --d: 7px; }
+.rd ul.rd-vtl li::before { content: ""; box-sizing: border-box; position: absolute; left: calc(9px - var(--d) / 2); top: calc(22px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); font-size: 0; }
+.rd ul.rd-vtl li.major::before, .rd ul.rd-vtl li.patch::before { background: var(--accent); }
+.rd ul.rd-vtl li.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 .rd-vtl a { display: inline-flex; align-items: center; min-height: var(--touch); margin-left: 24px; text-decoration: none; color: var(--text); font-size: var(--fs-15); }
 .rd-vtl b { padding: 0 10px; border-radius: 99px; }
-.rd-vtl li.cur b { background: var(--accent); color: #000; }
+.rd ul.rd-vtl li.cur b { background: var(--accent); color: #000; }
 .rd-pager { display: flex; justify-content: space-between; gap: var(--sp-4); margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: var(--stroke) solid var(--line); font-size: var(--fs-14); }
 .rd-pager a { display: flex; align-items: center; min-height: var(--touch); text-decoration: none; }
 @media (max-width: 700px) {
