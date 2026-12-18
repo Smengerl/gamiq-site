@@ -33,7 +33,8 @@
       return lang === "en" ? null : get(path + "en.json").then(function (d) { return { d: d, fallback: true }; }, function () { return null; });
     });
   }
-  function say(text, cls) { root.replaceChildren(el("p", cls || "rd-state", text)); }
+  function show() { root.replaceChildren.apply(root, [].slice.call(arguments).filter(Boolean)); }   // replaceChildren(null) would insert the text "null"
+  function say(text, cls) { show(el("p", cls || "rd-state", text)); }
   function fail(e) { console.error(e); say(ui.failed, "rd-state rd-err"); }
   function fmt(text, v) { return text.replace("{v}", v); }
 
@@ -173,7 +174,7 @@
       var link = el("a", "", fmt(ui.notes_for, version));
       link.href = "../updates/?v=" + encodeURIComponent(version);
       head.append(link);
-      root.replaceChildren(head, notice(r.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", secs));
+      show(head, notice(r.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", secs));
       contents(m, secs);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
     });
@@ -195,7 +196,7 @@
     o.href = "https://github.com/Smengerl/gamiq-releases/blob/main/written-offer.md";
     o.rel = "noopener";
     offer.append(o);
-    root.replaceChildren(el("div", "rd-bub", el("div", "rd-tlx", rows)), major, offer);
+    show(el("div", "rd-bub", el("div", "rd-tlx", rows)), major, offer);
   }
   function release(index, version) {
     var at = index.versions.findIndex(function (v) { return v.version === version; });
@@ -230,7 +231,7 @@
         manualLink, el("p", "rd-eyebrow", ui.works), tl]);
       var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
         intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, notice(r.fallback)].concat(cards));
-      root.replaceChildren(el("div", "rd-cols", [article, aside]), pagerBox([pager(prev, "‹ v{v}"), all, pager(next, "v{v} ›")]));
+      show(el("div", "rd-cols", [article, aside]), pagerBox([pager(prev, "‹ v{v}"), all, pager(next, "v{v} ›")]));
     });
   }
 

@@ -160,6 +160,7 @@ test("the manual: chapters from the data, the version in its head, a bar with on
   assert.equal(await t.page.locator(".rd-gq img").getAttribute("src"), "https://smengerl.github.io/gamiq-releases/official/4.1.0/img/pic.png");
   assert.equal(await t.page.locator(".rd a", { hasText: "Write to us" }).getAttribute("href"), "../#kontakt", "a link to the website is built here, not written in the data");
   assert.equal(await t.page.locator(".rd-fallback").count(), 0, "the German manual exists");
+  assert.doesNotMatch(await t.page.locator(".rd").innerText(), /\bnull\b/, "an absent part leaves no text behind");
   await t.close();
 });
 
