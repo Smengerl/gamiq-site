@@ -1,0 +1,68 @@
+{
+ "schema": 1,
+ "version": "4.1.0",
+ "lang": "de",
+ "title": "Handbuch",
+ "intro": [
+  {
+   "p": [
+    "Intro of the manual."
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "id": "every-start",
+   "title": "Every start",
+   "blocks": [
+    {
+     "p": [
+      "Text with ",
+      {
+       "code": "code"
+      }
+     ]
+    },
+    {
+     "h3": "Step one",
+     "id": "step-one"
+    },
+    {
+     "p": [
+      "Do it."
+     ]
+    },
+    {
+     "img": {
+      "src": "img/pic.png",
+      "alt": "A picture"
+     }
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "title": "Questions",
+   "blocks": [
+    {
+     "ul": [
+      [
+       "one"
+      ],
+      [
+       "two"
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "site": "kontakt",
+       "label": "Write to us"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -14,7 +14,7 @@ npm run sync     # copy tokens and media from ../gamiq (or GAMIQ_REPO=<path>) an
 npm run serve    # local preview
 npm run check    # i18n parity, build, links and anchors, one h1 per page, size budget, heading levels, descriptions
 npm run build:preview    # the pictures of shared links (src/preview), after a change of the headline or panel pictures
-npm run check:releases   # the release pages shown and linked exist (network; runs before a deploy)
+npm run check:releases   # the live release data this site renders: versions, notes, manuals, chapters, https links (network; runs before a deploy; RELEASES_DATA=<address> checks a local export)
 npm test         # what the pages do in a browser (the installed Google Chrome), after npm run check
 ```
 

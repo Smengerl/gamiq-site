@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "version": "3.0.0",
+ "date": "2026-10-01",
+ "lang": "en",
+ "major": 3,
+ "summary": [
+  "Hostile"
+ ],
+ "intro": [
+  [
+   "Hostile. More about it, ",
+   {
+    "b": "bold"
+   },
+   "."
+  ]
+ ],
+ "sections": [
+  {
+   "id": "new",
+   "title": "New",
+   "items": [
+    {
+     "title": "Thing",
+     "text": [
+      "a ",
+      {
+       "a": "bad",
+       "href": "javascript:alert(1)"
+      },
+      " ",
+      {
+       "a": "good",
+       "href": "https://example.org/"
+      },
+      " <img src=x onerror=alert(2)> ",
+      {
+       "term": "term",
+       "note": "the explanation"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "simulation",
+  "hardware"
+ ]
+}

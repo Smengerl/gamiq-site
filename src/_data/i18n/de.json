@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "So bauen Sie GAMiq auf, richten die Anzeige ein und finden Hilfe, wenn etwas nicht klappt.",
     "title": "Anleitung",
-    "src": "https://smengerl.github.io/gamiq-releases/de/index.html",
     "head": "GAMiq Handbuch",
     "lead": "Aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy.",
     "short": {
@@ -946,10 +945,30 @@
   "pg_updates": {
     "desc": "Was in den Versionen von GAMiq neu ist und wie Ihre Anzeigen ihre Updates bekommen.",
     "title": "Updates",
-    "src": "https://smengerl.github.io/gamiq-releases/official/de/index.html",
     "head": "Neu bei GAMiq",
     "hint": "Mehrere Anzeigen? Erste Zahl vergleichen", "offer": "Rechtliches: Schriftliches Angebot (LGPL) zum Quelltext", "lead": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle. Diesen Schritt starten Sie selbst an jeder Anzeige.",
     "auto": "Updates kommen über das WLAN. Ihre Anzeigen können sie selbst herunterladen und einspielen: Schalten Sie dazu in den Einstellungen „Automatisch aktualisieren“ ein."
+  },
+  "rd": {
+    "loading": "Wird geladen …",
+    "failed": "Die Daten konnten nicht geladen werden. Bitte versuchen Sie es später noch einmal.",
+    "nojs": "Diese Seite zeigt ihren Inhalt mit JavaScript. Das Schriftliche Angebot (LGPL) lesen Sie unten auch ohne.",
+    "fallback": "Dieser Text liegt noch nicht in Ihrer Sprache vor und steht auf Englisch da.",
+    "manual_for": "Anleitung für Version {v}",
+    "notes_for": "Version {v}",
+    "nomanual": "Zu dieser Version gibt es keine Anleitung.",
+    "to_manual": "Anleitung zu dieser Version",
+    "latest": "neueste",
+    "unknown": "Diese Version gibt es nicht.",
+    "checked": "Geprüft",
+    "works": "Passt zusammen mit",
+    "all": "Alle Versionen",
+    "releases": "Versionen",
+    "checks": {
+      "simulation": "Simulation",
+      "hardware": "Test auf echter Hardware",
+      "manual": "Prüfung von Hand"
+    }
   },
   "notfound": {
     "title": "Seite nicht gefunden",

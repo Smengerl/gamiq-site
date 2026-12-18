@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "Jak zawiesić GAMiq, ustawić wyświetlacz i znaleźć pomoc, gdy coś nie działa.",
     "title": "Instrukcja",
-    "src": "https://smengerl.github.io/gamiq-releases/pl/index.html",
     "head": "Instrukcja GAMiq",
     "lead": "Jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
     "short": {
@@ -946,12 +945,32 @@
   "pg_updates": {
     "desc": "Co nowego w wersjach GAMiq i jak wyświetlacze dostają aktualizacje.",
     "title": "Aktualizacje",
-    "src": "https://smengerl.github.io/gamiq-releases/official/pl/index.html",
     "head": "Co nowego",
     "lead": "Wyświetlacze działają razem, gdy pierwsza liczba ich wersji jest taka sama, na przykład 4 w 4.9.0. Jeśli się zmienia, a macie kilka wyświetlaczy, najpierw zaktualizujcie wszystkie. Ten krok uruchamiacie sami na każdym wyświetlaczu.",
     "auto": "Aktualizacje przychodzą przez Wi-Fi. Wyświetlacze mogą je same pobierać i instalować: włączcie „Aktualizuj automatycznie” w ustawieniach.",
     "hint": "Kilka wyświetlaczy? Porównajcie pierwszą liczbę",
     "offer": "Informacje prawne: pisemna oferta (LGPL) kodu źródłowego"
+  },
+  "rd": {
+    "loading": "Ładowanie …",
+    "failed": "Nie udało się wczytać danych. Spróbuj ponownie później.",
+    "nojs": "Ta strona pokazuje treść przy użyciu JavaScriptu. Pisemną ofertę (LGPL) przeczytasz poniżej także bez niego.",
+    "fallback": "Ten tekst nie jest jeszcze dostępny w Twoim języku i jest pokazany po angielsku.",
+    "manual_for": "Instrukcja do wersji {v}",
+    "notes_for": "Wersja {v}",
+    "nomanual": "Dla tej wersji nie ma instrukcji.",
+    "to_manual": "Instrukcja do tej wersji",
+    "latest": "najnowsza",
+    "unknown": "Takiej wersji nie ma.",
+    "checked": "Sprawdzono",
+    "works": "Działa z",
+    "all": "Wszystkie wersje",
+    "releases": "Wersje",
+    "checks": {
+      "simulation": "Symulacja",
+      "hardware": "Test na prawdziwym sprzęcie",
+      "manual": "Kontrola ręczna"
+    }
   },
   "notfound": {
     "title": "Nie znaleziono strony",

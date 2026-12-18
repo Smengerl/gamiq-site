@@ -1,6 +1,5 @@
-// What the pages do in a browser. The built site (_site, `npm run build` first) is served at the address it has live, so that the frame
-// pages are on the same origin as the release pages, as in production; those are replaced by a small stand-in with the structure
-// src/js/embed.js relies on (gamiq: ship/tests/test_site_contract.py holds the real pages to the same structure).
+// What the pages do in a browser. The built site (_site, `npm run build` first) is served at the address it has live; the raw data of the release
+// pages (gamiq-releases, #796) is answered from test/fixtures/official in the format of gamiq's ship/notes/export.py.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
@@ -9,13 +8,6 @@ import { chromium } from "playwright-core";
 
 const ORIGIN = "https://smengerl.github.io";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png" };
-const MANUAL = `<!doctype html><html lang="de"><head><title>m</title></head><body><div class="pg"><main>
-<p class="lead intro">Intro of the release site</p>
-<section class="sec" id="every-start"><div class="sh"><b>Every start</b></div><p>a</p></section>
-<section class="sec" id="faq"><div class="sh"><b>Questions</b></div><p><a href="https://example.org/">away</a></p></section>
-<section class="bub" id="written-offer"><div class="body"><b>Offer</b><p>the legal text</p></div></section>
-</main></div></body></html>`;
-
 let browser;
 before(async () => { browser = await chromium.launch({ channel: "chrome" }); });
 after(async () => { await browser?.close(); });
@@ -28,7 +20,11 @@ async function open(path, options = {}) {
   await context.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== ORIGIN) return route.abort();
-    if (url.pathname.startsWith("/gamiq-releases/")) return route.fulfill({ contentType: TYPES[".html"], body: MANUAL });
+    if (url.pathname.startsWith("/gamiq-releases/official/")) {
+      const data = join("test", "fixtures", url.pathname.slice("/gamiq-releases/".length));
+      if (!existsSync(data)) return route.fulfill({ status: 404, body: "" });
+      return route.fulfill({ contentType: extname(data) === ".json" ? "application/json" : "image/png", body: readFileSync(data), headers: { "access-control-allow-origin": "*" } });
+    }
     let file = join("_site", url.pathname.replace(/^\/gamiq-site\//, ""));
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -155,33 +151,62 @@ test("a picture of a game type page opens large, by tap and by keyboard, and clo
   await t.close();
 });
 
-test("the manual in its frame: chapter buttons, no second head, the height of its content, links away leave the frame", async () => {
+test("the manual: chapters from the data, the version in its head, a bar with one button per chapter", async () => {
   const t = await open("de/manual/");
-  await t.page.waitForSelector(".rtabs.toc a");
+  await t.page.waitForSelector(".rd-sec");
+  assert.match(await t.page.locator(".rd-version").innerText(), /Anleitung für Version 4\.1\.0/);
   assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#every-start", "#faq"]);
-  const inner = t.page.frameLocator("iframe.rel");
-  assert.equal(await inner.locator(".intro").isVisible(), false);
-  assert.equal(await inner.locator("a").getAttribute("target"), "_top");
-  await t.page.waitForFunction(() => { const f = document.querySelector("iframe.rel"); return Math.abs(f.getBoundingClientRect().height - f.contentDocument.body.getBoundingClientRect().height) <= 1; });
+  assert.equal(await t.page.locator("#step-one").count(), 1, "an item keeps the anchor of the data");
+  assert.equal(await t.page.locator(".rd-gq img").getAttribute("src"), "https://smengerl.github.io/gamiq-releases/official/4.1.0/img/pic.png");
+  assert.equal(await t.page.locator(".rd a", { hasText: "Write to us" }).getAttribute("href"), "../#kontakt", "a link to the website is built here, not written in the data");
+  assert.equal(await t.page.locator(".rd-fallback").count(), 0, "the German manual exists");
+  assert.doesNotMatch(await t.page.locator(".rd").innerText(), /\bnull\b/, "an absent part leaves no text behind");
   await t.close();
 });
 
-test("below the versions: the hint about the first number, then the written offer, folded", async () => {
+test("a language without a file shows English and says so; a version without a manual says that", async () => {
+  const t = await open("fr/manual/");
+  await t.page.waitForSelector(".rd-sec");
+  assert.equal(await t.page.locator(".rd-fallback").count(), 1);
+  assert.equal(await t.page.locator(".rd-sh b").first().innerText(), "Every start");
+  await t.close();
+  const u = await open("de/manual/?v=4.0.0");
+  await u.page.waitForSelector(".rd-state");
+  assert.match(await u.page.locator(".rd").innerText(), /keine Anleitung/);
+  await u.close();
+});
+
+test("the updates: all versions newest first, a row opens the release with its checks, the manual of that version and the versions of the same MAJOR", async () => {
   const t = await open("de/updates/");
-  const frame = t.page.frameLocator("iframe.rel");
-  const offer = frame.locator("#written-offer");
-  await frame.locator(".hint + #written-offer").waitFor();
-  assert.match(await frame.locator(".hint").innerText(), /MAJOR.*\n+.*erste Zahl/s);
-  assert.equal(await offer.getByText("the legal text").isVisible(), false);
-  await offer.locator("summary").click();
-  await offer.getByText("the legal text").waitFor();
+  await t.page.waitForSelector(".rd-row");
+  assert.deepEqual(await t.page.locator(".rd-row .rd-tx b").evaluateAll((b) => b.map((x) => x.firstChild.textContent)), ["v4.1.0", "v4.0.0", "v3.0.0"]);
+  await t.page.locator(".rd-tx small", { hasText: "Schnelleres Koppeln" }).waitFor();
+  assert.match(await t.page.locator(".rd-hint").innerText(), /MAJOR.*\n+.*erste Zahl/s);
+  assert.equal(await t.page.locator(".rd-foot a").getAttribute("href"), "https://github.com/Smengerl/gamiq-releases/blob/main/written-offer.md");
+  await t.page.locator(".rd-row", { hasText: "v4.1.0" }).click();
+  await t.page.waitForSelector(".rd-cols");
+  assert.equal(new URL(t.page.url()).search, "?v=4.1.0");
+  assert.deepEqual(await t.page.locator(".rd-chips li").allInnerTexts(), ["Simulation", "Test auf echter Hardware"].map((x) => x));
+  assert.equal(await t.page.locator(".rd-vtl li").count(), 2, "4.1.0 and 4.0.0 share the MAJOR version 4");
+  assert.equal(await t.page.locator('.rd aside a[href="../manual/?v=4.1.0"]').count(), 1);
   await t.close();
 });
 
-test("the address of a version opens its page in the frame of the updates", async () => {
-  const t = await open("de/updates/#v2.1.0");
-  await t.page.waitForFunction(() => document.querySelector("iframe.rel").contentDocument?.location.pathname.endsWith("/official/de/2.1.0/notes.html"));
-  await t.page.waitForFunction(() => location.hash === "#v2.1.0");
+test("the data is shown as text only: no script, no non-https link, an explanation opens by click", async () => {
+  const t = await open("de/updates/?v=3.0.0");
+  await t.page.waitForSelector(".rd-cols");
+  assert.equal(await t.page.locator(".rd img").count(), 0, "markup in the data stays text");
+  assert.match(await t.page.locator(".rd-card").innerText(), /<img src=x onerror=alert\(2\)>/);
+  assert.equal(await t.page.locator('.rd a[href^="javascript:"]').count(), 0);
+  assert.equal(await t.page.locator('.rd-card a[href="https://example.org/"]').count(), 1);
+  await t.page.locator(".rd-note-t").click();
+  await t.page.locator(".rd-note-tip:popover-open").waitFor();
+  await t.close();
+});
+
+test("the address of the data is replaced only on localhost", async () => {
+  const t = await open("de/manual/?data=https://evil.example/official/");
+  await t.page.waitForSelector(".rd-sec");   // read from the fixed address (the fixtures), the parameter is ignored
   await t.close();
 });
 

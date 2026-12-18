@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "Hoe u GAMiq ophangt, het display instelt en hulp vindt als iets niet werkt.",
     "title": "Handleiding",
-    "src": "https://smengerl.github.io/gamiq-releases/nl/index.html",
     "head": "GAMiq-handleiding",
     "lead": "Hoe u GAMiq opstelt en instelt, en wat u doet als iets niet werkt. De Tutorial op uw telefoon toont de bediening tijdens de wedstrijd.",
     "short": {
@@ -946,12 +945,32 @@
   "pg_updates": {
     "desc": "Wat er nieuw is in de versies van GAMiq en hoe uw displays hun updates krijgen.",
     "title": "Updates",
-    "src": "https://smengerl.github.io/gamiq-releases/official/nl/index.html",
     "head": "Wat is nieuw",
     "lead": "Displays werken samen als het eerste cijfer van hun versie gelijk is, bijvoorbeeld de 4 in 4.9.0. Verandert dat en hebt u meerdere displays, werk ze dan eerst allemaal bij. Deze stap start u zelf bij elk display.",
     "auto": "Updates komen via wifi. Uw displays kunnen ze zelf downloaden en installeren: zet “Automatisch bijwerken” aan in de instellingen.",
     "hint": "Meerdere displays? Vergelijk het eerste cijfer",
     "offer": "Juridisch: schriftelijk aanbod (LGPL) van de broncode"
+  },
+  "rd": {
+    "loading": "Laden …",
+    "failed": "De gegevens konden niet worden geladen. Probeer het later opnieuw.",
+    "nojs": "Deze pagina toont haar inhoud met JavaScript. Het schriftelijke aanbod (LGPL) kunt u hieronder ook zonder lezen.",
+    "fallback": "Deze tekst is nog niet beschikbaar in uw taal en wordt in het Engels getoond.",
+    "manual_for": "Handleiding voor versie {v}",
+    "notes_for": "Versie {v}",
+    "nomanual": "Voor deze versie is er geen handleiding.",
+    "to_manual": "Handleiding bij deze versie",
+    "latest": "nieuwste",
+    "unknown": "Deze versie bestaat niet.",
+    "checked": "Gecontroleerd",
+    "works": "Werkt met",
+    "all": "Alle versies",
+    "releases": "Versies",
+    "checks": {
+      "simulation": "Simulatie",
+      "hardware": "Test op echte hardware",
+      "manual": "Handmatige controle"
+    }
   },
   "notfound": {
     "title": "Pagina niet gevonden",

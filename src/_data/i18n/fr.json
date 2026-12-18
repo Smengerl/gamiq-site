@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "Comment poser et configurer GAMiq et trouver de l’aide quand quelque chose ne marche pas.",
     "title": "Manuel",
-    "src": "https://smengerl.github.io/gamiq-releases/fr/index.html",
     "head": "Manuel GAMiq",
     "lead": "Comment installer et configurer GAMiq, et que faire quand quelque chose ne marche pas. Le Tutoriel sur votre téléphone montre la commande pendant un match.",
     "short": {
@@ -946,10 +945,30 @@
   "pg_updates": {
     "desc": "Les nouveautés des versions de GAMiq et comment vos écrans reçoivent leurs mises à jour.",
     "title": "Mises à jour",
-    "src": "https://smengerl.github.io/gamiq-releases/official/fr/index.html",
     "head": "Nouveautés",
     "hint": "Plusieurs écrans ? Comparez le premier chiffre", "offer": "Mentions légales : offre écrite (LGPL) pour le code source", "lead": "Les écrans fonctionnent ensemble quand le premier chiffre de leur version est le même, par exemple le 4 de 4.9.0. S’il change et que vous avez plusieurs écrans, mettez-les d’abord tous à jour. Vous lancez cette étape vous-même sur chaque écran.",
     "auto": "Les mises à jour arrivent par le Wi-Fi. Vos écrans peuvent les télécharger et les installer tout seuls : activez « Mise à jour automatique » dans les réglages."
+  },
+  "rd": {
+    "loading": "Chargement …",
+    "failed": "Les données n'ont pas pu être chargées. Veuillez réessayer plus tard.",
+    "nojs": "Cette page affiche son contenu avec JavaScript. Vous pouvez lire l'offre écrite (LGPL) ci-dessous sans lui.",
+    "fallback": "Ce texte n'existe pas encore dans votre langue et s'affiche en anglais.",
+    "manual_for": "Manuel de la version {v}",
+    "notes_for": "Version {v}",
+    "nomanual": "Il n'y a pas de manuel pour cette version.",
+    "to_manual": "Manuel de cette version",
+    "latest": "dernière",
+    "unknown": "Cette version n'existe pas.",
+    "checked": "Vérifié",
+    "works": "Compatible avec",
+    "all": "Toutes les versions",
+    "releases": "Versions",
+    "checks": {
+      "simulation": "Simulation",
+      "hardware": "Test sur le vrai matériel",
+      "manual": "Contrôle manuel"
+    }
   },
   "notfound": {
     "title": "Page introuvable",

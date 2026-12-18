@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "version": "4.1.0",
+ "date": "2026-12-01",
+ "lang": "en",
+ "major": 4,
+ "summary": [
+  "Faster pairing"
+ ],
+ "intro": [
+  [
+   "Faster pairing. More about it, ",
+   {
+    "b": "bold"
+   },
+   "."
+  ]
+ ],
+ "sections": [
+  {
+   "id": "new",
+   "title": "New",
+   "items": [
+    {
+     "title": "Thing",
+     "text": [
+      "It works."
+     ]
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "simulation",
+  "hardware"
+ ]
+}

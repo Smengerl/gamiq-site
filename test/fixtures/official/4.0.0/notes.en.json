@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "version": "4.0.0",
+ "date": "2026-11-01",
+ "lang": "en",
+ "major": 4,
+ "summary": [
+  "The fourth generation"
+ ],
+ "intro": [
+  [
+   "The fourth generation. More about it, ",
+   {
+    "b": "bold"
+   },
+   "."
+  ]
+ ],
+ "sections": [
+  {
+   "id": "new",
+   "title": "New",
+   "items": [
+    {
+     "title": "Thing",
+     "text": [
+      "It works."
+     ]
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "simulation",
+  "hardware"
+ ]
+}
