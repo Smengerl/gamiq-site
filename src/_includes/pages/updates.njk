@@ -1,8 +1,7 @@
-{#- Sub page updates: the head, the bar of a version and the place where src/js/releases.js renders the list of versions and the release notes from the raw data of gamiq-releases (#796).
+{#- Sub page updates: the head and the place where src/js/releases.js renders the list of versions and the release notes from the raw data of gamiq-releases (#796).
    Inputs: pg, t (the texts rd), site (the data's address). Included from: page.njk. -#}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ pg.title }}</div><h1 style="font-size:var(--fs-36)">{{ pg.head }}</h1><p class="lead">{{ pg.auto }}</p></div></header>
 <section class="rdpage"><div class="wrap">
-<div class="rtop" hidden></div><div class="rtabs toc" data-short='{{ t.pg_manual.short | dump | safe }}' data-manual="{{ t.pg_manual.title }}" hidden></div>
 <div class="rd" data-rd="updates" data-lang="{{ P.L.lang }}" data-base="{{ site.releases }}official/" data-hint="{{ pg.hint }}" data-lead="{{ pg.lead }}" data-offer="{{ pg.offer }}" aria-live="polite"><p class="rd-state">{{ t.rd.nojs }}</p>
 <p class="rd-foot"><a href="https://github.com/Smengerl/gamiq-releases/blob/main/written-offer.md" rel="noopener">{{ pg.offer }}</a></p></div>
 <script type="application/json" id="rd-ui">{{ t.rd | dump | safe }}</script></div></section>

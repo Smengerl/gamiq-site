@@ -9,6 +9,8 @@
   var query = new URLSearchParams(location.search), base = root.dataset.base;
   if (query.get("data") && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) base = query.get("data");
   if (base.slice(-1) !== "/") base += "/";
+  // the notes of a version are the first part of its manual page: an old address updates/?v=X leads there
+  if (view === "updates" && query.get("v")) { location.replace("../manual/?" + location.search.slice(1) + location.hash); return; }
   var SCHEMA = 1;
 
   function el(tag, cls, kids) {
@@ -138,53 +140,37 @@
     })));
     return sec;
   }
-  // --- the bar of a version, the same on the notes page and on the manual page: back and stepper (.rtop), then the pills: the notes and every chapter of the manual ---
-  function href(page, v, hash) { return (page === view ? "" : "../" + page + "/") + (v ? "?v=" + encodeURIComponent(v) : page === view ? "?" : "") + (hash ? "#" + hash : ""); }
-  function versionBar(index, version, chapters, active) {
+  // --- the bar of a version: back and stepper (.rtop), then one pill for the notes and one for every chapter of the manual; every pill scrolls to its part of the page ---
+  function versionBar(index, version, items) {
     var top = document.querySelector(".rtop"), toc = document.querySelector(".rtabs.toc");
     if (!top || !toc) return null;
-    // a version's page belongs to the manual and the notes together: the title bar marks "Manual", "Updates" is marked on the overview only
-    var links = document.querySelector("nav .links");
-    if (links && view === "updates") {
-      var cur = links.querySelector(":scope > a[aria-current]"), man = links.querySelector(':scope > a[href$="manual/"]');
-      if (cur) cur.removeAttribute("aria-current");
-      if (man) man.setAttribute("aria-current", "page");
-    }
     var at = index.versions.findIndex(function (v) { return v.version === version; });
     function key(v, sign, label) {
       if (!v) { var gap = el("span", "rb-k rb-off", sign); gap.setAttribute("aria-hidden", "true"); return gap; }   // the place stays, so the other keys do not move
       var a = el("a", "rb-k", sign);
-      a.href = href(view, v.version);
+      a.href = "?v=" + encodeURIComponent(v.version);
       a.setAttribute("aria-label", label + " v" + v.version);
       return a;
     }
     var back = el("a", "rb-back", "‹ " + ui.all);
-    back.href = href("updates");
+    back.href = "../updates/";
     top.replaceChildren(back, key(index.versions[at + 1], "‹", ui.prev), el("b", "rb-v", "v" + version), key(index.versions[at - 1], "›", ui.next));
     top.setAttribute("role", "navigation");
     top.setAttribute("aria-label", ui.releases);
-    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), notes = el("a", "nw", el("span", "", ui.tab_notes));
-    notes.href = href("updates", version);
-    if (active === "notes") { notes.classList.add("on"); notes.setAttribute("aria-current", "page"); }
-    var pills = [notes];
-    if (chapters.length) pills.push(el("span", "rb-sep", el("span", "", toc.dataset.manual)));
-    chapters.forEach(function (c, i) {
-      var a = el("a", "", [el("i", "", i + 1), el("span", "", short[c.id] || c.title)]);
-      a.href = view === "manual" ? "#" + c.id : href("manual", version, c.id);   // on the manual page the address (and a local ?data=) stays
-      pills.push(a);
-    });
-    toc.replaceChildren.apply(toc, pills);
+    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), chapters = 0;
+    toc.replaceChildren.apply(toc, items.map(function (it) {
+      var a = it.notes ? el("a", "nw", el("span", "", ui.tab_notes)) : el("a", "", [el("i", "", ++chapters), el("span", "", short[it.id] || it.title)]);
+      a.href = "#" + it.id;
+      return a;
+    }));
     toc.setAttribute("role", "navigation");
     toc.setAttribute("aria-label", fmt(ui.notes_for, version));
     top.hidden = toc.hidden = false;
-    function size() { toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short"); }
-    addEventListener("resize", size);
-    size();
     return toc;
   }
-  // on the manual page a chapter pill scrolls to its chapter and the pill of the chapter in view is marked
-  function chapterPills(toc, secs) {
-    var pills = [].slice.call(toc.querySelectorAll("a:not(.nw)"));
+  // a pill scrolls to its part, the pill of the part in view is marked; when the pills do not fit in one row the inactive ones show only their number
+  function scrollPills(toc, secs) {
+    var pills = [].slice.call(toc.children);
     function bar() { return toc.getBoundingClientRect().height + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0); }
     pills.forEach(function (a, i) {
       a.addEventListener("click", function (e) {
@@ -206,18 +192,22 @@
   function manual(index) {
     var version = query.get("v") || index.latest;
     if (!index.versions.some(function (v) { return v.version === version; })) return say(ui.unknown);
-    return localized(version, "manual").then(function (r) {
-      if (!r) { versionBar(index, version, [], "manual"); return say(ui.nomanual); }
-      var m = r.d, secs = m.chapters.map(function (c) { return chapter(c, version); });
-      // the words "Version X" inside the title are the link to the notes; a language whose title has another inflection links the number only
-      var title = fmt(ui.manual_for, version), word = fmt(ui.notes_for, version), at = title.toLowerCase().indexOf(word.toLowerCase());
-      if (at < 0) { word = version; at = title.indexOf(version); }
-      var link = el("a", "", title.slice(at, at + word.length));
-      link.href = "../updates/?v=" + encodeURIComponent(version);
-      var head = el("p", "rd-version", [el("b", "", [title.slice(0, at), link, title.slice(at + word.length)])]);
-      show(head, notice(r.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", secs));
-      var toc = versionBar(index, version, m.chapters, "manual");
-      if (toc) chapterPills(toc, secs);
+    return Promise.all([localized(version, "notes"), localized(version, "manual")]).then(function (res) {
+      var nr = res[0], mr = res[1], secs = [], items = [], out = [];
+      if (!nr && !mr) return say(ui.failed, "rd-state rd-err");
+      if (nr) {
+        var nb = notesBlock(index, version, nr, !!mr, !!(mr && mr.fallback));
+        secs.push(nb); items.push({ id: "notes", notes: true }); out.push(nb);
+      }
+      if (mr) {
+        var m = mr.d, chapters = m.chapters.map(function (c) { return chapter(c, version); });
+        m.chapters.forEach(function (c) { items.push({ id: c.id, title: c.title }); });
+        secs = secs.concat(chapters);
+        out.push(el("p", "rd-version", el("b", "", fmt(ui.manual_for, version))), notice(mr.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", chapters));
+      }
+      show.apply(null, out);
+      var toc = versionBar(index, version, items);
+      if (toc) scrollPills(toc, secs);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
     });
   }
@@ -230,7 +220,7 @@
       var small = el("small", "", ""), a = el("a", "rd-row " + kind(v.version) + (i === 0 ? " now" : ""), [
         el("span", "rd-tx", [el("b", "", ["v" + v.version, kind(v.version) === "major" ? el("span", "rd-chip", "MAJOR") : null, el("span", "rd-date", v.date)]), small]),
         el("span", "rd-open", "›")]);
-      a.href = "?v=" + encodeURIComponent(v.version);
+      a.href = "../manual/?v=" + encodeURIComponent(v.version);
       localized(v.version, "notes").then(function (r) { if (r) small.textContent = textOf(r.d.summary); });   // the summaries fill in as they arrive
       return a;
     });
@@ -240,39 +230,35 @@
     offer.append(o);
     show(el("div", "rd-bub", el("div", "rd-tlx", rows)), major, offer);
   }
-  function release(index, version) {
-    var at = index.versions.findIndex(function (v) { return v.version === version; });
-    if (at < 0) return say(ui.unknown);
-    return Promise.all([localized(version, "notes"), localized(version, "manual")]).then(function (res) {
-      var r = res[0], hasManual = !!res[1], chapters = hasManual ? res[1].d.chapters : [];
-      if (!r) return say(ui.failed, "rd-state rd-err");
-      var n = r.d, intro = n.intro.map(function (p) { return p.slice(); });
-      if (intro[0] && typeof intro[0][0] === "string") intro[0][0] = intro[0][0].replace(/^[^]*?\.\s+/, "");   // the first sentence is the headline
-      if (intro[0] && intro[0][0] === "") intro.shift();
-      var cards = n.sections.map(function (s) {
-        return el("section", "rd-card", [el("h3", "", s.title), el("ul", "rd-tick", s.items.map(function (it) {
-          return el("li", "", [it.title ? el("b", "", it.title) : null, parts(it.text)]);
-        }))]);
-      });
-      var same = index.versions.filter(function (v) { return v.version.split(".")[0] === version.split(".")[0]; });
-      var tl = el("ul", "rd-vtl", same.map(function (v) {
-        var a = el("a", "", el("b", "", "v" + v.version));
-        a.href = "?v=" + encodeURIComponent(v.version);
-        if (v.version === version) a.setAttribute("aria-current", "page");
-        return el("li", kind(v.version) + (v.version === index.latest ? " now" : "") + (v.version === version ? " cur" : ""), a);
-      }));
-      var aside = el("aside", "", [
-        el("div", "rd-wide", [el("p", "rd-eyebrow", ui.notes_for.replace("{v}", "").trim() || "Version"), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
-        hasManual ? null : el("p", "rd-muted", ui.nomanual), el("p", "rd-eyebrow", ui.works), tl]);
-      var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
-        intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, notice(r.fallback)].concat(cards));
-      show(el("div", "rd-cols", [article, aside]));
-      versionBar(index, version, chapters, "notes");
+  // the notes of a version: the first part of its manual page
+  function notesBlock(index, version, r, hasManual, quiet) {   // quiet: the manual below says already that the page is in English
+    var n = r.d, intro = n.intro.map(function (p) { return p.slice(); });
+    if (intro[0] && typeof intro[0][0] === "string") intro[0][0] = intro[0][0].replace(/^[^]*?\.\s+/, "");   // the first sentence is the headline
+    if (intro[0] && intro[0][0] === "") intro.shift();
+    var cards = n.sections.map(function (s) {
+      return el("section", "rd-card", [el("h3", "", s.title), el("ul", "rd-tick", s.items.map(function (it) {
+        return el("li", "", [it.title ? el("b", "", it.title) : null, parts(it.text)]);
+      }))]);
     });
+    var same = index.versions.filter(function (v) { return v.version.split(".")[0] === version.split(".")[0]; });
+    var tl = el("ul", "rd-vtl", same.map(function (v) {
+      var a = el("a", "", el("b", "", "v" + v.version));
+      a.href = "?v=" + encodeURIComponent(v.version);
+      if (v.version === version) a.setAttribute("aria-current", "page");
+      return el("li", kind(v.version) + (v.version === index.latest ? " now" : "") + (v.version === version ? " cur" : ""), a);
+    }));
+    var aside = el("aside", "", [
+      el("div", "rd-wide", [el("p", "rd-eyebrow", ui.notes_for.replace("{v}", "").trim() || "Version"), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
+      hasManual ? null : el("p", "rd-muted", ui.nomanual), el("p", "rd-eyebrow", ui.works), tl]);
+    var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
+      intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, quiet ? null : notice(r.fallback)].concat(cards));
+    var block = el("div", "rd-cols", [article, aside]);
+    block.id = "notes";
+    return block;
   }
 
   say(ui.loading);
   get("index.json").then(function (index) {
-    return view === "manual" ? manual(index) : query.get("v") ? release(index, query.get("v")) : list(index);
+    return view === "manual" ? manual(index) : list(index);
   }).catch(fail);
 })();
