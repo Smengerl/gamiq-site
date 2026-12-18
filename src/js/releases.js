@@ -138,37 +138,76 @@
     })));
     return sec;
   }
-  function contents(m, secs) {
-    var toc = document.querySelector(".rtabs.toc");
-    if (!toc) return;
-    var short = JSON.parse(toc.getAttribute("data-short") || "{}");
-    toc.replaceChildren.apply(toc, m.chapters.map(function (c, i) {
+  // --- the bar of a version, the same on the notes page and on the manual page: back and stepper (.rtop), then the pills: the notes and every chapter of the manual ---
+  function href(page, v, hash) { return (page === view ? "" : "../" + page + "/") + (v ? "?v=" + encodeURIComponent(v) : page === view ? "?" : "") + (hash ? "#" + hash : ""); }
+  function versionBar(index, version, chapters, active) {
+    var top = document.querySelector(".rtop"), toc = document.querySelector(".rtabs.toc");
+    if (!top || !toc) return null;
+    // a version's page belongs to the manual and the notes together: the title bar marks "Manual", "Updates" is marked on the overview only
+    var links = document.querySelector("nav .links");
+    if (links && view === "updates") {
+      var cur = links.querySelector(":scope > a[aria-current]"), man = links.querySelector(':scope > a[href$="manual/"]');
+      if (cur) cur.removeAttribute("aria-current");
+      if (man) man.setAttribute("aria-current", "page");
+    }
+    var at = index.versions.findIndex(function (v) { return v.version === version; });
+    function key(v, sign, label) {
+      if (!v) { var gap = el("span", "rb-k rb-off", sign); gap.setAttribute("aria-hidden", "true"); return gap; }   // the place stays, so the other keys do not move
+      var a = el("a", "rb-k", sign);
+      a.href = href(view, v.version);
+      a.setAttribute("aria-label", label + " v" + v.version);
+      return a;
+    }
+    var back = el("a", "rb-back", "‹ " + ui.all);
+    back.href = href("updates");
+    top.replaceChildren(back, key(index.versions[at + 1], "‹", ui.prev), el("b", "rb-v", "v" + version), key(index.versions[at - 1], "›", ui.next));
+    top.setAttribute("role", "navigation");
+    top.setAttribute("aria-label", ui.releases);
+    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), notes = el("a", "nw", el("span", "", ui.tab_notes));
+    notes.href = href("updates", version);
+    if (active === "notes") { notes.classList.add("on"); notes.setAttribute("aria-current", "page"); }
+    var pills = [notes];
+    if (chapters.length) pills.push(el("span", "rb-sep", el("span", "", toc.dataset.manual)));
+    chapters.forEach(function (c, i) {
       var a = el("a", "", [el("i", "", i + 1), el("span", "", short[c.id] || c.title)]);
-      a.href = "#" + c.id;
+      a.href = view === "manual" ? "#" + c.id : href("manual", version, c.id);   // on the manual page the address (and a local ?data=) stays
+      pills.push(a);
+    });
+    toc.replaceChildren.apply(toc, pills);
+    toc.setAttribute("role", "navigation");
+    toc.setAttribute("aria-label", fmt(ui.notes_for, version));
+    top.hidden = toc.hidden = false;
+    function size() { toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short"); }
+    addEventListener("resize", size);
+    size();
+    return toc;
+  }
+  // on the manual page a chapter pill scrolls to its chapter and the pill of the chapter in view is marked
+  function chapterPills(toc, secs) {
+    var pills = [].slice.call(toc.querySelectorAll("a:not(.nw)"));
+    function bar() { return toc.getBoundingClientRect().height + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0); }
+    pills.forEach(function (a, i) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        history.replaceState(null, "", "#" + c.id);
+        history.replaceState(null, "", "#" + secs[i].id);
         scrollTo({ top: secs[i].getBoundingClientRect().top + scrollY - bar() + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
-      return a;
-    }));
-    toc.hidden = false;
-    function bar() { return toc.getBoundingClientRect().height + (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0); }
+    });
     function mark() {
       var cur = 0;
       secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 8) cur = i; });
-      [].forEach.call(toc.children, function (a, i) { a.classList.toggle("on", i === cur); });
+      pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short");
     }
-    function size() { toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short"); mark(); }
     addEventListener("scroll", mark, { passive: true });
-    addEventListener("resize", size);
-    size();
+    addEventListener("resize", mark);
+    mark();
   }
   function manual(index) {
     var version = query.get("v") || index.latest;
     if (!index.versions.some(function (v) { return v.version === version; })) return say(ui.unknown);
     return localized(version, "manual").then(function (r) {
-      if (!r) return say(ui.nomanual);
+      if (!r) { versionBar(index, version, [], "manual"); return say(ui.nomanual); }
       var m = r.d, secs = m.chapters.map(function (c) { return chapter(c, version); });
       // the words "Version X" inside the title are the link to the notes; a language whose title has another inflection links the number only
       var title = fmt(ui.manual_for, version), word = fmt(ui.notes_for, version), at = title.toLowerCase().indexOf(word.toLowerCase());
@@ -177,7 +216,8 @@
       link.href = "../updates/?v=" + encodeURIComponent(version);
       var head = el("p", "rd-version", [el("b", "", [title.slice(0, at), link, title.slice(at + word.length)])]);
       show(head, notice(r.fallback), el("div", "rd-lead", m.intro.map(function (b) { return el("p", "", parts(b.p)); })), el("div", "rd-chapters", secs));
-      contents(m, secs);
+      var toc = versionBar(index, version, m.chapters, "manual");
+      if (toc) chapterPills(toc, secs);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
     });
   }
@@ -204,7 +244,7 @@
     var at = index.versions.findIndex(function (v) { return v.version === version; });
     if (at < 0) return say(ui.unknown);
     return Promise.all([localized(version, "notes"), localized(version, "manual")]).then(function (res) {
-      var r = res[0], hasManual = !!res[1];
+      var r = res[0], hasManual = !!res[1], chapters = hasManual ? res[1].d.chapters : [];
       if (!r) return say(ui.failed, "rd-state rd-err");
       var n = r.d, intro = n.intro.map(function (p) { return p.slice(); });
       if (intro[0] && typeof intro[0][0] === "string") intro[0][0] = intro[0][0].replace(/^[^]*?\.\s+/, "");   // the first sentence is the headline
@@ -214,7 +254,6 @@
           return el("li", "", [it.title ? el("b", "", it.title) : null, parts(it.text)]);
         }))]);
       });
-      var manualLink = hasManual ? (function () { var a = el("a", "", ui.to_manual); a.href = "../manual/?v=" + encodeURIComponent(version); return el("p", "", a); })() : el("p", "rd-muted", ui.nomanual);
       var same = index.versions.filter(function (v) { return v.version.split(".")[0] === version.split(".")[0]; });
       var tl = el("ul", "rd-vtl", same.map(function (v) {
         var a = el("a", "", el("b", "", "v" + v.version));
@@ -222,16 +261,13 @@
         if (v.version === version) a.setAttribute("aria-current", "page");
         return el("li", kind(v.version) + (v.version === index.latest ? " now" : "") + (v.version === version ? " cur" : ""), a);
       }));
-      function pagerBox(kids) { var d = el("div", "rd-pager", kids); d.setAttribute("role", "navigation"); d.setAttribute("aria-label", ui.releases); return d; }
-      var prev = index.versions[at + 1], next = index.versions[at - 1], all = el("a", "", ui.all);
-      all.href = "?";
-      function pager(v, text) { if (!v) return el("span"); var a = el("a", "", text.replace("{v}", v.version)); a.href = "?v=" + encodeURIComponent(v.version); return a; }
       var aside = el("aside", "", [
         el("div", "rd-wide", [el("p", "rd-eyebrow", ui.notes_for.replace("{v}", "").trim() || "Version"), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
-        manualLink, el("p", "rd-eyebrow", ui.works), tl]);
+        hasManual ? null : el("p", "rd-muted", ui.nomanual), el("p", "rd-eyebrow", ui.works), tl]);
       var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
         intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, notice(r.fallback)].concat(cards));
-      show(el("div", "rd-cols", [article, aside]), pagerBox([pager(prev, "‹ v{v}"), all, pager(next, "v{v} ›")]));
+      show(el("div", "rd-cols", [article, aside]));
+      versionBar(index, version, chapters, "notes");
     });
   }
 
