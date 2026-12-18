@@ -5,7 +5,8 @@ import { buildSync } from "esbuild";
 import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
 const root = "_site";
 const pages = [];
-// Chapters of the release site that links of this site name; they live inside its frame pages (gamiq: ship/tests/test_site_contract.py holds them).
+// Chapters of the manual that links of this site name; the manual page renders them from the release data (src/js/releases.js), so they are not in its HTML.
+// `npm run check:releases` checks them against the live data.
 const EMBEDDED = ["every-start", "faq"];
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && pages.push(p); } };
 walk(root);
@@ -24,14 +25,14 @@ for (const p of pages) {
     if (existsSync(t) && statSync(t).isDirectory()) t = join(t, "index.html");
     if (!existsSync(t)) err(`${p}: broken link ${u}`);
   }
-  // a link with #name has a target of that name on the page it goes to (pages of this site only; "#v4.9.0" is read by embed.js)
+  // a link with #name has a target of that name on the page it goes to (pages of this site only; the version of a release page is a query, not an anchor)
   for (const m of h.matchAll(/<a\b[^>]*?\bhref="([^"#?]*)(?:\?[^"#]*)?#([^"]+)"/g)) {
     const [, u, name] = m;
     if (/^(https?:|mailto:)/.test(u) || /^v\d/.test(name)) continue;
     let t = u === "" ? resolve(p) : u.startsWith("/gamiq-site/") ? resolve(root, u.slice("/gamiq-site/".length)) : resolve(dirname(p), u);
     if (existsSync(t) && statSync(t).isDirectory()) t = join(t, "index.html");
     const target = html.get(t);
-    const known = target?.includes('<iframe class="rel"') ? EMBEDDED.includes(name) : target?.includes(`id="${name}"`);
+    const known = target?.includes('data-rd="manual"') ? EMBEDDED.includes(name) : target?.includes(`id="${name}"`);
     if (target !== undefined && !known) err(`${p}: no target for ${u}#${name}`);
   }
   // headings go down one level at a time, and every page of a language says what it is (search results, shared links)

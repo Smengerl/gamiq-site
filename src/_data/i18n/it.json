@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "Come installare GAMiq, configurare il pannello e trovare aiuto quando qualcosa non va.",
     "title": "Manuale",
-    "src": "https://smengerl.github.io/gamiq-releases/it/index.html",
     "head": "Manuale GAMiq",
     "lead": "Come installare e configurare GAMiq, e cosa fare quando qualcosa non va. Il Tutorial sul telefono mostra i comandi durante la gara.",
     "short": {
@@ -946,12 +945,32 @@
   "pg_updates": {
     "desc": "Le novità delle versioni di GAMiq e come si aggiornano i pannelli.",
     "title": "Aggiornamenti",
-    "src": "https://smengerl.github.io/gamiq-releases/official/it/index.html",
     "head": "Novità",
     "lead": "I pannelli funzionano insieme quando il primo numero della loro versione è uguale, per esempio il 4 di 4.9.0. Se cambia e avete più pannelli, aggiornateli prima tutti. Questo passaggio lo avviate voi su ogni pannello.",
     "auto": "Gli aggiornamenti arrivano via Wi-Fi. I pannelli possono scaricarli e installarli da soli: attivate «Aggiorna automaticamente» nelle impostazioni.",
     "hint": "Più pannelli? Confrontate il primo numero",
     "offer": "Note legali: offerta scritta (LGPL) del codice sorgente"
+  },
+  "rd": {
+    "loading": "Caricamento …",
+    "failed": "Impossibile caricare i dati. Riprovi più tardi.",
+    "nojs": "Questa pagina mostra il contenuto con JavaScript. L'offerta scritta (LGPL) si legge sotto anche senza.",
+    "fallback": "Questo testo non è ancora disponibile nella sua lingua e viene mostrato in inglese.",
+    "manual_for": "Manuale della versione {v}",
+    "notes_for": "Versione {v}",
+    "nomanual": "Per questa versione non c'è un manuale.",
+    "to_manual": "Manuale di questa versione",
+    "latest": "ultima",
+    "unknown": "Questa versione non esiste.",
+    "checked": "Verificato",
+    "works": "Compatibile con",
+    "all": "Tutte le versioni",
+    "releases": "Versioni",
+    "checks": {
+      "simulation": "Simulazione",
+      "hardware": "Prova su hardware reale",
+      "manual": "Controllo manuale"
+    }
   },
   "notfound": {
     "title": "Pagina non trovata",

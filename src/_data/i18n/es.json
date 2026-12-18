@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "Cómo colocar GAMiq, ajustar la pantalla y encontrar ayuda cuando algo no funciona.",
     "title": "Manual",
-    "src": "https://smengerl.github.io/gamiq-releases/es/index.html",
     "head": "Manual de GAMiq",
     "lead": "Cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
     "short": {
@@ -946,12 +945,32 @@
   "pg_updates": {
     "desc": "Las novedades de las versiones de GAMiq y cómo se actualizan sus pantallas.",
     "title": "Actualizaciones",
-    "src": "https://smengerl.github.io/gamiq-releases/official/es/index.html",
     "head": "Novedades",
     "lead": "Las pantallas funcionan juntas cuando el primer número de su versión es el mismo, por ejemplo el 4 de 4.9.0. Si cambia y tiene varias pantallas, actualícelas primero todas. Este paso lo inicia usted mismo en cada pantalla.",
     "auto": "Las actualizaciones llegan por Wi-Fi. Sus pantallas pueden descargarlas e instalarlas solas: active «Actualización automática» en los ajustes.",
     "hint": "¿Varias pantallas? Compare el primer número",
     "offer": "Legal: oferta escrita (LGPL) del código fuente"
+  },
+  "rd": {
+    "loading": "Cargando …",
+    "failed": "No se pudieron cargar los datos. Inténtelo de nuevo más tarde.",
+    "nojs": "Esta página muestra su contenido con JavaScript. La oferta escrita (LGPL) puede leerla abajo sin él.",
+    "fallback": "Este texto aún no está disponible en su idioma y se muestra en inglés.",
+    "manual_for": "Manual de la versión {v}",
+    "notes_for": "Versión {v}",
+    "nomanual": "No hay manual para esta versión.",
+    "to_manual": "Manual de esta versión",
+    "latest": "última",
+    "unknown": "Esta versión no existe.",
+    "checked": "Comprobado",
+    "works": "Compatible con",
+    "all": "Todas las versiones",
+    "releases": "Versiones",
+    "checks": {
+      "simulation": "Simulación",
+      "hardware": "Prueba en hardware real",
+      "manual": "Comprobación manual"
+    }
   },
   "notfound": {
     "title": "Página no encontrada",

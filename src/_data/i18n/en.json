@@ -931,7 +931,6 @@
   "pg_manual": {
     "desc": "How to put GAMiq up, set up the display and find help when something does not work.",
     "title": "Manual",
-    "src": "https://smengerl.github.io/gamiq-releases/en/index.html",
     "head": "GAMiq manual",
     "lead": "How to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
     "short": {
@@ -946,10 +945,30 @@
   "pg_updates": {
     "desc": "What is new in the versions of GAMiq and how your displays get their updates.",
     "title": "Updates",
-    "src": "https://smengerl.github.io/gamiq-releases/official/index.html",
     "head": "What's new",
     "hint": "Several displays? Compare the first number", "offer": "Legal: written offer (LGPL) for the source code", "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first. You start this step yourself for each display.",
     "auto": "Updates come over WiFi. Your displays can download and install them by themselves: switch on “Update automatically” in the settings."
+  },
+  "rd": {
+    "loading": "Loading …",
+    "failed": "The data could not be loaded. Please try again later.",
+    "nojs": "This page shows its content with JavaScript. You can read the written offer (LGPL) below without it.",
+    "fallback": "This text is not available in your language yet and is shown in English.",
+    "manual_for": "Manual for version {v}",
+    "notes_for": "Version {v}",
+    "nomanual": "There is no manual for this version.",
+    "to_manual": "Manual for this version",
+    "latest": "latest",
+    "unknown": "There is no such version.",
+    "checked": "Checked",
+    "works": "Works with",
+    "all": "All versions",
+    "releases": "Releases",
+    "checks": {
+      "simulation": "Simulation",
+      "hardware": "Test on real hardware",
+      "manual": "Manual check"
+    }
   },
   "notfound": {
     "title": "Page not found",

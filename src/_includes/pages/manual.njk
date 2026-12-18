@@ -1,4 +1,6 @@
-{#- Sub page manual: the page of the release site (pg.src, repository gamiq-releases) inside this site's frame; src/js/embed.js fits its height.
-   Inputs: pg. Included from: page.njk. -#}
+{#- Sub page manual: the head, the chapter bar and the place where src/js/releases.js renders the manual from the raw data of gamiq-releases (#796).
+   Inputs: pg, t (the texts rd), site (the data's address). Included from: page.njk. -#}
 <header class="pghead"><div class="wrap"><div class="eyebrow">{{ pg.title }}</div><h1 style="font-size:var(--fs-36)">{{ pg.head }}</h1><p class="lead">{{ pg.lead }}</p></div></header>
-<section class="embed"><div class="wrap"><div class="rtabs toc" data-short='{{ pg.short | dump | safe }}' hidden></div><iframe class="rel" src="{{ pg.src }}" title="{{ pg.title }}"></iframe></div></section>
+<section class="rdpage"><div class="wrap"><div class="rtabs toc" data-short='{{ pg.short | dump | safe }}' hidden></div>
+<div class="rd" data-rd="manual" data-lang="{{ P.L.lang }}" data-base="{{ site.releases }}official/" aria-live="polite"><p class="rd-state">{{ t.rd.nojs }}</p></div>
+<script type="application/json" id="rd-ui">{{ t.rd | dump | safe }}</script></div></section>
