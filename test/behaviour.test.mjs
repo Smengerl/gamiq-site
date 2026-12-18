@@ -155,10 +155,11 @@ test("the manual: chapters from the data, the version in its head, a bar with on
   const t = await open("de/manual/");
   await t.page.waitForSelector(".rd-sec");
   assert.match(await t.page.locator(".rd-version").innerText(), /Anleitung für Version 4\.1\.0/);
-  assert.deepEqual(await t.page.locator(".rtabs.toc a:not(.nw)").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#every-start", "#faq"]);
-  assert.equal(await t.page.locator(".rtabs.toc a.nw").getAttribute("href"), "../updates/?v=4.1.0", "the notes of this version are one pill of the same bar");
-  assert.equal(await t.page.locator(".rtabs.toc a.nw.on").count(), 0, "on the manual page a chapter is the marked pill");
+  assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#notes", "#every-start", "#faq"], "the notes are the first part of the page: one pill for them and one for every chapter, all scroll");
+  assert.equal(await t.page.locator(".rtabs.toc a.on").innerText(), "Neuerungen", "at the top the notes are marked");
+  assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rtop .rb-back").getAttribute("href"), "../updates/");
+  assert.equal(await t.page.locator(".rd-cols#notes").count(), 1, "the notes of the version stand above the chapters");
   assert.equal(await t.page.locator("#step-one").count(), 1, "an item keeps the anchor of the data");
   assert.equal(await t.page.locator(".rd-gq img").getAttribute("src"), "https://smengerl.github.io/gamiq-releases/official/4.1.0/img/pic.png");
   assert.equal(await t.page.locator(".rd a", { hasText: "Write to us" }).getAttribute("href"), "../#kontakt", "a link to the website is built here, not written in the data");
@@ -174,8 +175,10 @@ test("a language without a file shows English and says so; a version without a m
   assert.equal(await t.page.locator(".rd-sh b").first().innerText(), "Every start");
   await t.close();
   const u = await open("de/manual/?v=4.0.0");
-  await u.page.waitForSelector(".rd-state");
+  await u.page.waitForSelector(".rd-cols");
   assert.match(await u.page.locator(".rd").innerText(), /keine Anleitung/);
+  assert.equal(await u.page.locator(".rtabs.toc a").count(), 1, "a version without a manual has only the notes pill");
+  assert.equal(await u.page.locator(".rtop .rb-k.rb-off").count(), 0);
   await u.close();
 });
 
@@ -189,23 +192,29 @@ test("the updates: all versions newest first, a row opens the release (without a
   assert.equal(await t.page.locator("nav .links > a[aria-current]").innerText(), "Updates", "the overview marks Updates in the title bar");
   await t.page.locator(".rd-row", { hasText: "v4.1.0" }).click();
   await t.page.waitForSelector(".rd-cols");
-  assert.equal(await t.page.locator("nav .links > a[aria-current]").innerText(), "Anleitung", "the page of a version marks the manual, not Updates");
-  assert.equal(await t.page.locator("nav .links > a[aria-current]").count(), 1);
-  assert.equal(new URL(t.page.url()).search, "?v=4.1.0");
+  const url = new URL(t.page.url());
+  assert.equal(url.pathname.replace(/^.*\/de\//, "/de/"), "/de/manual/", "a version is a page of the manual from the first moment");
+  assert.equal(url.search, "?v=4.1.0");
+  assert.equal(await t.page.locator("nav .links > a[aria-current]").innerText(), "Anleitung");
+  assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rd-chips").count(), 0, "the means of the check are in the data but not shown");
   assert.equal(await t.page.locator(".rd-vtl li").count(), 2, "4.1.0 and 4.0.0 share the MAJOR version 4");
-  assert.equal(await t.page.locator(".rtop .rb-back").getAttribute("href"), "?", "back to all versions");
   assert.equal(await t.page.locator(".rtop a.rb-k").getAttribute("href"), "?v=4.0.0", "the stepper goes to the version before");
   assert.equal(await t.page.locator(".rtop .rb-k.rb-off").count(), 1, "the latest version has no next: the key is hidden but keeps its place");
-  assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["?v=4.1.0", "../manual/?v=4.1.0#every-start", "../manual/?v=4.1.0#faq"], "the notes and every chapter of the manual, in the notes view too");
-  assert.equal(await t.page.locator(".rtabs.toc a.nw.on").count(), 1);
   await t.close();
-  const u = await open("de/updates/?v=4.0.0");
-  await u.page.waitForSelector(".rd-cols");
-  assert.equal(await u.page.locator(".rtabs.toc a").count(), 1, "a version without a manual has only the notes pill");
-  assert.match(await u.page.locator(".rd").innerText(), /keine Anleitung/);
-  assert.equal(await u.page.locator(".rtop .rb-k.rb-off").count(), 0);
-  await u.close();
+});
+
+test("an old address of a version page leads to the manual page; every pill scrolls, none changes the page", async () => {
+  const t = await open("de/updates/?v=4.1.0");
+  await t.page.waitForURL(/\/de\/manual\/\?v=4\.1\.0/);
+  await t.page.waitForSelector(".rd-cols");
+  await t.page.locator(".rtabs.toc a", { hasText: "Fragen" }).click();
+  await t.page.waitForFunction(() => location.hash === "#faq");
+  assert.match(t.page.url(), /\/de\/manual\/\?v=4\.1\.0#faq$/, "the same page, only the part changes");
+  await t.page.locator(".rtabs.toc a", { hasText: "Neuerungen" }).click();
+  await t.page.waitForFunction(() => location.hash === "#notes");
+  assert.match(t.page.url(), /\/de\/manual\/\?v=4\.1\.0#notes$/);
+  await t.close();
 });
 
 test("the data is shown as text only: no script, no non-https link, an explanation opens by click", async () => {
