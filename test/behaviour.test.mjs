@@ -202,8 +202,11 @@ test("the updates: all versions newest first, a row opens the release (without a
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rd-chips").count(), 0, "the means of the check are in the data but not shown");
   assert.equal(await t.page.locator(".rd-vtl li").count(), 2, "4.1.0 and 4.0.0 share the MAJOR version 4");
-  assert.equal(await t.page.locator(".rtop a.rb-k").getAttribute("href"), "?v=4.0.0", "the stepper goes to the version before");
-  assert.equal(await t.page.locator(".rtop .rb-k.rb-off").count(), 1, "the latest version has no next: the key is hidden but keeps its place");
+  assert.equal(await t.page.locator(".rtop a.rb-k[href]").getAttribute("href"), "?v=4.0.0", "the stepper goes to the version before");
+  assert.equal(await t.page.locator(".rtop .rb-k.rb-off").count(), 1, "the latest version has no next: the key stays, greyed out");
+  assert.equal(await t.page.locator(".rtop .rb-k.rb-off").getAttribute("aria-disabled"), "true");
+  assert.equal(await t.page.locator(".rtop .rb-k.rb-off").getAttribute("href"), null, "a greyed key leads nowhere");
+  assert.notEqual(await t.page.locator(".rtop .rb-k.rb-off").evaluate((e) => getComputedStyle(e).visibility), "hidden");
   await t.close();
 });
 

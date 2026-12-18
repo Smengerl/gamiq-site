@@ -146,7 +146,7 @@
     if (!box || !top || !toc) return null;
     var at = index.versions.findIndex(function (v) { return v.version === version; });
     function key(v, sign, label) {
-      if (!v) { var gap = el("span", "rb-k rb-off", sign); gap.setAttribute("aria-hidden", "true"); return gap; }   // the place stays, so the other keys do not move
+      if (!v) { var off = el("a", "rb-k rb-off", sign); off.setAttribute("role", "link"); off.setAttribute("aria-disabled", "true"); off.setAttribute("aria-label", label); return off; }   // no version there: the key stays, greyed out, so the layout does not change
       var a = el("a", "rb-k", sign);
       a.href = "?v=" + encodeURIComponent(v.version);
       a.setAttribute("aria-label", label + " v" + v.version);
