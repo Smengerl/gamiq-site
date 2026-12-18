@@ -962,15 +962,9 @@
     "to_manual": "Instrukcja do tej wersji",
     "latest": "najnowsza",
     "unknown": "Takiej wersji nie ma.",
-    "checked": "Sprawdzono",
     "works": "Działa z",
     "all": "Wszystkie wersje",
-    "releases": "Wersje",
-    "checks": {
-      "simulation": "Symulacja",
-      "hardware": "Test na prawdziwym sprzęcie",
-      "manual": "Kontrola ręczna"
-    }
+    "releases": "Wersje"
   },
   "notfound": {
     "title": "Nie znaleziono strony",

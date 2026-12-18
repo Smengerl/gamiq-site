@@ -176,7 +176,7 @@ test("a language without a file shows English and says so; a version without a m
   await u.close();
 });
 
-test("the updates: all versions newest first, a row opens the release with its checks, the manual of that version and the versions of the same MAJOR", async () => {
+test("the updates: all versions newest first, a row opens the release (without a display of its checks), the manual of that version and the versions of the same MAJOR", async () => {
   const t = await open("de/updates/");
   await t.page.waitForSelector(".rd-row");
   assert.deepEqual(await t.page.locator(".rd-row .rd-tx b").evaluateAll((b) => b.map((x) => x.firstChild.textContent)), ["v4.1.0", "v4.0.0", "v3.0.0"]);
@@ -186,7 +186,7 @@ test("the updates: all versions newest first, a row opens the release with its c
   await t.page.locator(".rd-row", { hasText: "v4.1.0" }).click();
   await t.page.waitForSelector(".rd-cols");
   assert.equal(new URL(t.page.url()).search, "?v=4.1.0");
-  assert.deepEqual(await t.page.locator(".rd-chips li").allInnerTexts(), ["Simulation", "Test auf echter Hardware"].map((x) => x));
+  assert.equal(await t.page.locator(".rd-chips").count(), 0, "the means of the check are in the data but not shown");
   assert.equal(await t.page.locator(".rd-vtl li").count(), 2, "4.1.0 and 4.0.0 share the MAJOR version 4");
   assert.equal(await t.page.locator('.rd aside a[href="../manual/?v=4.1.0"]').count(), 1);
   await t.close();

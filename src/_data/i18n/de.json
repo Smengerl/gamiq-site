@@ -960,15 +960,9 @@
     "to_manual": "Anleitung zu dieser Version",
     "latest": "neueste",
     "unknown": "Diese Version gibt es nicht.",
-    "checked": "Geprüft",
     "works": "Passt zusammen mit",
     "all": "Alle Versionen",
-    "releases": "Versionen",
-    "checks": {
-      "simulation": "Simulation",
-      "hardware": "Test auf echter Hardware",
-      "manual": "Prüfung von Hand"
-    }
+    "releases": "Versionen"
   },
   "notfound": {
     "title": "Seite nicht gefunden",

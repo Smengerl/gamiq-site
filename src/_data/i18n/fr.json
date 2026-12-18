@@ -960,15 +960,9 @@
     "to_manual": "Manuel de cette version",
     "latest": "dernière",
     "unknown": "Cette version n'existe pas.",
-    "checked": "Vérifié",
     "works": "Compatible avec",
     "all": "Toutes les versions",
-    "releases": "Versions",
-    "checks": {
-      "simulation": "Simulation",
-      "hardware": "Test sur le vrai matériel",
-      "manual": "Contrôle manuel"
-    }
+    "releases": "Versions"
   },
   "notfound": {
     "title": "Page introuvable",
