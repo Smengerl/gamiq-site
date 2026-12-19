@@ -14,6 +14,7 @@
   --sp-8: 32px;
   --sp-12: 48px;
   --sp-16: 64px;
+  --navh: 67px;   /* the height of the title bar */
 }
 
 /* ======================================================================
@@ -26,10 +27,6 @@
   box-sizing: border-box;
 }
 
-:root {
-  --navh: 67px;   /* the height of the title bar */
-}
-
 @media(max-width: 980px) {
   :root {
     --navh: 99px;   /* two rows */
@@ -38,6 +35,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;   /* no scroll bar on any page; scrolling by wheel, touch, keys and the chapter dots stays */
 }
 
 body {
@@ -847,11 +845,15 @@ h2 {
   gap: var(--sp-6);
 }
 
-.card {
+/* the panel: dark ground, an accent line above (cards, the panels of the release pages, the bar of a version, the explanation of a term) */
+.card, .rd-bub, .rd-card, .rbar, .note-tip {
   background: var(--panel);
   border: var(--stroke) solid var(--panel-line);
   border-top: var(--rule) solid var(--accent);
   border-radius: var(--radius);
+}
+
+.card {
   padding: var(--sp-6);
 }
 
@@ -1257,6 +1259,7 @@ header.pghead {
 .go .more {
   color: inherit;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .go .more::after {
@@ -1277,10 +1280,6 @@ header.pghead {
 .go:active {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 8%, var(--panel));
-}
-
-.go .more {
-  -webkit-tap-highlight-color: transparent;
 }
 
 .go .more:focus-visible {
@@ -1309,10 +1308,6 @@ header.pghead {
  * where a chapter is often taller than the window.
  * Used by: base.njk (class snap on html), home-blocks.njk.
  * ====================================================================== */
-
-html {
-  scrollbar-width: none;   /* no scroll bar on any page; scrolling by wheel, touch, keys and the chapter dots stays */
-}
 
 html::-webkit-scrollbar {
   display: none;
@@ -1576,6 +1571,7 @@ html.stepped .build .stage {
   height: calc(100vh - var(--navh));
   height: calc(100svh - var(--navh));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* the one-row bar of the roles never widens its chapter */
   align-content: center;
 }
 
@@ -1635,10 +1631,12 @@ html.stepped .build .sub {
 
 .rtabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;   /* the button bar is always one row: opaque buttons (the 3D view runs behind them), the active title is cut off when it still does not fit */
   align-items: center;
   gap: var(--sp-2) var(--sp-3);
   margin-bottom: var(--sp-4);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rtabs a i {
@@ -1664,6 +1662,9 @@ html.stepped .build .sub {
   font-size: var(--fs-14);
   color: var(--muted);
   transition: color .3s, border-color .3s;
+  flex: none;
+  white-space: nowrap;
+  background: var(--bg);
 }
 
 .rtabs a:hover {
@@ -2215,32 +2216,11 @@ html.stepped .rstack .v:not(.on) {
   visibility: hidden;
 }
 
-/* the button bar is always one row: opaque buttons (the 3D view runs behind them), the active title is cut off when it still does not fit */
-.rtabs {
-  flex-wrap: nowrap;
-}
-
-.rtabs a {
-  flex: none;
-  white-space: nowrap;
-  background: var(--bg);
-}
-
 .rtabs.short a.on {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* the one-row bar never widens its chapter */
-html.stepped .build .stage {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.rtabs {
-  min-width: 0;
-  max-width: 100%;
 }
 
 @media(max-width: 420px) {
@@ -2257,15 +2237,14 @@ html.stepped .build .stage {
 /* A term with an explanation, shown on hover or tap (js/note.js): the rules of a federation, not accredited by it */
 .note-t { font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: help; padding: var(--sp-2) 0; margin: calc(-1 * var(--sp-2)) 0; text-decoration: underline dotted; text-underline-offset: 4px; }
 .note-t i { font-style: normal; color: var(--accent); }
-.note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); background: var(--panel); color: var(--muted); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
+.note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); color: var(--muted); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
 
 /* ======================================================================
  * Manual and release notes, rendered from the raw data of gamiq-releases (src/js/releases.js, #796)
  * ====================================================================== */
-.rd { --ok: #7cff6b; color: var(--text); font: var(--fs-16)/1.6 var(--font-ui); max-width: 46em; }
-.rd.rd[data-rd="updates"] { max-width: 1120px; }
-/* the manual uses the page width like the other pages: the text of a panel too, the items of a chapter sit in columns */
-.rd.rd[data-rd="manual"] { max-width: 1120px; }
+.rd { color: var(--text); font: var(--fs-16)/1.6 var(--font-ui); max-width: 46em; }
+/* the release pages use the page width like the other pages: the text of a panel too, the items of a chapter sit in columns */
+.rd.rd[data-rd] { max-width: 1120px; }
 .rd[data-rd="manual"] [id] { scroll-margin-top: calc(var(--navh) + var(--rb-h, 64px) + var(--sp-3)); }
 .rd[data-rd="manual"] .rd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); align-items: start; gap: var(--sp-3); }
 .rd * { box-sizing: border-box; }
@@ -2274,11 +2253,10 @@ html.stepped .build .stage {
 .rd code { font-size: var(--fs-13); background: var(--bg); padding: 1px 5px; border-radius: var(--radius); }
 .rd-state { color: var(--muted); }
 .rd-err { color: var(--danger); }
-.rd-fallback, .rd-muted { color: var(--muted); font-size: var(--fs-15); }
-.rd-fallback { margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
+.rd-fallback { color: var(--muted); font-size: var(--fs-15); margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
 .rd-lead { color: var(--muted); font-size: var(--fs-18); display: flex; flex-direction: column; gap: var(--sp-3); }
 .rd [id] { scroll-margin-top: 112px; }
-.rd-bub { background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); overflow: hidden; }
+.rd-bub { overflow: hidden; }
 .rd-body { padding: var(--sp-4); font-size: var(--fs-15); color: var(--muted); }
 .rd-body > * + *, .rd-it > * + * { margin-top: var(--sp-3); }
 .rd ul { margin: 0; padding: 0; list-style: none; }
@@ -2298,15 +2276,17 @@ html.stepped .build .stage {
 .rd-hint .rd-body > b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); color: var(--text); font-size: var(--fs-18); }
 .rd-hint .rd-chip { margin: 0; }
 .rd-foot { margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: var(--stroke) solid var(--line); font-size: var(--fs-14); color: var(--muted); }
-/* the list of versions: the dot says what a version is (MAJOR large and filled, minor hollow, bugfix small and filled); the newest one glows */
+/* the dot of a version in the list and in the timeline: MAJOR large and filled, minor hollow, bugfix small and filled; the newest one glows */
+.rd-row, .rd ul.rd-vtl li { --d: 13px; }
+.rd-row.major, .rd ul.rd-vtl li.major { --d: 17px; }
+.rd-row.patch, .rd ul.rd-vtl li.patch { --d: 7px; }
+.rd-row.major::before, .rd-row.patch::before, .rd ul.rd-vtl li.major::before, .rd ul.rd-vtl li.patch::before { background: var(--accent); }
+.rd-row.now::before, .rd ul.rd-vtl li.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+/* the list of versions */
 .rd-tlx { position: relative; padding: var(--sp-2) 0; }
 .rd-tlx::before { content: ""; position: absolute; left: 27px; top: 30px; bottom: 34px; width: var(--stroke); background: var(--line); }
-.rd-row { --d: 13px; position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-3) var(--sp-4) var(--sp-3) 52px; color: var(--text) !important; text-decoration: none; }
-.rd-row.major { --d: 17px; }
-.rd-row.patch { --d: 7px; }
+.rd-row { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-3) var(--sp-4) var(--sp-3) 52px; color: var(--text) !important; text-decoration: none; }
 .rd-row::before { content: ""; position: absolute; left: calc(28px - var(--d) / 2); top: calc(27px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); }
-.rd-row.major::before, .rd-row.patch::before { background: var(--accent); }
-.rd-row.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 .rd-row + .rd-row::after { content: ""; position: absolute; left: 52px; right: var(--sp-4); top: 0; border-top: var(--stroke) solid var(--panel-line); }
 .rd-tx { flex: 1; min-width: 0; }
 .rd-tx b { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); }
@@ -2322,7 +2302,7 @@ html.stepped .build .stage {
 .rd-only { display: none; }
 .rd-big { font: 800 56px/1 var(--font-num); color: var(--accent); }
 .rd-dt { color: var(--muted); font-size: var(--fs-18); }
-.rd-card { padding: 24px; background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); overflow-wrap: anywhere; }
+.rd-card { padding: 24px; overflow-wrap: anywhere; }
 .rd-card h3 { margin: 0 0 var(--sp-4); font: 800 var(--fs-28)/1.2 var(--font-num); }
 .rd-tick li { padding-left: 28px; margin-bottom: var(--sp-4); color: var(--muted); font-size: var(--fs-15); }
 .rd-tick li:last-child { margin-bottom: 0; }
@@ -2330,15 +2310,11 @@ html.stepped .build .stage {
 .rd-tick b { display: block; color: var(--text); font-size: var(--fs-16); }
 .rd ul.rd-vtl { position: relative; }
 .rd-vtl::before { content: ""; position: absolute; left: 8px; top: 22px; bottom: 22px; width: var(--stroke); background: var(--line); }
-.rd ul.rd-vtl li { --d: 13px; margin: 0; padding: 0; }
-.rd ul.rd-vtl li.major { --d: 17px; }
-.rd ul.rd-vtl li.patch { --d: 7px; }
+.rd ul.rd-vtl li { margin: 0; padding: 0; }
 .rd ul.rd-vtl li::before { content: ""; box-sizing: border-box; position: absolute; left: calc(9px - var(--d) / 2); top: calc(22px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); font-size: 0; }
-.rd ul.rd-vtl li.major::before, .rd ul.rd-vtl li.patch::before { background: var(--accent); }
-.rd ul.rd-vtl li.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
 /* The bar of a version (notes page and manual page): back and stepper in one row of keys, below it the pills of the notes and of the manual's chapters */
 /* the bar is one panel like the operating panel of the unit: dark ground, the accent line above, it stays under the title bar; no dot grid shows through */
-.rbar { position: sticky; top: var(--navh); z-index: 4; display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--panel); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); }
+.rbar { position: sticky; top: var(--navh); z-index: 4; display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); }
 /* docked under the title bar the box becomes a bar of the whole width, made like the title bar: the same material and a strong accent line below with its glow */
 .rbar::before { content: ""; display: none; position: absolute; z-index: -1; top: calc(-1 * var(--rule)); bottom: calc(-1 * var(--stroke)); left: calc(50% - 50vw); width: 100vw; box-sizing: border-box; background: rgba(0, 0, 0, .85); backdrop-filter: blur(8px); border-bottom: var(--rule) solid var(--accent); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 27%, transparent); }
 .rbar.rb-stuck { background: none; border-color: transparent; border-radius: 0; }   /* nothing here changes the size: a change of layout while scrolling would move the page and flip the state */
@@ -2374,6 +2350,3 @@ html.rb-docked nav { border-bottom-color: var(--line); box-shadow: none; }   /* 
   .rd-only { display: block; }
   .rd-wide { display: none; }
 }
-.rd-note-t { font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: help; padding: var(--sp-2) 0; margin: calc(-1 * var(--sp-2)) 0; text-decoration: underline dotted; text-underline-offset: 4px; }
-.rd-note-t i { font-style: normal; color: var(--accent); }
-.rd-note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); background: var(--panel); color: var(--muted); border: var(--stroke) solid var(--panel-line); border-top: var(--rule) solid var(--accent); border-radius: var(--radius); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }

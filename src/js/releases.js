@@ -58,37 +58,16 @@
       }
       if (p.site !== undefined) { var s = el("a", "", p.label); s.href = "../#" + encodeURIComponent(p.site); return f.append(s); }
       if (p.term !== undefined) {
-        var id = "rd-note-" + (++tipId), b = el("button", "rd-note-t", [p.term + " ", el("i", "", "ⓘ")]);
+        var id = "rd-note-" + (++tipId), b = el("button", "note-t", [p.term + " ", el("i", "", "ⓘ")]);
         b.type = "button";
         b.setAttribute("aria-describedby", id);
-        var tip = el("span", "rd-note-tip", p.note);
+        var tip = el("span", "note-tip", p.note);
         tip.id = id;
         tip.setAttribute("popover", "");
-        note(b, tip);
         return f.append(b, tip);
       }
     });
     return f;
-  }
-  // an explanation at a term: a click or tap opens it, a mouse also by hovering; a click elsewhere or Esc closes it
-  function note(b, tip) {
-    var timer;
-    function show() {
-      if (!tip.showPopover) return;
-      clearTimeout(timer);
-      if (!tip.matches(":popover-open")) tip.showPopover();
-      var r = b.getBoundingClientRect(), width = document.documentElement.clientWidth;
-      tip.style.top = r.bottom + scrollY + 4 + "px";
-      tip.style.left = Math.max(8, Math.min(r.left, width - tip.offsetWidth - 8)) + scrollX + "px";
-    }
-    function leave(e) {
-      if (e.pointerType === "mouse") timer = setTimeout(function () { if (tip.matches(":popover-open")) tip.hidePopover(); }, 200);
-    }
-    b.addEventListener("click", show);
-    b.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(); });
-    b.addEventListener("pointerleave", leave);
-    tip.addEventListener("pointerenter", function () { clearTimeout(timer); });
-    tip.addEventListener("pointerleave", leave);
   }
   function textOf(list) {
     return list.map(function (p) { return typeof p === "string" ? p : p.b || p.i || p.code || p.a || p.term || p.label || ""; }).join("");
@@ -146,7 +125,7 @@
     if (!box || !top || !toc) return null;
     var at = index.versions.findIndex(function (v) { return v.version === version; });
     function key(v, sign, label) {
-      if (!v) { var off = el("a", "rb-k rb-off", sign); off.setAttribute("role", "link"); off.setAttribute("aria-disabled", "true"); off.setAttribute("aria-label", label); return off; }   // no version there: the key stays, greyed out, so the layout does not change
+      if (!v) { var off = el("span", "rb-k rb-off", sign); off.setAttribute("aria-hidden", "true"); return off; }   // no version there: the key stays, greyed out, so the layout does not change
       var a = el("a", "rb-k", sign);
       a.href = "?v=" + encodeURIComponent(v.version);
       a.setAttribute("aria-label", label + " v" + v.version);
