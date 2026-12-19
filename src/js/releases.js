@@ -157,9 +157,9 @@
     top.replaceChildren(back, key(index.versions[at + 1], "‹", ui.prev), el("b", "rb-v", "v" + version), key(index.versions[at - 1], "›", ui.next));
     top.setAttribute("role", "navigation");
     top.setAttribute("aria-label", ui.releases);
-    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), chapters = 0;
+    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), n = 0;   // every pill has a number, the notes are 1, the chapters go on from 2: the pills that shrink to their number keep their meaning
     toc.replaceChildren.apply(toc, items.map(function (it) {
-      var a = it.notes ? el("a", "nw", el("span", "", ui.tab_notes)) : el("a", "", [el("i", "", ++chapters), el("span", "", short[it.id] || it.title)]);
+      var a = el("a", it.notes ? "nw" : "", [el("i", "", ++n), el("span", "", it.notes ? ui.tab_notes : short[it.id] || it.title)]);
       a.href = "#" + it.id;
       return a;
     }).concat(noManual ? el("span", "rb-none", ui.nomanual) : []));   // where the chapters would be
@@ -171,7 +171,7 @@
   // a pill scrolls to its part, the pill of the part in view is marked; when the pills do not fit in one row the inactive ones show only their number.
   // On a phone the keys row slides away under the title bar when scrolling down and comes back when scrolling up; the pills stay.
   function scrollPills(toc, secs) {
-    var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style, last = scrollY;
+    var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style;
     function navh() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0; }
     function hide() { return narrow.matches ? toc.offsetTop - 8 : 0; }   // what the bar hides above the pills when it has slid away
     function bar() { return navh() + box.offsetHeight - hide(); }
@@ -196,11 +196,18 @@
       layout();
       dock();
     }
+    // hysteresis: the keys row slides away after 24 px down and comes back only after 80 px up from the lowest point, so a small jerk or a rubber band does not bring it back
+    var ref = scrollY;
     function slide() {
       var y = scrollY;
-      if (Math.abs(y - last) < 6) return;
-      box.classList.toggle("rb-away", narrow.matches && y > last && y > 120);
-      last = y;
+      if (!narrow.matches) { box.classList.remove("rb-away"); ref = y; return; }
+      if (box.classList.contains("rb-away")) {
+        if (y > ref) ref = y;
+        else if (ref - y >= 80 || y < 120) { box.classList.remove("rb-away"); ref = y; }
+      } else {
+        if (y < ref) ref = y;
+        else if (y - ref >= 24 && y > 120) { box.classList.add("rb-away"); ref = y; }
+      }
     }
     box.addEventListener("focusin", function () { box.classList.remove("rb-away"); });
     addEventListener("scroll", function () { mark(); slide(); }, { passive: true });

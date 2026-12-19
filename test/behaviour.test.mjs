@@ -156,7 +156,8 @@ test("the manual: chapters from the data, the version in its head, a bar with on
   await t.page.waitForSelector(".rd-sec");
   assert.equal(await t.page.locator(".rd-version, .rd-lead").evaluateAll((e) => e.filter((x) => x.closest(".rd-cols") === null).length), 0, "no line between the notes and the chapters");
   assert.deepEqual(await t.page.locator(".rtabs.toc a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#notes", "#every-start", "#faq"], "the notes are the first part of the page: one pill for them and one for every chapter, all scroll");
-  assert.equal(await t.page.locator(".rtabs.toc a.on").innerText(), "Neuerungen", "at the top the notes are marked");
+  assert.match(await t.page.locator(".rtabs.toc a.on").innerText(), /Neuerungen/, "at the top the notes are marked");
+  assert.deepEqual(await t.page.locator(".rtabs.toc a i").allInnerTexts(), ["1", "2", "3"], "the notes are number 1, the chapters go on from 2");
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rtop .rb-back").getAttribute("href"), "../updates/");
   assert.equal(await t.page.locator(".rd-cols#notes").count(), 1, "the notes of the version stand above the chapters");
@@ -220,6 +221,24 @@ test("the bar of a version is a box in the text and a bar of the whole width onc
   assert.equal(await t.page.locator(".rbar").evaluate((e) => Math.round(parseFloat(getComputedStyle(e, "::before").width)) === innerWidth), true, "the docked bar spans the window");
   await t.page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await t.page.waitForSelector(".rbar:not(.rb-stuck)");
+  await t.close();
+});
+
+test("on a phone the keys row slides away after a scroll down and comes back only after a clear scroll up", async () => {
+  const t = await open("de/manual/?v=4.1.0");
+  await t.page.setViewportSize({ width: 375, height: 812 });
+  await t.page.waitForSelector(".rd-cols");
+  const to = (y) => t.page.evaluate((y) => new Promise((r) => { scrollTo({ top: y, behavior: "instant" }); setTimeout(r, 150); }), y);
+  const away = () => t.page.locator(".rbar").evaluate((e) => e.classList.contains("rb-away"));
+  await to(300);
+  assert.equal(await away(), true, "it slides away after a scroll down");
+  await to(280);
+  assert.equal(await away(), true, "a small move up does not bring it back");
+  await to(450);
+  await to(400);
+  assert.equal(await away(), true, "not after 50 px up either");
+  await to(360);
+  assert.equal(await away(), false, "after 90 px up from the lowest point it comes back");
   await t.close();
 });
 
