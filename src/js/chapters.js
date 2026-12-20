@@ -92,7 +92,7 @@
   // A button bar that does not fit in one row shows numbers only, and the title of the active button. Its width changes with the
   // layout of its chapter (the scroll stage sets in after the first paint), so every bar is watched.
   function fitTabs() {
-    [].forEach.call(document.querySelectorAll(".rtabs:not(.toc)"), function (bar) {
+    [].forEach.call(document.querySelectorAll(".rtabs:not(.rbar *)"), function (bar) {
       bar.classList.remove("short");
       if (bar.scrollWidth > bar.clientWidth) bar.classList.add("short");
     });
@@ -165,7 +165,7 @@
   // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
   var foot = document.querySelector("footer");
   function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); fitTabs(); tile(); onScroll(); }
-  if (window.ResizeObserver) { var ro = new ResizeObserver(fitTabs); [].forEach.call(document.querySelectorAll(".rtabs:not(.toc)"), function (b) { ro.observe(b); }); }
+  if (window.ResizeObserver) { var ro = new ResizeObserver(fitTabs); [].forEach.call(document.querySelectorAll(".rtabs:not(.rbar *)"), function (b) { ro.observe(b); }); }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);

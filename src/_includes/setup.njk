@@ -44,7 +44,7 @@
   <div class="rstack">{% for r in box.rows %}{% set m = g.roles[loop.index0] %}<div class="v{{ ' on' if loop.last }}" id="{{ head.id }}-{{ loop.index0 }}" data-step="{{ loop.index0 }}">
    <div class="rt"><p>{{ r.d }}</p></div>
    <div class="rp">{{ f.screen(base, lang, m.w, r.t) }}</div>
-   <div class="rd"><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
+   <div class="rdisp"><div class="sx w">{% for p in m.p %}{{ f.panel(base, lang, p, "") }}{% endfor %}</div></div>
   </div>{% endfor %}</div>
  </div></div></div>
 </section>{% endmacro -%}
