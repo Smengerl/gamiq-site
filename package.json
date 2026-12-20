@@ -12,7 +12,7 @@
     "check": "node scripts/check-i18n.mjs && npm run build && node scripts/check-site.mjs",
     "check:releases": "node scripts/check-release-links.mjs",
     "test": "node --test test/*.test.mjs",
-    "build:scene": "esbuild scripts/scene3d.src.js --bundle --minify --format=iife --legal-comments=none --outfile=src/js/scene3d.js",
+    "build:scene": "node scripts/build-scene.mjs",
     "build:model": "node scripts/build-model.mjs",
     "build:stills": "node scripts/build-stills.mjs",
     "build:preview": "node scripts/build-preview.mjs"

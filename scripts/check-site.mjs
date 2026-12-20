@@ -1,15 +1,15 @@
 // Checks of the build: internal links and their #anchors resolve, images exist, every page has lang, one h1, no skipped heading level and a description, size budget of the page without images.
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
-import { buildSync } from "esbuild";
+import { sceneBundle, SCENE_OUT } from "./lib/scene-build.mjs";
 import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
 const root = "_site";
 const pages = [];
 // Chapters of the manual that links of this site name; the manual page renders them from the release data (src/js/releases.js), so they are not in its HTML.
 // `npm run check:releases` checks them against the live data.
 const EMBEDDED = ["every-start", "faq"];
-const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && pages.push(p); } };
-walk(root);
+const walk = (dir, ext) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(ext)).map((f) => join(dir, f));
+pages.push(...walk(root, ".html"));
 let bad = 0;
 const err = (m) => { console.error(m); bad++; };
 const html = new Map(pages.map((p) => [resolve(p), readFileSync(p, "utf8")]));
@@ -45,9 +45,7 @@ for (const p of pages) {
   if (kb > 100) err(`${p}: ${kb.toFixed(0)} KB of HTML, budget 100`);
 }
 // Every template starts with a comment ({# ... #}) that names its task, inputs and where it is included from (after optional front matter).
-const njk = [];
-const walkSrc = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walkSrc(p) : p.endsWith(".njk") && njk.push(p); } };
-walkSrc("src");
+const njk = walk("src", ".njk");
 for (const p of njk) {
   const body = readFileSync(p, "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
   if (!/^\{#-?\s/.test(body)) err(`${p}: no header comment ({# task, inputs, included from #})`);
@@ -57,9 +55,8 @@ try {
   const s = JSON.parse(readFileSync("src/sync.json", "utf8"));
   for (const k of ["gamiq", "pictures", "tokens"]) if (!/^[0-9a-f]{40,64}$/.test(s[k] || "")) err(`src/sync.json: ${k} is not a hash; run npm run sync`);
 } catch { err("src/sync.json is missing or not JSON; run npm run sync"); }
-// The 3D bundle is committed: it matches its source (same options as `npm run build:scene`).
-const scene = buildSync({ entryPoints: ["scripts/scene3d.src.js"], bundle: true, minify: true, format: "iife", legalComments: "none", write: false });
-if (scene.outputFiles[0].text !== readFileSync("src/js/scene3d.js", "utf8")) err("src/js/scene3d.js does not match scripts/scene3d.src.js; run npm run build:scene");
+// The 3D bundle is committed: it matches its source (the same build as `npm run build:scene`, scripts/lib/scene-build.mjs).
+if (sceneBundle() !== readFileSync(SCENE_OUT, "utf8")) err(`${SCENE_OUT} does not match scripts/scene3d.src.js; run npm run build:scene`);
 // The still pictures of the Hardware page are made from the 3D scene (scripts/build-stills.mjs): they exist and are not older than their inputs.
 try {
   const st = JSON.parse(readFileSync("src/_data/stills.json", "utf8"));
