@@ -951,7 +951,13 @@
     "hint": "¿Varias pantallas? Compare el primer número",
     "offer": "Legal: oferta escrita (LGPL) del código fuente"
   },
+  "ui": {
+    "close": "Cerrar",
+    "chapters": "Capítulos"
+  },
   "rd": {
+    "major": "MAJOR",
+    "version": "Versión",
     "loading": "Cargando …",
     "failed": "No se pudieron cargar los datos. Inténtelo de nuevo más tarde.",
     "nojs": "Esta página muestra su contenido con JavaScript. La oferta escrita (LGPL) puede leerla abajo sin él.",

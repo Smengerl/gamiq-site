@@ -8,10 +8,10 @@
 {% set lang = L.lang %}{% set title = L.t.meta.title %}{% set desc = L.t.meta.description %}{% set path = L.lang + "/" %}{% set up = "../" %}{% include "head.njk" %}
 {% for X in languages %}<link rel="alternate" hreflang="{{ X.lang }}" href="../{{ X.lang }}/">
 {% endfor %}<link rel="stylesheet" href="../css/tokens.css?v={{ build }}"><link rel="stylesheet" href="../css/site.css?v={{ build }}">
-</head><body>
+</head><body data-close="{{ L.t.ui.close }}" data-chapters="{{ L.t.ui.chapters }}">
 {% set bgcourt = true %}{% include "bg.njk" %}
 {% set t = L.t %}{% set up = "" %}{% set langpath = "" %}{% include "nav.njk" %}
 {{ content | safe }}
 {% include "footer.njk" %}
-<script src="../js/home3d.js?v={{ build }}" defer></script><script src="../js/chapters.js?v={{ build }}" defer></script><script src="../js/stage.js?v={{ build }}" defer></script>
+<script src="../js/util.js?v={{ build }}" defer></script><script src="../js/home3d.js?v={{ build }}" defer></script><script src="../js/chapters.js?v={{ build }}" defer></script><script src="../js/stage.js?v={{ build }}" defer></script>
 </body></html>

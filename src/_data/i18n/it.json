@@ -951,7 +951,13 @@
     "hint": "Più pannelli? Confrontate il primo numero",
     "offer": "Note legali: offerta scritta (LGPL) del codice sorgente"
   },
+  "ui": {
+    "close": "Chiudi",
+    "chapters": "Capitoli"
+  },
   "rd": {
+    "major": "MAJOR",
+    "version": "Versione",
     "loading": "Caricamento …",
     "failed": "Impossibile caricare i dati. Riprovi più tardi.",
     "nojs": "Questa pagina mostra il contenuto con JavaScript. L'offerta scritta (LGPL) si legge sotto anche senza.",

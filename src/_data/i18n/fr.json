@@ -949,7 +949,13 @@
     "hint": "Plusieurs écrans ? Comparez le premier chiffre", "offer": "Mentions légales : offre écrite (LGPL) pour le code source", "lead": "Les écrans fonctionnent ensemble quand le premier chiffre de leur version est le même, par exemple le 4 de 4.9.0. S’il change et que vous avez plusieurs écrans, mettez-les d’abord tous à jour. Vous lancez cette étape vous-même sur chaque écran.",
     "auto": "Les mises à jour arrivent par le Wi-Fi. Vos écrans peuvent les télécharger et les installer tout seuls : activez « Mise à jour automatique » dans les réglages."
   },
+  "ui": {
+    "close": "Fermer",
+    "chapters": "Chapitres"
+  },
   "rd": {
+    "major": "MAJOR",
+    "version": "Version",
     "loading": "Chargement …",
     "failed": "Les données n'ont pas pu être chargées. Veuillez réessayer plus tard.",
     "nojs": "Cette page affiche son contenu avec JavaScript. Vous pouvez lire l'offre écrite (LGPL) ci-dessous sans lui.",

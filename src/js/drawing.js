@@ -23,10 +23,7 @@
   var DELAY = { back: 0, foot: 0, bufl: 70, cover: 140, bufu: 210, display: 420 };
   var MOVE = 650, FADE = 260, CAMT = 1300;
 
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function clamp(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
+  var ease = gamiq.ease, clamp = gamiq.clamp, lerp = gamiq.lerp, has = gamiq.has;
 
   window.gamiqDrawing = function (stage, reduced) {
     var box = stage.querySelector(".dsvg"), img = stage.querySelector(".dfall");
@@ -36,7 +33,6 @@
     var g3 = null;
     var cur = poseOf(STEPS.length - 1), want = -1, shown = -1, busy = false, token = 0, raf = 0;
 
-    function has(e, n) { return (" " + e.getAttribute("data-step") + " ").indexOf(" " + n + " ") >= 0; }
     function cards(n) { [].forEach.call(stage.querySelectorAll(".co"), function (e) { e.classList.toggle("on", n >= 0 && has(e, n)); }); }
 
     // the pose of a step: z offset (mm) of every kind, the share of each kind in the accent colour, opacity and height of display, rings, sensor mark, the stack (0 one unit, 1 two), the camera

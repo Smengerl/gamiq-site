@@ -1,8 +1,9 @@
 // The bar of a version on the manual page (releases.js calls it once the page is rendered): the keys row (back, stepper, version) and the pills of the notes
 // and of every chapter; a pill scrolls to its part, the pill of the part in view is marked, the box docks under the title bar as a bar of the whole width (site CSS .rbar)
-// and on a phone the keys row slides away while scrolling down. Call: gamiqVersionBar(index, version, items, noManual, secs, ui, el): items = [{ id, title, notes }] and
-// secs = their elements, ui = the texts (rd), el = releases.js's element builder.
-window.gamiqVersionBar = function (index, version, items, noManual, secs, ui, el) {
+// and on a phone the keys row slides away while scrolling down. Call: gamiqVersionBar({ index, version, items, noManual, secs, ui, el, href }): items = [{ id, title, notes }],
+// secs = their elements, ui = the texts (rd), el = releases.js's element builder, href(path, version) = its address builder (it keeps ?data= on localhost).
+window.gamiqVersionBar = function (c) {
+  var index = c.index, version = c.version, ui = c.ui, el = c.el, href = c.href;
   function versionBar() {
     var box = document.querySelector(".rbar"), top = document.querySelector(".rtop"), toc = document.querySelector(".rbar .rtabs");
     if (!box || !top || !toc) return null;
@@ -10,21 +11,21 @@ window.gamiqVersionBar = function (index, version, items, noManual, secs, ui, el
     function key(v, sign, label) {
       if (!v) { var off = el("span", "rb-k rb-off", sign); off.setAttribute("aria-hidden", "true"); return off; }   // no version there: the key stays, greyed out, so the layout does not change
       var a = el("a", "rb-k", sign);
-      a.href = "?v=" + encodeURIComponent(v.version);
+      a.href = href("", v.version);
       a.setAttribute("aria-label", label + " v" + v.version);
       return a;
     }
     var back = el("a", "rb-back", "‹ " + ui.all);
-    back.href = "../updates/";
+    back.href = href("../updates/");
     top.replaceChildren(back, key(index.versions[at + 1], "‹", ui.prev), el("b", "rb-v", "v" + version), key(index.versions[at - 1], "›", ui.next));
     top.setAttribute("role", "navigation");
     top.setAttribute("aria-label", ui.releases);
     var short = JSON.parse(toc.getAttribute("data-short") || "{}"), n = 0;   // every pill has a number, the notes are 1, the chapters go on from 2: the pills that shrink to their number keep their meaning
-    toc.replaceChildren.apply(toc, items.map(function (it) {
+    toc.replaceChildren.apply(toc, c.items.map(function (it) {
       var a = el("a", it.notes ? "nw" : "", [el("i", "", ++n), el("span", "", it.notes ? ui.tab_notes : short[it.id] || it.title)]);
       a.href = "#" + it.id;
       return a;
-    }).concat(noManual ? el("span", "rb-none", ui.nomanual) : []));   // where the chapters would be
+    }).concat(c.noManual ? el("span", "rb-none", ui.nomanual) : []));   // where the chapters would be
     toc.setAttribute("role", "navigation");
     toc.setAttribute("aria-label", ui.notes_for.replace("{v}", version));
     box.hidden = false;
@@ -34,9 +35,8 @@ window.gamiqVersionBar = function (index, version, items, noManual, secs, ui, el
   // On a phone the keys row slides away under the title bar when scrolling down and comes back when scrolling up; the pills stay.
   function scrollPills(toc, secs) {
     var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style;
-    function navh() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0; }
     function hide() { return narrow.matches ? toc.offsetTop - 8 : 0; }   // what the bar hides above the pills when it has slid away
-    function bar() { return navh() + box.offsetHeight - hide(); }
+    function bar() { return gamiq.navh() + box.offsetHeight - hide(); }
     function dock() {   // docked under the title bar the box turns into a bar of the whole width (CSS)
       var on = scrollY > 0 && box.getBoundingClientRect().top <= (parseFloat(getComputedStyle(box).top) || 0) + 1;
       box.classList.toggle("rb-stuck", on);
@@ -50,11 +50,15 @@ window.gamiqVersionBar = function (index, version, items, noManual, secs, ui, el
         scrollTo({ top: secs[i].getBoundingClientRect().top + scrollY - bar() + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
     });
+    var fit = gamiq.fit(toc), shown = -1;   // fit: the row is measured when its width changes and when the marked pill changes, not on every scroll event
     function mark() {
       var cur = 0;
       secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 8) cur = i; });
-      pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-      toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short");
+      if (cur !== shown) {
+        shown = cur;
+        pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        fit();
+      }
       layout();
       dock();
     }
@@ -77,5 +81,5 @@ window.gamiqVersionBar = function (index, version, items, noManual, secs, ui, el
     mark();
   }
   var toc = versionBar();
-  if (toc) scrollPills(toc, secs);
+  if (toc) scrollPills(toc, c.secs);
 };
