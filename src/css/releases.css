@@ -1,0 +1,111 @@
+/* ======================================================================
+ * Manual and release notes, rendered from the raw data of gamiq-releases (src/js/releases.js, #796)
+ * ====================================================================== */
+.rd { color: var(--text); font: var(--fs-16)/1.6 var(--font-ui); max-width: 46em; }
+/* the release pages use the page width like the other pages: the text of a panel too, the items of a chapter sit in columns */
+.rd.rd[data-rd] { max-width: 1120px; }
+.rd[data-rd="manual"] [id] { scroll-margin-top: calc(var(--navh) + var(--rb-h, 64px) + var(--sp-3)); }
+.rd[data-rd="manual"] .rd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); align-items: start; gap: var(--sp-3); }
+.rd * { box-sizing: border-box; }
+.rd p { margin: 0; }
+.rd a { color: var(--accent); }
+.rd code { font-size: var(--fs-13); background: var(--bg); padding: 1px 5px; border-radius: var(--radius); }
+.rd-state { color: var(--muted); }
+.rd-err { color: var(--danger); }
+.rd-fallback { color: var(--muted); font-size: var(--fs-15); margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
+.rd-lead { color: var(--muted); font-size: var(--fs-18); display: flex; flex-direction: column; gap: var(--sp-3); }
+.rd [id] { scroll-margin-top: 112px; }
+.rd-bub { overflow: hidden; }
+.rd-body { padding: var(--sp-4); font-size: var(--fs-15); color: var(--muted); }
+.rd-body > * + *, .rd-it > * + * { margin-top: var(--sp-3); }
+.rd ul { margin: 0; padding: 0; list-style: none; }
+.rd ul li { position: relative; padding-left: var(--sp-4); margin-bottom: var(--sp-1); }
+.rd ul li::before { content: "\2714"; position: absolute; left: 0; color: var(--accent); font-size: var(--fs-12); }
+.rd-sec { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-6); }
+.rd-sh b { font: 800 var(--fs-36)/1.15 var(--font-num); }
+.rd-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.rd-it { padding: var(--sp-3) var(--sp-4); background: var(--surface); border: var(--stroke) solid var(--line); border-radius: var(--radius); font-size: var(--fs-15); color: var(--muted); overflow-wrap: anywhere; }
+.rd-it > b:first-child { display: block; margin-bottom: 2px; color: var(--text); font-size: var(--fs-16); }
+.rd-pics { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
+.rd-gq { position: relative; width: 192px; max-width: 45%; aspect-ratio: 1; }
+.rd-gq svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--raised); stroke: var(--muted); stroke-width: 1.25; stroke-linejoin: round; }
+.rd-gq img { position: absolute; left: 6.5%; top: 6.5%; width: 87%; height: 87%; }
+.rd-chip { display: inline-block; margin: 0 var(--sp-2); padding: 0 var(--sp-2); border: var(--stroke) solid var(--accent); border-radius: var(--radius); font-size: var(--fs-12); font-weight: 600; color: var(--accent); }
+.rd-hint { margin-top: var(--sp-6); }
+.rd-hint .rd-body > b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); color: var(--text); font-size: var(--fs-18); }
+.rd-hint .rd-chip { margin: 0; }
+.rd-foot { margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: var(--stroke) solid var(--line); font-size: var(--fs-14); color: var(--muted); }
+/* the dot of a version in the list and in the timeline: MAJOR large and filled, minor hollow, bugfix small and filled; the newest one glows */
+.rd-row, .rd ul.rd-vtl li { --d: 13px; }
+.rd-row.major, .rd ul.rd-vtl li.major { --d: 17px; }
+.rd-row.patch, .rd ul.rd-vtl li.patch { --d: 7px; }
+.rd-row.major::before, .rd-row.patch::before, .rd ul.rd-vtl li.major::before, .rd ul.rd-vtl li.patch::before { background: var(--accent); }
+.rd-row.now::before, .rd ul.rd-vtl li.now::before { box-shadow: var(--glow-accent), 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+/* the list of versions */
+.rd-tlx { position: relative; padding: var(--sp-2) 0; }
+.rd-tlx::before { content: ""; position: absolute; left: 27px; top: 30px; bottom: 34px; width: var(--stroke); background: var(--line); }
+.rd-row { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-3) var(--sp-4) var(--sp-3) 52px; color: var(--text) !important; text-decoration: none; }
+.rd-row::before { content: ""; position: absolute; left: calc(28px - var(--d) / 2); top: calc(27px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); }
+.rd-row + .rd-row::after { content: ""; position: absolute; left: 52px; right: var(--sp-4); top: 0; border-top: var(--stroke) solid var(--panel-line); }
+.rd-tx { flex: 1; min-width: 0; }
+.rd-tx b { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); }
+.rd-date { margin-left: auto; font-weight: 400; font-size: var(--fs-13); color: var(--muted); }
+.rd-tx small { display: block; min-height: 1.4em; font-size: var(--fs-13); line-height: 1.4; color: var(--muted); }
+.rd-open { flex: none; color: var(--muted); }
+/* a release: the text beside a column with version and the releases it works with; on a phone the column follows the text */
+.rd-cols { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+.rd-cols article { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: var(--sp-4); }
+.rd-cols aside { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: var(--sp-3); }
+.rd article h2 { margin: 0; font-size: clamp(28px, 4.2vw, 48px); line-height: 1.12; overflow-wrap: anywhere; }
+.rd-eyebrow { color: var(--accent); font-size: var(--fs-13); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.rd-only { display: none; }
+.rd-big { font: 800 56px/1 var(--font-num); color: var(--accent); }
+.rd-dt { color: var(--muted); font-size: var(--fs-18); }
+.rd-card { padding: 24px; overflow-wrap: anywhere; }
+.rd-card h3 { margin: 0 0 var(--sp-4); font: 800 var(--fs-28)/1.2 var(--font-num); }
+.rd-tick li { padding-left: 28px; margin-bottom: var(--sp-4); color: var(--muted); font-size: var(--fs-15); }
+.rd-tick li:last-child { margin-bottom: 0; }
+.rd-tick li::before { top: 1px; font-size: var(--fs-15); }
+.rd-tick b { display: block; color: var(--text); font-size: var(--fs-16); }
+.rd ul.rd-vtl { position: relative; }
+.rd-vtl::before { content: ""; position: absolute; left: 8px; top: 22px; bottom: 22px; width: var(--stroke); background: var(--line); }
+.rd ul.rd-vtl li { margin: 0; padding: 0; }
+.rd ul.rd-vtl li::before { content: ""; box-sizing: border-box; position: absolute; left: calc(9px - var(--d) / 2); top: calc(22px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); font-size: 0; }
+/* The bar of a version (notes page and manual page): back and stepper in one row of keys, below it the pills of the notes and of the manual's chapters */
+/* the bar is one panel like the operating panel of the unit: dark ground, the accent line above, it stays under the title bar; no dot grid shows through */
+.rbar { position: sticky; top: var(--navh); z-index: 4; display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-3); padding: var(--sp-3) var(--sp-4); }
+/* docked under the title bar the box becomes a bar of the whole width, made like the title bar: the same material and a strong accent line below with its glow */
+.rbar::before { content: ""; display: none; position: absolute; z-index: -1; top: calc(-1 * var(--rule)); bottom: calc(-1 * var(--stroke)); left: calc(50% - 50vw); width: 100vw; box-sizing: border-box; background: rgba(0, 0, 0, .85); backdrop-filter: blur(8px); border-bottom: var(--rule) solid var(--accent); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 27%, transparent); }
+.rbar.rb-stuck { background: none; border-color: transparent; border-radius: 0; }   /* nothing here changes the size: a change of layout while scrolling would move the page and flip the state */
+.rbar.rb-stuck::before { display: block; }
+html.rb-docked nav { border-bottom-color: var(--line); box-shadow: none; }   /* one strong line: the one under the bar */
+.rbar[hidden] { display: none; }
+.rbar .rtabs { margin: 0; }
+.rtop { display: flex; align-items: center; gap: var(--sp-2); }
+.rb-back, .rb-k { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); min-width: var(--touch); padding: 0 var(--sp-3); border: var(--stroke) solid var(--accent); border-radius: var(--radius); color: var(--accent); font-size: var(--fs-16); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.rb-back { margin-right: auto; border-color: transparent; padding-left: 0; justify-content: flex-start; }
+.rb-k.rb-off { border-color: var(--line); color: var(--muted); opacity: .5; cursor: default; pointer-events: none; }
+.rb-v { min-width: 4.5em; text-align: center; font: 800 var(--fs-18) var(--font-num); color: var(--accent); }
+.rb-back:hover, .rb-k:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.rb-back:focus-visible, .rb-k:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rd-cols + .rd-fallback { margin-top: var(--sp-6); }
+.rb-none { flex: 0 1 auto; min-width: 0; align-self: center; margin-left: var(--sp-2); color: var(--muted); font-size: var(--fs-13); line-height: 1.25; }
+/* a phone: the row of keys slides away under the title bar when scrolling down (the sticky offset moves, the layout does not) and comes back when scrolling up */
+@media(max-width: 640px) {
+  .rbar { padding: var(--sp-2) var(--sp-3); margin-top: var(--sp-3); }
+  .rbar.rb-away { top: calc(var(--navh) - var(--rb-hide, 0px)); }
+  .rbar .rtop { transition: visibility 0s; }
+  .rbar.rb-away .rtop { visibility: hidden; transition: visibility 0s .2s; }   /* when it has slid away nothing of the keys may show at the edge */
+}
+@media(max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .rbar { transition: top .2s; }
+}
+.rd-vtl a { display: inline-flex; align-items: center; min-height: var(--touch); margin-left: 24px; text-decoration: none; color: var(--text); font-size: var(--fs-15); }
+.rd-vtl b { padding: 0 10px; border-radius: 99px; }
+.rd ul.rd-vtl li.cur b { background: var(--accent); color: #000; }
+@media (max-width: 700px) {
+  .rd-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .rd-cols article, .rd-cols aside { grid-column: 1; grid-row: auto; }
+  .rd-only { display: block; }
+  .rd-wide { display: none; }
+}

@@ -119,80 +119,6 @@
     })));
     return sec;
   }
-  // --- the bar of a version: back and stepper (.rtop), then one pill for the notes and one for every chapter of the manual; every pill scrolls to its part of the page ---
-  function versionBar(index, version, items, noManual) {
-    var box = document.querySelector(".rbar"), top = document.querySelector(".rtop"), toc = document.querySelector(".rtabs.toc");
-    if (!box || !top || !toc) return null;
-    var at = index.versions.findIndex(function (v) { return v.version === version; });
-    function key(v, sign, label) {
-      if (!v) { var off = el("span", "rb-k rb-off", sign); off.setAttribute("aria-hidden", "true"); return off; }   // no version there: the key stays, greyed out, so the layout does not change
-      var a = el("a", "rb-k", sign);
-      a.href = "?v=" + encodeURIComponent(v.version);
-      a.setAttribute("aria-label", label + " v" + v.version);
-      return a;
-    }
-    var back = el("a", "rb-back", "‹ " + ui.all);
-    back.href = "../updates/";
-    top.replaceChildren(back, key(index.versions[at + 1], "‹", ui.prev), el("b", "rb-v", "v" + version), key(index.versions[at - 1], "›", ui.next));
-    top.setAttribute("role", "navigation");
-    top.setAttribute("aria-label", ui.releases);
-    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), n = 0;   // every pill has a number, the notes are 1, the chapters go on from 2: the pills that shrink to their number keep their meaning
-    toc.replaceChildren.apply(toc, items.map(function (it) {
-      var a = el("a", it.notes ? "nw" : "", [el("i", "", ++n), el("span", "", it.notes ? ui.tab_notes : short[it.id] || it.title)]);
-      a.href = "#" + it.id;
-      return a;
-    }).concat(noManual ? el("span", "rb-none", ui.nomanual) : []));   // where the chapters would be
-    toc.setAttribute("role", "navigation");
-    toc.setAttribute("aria-label", fmt(ui.notes_for, version));
-    box.hidden = false;
-    return toc;
-  }
-  // a pill scrolls to its part, the pill of the part in view is marked; when the pills do not fit in one row the inactive ones show only their number.
-  // On a phone the keys row slides away under the title bar when scrolling down and comes back when scrolling up; the pills stay.
-  function scrollPills(toc, secs) {
-    var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style;
-    function navh() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0; }
-    function hide() { return narrow.matches ? toc.offsetTop - 8 : 0; }   // what the bar hides above the pills when it has slid away
-    function bar() { return navh() + box.offsetHeight - hide(); }
-    function dock() {   // docked under the title bar the box turns into a bar of the whole width (CSS)
-      var on = scrollY > 0 && box.getBoundingClientRect().top <= (parseFloat(getComputedStyle(box).top) || 0) + 1;
-      box.classList.toggle("rb-stuck", on);
-      document.documentElement.classList.toggle("rb-docked", on);
-    }
-    function layout() { rootStyle.setProperty("--rb-hide", hide() + "px"); rootStyle.setProperty("--rb-h", box.offsetHeight - hide() + "px"); }
-    pills.forEach(function (a, i) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        history.replaceState(null, "", "#" + secs[i].id);
-        scrollTo({ top: secs[i].getBoundingClientRect().top + scrollY - bar() + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      });
-    });
-    function mark() {
-      var cur = 0;
-      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 8) cur = i; });
-      pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-      toc.classList.remove("short"); if (toc.scrollWidth > toc.clientWidth) toc.classList.add("short");
-      layout();
-      dock();
-    }
-    // hysteresis: the keys row slides away after 24 px down and comes back only after 80 px up from the lowest point, so a small jerk or a rubber band does not bring it back
-    var ref = scrollY;
-    function slide() {
-      var y = scrollY;
-      if (!narrow.matches) { box.classList.remove("rb-away"); ref = y; return; }
-      if (box.classList.contains("rb-away")) {
-        if (y > ref) ref = y;
-        else if (ref - y >= 80 || y < 120) { box.classList.remove("rb-away"); ref = y; }
-      } else {
-        if (y < ref) ref = y;
-        else if (y - ref >= 24 && y > 120) { box.classList.add("rb-away"); ref = y; }
-      }
-    }
-    box.addEventListener("focusin", function () { box.classList.remove("rb-away"); });
-    addEventListener("scroll", function () { mark(); slide(); }, { passive: true });
-    addEventListener("resize", function () { mark(); box.classList.remove("rb-away"); });
-    mark();
-  }
   function manual(index) {
     var version = query.get("v") || index.latest;
     if (!index.versions.some(function (v) { return v.version === version; })) return say(ui.unknown);
@@ -210,8 +136,7 @@
         out.push(notice(mr.fallback), el("div", "rd-chapters", chapters));
       }
       show.apply(null, out);
-      var toc = versionBar(index, version, items, !mr);
-      if (toc) scrollPills(toc, secs);
+      window.gamiqVersionBar(index, version, items, !mr, secs, ui, el);
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
     });
   }
