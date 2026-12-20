@@ -7,8 +7,17 @@
   if (!root) return;
   var view = root.dataset.rd, lang = root.dataset.lang, ui = JSON.parse(document.getElementById("rd-ui").textContent);
   var query = new URLSearchParams(location.search), base = root.dataset.base;
-  if (query.get("data") && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) base = query.get("data");
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && query.get("data");
+  if (local) base = local;
   if (base.slice(-1) !== "/") base += "/";
+  // an address of a page of the releases (path, and ?v=version): the ?data= of a local export stays in it
+  function href(path, version) {
+    var q = new URLSearchParams();
+    if (local) q.set("data", local);
+    if (version) q.set("v", version);
+    var qs = q.toString();
+    return path + (qs ? "?" + qs : "");
+  }
   // the notes of a version are the first part of its manual page: an old address updates/?v=X leads there
   if (view === "updates" && query.get("v")) { location.replace("../manual/?" + location.search.slice(1) + location.hash); return; }
   var SCHEMA = 1;
@@ -136,7 +145,7 @@
         out.push(notice(mr.fallback), el("div", "rd-chapters", chapters));
       }
       show.apply(null, out);
-      window.gamiqVersionBar(index, version, items, !mr, secs, ui, el);
+      window.gamiqVersionBar({ index: index, version: version, items: items, noManual: !mr, secs: secs, ui: ui, el: el, href: href });
       if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 100); }
     });
   }
@@ -144,12 +153,12 @@
   // --- the release list and the release notes ---
   function kind(v) { var x = v.split("."); return x[2] !== "0" ? "patch" : x[1] === "0" ? "major" : "minor"; }
   function list(index) {
-    var major = el("div", "rd-bub rd-hint", el("div", "rd-body", [el("b", "", [el("span", "rd-chip", "MAJOR"), " " + root.dataset.hint]), el("p", "", root.dataset.lead)]));
+    var major = el("div", "rd-bub rd-hint", el("div", "rd-body", [el("b", "", [el("span", "rd-chip", ui.major), " " + root.dataset.hint]), el("p", "", root.dataset.lead)]));
     var rows = index.versions.map(function (v, i) {
       var small = el("small", "", ""), a = el("a", "rd-row " + kind(v.version) + (i === 0 ? " now" : ""), [
-        el("span", "rd-tx", [el("b", "", ["v" + v.version, kind(v.version) === "major" ? el("span", "rd-chip", "MAJOR") : null, el("span", "rd-date", v.date)]), small]),
+        el("span", "rd-tx", [el("b", "", ["v" + v.version, kind(v.version) === "major" ? el("span", "rd-chip", ui.major) : null, el("span", "rd-date", v.date)]), small]),
         el("span", "rd-open", "›")]);
-      a.href = "../manual/?v=" + encodeURIComponent(v.version);
+      a.href = href("../manual/", v.version);
       localized(v.version, "notes").then(function (r) { if (r) small.textContent = textOf(r.d.summary); });   // the summaries fill in as they arrive
       return a;
     });
@@ -172,12 +181,12 @@
     var same = index.versions.filter(function (v) { return v.version.split(".")[0] === version.split(".")[0]; });
     var tl = el("ul", "rd-vtl", same.map(function (v) {
       var a = el("a", "", el("b", "", "v" + v.version));
-      a.href = "?v=" + encodeURIComponent(v.version);
+      a.href = href("", v.version);
       if (v.version === version) a.setAttribute("aria-current", "page");
       return el("li", kind(v.version) + (v.version === index.latest ? " now" : "") + (v.version === version ? " cur" : ""), a);
     }));
     var aside = el("aside", "", [
-      el("div", "rd-wide", [el("p", "rd-eyebrow", ui.notes_for.replace("{v}", "").trim() || "Version"), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
+      el("div", "rd-wide", [el("p", "rd-eyebrow", ui.version), el("p", "rd-big", version), el("p", "rd-dt", n.date)]),
       el("p", "rd-eyebrow", ui.works), tl]);
     var article = el("article", "", [el("p", "rd-eyebrow rd-only", fmt(ui.notes_for, version) + " · " + n.date), el("h2", "", textOf(n.summary) + "."),
       intro.length ? el("div", "rd-lead", intro.filter(function (p) { return p.length; }).map(function (p) { return el("p", "", parts(p)); })) : null, quiet ? null : notice(r.fallback)].concat(cards));

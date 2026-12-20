@@ -28,9 +28,7 @@
     var step = -1;
 
     // data-step is one step or, in the technical drawing, a list of steps ("2 3 4 5")
-    function has(e, n) { return (" " + e.getAttribute("data-step") + " ").indexOf(" " + n + " ") >= 0; }
-
-    function mark(sel, n) { [].forEach.call(stage.querySelectorAll(sel), function (e) { e.classList.toggle("on", has(e, n)); }); }
+    function mark(sel, n) { [].forEach.call(stage.querySelectorAll(sel), function (e) { e.classList.toggle("on", gamiq.has(e, n)); }); }
 
     // Technical drawing (drawing.njk, class dt): drawing.js draws the unit; go(n) moves the parts to step n (without script the page shows the picture of the last step).
     var dtc = stage.classList.contains("dt") && window.gamiqDrawing ? window.gamiqDrawing(stage, rm) : null;
@@ -59,7 +57,8 @@
         var cur = anchors.length - 1;
         if (on) {
           cur = 0;
-          anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= parseInt(getComputedStyle(de).getPropertyValue("--navh"), 10) + (innerHeight - parseInt(getComputedStyle(de).getPropertyValue("--navh"), 10)) / 2) cur = i; });
+          var navh = gamiq.navh();
+          anchors.forEach(function (a, i) { if (a.getBoundingClientRect().top <= navh + (innerHeight - navh) / 2) cur = i; });
         }
         setStep(cur);
       }
@@ -67,58 +66,6 @@
   }
 
   var stages = [].slice.call(document.querySelectorAll(".build")).map(makeStage);
-
-  // Lead paragraph of a game type page: "More" unfolds the further paragraphs and goes away (without script they show).
-  var how = document.getElementById("how"), moreBtn = document.querySelector(".more-i");
-  if (how && moreBtn) {
-    how.hidden = true;
-    moreBtn.hidden = false;
-    moreBtn.addEventListener("click", function () { how.hidden = false; moreBtn.hidden = true; moreBtn.setAttribute("aria-expanded", "true"); });
-  }
-
-  // Set-ups and roles of a game type page (.tb, .rs): the buttons switch in place, the page does not scroll.
-  [].forEach.call(document.querySelectorAll(".tb, .rs"), function (tb) {
-    function show(n) {
-      [].forEach.call(tb.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
-      [].forEach.call(tb.querySelectorAll(".stk .v, .sinfo .v, .rstack .v, .rtabs a"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
-    }
-    [].forEach.call(tb.querySelectorAll(".rtabs a"), function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); show(+a.getAttribute("data-step")); fitTabs(); });
-    });
-    tb.classList.add("js");
-    show(0);
-  });
-
-  // A button bar that does not fit in one row shows numbers only, and the title of the active button. Its width changes with the
-  // layout of its chapter (the scroll stage sets in after the first paint), so every bar is watched.
-  function fitTabs() {
-    [].forEach.call(document.querySelectorAll(".rtabs:not(.rbar *)"), function (bar) {
-      bar.classList.remove("short");
-      if (bar.scrollWidth > bar.clientWidth) bar.classList.add("short");
-    });
-  }
-
-  // Pictures of the game type pages open large on a tap (they keep their frame).
-  var zoomable = [].slice.call(document.querySelectorAll(".tb .gq, .tb .dev, .rstack .gq, .rstack .dev"));
-  if (zoomable.length) {
-    var box = document.createElement("dialog");
-    box.className = "zoom";
-    document.body.appendChild(box);
-    box.addEventListener("click", function () { box.close(); });
-    zoomable.forEach(function (el) {
-      el.tabIndex = 0;
-      el.setAttribute("role", "button");
-      function open() {
-        var c = el.cloneNode(true), b = document.createElement("button");
-        c.removeAttribute("tabindex"); c.removeAttribute("role");
-        b.textContent = "×"; b.autofocus = true; b.setAttribute("aria-label", "Close");
-        box.replaceChildren(b, c);
-        box.showModal();
-      }
-      el.addEventListener("click", open);
-      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-    });
-  }
 
   function stageFrame() {
     var on = big.matches && de.classList.contains("snap");
@@ -147,7 +94,7 @@
   if (secs.length > 1) {
     var rail = document.createElement("nav");
     rail.className = "rail";
-    rail.setAttribute("aria-label", "Chapters");
+    rail.setAttribute("aria-label", document.body.dataset.chapters);
     secs.forEach(function (s, i) {
       if (!s.id) s.id = "kap" + i;
       var h = s.querySelector("h1, h2");
@@ -164,8 +111,8 @@
 
   // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
   var foot = document.querySelector("footer");
-  function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); fitTabs(); tile(); onScroll(); }
-  if (window.ResizeObserver) { var ro = new ResizeObserver(fitTabs); [].forEach.call(document.querySelectorAll(".rtabs:not(.rbar *)"), function (b) { ro.observe(b); }); }
+  function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); tile(); onScroll(); }
+  [].forEach.call(document.querySelectorAll(".build .rtabs"), gamiq.fit);   // the bar of the build stage
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);

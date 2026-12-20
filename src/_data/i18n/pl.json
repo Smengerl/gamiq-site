@@ -951,7 +951,13 @@
     "hint": "Kilka wyświetlaczy? Porównajcie pierwszą liczbę",
     "offer": "Informacje prawne: pisemna oferta (LGPL) kodu źródłowego"
   },
+  "ui": {
+    "close": "Zamknij",
+    "chapters": "Rozdziały"
+  },
   "rd": {
+    "major": "MAJOR",
+    "version": "Wersja",
     "loading": "Ładowanie …",
     "failed": "Nie udało się wczytać danych. Spróbuj ponownie później.",
     "nojs": "Ta strona pokazuje treść przy użyciu JavaScriptu. Pisemną ofertę (LGPL) przeczytasz poniżej także bez niego.",

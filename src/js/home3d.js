@@ -18,8 +18,7 @@
   // Two columns: a calm, short flight, the same both ways. The unit moves only SHIFT window widths and fades on the way, so it is gone before it could race over a wide screen.
   var WIDE = window.matchMedia("(min-width: 701px)"), WIDE_MS = 1200, SHIFT = 0.22;
   var sine = function (t) { return (1 - Math.cos(Math.PI * t)) / 2; };
-  var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-  var clamp = function (t) { return t < 0 ? 0 : t > 1 ? 1 : t; };
+  var ease = gamiq.ease, clamp = gamiq.clamp;
 
   // The path of the unit: t = 0 away on the right (before the chapter), t = a at its place behind the text, t = 1 away on the left (after the chapter).
   // a = share of the path up to the place, from the heights of window and chapter.

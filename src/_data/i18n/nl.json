@@ -951,7 +951,13 @@
     "hint": "Meerdere displays? Vergelijk het eerste cijfer",
     "offer": "Juridisch: schriftelijk aanbod (LGPL) van de broncode"
   },
+  "ui": {
+    "close": "Sluiten",
+    "chapters": "Hoofdstukken"
+  },
   "rd": {
+    "major": "MAJOR",
+    "version": "Versie",
     "loading": "Laden …",
     "failed": "De gegevens konden niet worden geladen. Probeer het later opnieuw.",
     "nojs": "Deze pagina toont haar inhoud met JavaScript. Het schriftelijke aanbod (LGPL) kunt u hieronder ook zonder lezen.",
