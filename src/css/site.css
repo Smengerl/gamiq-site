@@ -49,6 +49,12 @@ a {
   color: var(--accent);
 }
 
+/* one focus ring for the keyboard everywhere; the few places that differ say so */
+:focus-visible {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 2px;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -84,7 +90,9 @@ body {
   font-size: var(--fs-16);
 }
 
-.btn.p {
+.btn.p,
+nav .lang-dd .dd-t:active,
+nav .lang-dd .dd-m a:active {
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -218,10 +226,6 @@ nav .links .dd:has([aria-current]) > .dd-t::before {
 
 /* "Game types" drop-down: opens on hover and keyboard focus (and by tap on touch screens, see nav.njk).
    .dd is as high as the header, so the hover area is closed between the link and the menu. */
-.dd {
-  position: relative;
-}
-
 button.dd-t {
   padding: 0;
   border: 0;
@@ -303,18 +307,6 @@ nav .lang-dd:hover .dd-t,
 nav .lang-dd.open .dd-t {
   color: var(--text);
   border-color: var(--accent);
-}
-
-nav .lang-dd .dd-t:active,
-nav .lang-dd .dd-m a:active {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-nav .lang-dd .dd-t:focus-visible,
-nav .lang-dd .dd-m a:focus-visible {
-  outline: var(--stroke) solid var(--accent);
-  outline-offset: 2px;
 }
 
 nav .lang-dd .dd-m {
@@ -663,7 +655,8 @@ h1 {
   letter-spacing: -.01em;
 }
 
-.lead {
+.lead,
+.how p {
   font-size: var(--fs-18);
   color: var(--muted);
   max-width: 34em;
@@ -701,10 +694,6 @@ h1 {
 /* narrow screens: the three phone pages stay in a row, each as wide as its column. The phone frame is a size container, so as a grid item it
    must get its width from the column (width: 100%), not from auto margins: with those it shrinks to nothing and the pictures vanish. */
 @media(max-width: 560px) {
-  .ph3 {
-    gap: var(--sp-3);
-  }
-
   .ph3 .dev {
     width: 100%;
     max-width: 240px;
@@ -714,9 +703,6 @@ h1 {
 }
 
 .ph3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-6);
   max-width: 760px;
 }
 
@@ -839,7 +825,9 @@ h2 {
   font-size: var(--fs-18);
 }
 
-.grid {
+.grid,
+.gt,
+.ph3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--sp-6);
@@ -870,8 +858,6 @@ h2 {
 }
 
 .ic {
-  width: 40px;
-  height: 40px;
   border-radius: 50%;
   border: var(--stroke) solid var(--accent);
   color: var(--accent);
@@ -1067,12 +1053,6 @@ ul.tick li:before {
  * Used by: home-blocks.njk.
  * ====================================================================== */
 
-.gt {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-6);
-}
-
 .gt .card {
   display: flex;
   flex-direction: column;
@@ -1112,7 +1092,6 @@ ul.tick li:before {
   border: var(--stroke) solid var(--line);
   border-radius: 20px;
   filter: var(--bubble-shadow);
-  padding: var(--sp-8) var(--sp-6);
 }
 
 .claim {
@@ -1131,12 +1110,6 @@ ul.tick li:before {
 /* row of --u units, then the hub with the network symbol, then the tablet;
    minmax(0, ...) lets the columns shrink on phones */
 
-@media(max-width: 600px) {
-  .max {
-    padding: var(--sp-6) var(--sp-3);
-  }
-}
-
 /* ======================================================================
  * Roles
  * Panel pictures of the roles of a game type (setup.njk, macro roles).
@@ -1147,10 +1120,6 @@ ul.tick li:before {
 .sx {
   display: flex;
   gap: var(--sp-2);
-}
-
-.sx.w {
-  flex-wrap: wrap;
 }
 
 .sx .gq {
@@ -1252,8 +1221,6 @@ header.pghead {
 /* the whole card is the click target of its title link */
 .go {
   position: relative;
-  display: flex;
-  flex-direction: column;
 }
 
 .go .more {
@@ -1399,7 +1366,6 @@ html.snap {
 }
 
 .rail a:focus-visible {
-  outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
@@ -1433,7 +1399,8 @@ html.snap {
   margin-bottom: var(--sp-4);
 }
 
-.bd .sinfo p {
+.bd .sinfo p,
+.rstack .rt p {
   color: var(--muted);
   margin: 0;
 }
@@ -1457,17 +1424,8 @@ html.snap {
 }
 
 .bd .slot.in {
-  flex-basis: calc(100% / var(--n));
   opacity: 1;
   transform: none;
-}
-
-.bd .dslot.in {
-  flex-basis: min(28%, 150px);
-}
-
-.bd .dslot.in:has(.v.on.tablet) {
-  flex-basis: min(60%, 420px);
 }
 
 .bd .stk {
@@ -1494,16 +1452,11 @@ html.snap {
 
 .bd .gq {
   width: 100%;
-  max-width: 200px;
   margin: 0 auto;
 }
 
 .bd .dev {
   margin: 0 auto;
-}
-
-.bd .v.phone .dev {
-  max-width: 130px;
 }
 
 .bd .hubr {
@@ -1572,12 +1525,7 @@ html.stepped .build .stage {
   height: calc(100svh - var(--navh));
   display: grid;
   grid-template-columns: minmax(0, 1fr);   /* the one-row bar of the roles never widens its chapter */
-  align-content: center;
-}
-
-/* the technical drawing starts at the top like a page head (header.pghead: same padding, same eyebrow and title) */
-html.stepped .dt .stage {
-  align-content: start;
+  align-content: start;   /* the technical drawing starts at the top like a page head (header.pghead: same padding, same eyebrow and title) */
 }
 
 html.stepped .dt .stage > .wrap {
@@ -1671,11 +1619,6 @@ html.stepped .build .sub {
   color: #fff;
 }
 
-.rtabs a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .rtabs a.on {
   color: #fff;
   border-color: var(--accent);
@@ -1691,11 +1634,6 @@ html.stepped .build .sub {
 
 .rstack .v + .v {
   border-top: var(--stroke) solid var(--line);
-}
-
-.rstack .rt p {
-  margin: 0;
-  color: var(--muted);
 }
 
 .rstack .rp .dev {
@@ -1870,10 +1808,6 @@ html.stepped .dt .dsheet .co.on {
   /* while a stage fills the screen, snapping is mandatory: one swipe is one step (chapters.js sets snapstage) */
   html.snapstage {
     scroll-snap-type: y mandatory;
-  }
-
-  html.stepped .build:not(.dt) .sub {
-    display: none;
   }
 
   html.stepped .build h2,
@@ -2057,18 +1991,6 @@ section.rdpage {
   text-decoration: underline;
 }
 
-.more-i:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.how p {
-  font-size: var(--fs-18);
-  color: var(--muted);
-  max-width: 34em;
-  margin: 0 0 var(--sp-6);
-}
-
 .how[hidden] {
   display: none;
 }
@@ -2079,6 +2001,7 @@ section.rdpage {
   display: none;
 }
 
+.sx.w,
 .tb .bd .urow,
 .tb .bd .drow {
   flex-wrap: wrap;

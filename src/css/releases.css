@@ -1,20 +1,19 @@
 /* ======================================================================
  * Manual and release notes, rendered from the raw data of gamiq-releases (src/js/releases.js, #796)
  * ====================================================================== */
-.rd { color: var(--text); font: var(--fs-16)/1.6 var(--font-ui); max-width: 46em; }
+.rd { color: var(--text); font: var(--fs-16)/1.6 var(--font-ui); }
 /* the release pages use the page width like the other pages: the text of a panel too, the items of a chapter sit in columns */
-.rd.rd[data-rd] { max-width: 1120px; }
-.rd[data-rd="manual"] [id] { scroll-margin-top: calc(var(--navh) + var(--rb-h, 64px) + var(--sp-3)); }
-.rd[data-rd="manual"] .rd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); align-items: start; gap: var(--sp-3); }
+.rd { max-width: 1120px; }
+.rd-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22em), 1fr)); align-items: start; gap: var(--sp-3); }
 .rd * { box-sizing: border-box; }
 .rd p { margin: 0; }
 .rd a { color: var(--accent); }
 .rd code { font-size: var(--fs-13); background: var(--bg); padding: 1px 5px; border-radius: var(--radius); }
 .rd-state { color: var(--muted); }
 .rd-err { color: var(--danger); }
-.rd-fallback { color: var(--muted); font-size: var(--fs-15); margin: 0 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
+.rd-fallback { color: var(--muted); font-size: var(--fs-15); padding: var(--sp-3) var(--sp-4); border: var(--stroke) solid var(--line); border-radius: var(--radius); }
 .rd-lead { color: var(--muted); font-size: var(--fs-18); display: flex; flex-direction: column; gap: var(--sp-3); }
-.rd [id] { scroll-margin-top: 112px; }
+.rd [id] { scroll-margin-top: calc(var(--navh) + var(--rb-h, 64px) + var(--sp-3)); }
 .rd-bub { overflow: hidden; }
 .rd-body { padding: var(--sp-4); font-size: var(--fs-15); color: var(--muted); }
 .rd-body > * + *, .rd-it > * + * { margin-top: var(--sp-3); }
@@ -23,7 +22,6 @@
 .rd ul li::before { content: "\2714"; position: absolute; left: 0; color: var(--accent); font-size: var(--fs-12); }
 .rd-sec { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-6); }
 .rd-sh b { font: 800 var(--fs-36)/1.15 var(--font-num); }
-.rd-list { display: flex; flex-direction: column; gap: var(--sp-2); }
 .rd-it { padding: var(--sp-3) var(--sp-4); background: var(--surface); border: var(--stroke) solid var(--line); border-radius: var(--radius); font-size: var(--fs-15); color: var(--muted); overflow-wrap: anywhere; }
 .rd-it > b:first-child { display: block; margin-bottom: 2px; color: var(--text); font-size: var(--fs-16); }
 .rd-pics { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); }
@@ -34,7 +32,7 @@
 .rd-hint { margin-top: var(--sp-6); }
 .rd-hint .rd-body > b { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); color: var(--text); font-size: var(--fs-18); }
 .rd-hint .rd-chip { margin: 0; }
-.rd-foot { margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: var(--stroke) solid var(--line); font-size: var(--fs-14); color: var(--muted); }
+.rd-foot { padding-top: var(--sp-4); border-top: var(--stroke) solid var(--line); font-size: var(--fs-14); color: var(--muted); }
 /* the dot of a version in the list and in the timeline: MAJOR large and filled, minor hollow, bugfix small and filled; the newest one glows */
 .rd-row, .rd ul.rd-vtl li { --d: 13px; }
 .rd-row.major, .rd ul.rd-vtl li.major { --d: 17px; }
@@ -63,9 +61,9 @@
 .rd-dt { color: var(--muted); font-size: var(--fs-18); }
 .rd-card { padding: 24px; overflow-wrap: anywhere; }
 .rd-card h3 { margin: 0 0 var(--sp-4); font: 800 var(--fs-28)/1.2 var(--font-num); }
-.rd-tick li { padding-left: 28px; margin-bottom: var(--sp-4); color: var(--muted); font-size: var(--fs-15); }
+.rd-tick li { color: var(--muted); font-size: var(--fs-15); }
 .rd-tick li:last-child { margin-bottom: 0; }
-.rd-tick li::before { top: 1px; font-size: var(--fs-15); }
+.rd-tick li::before { top: 1px; }
 .rd-tick b { display: block; color: var(--text); font-size: var(--fs-16); }
 .rd ul.rd-vtl { position: relative; }
 .rd-vtl::before { content: ""; position: absolute; left: 8px; top: 22px; bottom: 22px; width: var(--stroke); background: var(--line); }
@@ -87,7 +85,6 @@ html.rb-docked nav { border-bottom-color: var(--line); box-shadow: none; }   /* 
 .rb-k.rb-off { border-color: var(--line); color: var(--muted); opacity: .5; cursor: default; pointer-events: none; }
 .rb-v { min-width: 4.5em; text-align: center; font: 800 var(--fs-18) var(--font-num); color: var(--accent); }
 .rb-back:hover, .rb-k:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
-.rb-back:focus-visible, .rb-k:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rd-cols + .rd-fallback { margin-top: var(--sp-6); }
 .rb-none { flex: 0 1 auto; min-width: 0; align-self: center; margin-left: var(--sp-2); color: var(--muted); font-size: var(--fs-13); line-height: 1.25; }
 /* a phone: the row of keys slides away under the title bar when scrolling down (the sticky offset moves, the layout does not) and comes back when scrolling up */
