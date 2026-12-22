@@ -1,0 +1,14 @@
+{#- Sub page Price: the two variants of a display, the total for one to five displays (src/_data/prices.json), kit, shipping and on-site set-up and the way to an offer (a shop link goes there later).
+   Inputs: pg (t.pg_price of the page language), t, prices, L via P.L.
+   Included from: page.njk (slug "price").
+-#}
+{%- set lang = P.L.lang -%}
+<header class="pghead"><div class="wrap"><div class="eyebrow">{{ pg.eyebrow }}</div><h1 style="font-size:var(--fs-36)">{{ pg.title }}</h1><p class="lead">{{ pg.sub }}</p></div></header>
+<section><div class="wrap"><h2>{{ pg.variants_title }}</h2>
+ <div class="grid reasons">{% for v in pg.variants %}<div class="card"><div class="ic">{{ loop.index }}</div><b>{{ v.t }}</b><p><strong>{% if loop.first %}{{ prices.unit | euro(lang) }}{% else %}+ {{ prices.mains | euro(lang) }}{% endif %}</strong> {{ v.d }}</p></div>{% endfor %}</div></div></section>
+<section class="alt"><div class="wrap"><h2>{{ pg.table_title }}</h2><p class="sub">{{ pg.table_sub }}</p>
+ <table class="ptab"><thead><tr><th scope="col">{{ pg.col_n }}</th><th scope="col">{{ pg.col_discount }}</th><th scope="col">{{ pg.col_usb }}</th><th scope="col">{{ pg.col_mains }}</th></tr></thead>
+ <tbody>{% for n in [1, 2, 3, 4, 5] %}<tr><th scope="row">{{ n }}</th><td>{% if prices.discount[n] %}− {{ prices.discount[n] | euro(lang) }}{% else %}–{% endif %}</td><td>{{ n | price(false, lang) }}</td><td>{{ n | price(true, lang) }}</td></tr>{% endfor %}</tbody></table>
+ <ul class="tick"><li><button type="button" class="note-t" aria-describedby="note-vat">{{ pg.vat_label }} <i aria-hidden="true">ⓘ</i></button><span class="note-tip" id="note-vat" popover>{{ pg.vat_note }}</span></li>{% for x in pg.notes %}<li>{{ x }}</li>{% endfor %}</ul></div></section>
+<section class="alt"><div class="wrap"><h2>{{ pg.more_title }}</h2><div class="grid reasons">{% for x in pg.services %}<div class="card"><div class="ic">{{ loop.index }}</div><b>{{ x.t }}</b><p>{{ x.d }}</p></div>{% endfor %}</div></div></section>
+<section><div class="wrap"><h2>{{ pg.offer_title }}</h2><p class="sub">{{ pg.offer_text }}</p><a class="btn p" href="../#kontakt">{{ pg.offer_btn }}</a></div></section>

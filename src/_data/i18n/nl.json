@@ -8,6 +8,7 @@
   "nav": {
     "types": "Speltypen",
     "hardware": "Het display",
+    "price": "Prijzen",
     "contact": "Contact",
     "manual": "Handleiding",
     "updates": "Updates",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Eerst de antwoorden op veelgestelde vragen: in de handleiding →"
   },
+  "pg_price": {
+    "desc": "Wat de GAMiq-displays kosten: stukprijs, korting, netaansluiting, bouwpakket, verzending en ingebruikname.",
+    "title": "Prijzen",
+    "eyebrow": "Prijzen",
+    "sub": "U kiest hoeveel displays u nodig hebt en hoe ze stroom krijgen.",
+    "variants_title": "Het display",
+    "variants": [
+      {
+        "t": "Basisdisplay",
+        "d": "per display, kant-en-klaar, met stroom via USB. USB-voeding en kabel zijn niet inbegrepen."
+      },
+      {
+        "t": "Netaansluiting",
+        "d": "per display: voor het stopcontact, met een kabel van 2 m."
+      }
+    ],
+    "table_title": "Wat uw opstelling kost",
+    "table_sub": "Totaalprijzen, de korting is er al af.",
+    "col_n": "Displays",
+    "col_discount": "Korting",
+    "col_usb": "met USB-aansluiting",
+    "col_mains": "met netaansluiting",
+    "vat_label": "Geen btw",
+    "vat_note": "Er wordt geen btw vermeld: Duitse regeling voor kleine ondernemers (§ 19 UStG).",
+    "notes": [
+      "Verzendkosten komen erbij.",
+      "Telefoons of tablets voor de bediening zijn niet inbegrepen."
+    ],
+    "more_title": "Ook mogelijk",
+    "services": [
+      {
+        "t": "Bouwpakket",
+        "d": "Om zelf te bouwen, prijs op aanvraag."
+      },
+      {
+        "t": "Verzending",
+        "d": "Wij sturen de displays naar u toe, verzendkosten komen erbij."
+      },
+      {
+        "t": "Ter plaatse",
+        "d": "Levering en ingebruikname in uw zaal, in overleg."
+      }
+    ],
+    "offer_title": "Vraag een offerte aan",
+    "offer_text": "Vertel ons hoeveel displays u nodig hebt en waar ze komen te staan.",
+    "offer_btn": "Neem contact op →"
+  },
   "pg_hardware": {
     "desc": "Hoe het GAMiq-display is opgebouwd, stap voor stap van het lichtpaneel tot de montage.",
     "title": "Het display",
-    "facts_title": "Afmetingen, gewicht en prijs",
-    "facts_text": "U krijgt kant-en-klare displays: lichtvlak van 25,6 × 25,6 cm, ongeveer 2 kg. Een standaardeenheid kost € 200; bij aankoop van meerdere is korting mogelijk. Er wordt geen btw vermeld: Duitse regeling voor kleine ondernemers (§ 19 UStG).",
+    "facts_title": "Afmetingen en gewicht",
+    "facts_text": "U krijgt kant-en-klare displays: lichtvlak van 25,6 × 25,6 cm, ongeveer 2 kg.",
+    "facts_btn": "Naar de prijzen →",
     "open_title": "Zelf bouwen",
     "open_text": "De printbestanden en de stuklijst zijn niet openbaar. We leveren ze op aanvraag voor zelfbouw en reparatie.",
     "open_btn": "Naar contact →",
@@ -918,6 +967,10 @@
     "contact": "Naar het contactformulier →"
   },
   "gamepage": {
+    "price_usb": "met USB-aansluiting",
+    "price_mains": "met netaansluiting",
+    "price_note": "Korting verrekend, excl. verzending, zonder telefoon, tablet, USB-voeding of kabel.",
+    "price_link": "Alle prijzen →",
     "eyebrow": "Speltype",
     "setups_title": "Voorbeeldopstellingen",
     "setups_sub": "Alle apparaten zitten op dezelfde wifi en blijven daarover gelijklopen. De rollen zijn vrij in te stellen en er kan altijd een display bij.",
