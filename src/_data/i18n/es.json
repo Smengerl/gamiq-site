@@ -762,7 +762,7 @@
       },
       {
         "t": "Se lee desde lejos",
-        "d": "Cifras grandes y luminosas, incluso desde el centro del pabellón.",
+        "d": "Cifras grandes y luminosas.",
         "s": "Legible"
       },
       {
@@ -866,7 +866,7 @@
       {
         "t": "Resumen",
         "p": [
-          "El software, los archivos de impresión y las imágenes de GAMiq usan licencias libres. Esta página indica la licencia de cada parte."
+          "El software, los archivos de impresión y las imágenes de GAMiq usan licencias libres. El código fuente, los archivos de impresión y la lista de materiales no se pueden descargar públicamente; los facilitamos a petición. Esta página indica la licencia de cada parte."
         ]
       },
       {
