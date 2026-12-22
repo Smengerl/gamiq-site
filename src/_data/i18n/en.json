@@ -762,7 +762,7 @@
       },
       {
         "t": "Readable from far away",
-        "d": "Large, bright digits, even from mid-hall.",
+        "d": "Large, bright digits.",
         "s": "Readable"
       },
       {
@@ -866,7 +866,7 @@
       {
         "t": "Overview",
         "p": [
-          "GAMiq software, print files and images use free licences. This page lists the licence for each part."
+          "GAMiq software, print files and images use free licences. The source code, print files and bill of materials are not available for public download; we provide them on request. This page lists the licence for each part."
         ]
       },
       {

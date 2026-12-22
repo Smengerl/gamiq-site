@@ -762,7 +762,7 @@
       },
       {
         "t": "Czytelne z daleka",
-        "d": "Duże, jasne cyfry, także ze środka hali.",
+        "d": "Duże, jasne cyfry.",
         "s": "Czytelne"
       },
       {
@@ -866,7 +866,7 @@
       {
         "t": "Przegląd",
         "p": [
-          "Oprogramowanie, pliki do druku i obrazy GAMiq mają wolne licencje. Ta strona podaje licencję każdej części."
+          "Oprogramowanie, pliki do druku i obrazy GAMiq mają wolne licencje. Kodu źródłowego, plików do druku i listy części nie można pobrać publicznie; udostępniamy je na prośbę. Ta strona podaje licencję każdej części."
         ]
       },
       {

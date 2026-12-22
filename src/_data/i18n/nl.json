@@ -762,7 +762,7 @@
       },
       {
         "t": "Van ver leesbaar",
-        "d": "Grote, heldere cijfers, ook vanaf het midden van de hal.",
+        "d": "Grote, heldere cijfers.",
         "s": "Leesbaar"
       },
       {
@@ -866,7 +866,7 @@
       {
         "t": "Overzicht",
         "p": [
-          "Software, printbestanden en afbeeldingen van GAMiq hebben vrije licenties. Deze pagina noemt de licentie van elk onderdeel."
+          "Software, printbestanden en afbeeldingen van GAMiq hebben vrije licenties. De broncode, printbestanden en stuklijst zijn niet openbaar te downloaden; we leveren ze op aanvraag. Deze pagina noemt de licentie van elk onderdeel."
         ]
       },
       {

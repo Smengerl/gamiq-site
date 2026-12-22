@@ -762,7 +762,7 @@
       },
       {
         "t": "Auch von weitem lesbar",
-        "d": "Große, leuchtende Ziffern, sogar aus der Hallenmitte.",
+        "d": "Große, leuchtende Ziffern.",
         "s": "Lesbar"
       },
       {
@@ -866,7 +866,7 @@
       {
         "t": "Überblick",
         "p": [
-          "Software, Druckdateien und Bilder von GAMiq stehen unter freien Lizenzen. Hier steht, welche Lizenz für welchen Teil gilt."
+          "Software, Druckdateien und Bilder von GAMiq stehen unter freien Lizenzen. Quellcode, Druckdateien und Stückliste liegen nicht öffentlich zum Herunterladen, wir geben sie auf Anfrage heraus. Hier steht, welche Lizenz für welchen Teil gilt."
         ]
       },
       {
