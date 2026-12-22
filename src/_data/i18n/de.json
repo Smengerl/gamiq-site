@@ -9,6 +9,7 @@
     "language": "Sprache wählen",
     "types": "Spielarten",
     "hardware": "Hardware",
+    "price": "Preise",
     "contact": "Kontakt",
     "manual": "Anleitung",
     "updates": "Updates",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Vorab Antworten auf häufige Fragen: in der Anleitung →"
   },
+  "pg_price": {
+    "desc": "Was die GAMiq-Anzeigen kosten: Einzelpreis, Mengenrabatt, Netzanschluss, Bausatz, Versand und Inbetriebnahme.",
+    "title": "Preise",
+    "eyebrow": "Preise",
+    "sub": "Sie wählen, wie viele Anzeigen Sie brauchen und wie sie mit Strom versorgt werden.",
+    "variants_title": "Die Anzeige",
+    "variants": [
+      {
+        "t": "Basisanzeige",
+        "d": "je Anzeige, fertig gebaut, mit Strom über USB. USB-Netzteil und Kabel sind nicht enthalten."
+      },
+      {
+        "t": "Netzanschluss",
+        "d": "je Anzeige: für die Steckdose, mit 2 m Kabel."
+      }
+    ],
+    "table_title": "Was Ihr Aufbau kostet",
+    "table_sub": "Gesamtpreise, der Rabatt ist schon abgezogen.",
+    "col_n": "Anzeigen",
+    "col_discount": "Rabatt",
+    "col_usb": "mit USB-Anschluss",
+    "col_mains": "mit Netzanschluss",
+    "vat_label": "Keine MwSt.",
+    "vat_note": "Als Kleinunternehmer weise ich keine Mehrwertsteuer aus (§ 19 UStG).",
+    "notes": [
+      "Versandkosten kommen hinzu.",
+      "Handy oder Tablet zum Bedienen sind nicht enthalten."
+    ],
+    "more_title": "Außerdem möglich",
+    "services": [
+      {
+        "t": "Bausatz",
+        "d": "Zum Selberbauen, Preis auf Anfrage."
+      },
+      {
+        "t": "Versand",
+        "d": "Wir schicken die Anzeigen zu Ihnen, die Versandkosten kommen hinzu."
+      },
+      {
+        "t": "Vor Ort",
+        "d": "Auslieferung und Inbetriebnahme in Ihrer Halle, nach Vereinbarung."
+      }
+    ],
+    "offer_title": "Angebot anfragen",
+    "offer_text": "Sagen Sie uns, wie viele Anzeigen Sie brauchen und wo sie stehen sollen.",
+    "offer_btn": "Kontakt aufnehmen →"
+  },
   "pg_hardware": {
     "desc": "Wie die GAMiq-Anzeige aufgebaut ist, Schritt für Schritt von der Leuchtfläche bis zur Aufhängung.",
     "title": "Die Anzeige",
-    "facts_title": "Maße, Gewicht und Preis",
-    "facts_text": "Sie erhalten fertig gebaute Anzeigen: Leuchtfeld 25,6 × 25,6 cm, rund 2 kg. Eine Standardeinheit kostet 200 €, beim Kauf mehrerer ist ein Rabatt möglich. Als Kleinunternehmer weise ich keine Mehrwertsteuer aus (§ 19 UStG).",
+    "facts_title": "Maße und Gewicht",
+    "facts_text": "Sie erhalten fertig gebaute Anzeigen: Leuchtfeld 25,6 × 25,6 cm, rund 2 kg.",
+    "facts_btn": "Zu den Preisen →",
     "open_title": "Selbst bauen",
     "open_text": "Druckdateien und Stückliste sind nicht öffentlich verfügbar. Für Selbstbau und Reparaturen geben wir sie auf Anfrage heraus.",
     "open_btn": "Zum Kontakt →",
@@ -918,6 +967,10 @@
     "contact": "Zum Kontaktformular →"
   },
   "gamepage": {
+    "price_usb": "mit USB-Anschluss",
+    "price_mains": "mit Netzanschluss",
+    "price_note": "Rabatt abgezogen, zzgl. Versand, ohne Handy, Tablet, USB-Netzteil und -Kabel.",
+    "price_link": "Alle Preise →",
     "eyebrow": "Spielart",
     "setups_title": "Beispielaufbauten",
     "setups_sub": "Alle Anzeigen und Handys sind im selben WLAN und bleiben darüber im Gleichtakt. Die Rollen sind frei einstellbar, eine Anzeige lässt sich jederzeit ergänzen.",

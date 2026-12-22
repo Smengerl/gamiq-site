@@ -8,6 +8,7 @@
   "nav": {
     "types": "Tipi di gioco",
     "hardware": "Il pannello",
+    "price": "Prezzi",
     "contact": "Contatti",
     "manual": "Manuale",
     "updates": "Aggiornamenti",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Prima, le risposte alle domande frequenti: nel manuale →"
   },
+  "pg_price": {
+    "desc": "Quanto costano i display GAMiq: prezzo unitario, sconto, allacciamento alla rete, kit, spedizione e messa in funzione.",
+    "title": "Prezzi",
+    "eyebrow": "Prezzi",
+    "sub": "Scegliete quanti display vi servono e come alimentarli.",
+    "variants_title": "Il display",
+    "variants": [
+      {
+        "t": "Display base",
+        "d": "per display, già montato, alimentato via USB. Alimentatore e cavo USB non sono inclusi."
+      },
+      {
+        "t": "Allacciamento alla rete",
+        "d": "per display: per la presa di corrente, con cavo di 2 m."
+      }
+    ],
+    "table_title": "Quanto costa il vostro allestimento",
+    "table_sub": "Prezzi totali, sconto già detratto.",
+    "col_n": "Display",
+    "col_discount": "Sconto",
+    "col_usb": "con attacco USB",
+    "col_mains": "con allacciamento alla rete",
+    "vat_label": "Senza IVA",
+    "vat_note": "IVA non esposta: regime tedesco delle piccole imprese (§ 19 UStG).",
+    "notes": [
+      "Le spese di spedizione sono a parte.",
+      "Telefoni o tablet per i comandi non sono inclusi."
+    ],
+    "more_title": "Possibile anche",
+    "services": [
+      {
+        "t": "Kit",
+        "d": "Da montare da soli, prezzo su richiesta."
+      },
+      {
+        "t": "Spedizione",
+        "d": "Vi spediamo i display, spese di spedizione a parte."
+      },
+      {
+        "t": "Sul posto",
+        "d": "Consegna e messa in funzione nella vostra palestra, su accordo."
+      }
+    ],
+    "offer_title": "Chiedete un’offerta",
+    "offer_text": "Diteci quanti display vi servono e dove saranno collocati.",
+    "offer_btn": "Contattateci →"
+  },
   "pg_hardware": {
     "desc": "Come è fatto il pannello GAMiq, passo dopo passo dal pannello luminoso al montaggio.",
     "title": "Il pannello",
-    "facts_title": "Misure, peso e prezzo",
-    "facts_text": "Ricevete display già montati: superficie luminosa di 25,6 × 25,6 cm, circa 2 kg. Un’unità standard costa 200 €; per più unità è possibile uno sconto. IVA non esposta: regime tedesco delle piccole imprese (§ 19 UStG).",
+    "facts_title": "Misure e peso",
+    "facts_text": "Ricevete display già montati: superficie luminosa di 25,6 × 25,6 cm, circa 2 kg.",
+    "facts_btn": "Vedi i prezzi →",
     "open_title": "Costruitelo da voi",
     "open_text": "I file di stampa e la distinta dei materiali non sono pubblici. Li forniamo su richiesta per costruire e riparare.",
     "open_btn": "Ai contatti →",
@@ -918,6 +967,10 @@
     "contact": "Al modulo di contatto →"
   },
   "gamepage": {
+    "price_usb": "con attacco USB",
+    "price_mains": "con allacciamento alla rete",
+    "price_note": "Sconto detratto, spedizione esclusa, senza telefono, tablet, alimentatore o cavo USB.",
+    "price_link": "Tutti i prezzi →",
     "eyebrow": "Tipo di gioco",
     "setups_title": "Esempi di allestimento",
     "setups_sub": "Tutti gli apparecchi sono sullo stesso Wi-Fi e restano sincronizzati. I ruoli si assegnano liberamente e si può aggiungere un pannello in qualsiasi momento.",

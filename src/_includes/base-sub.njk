@@ -16,6 +16,6 @@
 <script src="../../js/util.js?v={{ build }}" defer></script>
 {% if P.slug == "hardware" %}<script src="../../js/drawing.js?v={{ build }}" defer></script>
 {% endif %}{% if P.slug == "manual" or P.slug == "updates" %}{% if P.slug == "manual" %}<script src="../../js/release-bar.js?v={{ build }}" defer></script>{% endif %}<script src="../../js/releases.js?v={{ build }}" defer></script>
-{% endif %}{% if P.gi != null %}<script src="../../js/game.js?v={{ build }}" defer></script>{% endif %}{% if P.gi != null or P.slug == "manual" or P.slug == "updates" %}<script src="../../js/note.js?v={{ build }}" defer></script>
+{% endif %}{% if P.gi != null %}<script src="../../js/game.js?v={{ build }}" defer></script>{% endif %}{% if P.gi != null or P.slug == "price" or P.slug == "manual" or P.slug == "updates" %}<script src="../../js/note.js?v={{ build }}" defer></script>
 {% endif %}<script src="../../js/chapters.js?v={{ build }}" defer></script>
 </body></html>

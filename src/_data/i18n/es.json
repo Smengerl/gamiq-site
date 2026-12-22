@@ -8,6 +8,7 @@
   "nav": {
     "types": "Tipos de juego",
     "hardware": "La pantalla",
+    "price": "Precios",
     "contact": "Contacto",
     "manual": "Manual",
     "updates": "Actualizaciones",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Antes, las respuestas a las preguntas habituales: en el manual →"
   },
+  "pg_price": {
+    "desc": "Cuánto cuestan las pantallas GAMiq: precio por unidad, descuento, conexión a la red, kit, envío y puesta en marcha.",
+    "title": "Precios",
+    "eyebrow": "Precios",
+    "sub": "Usted elige cuántas pantallas necesita y cómo se alimentan.",
+    "variants_title": "La pantalla",
+    "variants": [
+      {
+        "t": "Pantalla básica",
+        "d": "por pantalla, ya montada, alimentada por USB. No incluye cargador ni cable USB."
+      },
+      {
+        "t": "Conexión a la red",
+        "d": "por pantalla: para el enchufe, con cable de 2 m."
+      }
+    ],
+    "table_title": "Lo que cuesta su montaje",
+    "table_sub": "Precios totales, con el descuento ya aplicado.",
+    "col_n": "Pantallas",
+    "col_discount": "Descuento",
+    "col_usb": "con conexión USB",
+    "col_mains": "con conexión a la red",
+    "vat_label": "Sin IVA",
+    "vat_note": "No se indica IVA por tratarse de un pequeño empresario (§ 19 UStG, ley alemana del IVA).",
+    "notes": [
+      "Los gastos de envío se suman aparte.",
+      "No incluye móviles ni tabletas para el manejo."
+    ],
+    "more_title": "También es posible",
+    "services": [
+      {
+        "t": "Kit",
+        "d": "Para montarlo usted, precio a consultar."
+      },
+      {
+        "t": "Envío",
+        "d": "Le enviamos las pantallas, con gastos de envío aparte."
+      },
+      {
+        "t": "En su sala",
+        "d": "Entrega y puesta en marcha en su pabellón, previo acuerdo."
+      }
+    ],
+    "offer_title": "Pida un presupuesto",
+    "offer_text": "Díganos cuántas pantallas necesita y dónde irán.",
+    "offer_btn": "Contactar →"
+  },
   "pg_hardware": {
     "desc": "Cómo está hecha la pantalla GAMiq, paso a paso desde el panel luminoso hasta el montaje.",
     "title": "La pantalla",
-    "facts_title": "Medidas, peso y precio",
-    "facts_text": "Recibe pantallas ya montadas: superficie luminosa de 25,6 × 25,6 cm, unos 2 kg. Una unidad estándar cuesta 200 €; al comprar varias es posible un descuento. No se indica IVA por tratarse de un pequeño empresario (§ 19 UStG, ley alemana del IVA).",
+    "facts_title": "Medidas y peso",
+    "facts_text": "Recibe pantallas ya montadas: superficie luminosa de 25,6 × 25,6 cm, unos 2 kg.",
+    "facts_btn": "Ver los precios →",
     "open_title": "Constrúyala usted",
     "open_text": "Los archivos de impresión y la lista de materiales no son públicos. Los facilitamos bajo petición para construir y reparar.",
     "open_btn": "Ir a contacto →",
@@ -918,6 +967,10 @@
     "contact": "Ir al formulario de contacto →"
   },
   "gamepage": {
+    "price_usb": "con conexión USB",
+    "price_mains": "con conexión a la red",
+    "price_note": "Descuento aplicado, más envío, sin móvil, tableta, cargador ni cable USB.",
+    "price_link": "Todos los precios →",
     "eyebrow": "Tipo de juego",
     "setups_title": "Ejemplos de montaje",
     "setups_sub": "Todos los aparatos están en el mismo Wi-Fi y van sincronizados. Las funciones se asignan libremente y se puede añadir una pantalla en cualquier momento.",

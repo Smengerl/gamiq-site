@@ -8,6 +8,7 @@
   "nav": {
     "types": "Rodzaje gier",
     "hardware": "Wyświetlacz",
+    "price": "Ceny",
     "contact": "Kontakt",
     "manual": "Instrukcja",
     "updates": "Aktualizacje",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Najpierw odpowiedzi na częste pytania: w instrukcji →"
   },
+  "pg_price": {
+    "desc": "Ile kosztują wyświetlacze GAMiq: cena za sztukę, rabat, zasilanie sieciowe, zestaw, wysyłka i uruchomienie.",
+    "title": "Ceny",
+    "eyebrow": "Ceny",
+    "sub": "Wybieracie, ilu wyświetlaczy potrzebujecie i jak mają być zasilane.",
+    "variants_title": "Wyświetlacz",
+    "variants": [
+      {
+        "t": "Wyświetlacz podstawowy",
+        "d": "za wyświetlacz, gotowy, zasilany przez USB. Zasilacz USB i kabel nie są w zestawie."
+      },
+      {
+        "t": "Zasilanie sieciowe",
+        "d": "za wyświetlacz: do gniazdka, z kablem 2 m."
+      }
+    ],
+    "table_title": "Ile kosztuje Wasz zestaw",
+    "table_sub": "Ceny łączne, rabat jest już odliczony.",
+    "col_n": "Wyświetlacze",
+    "col_discount": "Rabat",
+    "col_usb": "ze złączem USB",
+    "col_mains": "z zasilaniem sieciowym",
+    "vat_label": "Bez VAT",
+    "vat_note": "Bez wykazanego VAT: niemieckie zwolnienie dla małych przedsiębiorców (§ 19 UStG).",
+    "notes": [
+      "Koszty wysyłki są doliczane.",
+      "Telefony i tablety do obsługi nie są w cenie."
+    ],
+    "more_title": "Możliwe także",
+    "services": [
+      {
+        "t": "Zestaw do montażu",
+        "d": "Do samodzielnego złożenia, cena na zapytanie."
+      },
+      {
+        "t": "Wysyłka",
+        "d": "Wysyłamy wyświetlacze do Was, koszty wysyłki są doliczane."
+      },
+      {
+        "t": "Na miejscu",
+        "d": "Dostawa i uruchomienie w Waszej hali, po uzgodnieniu."
+      }
+    ],
+    "offer_title": "Poproście o ofertę",
+    "offer_text": "Napiszcie, ilu wyświetlaczy potrzebujecie i gdzie mają stanąć.",
+    "offer_btn": "Kontakt →"
+  },
   "pg_hardware": {
     "desc": "Jak zbudowany jest wyświetlacz GAMiq, krok po kroku od panelu świetlnego po montaż.",
     "title": "Wyświetlacz",
-    "facts_title": "Wymiary, waga i cena",
-    "facts_text": "Otrzymujecie gotowe wyświetlacze: świecące pole 25,6 × 25,6 cm, około 2 kg. Standardowa jednostka kosztuje 200 €; przy zakupie kilku możliwy jest rabat. Bez wykazanego VAT: niemieckie zwolnienie dla małych przedsiębiorców (§ 19 UStG).",
+    "facts_title": "Wymiary i waga",
+    "facts_text": "Otrzymujecie gotowe wyświetlacze: świecące pole 25,6 × 25,6 cm, około 2 kg.",
+    "facts_btn": "Zobacz ceny →",
     "open_title": "Zbudujcie sami",
     "open_text": "Pliki do druku i lista części nie są publiczne. Udostępniamy je na prośbę do budowy i napraw.",
     "open_btn": "Do kontaktu →",
@@ -918,6 +967,10 @@
     "contact": "Do formularza kontaktowego →"
   },
   "gamepage": {
+    "price_usb": "ze złączem USB",
+    "price_mains": "z zasilaniem sieciowym",
+    "price_note": "Po rabacie, plus wysyłka, bez telefonu, tabletu, zasilacza i kabla USB.",
+    "price_link": "Wszystkie ceny →",
     "eyebrow": "Rodzaj gry",
     "setups_title": "Przykładowe zestawy",
     "setups_sub": "Wszystkie urządzenia są w tej samej sieci Wi-Fi i przez nią pracują równo. Role ustawia się dowolnie, a wyświetlacz można dołożyć w każdej chwili.",

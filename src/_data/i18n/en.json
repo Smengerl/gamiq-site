@@ -9,6 +9,7 @@
     "language": "choose language",
     "types": "Game types",
     "hardware": "Hardware",
+    "price": "Prices",
     "contact": "Contact",
     "manual": "Manual",
     "updates": "Updates",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "Answers to common questions first: in the manual →"
   },
+  "pg_price": {
+    "desc": "What GAMiq displays cost: unit price, quantity discount, mains connection, kit, shipping and on-site set-up.",
+    "title": "Prices",
+    "eyebrow": "Prices",
+    "sub": "You choose how many displays you need and how they are powered.",
+    "variants_title": "The display",
+    "variants": [
+      {
+        "t": "Basic display",
+        "d": "per display, ready built, powered over USB. A USB power supply and cable are not included."
+      },
+      {
+        "t": "Mains connection",
+        "d": "per display: for a wall socket, with a 2 m cable."
+      }
+    ],
+    "table_title": "What your set-up costs",
+    "table_sub": "Total prices, the discount is already taken off.",
+    "col_n": "Displays",
+    "col_discount": "Discount",
+    "col_usb": "with USB connection",
+    "col_mains": "with mains connection",
+    "vat_label": "No VAT",
+    "vat_note": "No VAT is shown, as the seller is a small business (§ 19 UStG, German VAT Act).",
+    "notes": [
+      "Shipping costs are extra.",
+      "Phones or tablets for operating are not included."
+    ],
+    "more_title": "Also possible",
+    "services": [
+      {
+        "t": "Kit",
+        "d": "To build yourself, price on request."
+      },
+      {
+        "t": "Shipping",
+        "d": "We send the displays to you, shipping costs are extra."
+      },
+      {
+        "t": "On site",
+        "d": "Delivery and set-up in your hall, by arrangement."
+      }
+    ],
+    "offer_title": "Ask for an offer",
+    "offer_text": "Tell us how many displays you need and where they will stand.",
+    "offer_btn": "Get in touch →"
+  },
   "pg_hardware": {
     "desc": "How the GAMiq display is built, step by step from the lit panel to the mounting.",
     "title": "The display",
-    "facts_title": "Size, weight and price",
-    "facts_text": "You get ready-built displays: a 25.6 × 25.6 cm lit face, about 2 kg. A standard unit costs €200; a discount is possible when you buy several. No VAT is shown, as the seller is a small business (§ 19 UStG, German VAT Act).",
+    "facts_title": "Size and weight",
+    "facts_text": "You get ready-built displays: a 25.6 × 25.6 cm lit face, about 2 kg.",
+    "facts_btn": "See the prices →",
     "open_title": "Build it yourself",
     "open_text": "The print files and bill of materials are not publicly available. We provide them on request for self-building and repairs.",
     "open_btn": "To the contact →",
@@ -918,6 +967,10 @@
     "contact": "To the contact form →"
   },
   "gamepage": {
+    "price_usb": "with USB connection",
+    "price_mains": "with mains connection",
+    "price_note": "Discount taken off, plus shipping, without phone, tablet, USB power supply or cable.",
+    "price_link": "All prices →",
     "eyebrow": "Game type",
     "setups_title": "Example set-ups",
     "setups_sub": "All units and devices sit on the same Wi-Fi and stay in sync over it. The roles are freely set, and a display can be added at any time.",

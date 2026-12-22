@@ -9,6 +9,7 @@
     "language": "choisir la langue",
     "types": "Types de jeu",
     "hardware": "Matériel",
+    "price": "Tarifs",
     "contact": "Contact",
     "manual": "Manuel",
     "updates": "Mises à jour",
@@ -736,11 +737,59 @@
     "address": "gerlx.studio@gmail.com",
     "faq": "D’abord les réponses aux questions courantes : dans le manuel →"
   },
+  "pg_price": {
+    "desc": "Le prix des afficheurs GAMiq : prix unitaire, remise, raccordement secteur, kit, expédition et mise en service.",
+    "title": "Tarifs",
+    "eyebrow": "Tarifs",
+    "sub": "Vous choisissez le nombre d’afficheurs et leur alimentation.",
+    "variants_title": "L’afficheur",
+    "variants": [
+      {
+        "t": "Afficheur de base",
+        "d": "par afficheur, prêt à l’emploi, alimenté par USB. Le bloc d’alimentation USB et le câble ne sont pas inclus."
+      },
+      {
+        "t": "Raccordement secteur",
+        "d": "par afficheur : pour la prise murale, avec un câble de 2 m."
+      }
+    ],
+    "table_title": "Le prix de votre installation",
+    "table_sub": "Prix totaux, remise déjà déduite.",
+    "col_n": "Afficheurs",
+    "col_discount": "Remise",
+    "col_usb": "avec prise USB",
+    "col_mains": "avec raccordement secteur",
+    "vat_label": "Sans TVA",
+    "vat_note": "TVA non mentionnée, régime allemand des petites entreprises (§ 19 UStG).",
+    "notes": [
+      "Les frais d’expédition s’ajoutent.",
+      "Les téléphones ou tablettes de commande ne sont pas inclus."
+    ],
+    "more_title": "Également possible",
+    "services": [
+      {
+        "t": "Kit",
+        "d": "À monter vous-même, prix sur demande."
+      },
+      {
+        "t": "Expédition",
+        "d": "Nous vous envoyons les afficheurs, frais d’expédition en sus."
+      },
+      {
+        "t": "Sur place",
+        "d": "Livraison et mise en service dans votre salle, sur accord."
+      }
+    ],
+    "offer_title": "Demandez une offre",
+    "offer_text": "Dites-nous combien d’afficheurs il vous faut et où ils seront placés.",
+    "offer_btn": "Nous contacter →"
+  },
   "pg_hardware": {
     "desc": "Comment l’écran GAMiq est construit, étape par étape, du panneau lumineux à la fixation.",
     "title": "L’écran",
-    "facts_title": "Dimensions, poids et prix",
-    "facts_text": "Vous recevez des afficheurs prêts à l’emploi : surface lumineuse de 25,6 × 25,6 cm, environ 2 kg. Une unité standard coûte 200 € ; une remise est possible à partir de plusieurs unités. TVA non mentionnée, régime allemand des petites entreprises (§ 19 UStG).",
+    "facts_title": "Dimensions et poids",
+    "facts_text": "Vous recevez des afficheurs prêts à l’emploi : surface lumineuse de 25,6 × 25,6 cm, environ 2 kg.",
+    "facts_btn": "Voir les tarifs →",
     "open_title": "Le construire soi-même",
     "open_text": "Les fichiers d’impression et la nomenclature ne sont pas publics. Nous les fournissons sur demande pour l’autoconstruction et les réparations.",
     "open_btn": "Vers le contact →",
@@ -918,6 +967,10 @@
     "contact": "Vers le formulaire de contact →"
   },
   "gamepage": {
+    "price_usb": "avec prise USB",
+    "price_mains": "avec raccordement secteur",
+    "price_note": "Remise déduite, hors expédition, sans téléphone, tablette, alimentation ni câble USB.",
+    "price_link": "Tous les tarifs →",
     "eyebrow": "Type de jeu",
     "setups_title": "Exemples d’installation",
     "setups_sub": "Tous les appareils sont sur le même Wi-Fi et restent synchronisés par lui. Les rôles se règlent librement et un écran peut être ajouté à tout moment.",
