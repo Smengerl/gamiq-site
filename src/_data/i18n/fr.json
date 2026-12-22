@@ -739,6 +739,8 @@
   "pg_hardware": {
     "desc": "Comment l’écran GAMiq est construit, étape par étape, du panneau lumineux à la fixation.",
     "title": "L’écran",
+    "facts_title": "Dimensions, poids et prix",
+    "facts_text": "Vous recevez des afficheurs prêts à l’emploi : surface lumineuse de 25,6 × 25,6 cm, environ 2 kg. Une unité standard coûte 200 € ; une remise est possible à partir de plusieurs unités. TVA non mentionnée, régime allemand des petites entreprises (§ 19 UStG).",
     "open_title": "Le construire soi-même",
     "open_text": "Les fichiers d’impression et la nomenclature ne sont pas publics. Nous les fournissons sur demande pour l’autoconstruction et les réparations.",
     "open_btn": "Vers le contact →",
@@ -762,7 +764,7 @@
       },
       {
         "t": "Lisible de loin",
-        "d": "Grands chiffres lumineux.",
+        "d": "Bien placés, lisibles de partout sur le terrain : au basket, un chronomètre des tirs de chaque côté, score et temps de jeu au milieu.",
         "s": "Lisible"
       },
       {
@@ -885,7 +887,7 @@
         "t": "Offre écrite (LGPL)",
         "p": [
           "Le texte anglais ci-dessous est le texte juridiquement contraignant.",
-          "This GAMiq unit contains libraries under the GNU Lesser General Public License (Arduino core for the ESP32: LGPL-2.1 or later), linked statically. For at least three years after you received this firmware, the owner provides on written request, for no more than the cost of providing it, the object files of the application, the link script and a recipe, so that you can relink it with a changed version of these libraries and install it on your unit (RELINK.md). Ask through the issues of https://github.com/Smengerl/gamiq-releases. The GAMiq firmware itself is free software under the GNU General Public License, version 3 or later. For the same three years the owner provides on request, the same way and at no more than the cost of providing it, the complete corresponding source of the version you received."
+          "This GAMiq unit contains libraries under the GNU Lesser General Public License (Arduino core for the ESP32: LGPL-2.1 or later), linked statically. For at least three years after you received this firmware, the owner provides on written request, for no more than the cost of providing it, the object files of the application, the link script and a recipe, so that you can relink it with a changed version of these libraries and install it on your unit (RELINK.md). Ask through the contact form at https://smengerl.github.io/gamiq-site/en/#kontakt. The GAMiq firmware itself is free software under the GNU General Public License, version 3 or later. For the same three years the owner provides on request, the same way and at no more than the cost of providing it, the complete corresponding source of the version you received."
         ]
       },
       {
