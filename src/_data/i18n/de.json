@@ -11,7 +11,7 @@
     "hardware": "Hardware",
     "price": "Preise",
     "contact": "Kontakt",
-    "manual": "Anleitung",
+    "manual": "Handbuch",
     "updates": "Updates",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
@@ -77,7 +77,7 @@
       },
       {
         "t": "Erweiterbar bis fünf Anzeigen",
-        "d": "Schon eine Einheit reicht für Grundfunktionen, erweiterbar nach Ihrem Bedarf."
+        "d": "Schon eine Anzeige reicht für Grundfunktionen, erweiterbar nach Ihrem Bedarf."
       },
       {
         "t": "Jede Anzeige kann alles",
@@ -735,7 +735,7 @@
     "btn": "E-Mail vorbereiten",
     "subject": "Anfrage GAMiq",
     "address": "gerlx.studio@gmail.com",
-    "faq": "Vorab Antworten auf häufige Fragen: in der Anleitung →"
+    "faq": "Vorab Antworten auf häufige Fragen: im Handbuch →"
   },
   "pg_price": {
     "desc": "Was die GAMiq-Anzeigen kosten: Einzelpreis, Mengenrabatt, Netzanschluss, Bausatz, Versand und Inbetriebnahme.",
@@ -985,7 +985,7 @@
   },
   "pg_manual": {
     "desc": "Neuerungen und Handbuch zu jeder Version von GAMiq: aufbauen, die Anzeige einrichten und Hilfe finden, wenn etwas nicht klappt.",
-    "title": "Anleitung",
+    "title": "Handbuch",
     "head": "GAMiq Handbuch",
     "lead": "Hier finden Sie zu jeder Version von GAMiq die Neuerungen und das Handbuch: aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy.",
     "short": {
@@ -1016,7 +1016,7 @@
     "nojs": "Diese Seite zeigt ihren Inhalt mit JavaScript. Das Schriftliche Angebot (LGPL) lesen Sie unten auch ohne.",
     "fallback": "Dieser Text liegt noch nicht in Ihrer Sprache vor und steht auf Englisch da.",
     "notes_for": "Version {v}",
-    "nomanual": "Zu dieser Version gibt es keine Anleitung.",
+    "nomanual": "Zu dieser Version gibt es kein Handbuch.",
     "tab_notes": "Neuerungen",
     "prev": "Vorherige Version",
     "next": "Nächste Version",

@@ -213,7 +213,7 @@
           },
           {
             "name": "Maxi",
-            "d": "Pięć urządzeń: zegar akcji przy każdym koszu, punkty obu drużyn i czas gry pośrodku. Stolik może używać do trzech telefonów.",
+            "d": "Pięć wyświetlaczy: zegar akcji przy każdym koszu, punkty obu drużyn i czas gry pośrodku. Stolik może używać do trzech telefonów.",
             "claim": "5 GAMiq + 3 telefony"
           }
         ],
@@ -621,7 +621,7 @@
         "title": "Judo",
         "sub": "Na turnieje klubowe, mistrzostwa i treningi: jeden wyświetlacz na matę, gdy toczy się wiele walk naraz, lub kilka na dużą scenę.",
         "how": [
-          "W dniu turnieju liczy się każda mata: jeden wyświetlacz i jeden telefon to już pełny stolik sędziowski. Kilka mat działa niezależnie w tej samej sieci Wi-Fi. Na finały i wieczory drużynowe te same urządzenia łączycie w jedną dużą tablicę, do pięciu na czas, punkty i stronę każdego zawodnika.",
+          "W dniu turnieju liczy się każda mata: jeden wyświetlacz i jeden telefon to już pełny stolik sędziowski. Kilka mat działa niezależnie w tej samej sieci Wi-Fi. Na finały i wieczory drużynowe te same wyświetlacze łączycie w jedną dużą tablicę, do pięciu na czas, punkty i stronę każdego zawodnika.",
           "Wasze przepisy są wbudowane: IJF lub DJB U18, U15, U13 i U11 jednym dotknięciem, a czas walki, Golden Score, Yuko i limit Shido można dostosować do własnych zawodów. GAMiq sam przyznaje punkty za trzymanie, więc stolik patrzy na zawodników. Obsługa w przeglądarce, bez aplikacji, ze znanymi japońskimi terminami."
         ],
         "setups": [
@@ -718,7 +718,7 @@
       "Wymiana zepsutych części zamiast zakupu nowych",
       "Z logo Waszego klubu"
     ],
-    "alt": "Widok rozstrzelony urządzenia GAMiq: tylna pokrywa, rama, narożniki, amortyzatory, osłony narożników i nóżki",
+    "alt": "Widok rozstrzelony wyświetlacza GAMiq: tylna pokrywa, rama, narożniki, amortyzatory, osłony narożników i nóżki",
     "more": "Więcej informacji →"
   },
   "contact": {
@@ -833,7 +833,7 @@
       },
       {
         "t": "Do układania w stos",
-        "d": "Urządzenia układa się w stos, co ułatwia transport i oszczędza miejsce.",
+        "d": "Wyświetlacze układa się w stos, co ułatwia transport i oszczędza miejsce.",
         "s": "Stos"
       }
     ]

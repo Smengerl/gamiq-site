@@ -1,4 +1,4 @@
-/* Synced from gamiq platform/frontend/tokens.css at 5b6c7f24 by scripts/sync-tokens.mjs. Do not edit. */
+/* Synced from gamiq platform/frontend/tokens.css at 1d844de2 by scripts/sync-tokens.mjs. Do not edit. */
 :root {
   --bg: #000000; --surface: #141414; --raised: #0e0e0e; --line: #5a3d12;   /* the LED look (#517): near black, the outline of a key a dark amber */
   --panel: #0a0a0a; --panel-line: #2a1c08; --rule: 3px; --dot: #1c1c1c;   /* the operating panel, its edge, the accent line above it, the dots of the ground */
@@ -11,10 +11,13 @@
   --font-num: "Atkinson Hyperlegible", system-ui, sans-serif;
   --num-slant: normal;
   --radius: 6px; --stroke: 2px; --label-case: uppercase;
-  --glow: 0 0 22px #ffffff55, 0 0 3px #fff; --glow-accent: 0 0 26px #ff9a1a55; --glow-label: 0 0 12px #ff9a1a88;   /* the light of the digits, of the primary key, of the status words */
+  --glow: 0 0 22px #ffffff55, 0 0 3px #fff; --glow-accent: 0 0 26px #ff9a1a55; --glow-label: 0 0 12px #ff9a1a88; --logo: radial-gradient(circle at 35% 30%, #ffe2a0, #ff9a1a 55%, #b45000);   /* the light of the digits, of the primary key, of the status words */
   /* the status word of a game (Bereit, Läuft, Pause ...): upper case, spaced, in the accent colour and the digits' font */
   --status-size: var(--fs-18); --status-weight: 700; --status-tracking: 0.2em; --status-color: var(--accent); --status-font: var(--font-num);
   /* fixed scale, the same for every look */
+  --glow-danger: 0 0 12px #ff6b6b99;   /* the light of the headline that says the connection is gone */
+  --dim: grayscale(1) brightness(0.5);   /* switched off: a disabled key, a page without a Master. Opaque, the ground never shows through */
+  --header: 52px;   /* the header's height, also the least the offline banner covers */
   --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-15: 15px; --fs-16: 16px; --fs-18: 18px; --fs-24: 24px; --fs-28: 28px;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
   --touch: 44px; --btn: 80px;

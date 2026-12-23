@@ -77,7 +77,7 @@
       },
       {
         "t": "Expandable to five displays",
-        "d": "A single unit already covers the basics; add more as you need."
+        "d": "A single display already covers the basics; add more as you need."
       },
       {
         "t": "Every display can do it all",
@@ -213,7 +213,7 @@
           },
           {
             "name": "Maxi",
-            "d": "Five units: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
+            "d": "Five displays: a shot clock at each basket, home and away scores, and game time in the centre. The table crew can use up to three phones.",
             "claim": "5 GAMiq + 3 phones"
           }
         ],
@@ -621,7 +621,7 @@
         "title": "Judo",
         "sub": "For club tournaments, championships and training: one display per mat when many contests run at once, or several for the big stage.",
         "how": [
-          "On tournament day every mat counts: one display and one phone already make a complete officials' table. Several mats run independently side by side on the same WiFi. For finals and team nights you combine the same devices into one large scoreboard, with up to five units for time, scores and each athlete's side.",
+          "On tournament day every mat counts: one display and one phone already make a complete officials' table. Several mats run independently side by side on the same WiFi. For finals and team nights you combine the same devices into one large scoreboard, with up to five displays for time, scores and each athlete's side.",
           "Your rules are built in: choose IJF or DJB U18, U15, U13 and U11 with one tap, and adjust contest time, Golden Score, Yuko and the Shido limit for your own events. GAMiq awards the hold-down scores itself, so the table keeps its eyes on the athletes. Operated in the browser, without an app, with the familiar Japanese terms."
         ],
         "setups": [
@@ -718,7 +718,7 @@
       "Swap broken parts instead of buying new",
       "Customisable with your club's logo"
     ],
-    "alt": "Exploded view of a GAMiq unit: back cover, frame, corners, dampers, corner covers and feet",
+    "alt": "Exploded view of a GAMiq display: back cover, frame, corners, dampers, corner covers and feet",
     "more": "Learn more →"
   },
   "contact": {
@@ -833,7 +833,7 @@
       },
       {
         "t": "Stackable",
-        "d": "The units stack, for easy transport and space-saving storage.",
+        "d": "The displays stack, for easy transport and space-saving storage.",
         "s": "Stacking"
       }
     ]
@@ -973,7 +973,7 @@
     "price_link": "All prices →",
     "eyebrow": "Game type",
     "setups_title": "Example set-ups",
-    "setups_sub": "All units and devices sit on the same Wi-Fi and stay in sync over it. The roles are freely set, and a display can be added at any time.",
+    "setups_sub": "All displays and devices sit on the same Wi-Fi and stay in sync over it. The roles are freely set, and a display can be added at any time.",
     "roles_title": "Roles and operation",
     "roles_sub": "Each display takes one role. On the phone, the coach or table crew sees exactly the controls for that role.",
     "cta_title": "Planning a set-up for your hall?",
