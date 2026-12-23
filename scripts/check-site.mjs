@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { sceneBundle, SCENE_OUT } from "./lib/scene-build.mjs";
 import { inputsHash, stepCount } from "./lib/drawing-hash.mjs";
+import { sha256, tokenBlock } from "./lib/gamiq.mjs";
 const root = "_site";
 const pages = [];
 // Chapters of the manual that links of this site name; the manual page renders them from the release data (src/js/releases.js), so they are not in its HTML.
@@ -54,6 +55,8 @@ for (const p of njk) {
 try {
   const s = JSON.parse(readFileSync("src/sync.json", "utf8"));
   for (const k of ["gamiq", "pictures", "tokens"]) if (!/^[0-9a-f]{40,64}$/.test(s[k] || "")) err(`src/sync.json: ${k} is not a hash; run npm run sync`);
+  // One source of the look (gamiq#944): the copy of the tokens is the one that was synced, not edited here.
+  if (sha256(tokenBlock(readFileSync("src/css/tokens.css", "utf8")) ?? "") !== s.tokens) err("src/css/tokens.css differs from what was synced; change it in gamiq and run npm run sync");
 } catch { err("src/sync.json is missing or not JSON; run npm run sync"); }
 // The 3D bundle is committed: it matches its source (the same build as `npm run build:scene`, scripts/lib/scene-build.mjs).
 if (sceneBundle() !== readFileSync(SCENE_OUT, "utf8")) err(`${SCENE_OUT} does not match scripts/scene3d.src.js; run npm run build:scene`);

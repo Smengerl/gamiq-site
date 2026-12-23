@@ -171,7 +171,7 @@ test("a language without a file shows English and says so; a version without a m
   await t.close();
   const u = await open("de/manual/?v=4.0.0");
   await u.page.waitForSelector(".rd-cols");
-  assert.match(await u.page.locator(".rbar .rtabs").innerText(), /keine Anleitung/, "the hint stands in the bar where the chapter pills would be");
+  assert.match(await u.page.locator(".rbar .rtabs").innerText(), /kein Handbuch/, "the hint stands in the bar where the chapter pills would be");
   assert.equal(await u.page.locator(".rbar .rtabs a").count(), 1, "a version without a manual has only the notes pill");
   await u.close();
 });
@@ -189,7 +189,7 @@ test("the updates: all versions newest first, a row opens the release (without a
   const url = new URL(t.page.url());
   assert.equal(url.pathname.replace(/^.*\/de\//, "/de/"), "/de/manual/", "a version is a page of the manual from the first moment");
   assert.equal(url.search, "?v=4.1.0");
-  assert.equal(await t.page.locator("nav .links > a[aria-current]").innerText(), "Anleitung");
+  assert.equal(await t.page.locator("nav .links > a[aria-current]").innerText(), "Handbuch");
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rd-vtl li").count(), 2, "4.1.0 and 4.0.0 share the MAJOR version 4");
   assert.equal(await t.page.locator(".rtop a.rb-k[href]").getAttribute("href"), "?v=4.0.0", "the stepper goes to the version before");

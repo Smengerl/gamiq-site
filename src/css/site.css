@@ -152,7 +152,7 @@ nav .wrap {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe2a0, #ff9a1a 55%, #b45000);
+  background: var(--logo);
 }
 
 nav .links {
