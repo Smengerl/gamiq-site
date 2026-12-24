@@ -35,7 +35,7 @@
 
 @media(max-width: 500px) {
   :root {
-    --navh: 167px;   /* the entries wrap into a third row */
+    --navh: 143px;   /* the entries wrap into a third row */
   }
 }
 
@@ -361,7 +361,7 @@ nav .btn {
     flex-wrap: wrap;
     margin-left: 0;
     white-space: nowrap;
-    column-gap: var(--sp-4);
+    gap: 0 var(--sp-4);
   }
 
   nav .links > a,
