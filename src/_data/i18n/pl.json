@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "System wyświetlaczy dla hal i klubów",
-    "h1": "Jeden system. Pięć rodzajów gier.",
-    "lead": "Czas gry, wynik i rytm treningu widoczne dla całej hali. Obsługa z telefonu, bez aplikacji, serwera i opłat licencyjnych.",
+    "h1": "Tablica wyników dla hal i klubów.",
+    "lead": "Wynik, czas gry i rytm treningu dla pięciu rodzajów gier, obsługiwane z telefonu: bez aplikacji, serwera i stałych opłat.",
     "cta1": "Kontakt",
-    "pause": "Zatrzymaj animację"
+    "pause": "Zatrzymaj animację",
+    "price": "Gotowy wyświetlacz od {p}, plus wysyłka.",
+    "price_link": "Wszystkie ceny →"
   },
   "steps": {
     "eyebrow": "Dla klubów",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "Co się liczy",
-    "title": "Dla Waszego klubu: dziewięć dobrych powodów",
+    "title": "Dla Waszego klubu: cztery dobre powody",
     "items": [
       {
-        "t": "Pięć rodzajów gier, jeden system",
+        "t": "Kupujecie raz, bez abonamentu",
+        "d": "Bez licencji i stałych opłat. Gdy coś się zepsuje, wymienia się tylko tę część."
+      },
+      {
+        "t": "Jeden zakup, pięć rodzajów gier",
         "d": "Koszykówka, judo, trening obwodowy, stoper i timer interwałowy. Aktualizacje dodają kolejne."
       },
       {
-        "t": "Bez aplikacji i stałych opłat",
-        "d": "Wystarczy telefon lub tablet, który już macie. Bez abonamentu i bez instalowania."
+        "t": "Prosta obsługa",
+        "d": "Przeglądarka w telefonie lub tablecie, bez instalowania. Wyświetlacze pracują równo przez Wi-Fi, bez kabli między nimi."
       },
       {
-        "t": "Bez serwera i internetu",
-        "d": "Wszystko działa na samych wyświetlaczach, bez chmury."
-      },
-      {
-        "t": "Bezprzewodowo zamiast kabli",
-        "d": "Żadnych kabli między wyświetlaczami: pracują równo przez Wi-Fi."
-      },
-      {
-        "t": "Obsługa jednocześnie",
-        "d": "Stolik i trener obsługują każdy swoje zadania, z użyciem do trzech telefonów i tabletów naraz."
-      },
-      {
-        "t": "Rozbudowa do pięciu wyświetlaczy",
-        "d": "Już jeden wyświetlacz zapewnia podstawowe funkcje; rozbudujecie go według potrzeb."
-      },
-      {
-        "t": "Każdy wyświetlacz umie wszystko",
-        "d": "Nowe dyscypliny i ustawienia dostosujesz jednym dotknięciem, bez przebudowy."
-      },
-      {
-        "t": "Stworzone do hali",
-        "d": "Duże, jasne cyfry. Stoi lub wisi, można układać w stos, z gumowymi narożnikami."
-      },
-      {
-        "t": "Naprawa zamiast wymiany",
-        "d": "Gdy coś się zepsuje, wymienia się tylko tę część."
+        "t": "Rośnie razem z halą",
+        "d": "Zacznijcie od jednego wyświetlacza, rozbudujcie do pięciu. Duże, jasne cyfry, stojąco lub wisząco."
       }
     ]
   },
   "types": {
     "eyebrow": "Rodzaje gier",
-    "title": "Dla pięciu rodzajów gier: planowane są kolejne",
-    "sub": "Nowy rodzaj gry trafia na wyświetlacze w aktualizacji. Nie trzeba nic kupować.",
+    "title": "Tablica wyników i zegar meczowy dla pięciu rodzajów gier",
+    "sub": "Nowy rodzaj gry trafia na wyświetlacze w aktualizacji. Nie trzeba nic kupować. Stoper i timer interwałowy wyznaczają też rytm gimnastyki dzieci i zajęć fitness.",
     "soon_t": "Planowane",
     "soon_d": "Planowane są kolejne rodzaje gier; terminu jeszcze nie ma.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Kontakt",
     "all": "Wszystkie rodzaje gier",
     "more": "Więcej…",
-    "zoom": "Dotknij obrazka, aby go powiększyć"
+    "zoom": "Dotknij obrazka, aby go powiększyć",
+    "price_ship": "plus wysyłka"
   },
   "pg_manual": {
     "desc": "Nowości i instrukcja do każdej wersji GAMiq: zawiesić i ustawić wyświetlacz oraz znaleźć pomoc, gdy coś nie działa.",
@@ -990,6 +973,7 @@
     "lead": "Tutaj znajdują się nowości i instrukcja do każdej wersji GAMiq: jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
     "short": {
       "what-you-need": "Potrzebne",
+      "mounting": "Wieszanie",
       "first-start": "Instalacja",
       "every-start": "Przed grą",
       "update": "Aktualizacja",
@@ -1032,5 +1016,27 @@
     "title": "Nie znaleziono strony",
     "text": "Pod tym adresem nic nie ma. Strona mogła zostać przeniesiona.",
     "home": "Do strony głównej"
+  },
+  "needs": {
+    "title": "Potrzebujecie jeszcze",
+    "items": [
+      {
+        "t": "Wi-Fi",
+        "d": "2,4 GHz. Jeśli w hali nie ma Wi-Fi, wystarczy hotspot z telefonu."
+      },
+      {
+        "t": "Telefon lub tablet",
+        "d": "Do obsługi, z przeglądarką."
+      },
+      {
+        "t": "Prąd",
+        "d": "Dla wyświetlaczy ze złączem USB: zasilacz i kabel USB."
+      },
+      {
+        "t": "Głośnik Bluetooth",
+        "d": "Jeśli sygnał ma być słyszalny. Wyświetlacze nie mają głośnika, dźwięk płynie z telefonu."
+      }
+    ],
+    "note": "Do gry internet nie jest potrzebny, tylko do aktualizacji."
   }
 }

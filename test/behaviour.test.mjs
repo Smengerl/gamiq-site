@@ -259,7 +259,7 @@ test("the address of the data is replaced only on localhost", async () => {
 
 test("the explanation at a federation's name opens by click and by hovering, and closes again", async () => {
   const t = await open("de/basketball/");
-  const term = t.page.locator(".note-t"), tip = t.page.locator(".note-tip:popover-open");
+  const term = t.page.locator(".facts .note-t"), tip = t.page.locator(".note-tip:popover-open");
   assert.equal(await tip.count(), 0);
   await term.click();
   await tip.waitFor();

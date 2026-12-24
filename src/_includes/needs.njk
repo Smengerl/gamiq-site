@@ -1,0 +1,3 @@
+{#- What a club needs besides the units (#897): t.needs. Included from: home-blocks.njk, pages/price.njk, pages/game.njk. -#}
+<section id="needs"><div class="wrap"><h2>{{ t.needs.title }}</h2>
+ <ul class="facts">{% for x in t.needs.items %}<li><b>{{ x.t }}</b>{{ x.d }}</li>{% endfor %}</ul><p class="sub">{{ t.needs.note }}</p></div></section>

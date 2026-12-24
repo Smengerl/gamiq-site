@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "Het displaysysteem voor hallen en verenigingen",
-    "h1": "Eén systeem. Vijf speltypen.",
-    "lead": "Speeltijd, stand en trainingsritme, zichtbaar voor iedereen in uw hal. U bedient het met een telefoon, zonder app, server of licentiekosten.",
+    "h1": "Het scorebord voor hallen en verenigingen.",
+    "lead": "Stand, speeltijd en trainingsritme voor vijf speltypen, bediend met een telefoon: zonder app, server of vaste kosten.",
     "cta1": "Neem contact op",
-    "pause": "Animatie pauzeren"
+    "pause": "Animatie pauzeren",
+    "price": "Kant-en-klaar vanaf {p} per display, excl. verzending.",
+    "price_link": "Alle prijzen →"
   },
   "steps": {
     "eyebrow": "Voor verenigingen",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "Waar het om gaat",
-    "title": "Voor uw vereniging: negen goede redenen",
+    "title": "Voor uw vereniging: vier goede redenen",
     "items": [
       {
-        "t": "Vijf speltypen, één systeem",
+        "t": "Eenmalig kopen, geen abonnement",
+        "d": "Geen licenties, geen vaste kosten. Gaat er iets kapot, dan vervangt u alleen dat onderdeel."
+      },
+      {
+        "t": "Eén aankoop, vijf speltypen",
         "d": "Basketbal, judo, circuittraining, stopwatch en intervaltimer. Updates voegen meer toe."
       },
       {
-        "t": "Geen app, geen vaste kosten",
-        "d": "De telefoon of tablet die u al hebt is genoeg. Geen abonnement, niets te installeren."
+        "t": "Eenvoudig te bedienen",
+        "d": "De browser van telefoon of tablet, niets te installeren. De displays lopen gelijk via wifi, zonder kabels ertussen."
       },
       {
-        "t": "Geen server, geen internet",
-        "d": "Alles draait op de displays zelf, zonder cloud."
-      },
-      {
-        "t": "Draadloos in plaats van kabels",
-        "d": "Geen kabels van display naar display: ze lopen gelijk via wifi."
-      },
-      {
-        "t": "Tegelijk bedienen",
-        "d": "Jurytafel en coach bedienen elk hun eigen taken, met tot drie telefoons en tablets tegelijk."
-      },
-      {
-        "t": "Uitbreidbaar tot vijf displays",
-        "d": "Eén display dekt al de basisfuncties; breid uit naar behoefte."
-      },
-      {
-        "t": "Elk display kan alles",
-        "d": "Nieuwe sporten en opstellingen met één tik aanpassen, zonder te verbouwen."
-      },
-      {
-        "t": "Gemaakt voor de hal",
-        "d": "Grote, heldere cijfers. Staand of hangend, stapelbaar, met rubberen hoeken."
-      },
-      {
-        "t": "Repareren in plaats van vervangen",
-        "d": "Gaat er iets kapot, dan vervangt u alleen dat onderdeel."
+        "t": "Groeit mee met uw hal",
+        "d": "Begin met één display, breid uit tot vijf. Grote, heldere cijfers, staand of hangend."
       }
     ]
   },
   "types": {
     "eyebrow": "Speltypen",
-    "title": "Voor vijf speltypen: er zijn er meer gepland",
-    "sub": "Een nieuw speltype komt per update op uw displays. U hoeft niets te kopen.",
+    "title": "Scorebord en wedstrijdklok voor vijf speltypen",
+    "sub": "Een nieuw speltype komt per update op uw displays. U hoeft niets te kopen. Stopwatch en intervaltimer geven ook het ritme aan bij kindergym en fitnesslessen.",
     "soon_t": "Gepland",
     "soon_d": "Er zijn meer speltypen gepland; een datum is er nog niet.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Neem contact op",
     "all": "Alle speltypen",
     "more": "Meer…",
-    "zoom": "Tik op een afbeelding om te vergroten"
+    "zoom": "Tik op een afbeelding om te vergroten",
+    "price_ship": "excl. verzending"
   },
   "pg_manual": {
     "desc": "Nieuw en handleiding bij elke versie van GAMiq: het display ophangen en instellen en hulp vinden als iets niet werkt.",
@@ -990,6 +973,7 @@
     "lead": "Hier vindt u bij elke versie van GAMiq wat er nieuw is en de handleiding: hoe u GAMiq opstelt en instelt, en wat u doet als iets niet werkt. De Tutorial op uw telefoon toont de bediening tijdens de wedstrijd.",
     "short": {
       "what-you-need": "Nodig",
+      "mounting": "Ophangen",
       "first-start": "Installeren",
       "every-start": "Voor het spelen",
       "update": "Updaten",
@@ -1032,5 +1016,27 @@
     "title": "Pagina niet gevonden",
     "text": "Op dit adres staat niets. Misschien is de pagina verplaatst.",
     "home": "Naar de startpagina"
+  },
+  "needs": {
+    "title": "Dit hebt u ook nodig",
+    "items": [
+      {
+        "t": "Wifi",
+        "d": "2,4 GHz. Heeft de hal geen wifi, dan is de hotspot van een telefoon genoeg."
+      },
+      {
+        "t": "Telefoon of tablet",
+        "d": "Om te bedienen, met een browser."
+      },
+      {
+        "t": "Stroom",
+        "d": "Bij displays met USB-aansluiting: USB-voeding en kabel."
+      },
+      {
+        "t": "Bluetooth-speaker",
+        "d": "Als het signaal te horen moet zijn. De displays hebben geen speaker, het geluid komt van de telefoon."
+      }
+    ],
+    "note": "Spelen kan zonder internet, alleen updates hebben het nodig."
   }
 }
