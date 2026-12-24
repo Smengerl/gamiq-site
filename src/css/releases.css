@@ -43,7 +43,7 @@
 .rd-tlx { position: relative; padding: var(--sp-2) 0; }
 .rd-tlx::before { content: ""; position: absolute; left: 27px; top: 30px; bottom: 34px; width: var(--stroke); background: var(--line); }
 .rd-row { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-3) var(--sp-4) var(--sp-3) 52px; color: var(--text) !important; text-decoration: none; }
-.rd-row::before { content: ""; position: absolute; left: calc(28px - var(--d) / 2); top: calc(27px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); }
+.rd-row::before { content: ""; position: absolute; left: calc(28px - var(--d) / 2 - var(--stroke)); top: calc(27px - var(--d) / 2); width: var(--d); height: var(--d); border-radius: 50%; background: var(--panel); border: var(--stroke) solid var(--accent); }
 .rd-row + .rd-row::after { content: ""; position: absolute; left: 52px; right: var(--sp-4); top: 0; border-top: var(--stroke) solid var(--panel-line); }
 .rd-tx { flex: 1; min-width: 0; }
 .rd-tx b { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); }
