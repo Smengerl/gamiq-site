@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "L’affichage pour les gymnases et les clubs",
-    "h1": "Un système. Cinq types de jeu.",
-    "lead": "Temps de jeu, score et rythme d’entraînement, visibles par toute la salle. La commande se fait au téléphone, sans application, sans serveur ni frais de licence.",
+    "h1": "L’affichage de score pour gymnases et clubs.",
+    "lead": "Score, temps de jeu et rythme d’entraînement pour cinq types de jeu, commandés au téléphone : sans application, sans serveur, sans frais récurrents.",
     "cta1": "Nous contacter",
-    "pause": "Mettre l’animation en pause"
+    "pause": "Mettre l’animation en pause",
+    "price": "Monté à partir de {p} par écran, hors expédition.",
+    "price_link": "Tous les prix →"
   },
   "steps": {
     "eyebrow": "Pour les clubs",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "L’essentiel",
-    "title": "Pour votre club : neuf bonnes raisons",
+    "title": "Pour votre club : quatre bonnes raisons",
     "items": [
       {
-        "t": "Cinq types de jeu, un système",
+        "t": "Un achat, pas d’abonnement",
+        "d": "Ni licences ni frais récurrents. Si quelque chose casse, vous changez seulement cette pièce."
+      },
+      {
+        "t": "Un achat, cinq types de jeu",
         "d": "Basket, judo, circuit training, chronomètre et intervalles. Les mises à jour en ajoutent."
       },
       {
-        "t": "Sans application ni frais",
-        "d": "Le téléphone ou la tablette que vous avez suffit. Pas d’abonnement, rien à installer."
+        "t": "Simple à commander",
+        "d": "Le navigateur du téléphone ou de la tablette, rien à installer. Les écrans restent synchronisés par le Wi-Fi, sans câble entre eux."
       },
       {
-        "t": "Sans serveur ni internet",
-        "d": "Tout tourne sur les écrans eux-mêmes, sans cloud."
-      },
-      {
-        "t": "Sans fil",
-        "d": "Aucun câble d’un écran à l’autre : ils restent synchronisés par le Wi-Fi."
-      },
-      {
-        "t": "Commande simultanée",
-        "d": "La table de marque et l’entraîneur commandent chacun leurs tâches, avec jusqu’à trois téléphones et tablettes à la fois."
-      },
-      {
-        "t": "Extensible jusqu’à cinq écrans",
-        "d": "Un seul appareil suffit pour les fonctions de base, à compléter selon vos besoins."
-      },
-      {
-        "t": "Chaque écran sait tout faire",
-        "d": "Nouveau sport, nouvelle installation : d’un simple clic, sans rien démonter."
-      },
-      {
-        "t": "Fait pour la salle",
-        "d": "Grands chiffres lumineux. Posé ou suspendu, empilable, avec des coins en caoutchouc."
-      },
-      {
-        "t": "Réparer au lieu de remplacer",
-        "d": "Si quelque chose casse, vous changez seulement cette pièce."
+        "t": "Grandit avec votre salle",
+        "d": "Commencez avec un écran, passez jusqu’à cinq. Grands chiffres lumineux, posé ou suspendu."
       }
     ]
   },
   "types": {
     "eyebrow": "Types de jeu",
-    "title": "Pour cinq types de jeu : d’autres sont prévus",
-    "sub": "Un nouveau type de jeu arrive sur vos écrans par mise à jour. Rien de neuf à acheter.",
+    "title": "Tableau de score et chrono de jeu pour cinq types de jeu",
+    "sub": "Un nouveau type de jeu arrive sur vos écrans par mise à jour. Rien de neuf à acheter. Le chronomètre et les intervalles rythment aussi la gym des enfants et les cours de fitness.",
     "soon_t": "Prévus",
     "soon_d": "D’autres types de jeu sont prévus ; aucune date n’est fixée.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Nous contacter",
     "all": "Tous les types de jeu",
     "more": "Plus…",
-    "zoom": "Touchez une image pour l’agrandir"
+    "zoom": "Touchez une image pour l’agrandir",
+    "price_ship": "hors expédition"
   },
   "pg_manual": {
     "desc": "Nouveautés et manuel de chaque version de GAMiq : poser et configurer l’affichage et trouver de l’aide quand quelque chose ne marche pas.",
@@ -990,6 +973,7 @@
     "lead": "Vous trouvez ici, pour chaque version de GAMiq, les nouveautés et le manuel : comment installer et configurer GAMiq, et que faire quand quelque chose ne marche pas. Le Tutoriel sur votre téléphone montre la commande pendant un match.",
     "short": {
       "what-you-need": "Matériel",
+      "mounting": "Suspendre",
       "first-start": "Installation",
       "every-start": "Avant le match",
       "update": "Mise à jour",
@@ -1001,7 +985,9 @@
     "desc": "Les nouveautés des versions de GAMiq et comment vos écrans reçoivent leurs mises à jour.",
     "title": "Mises à jour",
     "head": "Nouveautés",
-    "hint": "Plusieurs écrans ? Comparez le premier chiffre", "offer": "Mentions légales : offre écrite (LGPL) pour le code source", "lead": "Les écrans fonctionnent ensemble quand le premier chiffre de leur version est le même, par exemple le 4 de 4.9.0. S’il change et que vous avez plusieurs écrans, mettez-les d’abord tous à jour. Vous lancez cette étape vous-même sur chaque écran.",
+    "hint": "Plusieurs écrans ? Comparez le premier chiffre",
+    "offer": "Mentions légales : offre écrite (LGPL) pour le code source",
+    "lead": "Les écrans fonctionnent ensemble quand le premier chiffre de leur version est le même, par exemple le 4 de 4.9.0. S’il change et que vous avez plusieurs écrans, mettez-les d’abord tous à jour. Vous lancez cette étape vous-même sur chaque écran.",
     "auto": "Les mises à jour arrivent par le Wi-Fi. Vos écrans peuvent les télécharger et les installer tout seuls : activez « Mise à jour automatique » dans les réglages."
   },
   "ui": {
@@ -1030,5 +1016,27 @@
     "title": "Page introuvable",
     "text": "Il n’y a rien à cette adresse. La page a peut-être été déplacée.",
     "home": "Vers l’accueil"
+  },
+  "needs": {
+    "title": "Il vous faut aussi",
+    "items": [
+      {
+        "t": "Wi-Fi",
+        "d": "En 2,4 GHz. Sans Wi-Fi dans la salle, le partage de connexion d’un téléphone suffit."
+      },
+      {
+        "t": "Téléphone ou tablette",
+        "d": "Pour la commande, avec un navigateur."
+      },
+      {
+        "t": "Courant",
+        "d": "Pour les écrans à prise USB : alimentation et câble USB."
+      },
+      {
+        "t": "Enceinte Bluetooth",
+        "d": "Si le signal doit s’entendre. Les écrans n’ont pas de haut-parleur, le son vient du téléphone."
+      }
+    ],
+    "note": "Pas besoin d’internet pour jouer, seulement pour les mises à jour."
   }
 }

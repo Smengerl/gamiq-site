@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "Il tabellone per palestre e società",
-    "h1": "Un sistema. Cinque tipi di gioco.",
-    "lead": "Tempo di gioco, punteggio e ritmo di allenamento visibili a tutta la palestra. Si comanda dal telefono, senza app, server o canoni.",
+    "h1": "Il tabellone segnapunti per palestre e società.",
+    "lead": "Punteggio, tempo di gioco e ritmo di allenamento per cinque tipi di gioco, comandati dal telefono: senza app, senza server, senza canoni.",
     "cta1": "Contattateci",
-    "pause": "Metti in pausa l’animazione"
+    "pause": "Metti in pausa l’animazione",
+    "price": "Già montato da {p} a pannello, spedizione esclusa.",
+    "price_link": "Tutti i prezzi →"
   },
   "steps": {
     "eyebrow": "Per le società",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "Ciò che conta",
-    "title": "Per la vostra società: nove buoni motivi",
+    "title": "Per la vostra società: quattro buoni motivi",
     "items": [
       {
-        "t": "Cinque tipi di gioco, un sistema",
+        "t": "Si compra una volta, niente canoni",
+        "d": "Nessuna licenza, nessun costo fisso. Se qualcosa si rompe, si cambia solo quel pezzo."
+      },
+      {
+        "t": "Un acquisto, cinque tipi di gioco",
         "d": "Basket, judo, circuit training, cronometro e intervalli. Gli aggiornamenti ne aggiungono altri."
       },
       {
-        "t": "Nessuna app, nessun canone",
-        "d": "Basta il telefono o il tablet che avete già. Nessun abbonamento, niente da installare."
+        "t": "Facile da comandare",
+        "d": "Il browser del telefono o del tablet, niente da installare. I pannelli restano sincronizzati via Wi-Fi, senza cavi tra loro."
       },
       {
-        "t": "Nessun server, niente internet",
-        "d": "Tutto gira sui pannelli stessi, senza cloud."
-      },
-      {
-        "t": "Niente cavi tra i pannelli",
-        "d": "Nessun cavo da un pannello all’altro: restano sincronizzati via Wi-Fi."
-      },
-      {
-        "t": "Comando simultaneo",
-        "d": "Il tavolo e l’allenatore comandano ciascuno i propri compiti, con fino a tre telefoni e tablet insieme."
-      },
-      {
-        "t": "Ampliabile fino a cinque pannelli",
-        "d": "Già un solo pannello copre le funzioni di base; si amplia secondo le esigenze."
-      },
-      {
-        "t": "Ogni pannello sa fare tutto",
-        "d": "Nuovi sport e allestimenti con un tocco, senza modifiche."
-      },
-      {
-        "t": "Fatto per la palestra",
-        "d": "Cifre grandi e luminose. In piedi o appeso, impilabile, con angoli in gomma."
-      },
-      {
-        "t": "Riparare invece di sostituire",
-        "d": "Se qualcosa si rompe, si cambia solo quel pezzo."
+        "t": "Cresce con la palestra",
+        "d": "Si parte con un pannello e si arriva a cinque. Cifre grandi e luminose, in piedi o appeso."
       }
     ]
   },
   "types": {
     "eyebrow": "Tipi di gioco",
-    "title": "Per cinque tipi di gioco: altri in programma",
-    "sub": "Un nuovo tipo di gioco arriva sui pannelli con un aggiornamento. Non c’è niente di nuovo da comprare.",
+    "title": "Segnapunti e cronometro di gara per cinque tipi di gioco",
+    "sub": "Un nuovo tipo di gioco arriva sui pannelli con un aggiornamento. Non c’è niente di nuovo da comprare. Cronometro e intervalli scandiscono anche la ginnastica dei bambini e i corsi fitness.",
     "soon_t": "In programma",
     "soon_d": "Altri tipi di gioco sono previsti; non c’è ancora una data.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Contattateci",
     "all": "Tutti i tipi di gioco",
     "more": "Altro…",
-    "zoom": "Toccate un’immagine per ingrandirla"
+    "zoom": "Toccate un’immagine per ingrandirla",
+    "price_ship": "spedizione esclusa"
   },
   "pg_manual": {
     "desc": "Novità e manuale di ogni versione di GAMiq: installare e configurare il pannello e trovare aiuto quando qualcosa non va.",
@@ -990,6 +973,7 @@
     "lead": "Qui si trovano le novità e il manuale di ogni versione di GAMiq: come installare e configurare GAMiq, e cosa fare quando qualcosa non va. Il Tutorial sul telefono mostra i comandi durante la gara.",
     "short": {
       "what-you-need": "Occorrente",
+      "mounting": "Appendere",
       "first-start": "Installare",
       "every-start": "Prima di giocare",
       "update": "Aggiornare",
@@ -1032,5 +1016,27 @@
     "title": "Pagina non trovata",
     "text": "A questo indirizzo non c’è nulla. Forse la pagina è stata spostata.",
     "home": "Alla pagina iniziale"
+  },
+  "needs": {
+    "title": "Vi serve anche",
+    "items": [
+      {
+        "t": "Wi-Fi",
+        "d": "A 2,4 GHz. Se la palestra non ha il Wi-Fi, basta l’hotspot di un telefono."
+      },
+      {
+        "t": "Telefono o tablet",
+        "d": "Per i comandi, con un browser."
+      },
+      {
+        "t": "Corrente",
+        "d": "Per i pannelli con presa USB: alimentatore e cavo USB."
+      },
+      {
+        "t": "Cassa Bluetooth",
+        "d": "Se il segnale deve sentirsi. I pannelli non hanno altoparlante, il suono esce dal telefono."
+      }
+    ],
+    "note": "Per giocare non serve internet, solo per gli aggiornamenti."
   }
 }

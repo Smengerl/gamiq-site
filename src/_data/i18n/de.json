@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "Das Anzeigesystem für Hallen und Vereine",
-    "h1": "Ein System. Fünf Spielarten.",
-    "lead": "Spielzeit, Punkte und Trainingstakt, für alle in Ihrer Halle sichtbar. Bedient wird mit dem Handy, ohne App, Server oder laufende Lizenzkosten.",
+    "h1": "Die Anzeigetafel für Halle und Verein.",
+    "lead": "Spielstand, Spielzeit und Trainingstakt für fünf Spielarten, bedient mit dem Handy: ohne App, ohne Server, ohne laufende Kosten.",
     "cta1": "Kontakt aufnehmen",
-    "pause": "Bewegung anhalten"
+    "pause": "Bewegung anhalten",
+    "price": "Fertig gebaut ab {p} je Anzeige, zzgl. Versand.",
+    "price_link": "Alle Preise →"
   },
   "steps": {
     "eyebrow": "Für Vereine",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "Das Wichtigste",
-    "title": "Für Ihren Verein: neun gute Gründe",
+    "title": "Für Ihren Verein: vier gute Gründe",
     "items": [
       {
-        "t": "Fünf Spielarten, ein System",
+        "t": "Einmal kaufen, kein Abo",
+        "d": "Keine Lizenzen, keine laufenden Kosten. Geht etwas kaputt, tauschen Sie nur das eine Teil."
+      },
+      {
+        "t": "Ein Kauf, fünf Spielarten",
         "d": "Basketball, Judo, Zirkeltraining, Stoppuhr und Intervall. Neue kommen per Update dazu."
       },
       {
-        "t": "Ohne App und laufende Kosten",
-        "d": "Handy oder Tablet, die Sie schon haben, reichen. Kein Abo, nichts zu installieren."
+        "t": "Einfach bedient",
+        "d": "Handy oder Tablet im Browser, nichts zu installieren. Die Anzeigen laufen per WLAN im Gleichtakt, ohne Kabel dazwischen."
       },
       {
-        "t": "Ohne Server und Internet",
-        "d": "Alles läuft auf den Anzeigen selbst, ohne Cloud."
-      },
-      {
-        "t": "Funk statt Kabel",
-        "d": "Keine Kabel von Anzeige zu Anzeige: Sie laufen im WLAN im Gleichtakt."
-      },
-      {
-        "t": "Gleichzeitig steuern",
-        "d": "Kampfgericht und Trainer steuern aufgabengerecht mit bis zu drei Handys und Tablets gleichzeitig."
-      },
-      {
-        "t": "Erweiterbar bis fünf Anzeigen",
-        "d": "Schon eine Anzeige reicht für Grundfunktionen, erweiterbar nach Ihrem Bedarf."
-      },
-      {
-        "t": "Jede Anzeige kann alles",
-        "d": "Neue Spielart und Aufbauten ohne Umbauen per Klick anpassen."
-      },
-      {
-        "t": "Gemacht für die Halle",
-        "d": "Große, leuchtende Ziffern. Stehend oder hängend, stapelbar, mit Gummiecken."
-      },
-      {
-        "t": "Reparieren statt ersetzen",
-        "d": "Geht etwas kaputt, tauschen Sie nur das eine Teil."
+        "t": "Wächst mit Ihrer Halle",
+        "d": "Mit einer Anzeige beginnen, bis fünf erweitern. Große, leuchtende Ziffern, stehend oder hängend."
       }
     ]
   },
   "types": {
     "eyebrow": "Spielarten",
-    "title": "Fünf Spielarten, weitere in Planung",
-    "sub": "Eine neue Spielart holen Sie per Update auf Ihre Anzeigen. Sie kaufen nichts neu.",
+    "title": "Spielstandanzeige und Spieluhr für fünf Spielarten",
+    "sub": "Eine neue Spielart holen Sie per Update auf Ihre Anzeigen. Sie kaufen nichts neu. Stoppuhr und Intervall takten auch Kinderturnen und Fitnesskurse.",
     "soon_t": "In Planung",
     "soon_d": "Weitere Spielarten sind geplant; einen Termin gibt es noch nicht.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Kontakt aufnehmen",
     "all": "Alle Spielarten",
     "more": "Mehr…",
-    "zoom": "Bild antippen: groß ansehen"
+    "zoom": "Bild antippen: groß ansehen",
+    "price_ship": "zzgl. Versand"
   },
   "pg_manual": {
     "desc": "Neuerungen und Handbuch zu jeder Version von GAMiq: aufbauen, die Anzeige einrichten und Hilfe finden, wenn etwas nicht klappt.",
@@ -990,6 +973,7 @@
     "lead": "Hier finden Sie zu jeder Version von GAMiq die Neuerungen und das Handbuch: aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy.",
     "short": {
       "what-you-need": "Bedarf",
+      "mounting": "Aufhängen",
       "first-start": "Einrichten",
       "every-start": "Vor dem Spiel",
       "update": "Update",
@@ -1001,7 +985,9 @@
     "desc": "Was in den Versionen von GAMiq neu ist und wie Ihre Anzeigen ihre Updates bekommen.",
     "title": "Updates",
     "head": "Neu bei GAMiq",
-    "hint": "Mehrere Anzeigen? Erste Zahl vergleichen", "offer": "Rechtliches: Schriftliches Angebot (LGPL) zum Quelltext", "lead": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle. Diesen Schritt starten Sie selbst an jeder Anzeige.",
+    "hint": "Mehrere Anzeigen? Erste Zahl vergleichen",
+    "offer": "Rechtliches: Schriftliches Angebot (LGPL) zum Quelltext",
+    "lead": "Anzeigen arbeiten zusammen, wenn die erste Zahl ihrer Version gleich ist, zum Beispiel die 4 in 4.9.0. Ändert sie sich und Sie haben mehrere Anzeigen, aktualisieren Sie zuerst alle. Diesen Schritt starten Sie selbst an jeder Anzeige.",
     "auto": "Updates kommen über das WLAN. Ihre Anzeigen können sie selbst herunterladen und einspielen: Schalten Sie dazu in den Einstellungen „Automatisch aktualisieren“ ein."
   },
   "ui": {
@@ -1030,5 +1016,27 @@
     "title": "Seite nicht gefunden",
     "text": "Unter dieser Adresse gibt es nichts. Vielleicht wurde die Seite verschoben.",
     "home": "Zur Startseite"
+  },
+  "needs": {
+    "title": "Das brauchen Sie außerdem",
+    "items": [
+      {
+        "t": "WLAN",
+        "d": "2,4 GHz. Ohne WLAN in der Halle reicht der Hotspot eines Handys."
+      },
+      {
+        "t": "Handy oder Tablet",
+        "d": "Zum Bedienen, mit Browser."
+      },
+      {
+        "t": "Strom",
+        "d": "Bei Anzeigen mit USB-Anschluss: USB-Netzteil und Kabel."
+      },
+      {
+        "t": "Bluetooth-Lautsprecher",
+        "d": "Falls das Signal hörbar sein soll. Die Anzeigen haben keinen Lautsprecher, der Ton kommt vom Handy."
+      }
+    ],
+    "note": "Internet braucht es beim Spielen nicht, nur für Updates."
   }
 }

@@ -14,6 +14,7 @@
  <div><div class="eyebrow">{{ t.hero.eyebrow }}</div>
  <h1>{{ t.hero.h1 }}</h1>
  <p class="lead">{{ t.hero.lead }}</p>
+ <p class="from"><strong>{{ t.hero.price | replace("{p}", prices.unit | euro(L.lang)) }}</strong> <a href="price/">{{ t.hero.price_link }}</a></p>
  <div class="cta"><a class="btn p" href="#kontakt">{{ t.hero.cta1 }}</a></div></div>
 {#- data-pics: the game type's pictures, the states its display runs through #}
  <div class="stage" data-stage>
@@ -27,6 +28,7 @@
 <section id="spieltag"><div class="wrap">
  <div class="eyebrow">{{ t.steps.eyebrow }}</div><h2>{{ t.steps.title }}</h2><p class="sub">{{ t.steps.sub }}</p>
  <ol class="steps">{% for i in t.steps.items %}<li><b>{{ i.t }}</b><span>{{ i.d }}</span></li>{% endfor %}</ol><p style="margin-top:var(--sp-6)"><a href="{{ t.steps.manual.href }}">{{ t.steps.manual.l }}</a></p></div></section>
+{% include "needs.njk" %}
 {# Chapter Core (no id): t.core, numbered cards. #}
 <section class="alt"><div class="wrap">
  <div class="eyebrow">{{ t.core.eyebrow }}</div><h2>{{ t.core.title }}</h2>{% if t.core.sub %}<p class="sub">{{ t.core.sub }}</p>{% endif %}

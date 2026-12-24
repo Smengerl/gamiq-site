@@ -1150,10 +1150,11 @@ header.pghead {
 }
 
 /* price of a set-up (game type pages) and the table of the price page */
-.cost { display:flex; flex-wrap:wrap; gap:0 var(--sp-6); margin:var(--sp-2) 0; }
+.cost { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--sp-2) var(--sp-6); margin:var(--sp-2) 0; }
 .cost b { font-size:var(--fs-24); }
-.cost small { flex-basis:100%; }
-.cost small a { display:inline; margin:0; padding:0; font:inherit; text-decoration:underline; }
+.cost a { display:inline; margin:0; padding:0; font:inherit; text-decoration:underline; }
+.cost .ship { color:var(--muted); font-size:var(--fs-15); }
+.from { margin:0 0 var(--sp-4); }
 .ptab { width:100%; border-collapse:collapse; margin:var(--sp-6) 0; font-variant-numeric:tabular-nums; }
 .ptab th,.ptab td { padding:var(--sp-2) var(--sp-2); border-bottom:1px solid currentColor; text-align:right; }
 .ptab th:first-child { text-align:left; }

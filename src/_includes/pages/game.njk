@@ -7,5 +7,6 @@
 <div class="how" id="how">{% for x in pg.how %}<p>{{ x }}</p>{% endfor %}</div>
 <ul class="facts">{% for x in pg.facts %}<li><b>{% if x.note %}<button type="button" class="note-t" aria-describedby="note-{{ loop.index }}">{{ x.t }} <i aria-hidden="true">ⓘ</i></button>{% else %}{{ x.t }}{% endif %}</b>{{ x.d }}{% if x.note %}<span class="note-tip" id="note-{{ loop.index }}" popover>{{ x.note }}</span>{% endif %}</li>{% endfor %}</ul></div></header>
 {{ s.stage(t, lang, "../../assets/", pg, g, { id: "setups", title: gp.setups_title, sub: gp.setups_sub, zoom: gp.zoom }) }}
+{% include "needs.njk" %}
 {% if box.rows | length > 1 %}{{ s.roles(t, lang, "../../assets/", g, box, { id: "roles", title: gp.roles_title, sub: gp.roles_sub }) }}{% endif %}
 <section class="alt"><div class="wrap"><h2>{{ gp.cta_title }}</h2><p class="sub">{{ gp.cta_text }}</p><div class="cta"><a class="btn p" href="../#kontakt">{{ gp.cta_btn }}</a><a class="btn s" href="../#spielarten">{{ gp.all }}</a></div></div></section>

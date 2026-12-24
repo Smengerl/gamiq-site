@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "El marcador para pabellones y clubes",
-    "h1": "Un sistema. Cinco tipos de juego.",
-    "lead": "Tiempo de juego, puntos y ritmo de entrenamiento a la vista de todo el pabellón. Se maneja con el teléfono, sin aplicación, sin servidor y sin cuotas.",
+    "h1": "El marcador para pabellones y clubes.",
+    "lead": "Puntos, tiempo de juego y ritmo de entrenamiento para cinco tipos de juego, desde el teléfono: sin aplicación, sin servidor y sin cuotas.",
     "cta1": "Contactar",
-    "pause": "Pausar la animación"
+    "pause": "Pausar la animación",
+    "price": "Montado desde {p} por pantalla, más envío.",
+    "price_link": "Todos los precios →"
   },
   "steps": {
     "eyebrow": "Para clubes",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "Lo que importa",
-    "title": "Para su club: nueve buenas razones",
+    "title": "Para su club: cuatro buenas razones",
     "items": [
       {
-        "t": "Cinco tipos de juego, un sistema",
+        "t": "Se compra una vez, sin cuotas",
+        "d": "Sin licencias ni gastos fijos. Si algo se rompe, se cambia solo esa pieza."
+      },
+      {
+        "t": "Una compra, cinco tipos de juego",
         "d": "Baloncesto, judo, circuito, cronómetro e intervalos. Las actualizaciones añaden más."
       },
       {
-        "t": "Sin aplicación ni cuotas",
-        "d": "Basta el teléfono o la tableta que ya tiene. Sin suscripción y sin instalar nada."
+        "t": "Fácil de manejar",
+        "d": "El navegador del teléfono o la tableta, sin instalar nada. Las pantallas van sincronizadas por Wi-Fi, sin cables entre ellas."
       },
       {
-        "t": "Sin servidor ni internet",
-        "d": "Todo funciona en las propias pantallas, sin nube."
-      },
-      {
-        "t": "Sin cables entre pantallas",
-        "d": "No hay cables de una pantalla a otra: van sincronizadas por Wi-Fi."
-      },
-      {
-        "t": "Control simultáneo",
-        "d": "La mesa y el entrenador manejan cada uno sus tareas, con hasta tres teléfonos y tabletas a la vez."
-      },
-      {
-        "t": "Ampliable hasta cinco pantallas",
-        "d": "Una sola unidad ya cubre lo básico; amplíe según sus necesidades."
-      },
-      {
-        "t": "Cada pantalla lo puede todo",
-        "d": "Nuevos deportes y montajes con un toque, sin reconstruir nada."
-      },
-      {
-        "t": "Hecho para el pabellón",
-        "d": "Cifras grandes y luminosas. De pie o colgada, apilable, con esquinas de goma."
-      },
-      {
-        "t": "Reparar en vez de sustituir",
-        "d": "Si algo se rompe, se cambia solo esa pieza."
+        "t": "Crece con su pabellón",
+        "d": "Empiece con una pantalla y amplíe hasta cinco. Cifras grandes y luminosas, de pie o colgada."
       }
     ]
   },
   "types": {
     "eyebrow": "Tipos de juego",
-    "title": "Para cinco tipos de juego: hay más previstos",
-    "sub": "Un tipo de juego nuevo llega a sus pantallas por actualización. No hay que comprar nada.",
+    "title": "Marcador y reloj de juego para cinco tipos de juego",
+    "sub": "Un tipo de juego nuevo llega a sus pantallas por actualización. No hay que comprar nada. El cronómetro y los intervalos también marcan el ritmo en gimnasia infantil y clases de fitness.",
     "soon_t": "Previstos",
     "soon_d": "Hay más tipos de juego previstos; aún no hay fecha.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Contactar",
     "all": "Todos los tipos de juego",
     "more": "Más…",
-    "zoom": "Toque una imagen para ampliarla"
+    "zoom": "Toque una imagen para ampliarla",
+    "price_ship": "más envío"
   },
   "pg_manual": {
     "desc": "Novedades y manual de cada versión de GAMiq: colocar y ajustar la pantalla y encontrar ayuda cuando algo no funciona.",
@@ -990,6 +973,7 @@
     "lead": "Aquí encuentra, para cada versión de GAMiq, las novedades y el manual: cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
     "short": {
       "what-you-need": "Material",
+      "mounting": "Colgar",
       "first-start": "Instalar",
       "every-start": "Antes de jugar",
       "update": "Actualizar",
@@ -1032,5 +1016,27 @@
     "title": "Página no encontrada",
     "text": "No hay nada en esta dirección. Puede que la página se haya movido.",
     "home": "Ir al inicio"
+  },
+  "needs": {
+    "title": "Además necesitará",
+    "items": [
+      {
+        "t": "Wi-Fi",
+        "d": "De 2,4 GHz. Si el pabellón no tiene Wi-Fi, basta con el punto de acceso de un teléfono."
+      },
+      {
+        "t": "Teléfono o tableta",
+        "d": "Para el manejo, con navegador."
+      },
+      {
+        "t": "Corriente",
+        "d": "Para pantallas con conexión USB: cargador y cable USB."
+      },
+      {
+        "t": "Altavoz Bluetooth",
+        "d": "Si la señal debe oírse. Las pantallas no tienen altavoz; el sonido sale del teléfono."
+      }
+    ],
+    "note": "Para jugar no hace falta internet, solo para las actualizaciones."
   }
 }

@@ -19,10 +19,12 @@
   },
   "hero": {
     "eyebrow": "The display system for halls and clubs",
-    "h1": "One system. Five game types.",
-    "lead": "Game time, score and training beat, visible to everyone in your hall. Run it from a phone, with no app, server or ongoing licence fees.",
+    "h1": "The scoreboard for halls and clubs.",
+    "lead": "Score, game clock and training beat for five game types, run from a phone: no app, no server, no ongoing fees.",
     "cta1": "Get in touch",
-    "pause": "Pause the animation"
+    "pause": "Pause the animation",
+    "price": "Ready built from {p} per display, plus shipping.",
+    "price_link": "All prices →"
   },
   "steps": {
     "eyebrow": "For clubs",
@@ -53,50 +55,30 @@
   },
   "core": {
     "eyebrow": "What matters",
-    "title": "For your club: nine good reasons",
+    "title": "For your club: four good reasons",
     "items": [
       {
-        "t": "Five game types, one system",
+        "t": "Buy once, no subscription",
+        "d": "No licences, no ongoing fees. If something breaks, you swap just that one part."
+      },
+      {
+        "t": "One purchase, five game types",
         "d": "Basketball, judo, circuit training, stopwatch and interval timer. Updates add more."
       },
       {
-        "t": "No app, no recurring fees",
-        "d": "The phone or tablet you already have is enough. No subscription, nothing to install."
+        "t": "Easy to run",
+        "d": "A phone or tablet browser, nothing to install. The displays stay in step over WiFi, with no cables between them."
       },
       {
-        "t": "No server, no internet",
-        "d": "Everything runs on the displays themselves, without a cloud."
-      },
-      {
-        "t": "Wireless instead of cables",
-        "d": "No cables from display to display: they stay in step over WiFi."
-      },
-      {
-        "t": "Control at the same time",
-        "d": "Table crew and coach each run their own tasks, with up to three phones and tablets at once."
-      },
-      {
-        "t": "Expandable to five displays",
-        "d": "A single display already covers the basics; add more as you need."
-      },
-      {
-        "t": "Every display can do it all",
-        "d": "Adapt to new game types and set-ups with a tap, no rebuilding."
-      },
-      {
-        "t": "Made for the hall",
-        "d": "Large, bright digits. Stands or hangs, stacks, with rubber corners."
-      },
-      {
-        "t": "Repair instead of replace",
-        "d": "If something breaks, you swap just that one part."
+        "t": "Grows with your hall",
+        "d": "Start with one display, expand to five. Large, bright digits, standing or hanging."
       }
     ]
   },
   "types": {
     "eyebrow": "Game types",
-    "title": "For five game types: more are planned",
-    "sub": "A new game type comes to your displays by update. There is nothing new to buy.",
+    "title": "Scoreboard and game clock for five game types",
+    "sub": "A new game type comes to your displays by update. There is nothing new to buy. Stopwatch and interval timer also set the pace for children's gymnastics and fitness courses.",
     "soon_t": "Planned",
     "soon_d": "More game types are planned; no date has been set.",
     "soon_chips": [
@@ -981,7 +963,8 @@
     "cta_btn": "Get in touch",
     "all": "All game types",
     "more": "More…",
-    "zoom": "Tap a picture to enlarge it"
+    "zoom": "Tap a picture to enlarge it",
+    "price_ship": "plus shipping"
   },
   "pg_manual": {
     "desc": "What is new and the manual for every version of GAMiq: put up and set up the display, and find help when something does not work.",
@@ -990,6 +973,7 @@
     "lead": "For every version of GAMiq you find what is new and the manual here: how to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
     "short": {
       "what-you-need": "You need",
+      "mounting": "Hanging",
       "first-start": "Set-up",
       "every-start": "Before play",
       "update": "Update",
@@ -1001,7 +985,9 @@
     "desc": "What is new in the versions of GAMiq and how your displays get their updates.",
     "title": "Updates",
     "head": "What's new",
-    "hint": "Several displays? Compare the first number", "offer": "Legal: written offer (LGPL) for the source code", "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first. You start this step yourself for each display.",
+    "hint": "Several displays? Compare the first number",
+    "offer": "Legal: written offer (LGPL) for the source code",
+    "lead": "Displays work together when the first number of their version is the same, for example the 4 in 4.9.0. If it changes and you have several displays, update all of them first. You start this step yourself for each display.",
     "auto": "Updates come over WiFi. Your displays can download and install them by themselves: switch on “Update automatically” in the settings."
   },
   "ui": {
@@ -1030,5 +1016,27 @@
     "title": "Page not found",
     "text": "There is nothing at this address. The page may have moved.",
     "home": "To the home page"
+  },
+  "needs": {
+    "title": "What you also need",
+    "items": [
+      {
+        "t": "WiFi",
+        "d": "2.4 GHz. In a hall without WiFi, a phone hotspot is enough."
+      },
+      {
+        "t": "Phone or tablet",
+        "d": "To operate, with a browser."
+      },
+      {
+        "t": "Power",
+        "d": "For displays with USB connection: a USB power supply and cable."
+      },
+      {
+        "t": "Bluetooth speaker",
+        "d": "If the signal must be heard. The displays have no speaker; the sound comes from the phone."
+      }
+    ],
+    "note": "Playing needs no internet, only updates do."
   }
 }
