@@ -107,15 +107,13 @@ test("the language menu opens by click only, stays open while the mouse moves do
   await t.close();
 });
 
-test("a narrow title bar says that there is more and scrolls there", async () => {
-  const t = await open("de/", { viewport: { width: 360, height: 740 } });
-  const right = t.page.locator("nav .more-r"), left = t.page.locator("nav .more-l"), row = t.page.locator("nav .links");
-  await t.page.waitForSelector("nav .more-r.on");
-  assert.equal(await left.evaluate((e) => e.classList.contains("on")), false);
-  await right.click();
-  await t.page.waitForSelector("nav .more-l.on");
-  assert.ok((await row.evaluate((e) => e.scrollLeft)) > 0);
-  await t.close();
+test("a narrow title bar shows every entry whole", async () => {
+  for (const lang of ["de", "es"]) {
+    const t = await open(`${lang}/`, { viewport: { width: 320, height: 640 } });
+    const cut = await t.page.locator("nav .links").evaluate((row) => [...row.children].filter((e) => e.getBoundingClientRect().right > innerWidth).length);
+    assert.equal(cut, 0, lang);
+    await t.close();
+  }
 });
 
 test("on a touch screen a tap opens the menu of the game types and a tap elsewhere closes it", async () => {
