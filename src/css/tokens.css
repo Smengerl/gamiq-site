@@ -1,9 +1,10 @@
-/* Synced from gamiq platform/frontend/tokens.css at 5c1e0c32 by scripts/sync-tokens.mjs. Do not edit. */
+/* Synced from gamiq platform/frontend/tokens.css at 2fd8fb36 by scripts/sync-tokens.mjs. Do not edit. */
 :root {
   --bg: #000000; --surface: #141414; --raised: #0e0e0e; --line: #5a3d12;   /* the LED look (#517): near black, the outline of a key a dark amber */
   --panel: #0a0a0a; --panel-line: #2a1c08; --rule: 3px; --dot: #1c1c1c;   /* the operating panel, its edge, the accent line above it, the dots of the ground */
   --text: #ffffff; --muted: #d0d0d0; --accent: #ff9a1a; --on-accent: #000000;
   --danger: #ff6b6b;
+  --side-blue: #1e46eb;   /* the blue side of a contest, the panel's blue; the white side is --text */
   --guide: #b48cff; --on-guide: #000000;   /* the guide's highlights (#128): nothing violet is a real control */
   --shadow: #5c5c5c; --shadow-size: 4px;   /* the block shadow of the speech bubbles: popup and guide */
   --unit: #ff4d4d;   /* the Master's colour, set by app.js from /api/system */
