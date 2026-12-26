@@ -880,8 +880,8 @@
       {
         "t": "Ce que les afficheurs vont chercher sur internet",
         "p": [
-          "Pour jouer, les afficheurs n'ont pas besoin d'internet. Sur un WiFi avec internet, ils demandent l'heure à pool.ntp.org et time.google.com : elle leur sert à vérifier, lors du chargement d'une nouvelle version, que la connexion est authentique.",
-          "Ils cherchent les nouvelles versions sur GitHub (smengerl.github.io) : quand vous les recherchez ou lancez une mise à jour depuis la commande, et à l'allumage si vous avez activé la mise à jour automatique.",
+          "Pour jouer, les afficheurs n'ont pas besoin d'internet. Sur un WiFi avec internet, ils demandent régulièrement l'heure à pool.ntp.org et time.google.com : elle leur sert à vérifier, lors du chargement d'une nouvelle version, que la connexion est authentique.",
+          "Ils cherchent les nouvelles versions sur GitHub (smengerl.github.io) : à chaque ouverture des réglages dans la commande, quand vous les recherchez ou lancez une mise à jour depuis la commande, et à l'allumage si vous avez activé la mise à jour automatique.",
           "Comme pour toute requête, ces services voient l'adresse IP de votre connexion. Si votre WiFi ne permet pas de les joindre, le système fonctionne quand même ; seules les nouvelles versions ne peuvent pas être chargées. GAMiq est prévu pour un WiFi sans invités."
         ]
       },

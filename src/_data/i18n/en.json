@@ -880,8 +880,8 @@
       {
         "t": "What the displays fetch from the internet",
         "p": [
-          "The displays need no internet to play. In a WiFi with internet they get the time of day from pool.ntp.org and time.google.com: with it they check, when loading a new version, that the connection is genuine.",
-          "They look for new versions at GitHub (smengerl.github.io): when you search for them or start an update in the controls, and at switch-on if you have turned automatic updates on.",
+          "The displays need no internet to play. In a WiFi with internet they regularly get the time of day from pool.ntp.org and time.google.com: with it they check, when loading a new version, that the connection is genuine.",
+          "They look for new versions at GitHub (smengerl.github.io): every time you open the settings in the controls, when you search for them or start an update in the controls, and at switch-on if you have turned automatic updates on.",
           "As with any request, these services see the IP address of your connection. If your WiFi cannot reach them, the system still works; only new versions cannot be loaded. GAMiq is meant for a WiFi without guests."
         ]
       },

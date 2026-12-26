@@ -880,8 +880,8 @@
       {
         "t": "Wat de borden van internet halen",
         "p": [
-          "Om te spelen hebben de borden geen internet nodig. In een wifi met internet halen ze de tijd op bij pool.ntp.org en time.google.com: daarmee controleren ze bij het laden van een nieuwe versie dat de verbinding echt is.",
-          "Nieuwe versies zoeken ze bij GitHub (smengerl.github.io): wanneer u ernaar zoekt of een update start in de bediening, en bij het inschakelen als u automatisch bijwerken hebt aangezet.",
+          "Om te spelen hebben de borden geen internet nodig. In een wifi met internet halen ze regelmatig de tijd op bij pool.ntp.org en time.google.com: daarmee controleren ze bij het laden van een nieuwe versie dat de verbinding echt is.",
+          "Nieuwe versies zoeken ze bij GitHub (smengerl.github.io): elke keer dat u de instellingen in de bediening opent, wanneer u ernaar zoekt of een update start in de bediening, en bij het inschakelen als u automatisch bijwerken hebt aangezet.",
           "Zoals bij elke aanvraag zien deze diensten het IP-adres van uw aansluiting. Zijn ze vanuit uw wifi niet bereikbaar, dan werkt het systeem gewoon; alleen nieuwe versies kunnen dan niet geladen worden. GAMiq is bedoeld voor een wifi zonder gasten."
         ]
       },
