@@ -147,12 +147,12 @@ test("a picture of a game type page opens large, by tap and by keyboard, and clo
 test("the manual: chapters from the data, the version in its head, a bar with one button per chapter", async () => {
   const t = await open("de/manual/");
   await t.page.waitForSelector(".rd-sec");
-  assert.deepEqual(await t.page.locator(".rbar .rtabs a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#notes", "#every-start", "#faq"], "the notes are the first part of the page: one pill for them and one for every chapter, all scroll");
-  assert.match(await t.page.locator(".rbar .rtabs a.on").innerText(), /Neuerungen/, "at the top the notes are marked");
-  assert.deepEqual(await t.page.locator(".rbar .rtabs a i").allInnerTexts(), ["1", "2", "3"], "the notes are number 1, the chapters go on from 2");
+  assert.deepEqual(await t.page.locator(".rbar .rtabs a").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), ["#every-start", "#faq", "#notes"], "one pill for every chapter and, last, one for the notes, all scroll");
+  assert.match(await t.page.locator(".rbar .rtabs a.on").innerText(), /Vor dem Spiel/, "the page starts with use");
+  assert.deepEqual(await t.page.locator(".rbar .rtabs a i").allInnerTexts(), ["1", "2", "3"]);
   assert.equal(await t.page.locator("h1").innerText(), "GAMiq Handbuch");
   assert.equal(await t.page.locator(".rtop .rb-back").getAttribute("href"), "../updates/");
-  assert.equal(await t.page.locator(".rd-cols#notes").count(), 1, "the notes of the version stand above the chapters");
+  assert.equal(await t.page.locator(".rd-chapters + .rd-cols#notes").count(), 1, "the notes of the version stand below the chapters");
   assert.equal(await t.page.locator("#step-one").count(), 1, "an item keeps the anchor of the data");
   assert.equal(await t.page.locator(".rd-gq img").getAttribute("src"), "https://smengerl.github.io/gamiq-releases/official/4.1.0/img/pic.png");
   assert.equal(await t.page.locator(".rd a", { hasText: "Write to us" }).getAttribute("href"), "../#kontakt", "a link to the website is built here, not written in the data");
@@ -223,6 +223,20 @@ test("on a phone the keys row slides away after a scroll down and comes back onl
   assert.equal(await away(), true, "not after 50 px up either");
   await to(360);
   assert.equal(await away(), false, "after 90 px up from the lowest point it comes back");
+  await t.close();
+});
+
+test("on a phone every pill keeps its words and the marked one stays inside the row", async () => {
+  const t = await open("de/manual/");
+  await t.page.setViewportSize({ width: 320, height: 700 });
+  await t.page.waitForSelector(".rd-cols");
+  const hidden = await t.page.locator(".rbar .rtabs a span").evaluateAll((a) => a.filter((x) => !x.offsetWidth).length);
+  assert.equal(hidden, 0, "no pill shrinks to a bare number");
+  await t.page.locator(".rbar .rtabs a", { hasText: "Neuerungen" }).click();
+  await t.page.waitForFunction(() => {
+    const a = document.querySelector(".rbar .rtabs a.on"), r = a.getBoundingClientRect(), row = a.parentElement.getBoundingClientRect();
+    return /Neuerungen/.test(a.textContent) && r.left >= row.left - 1 && r.right <= row.right + 1;
+  });
   await t.close();
 });
 

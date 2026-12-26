@@ -970,12 +970,12 @@
     "desc": "Nowości i instrukcja do każdej wersji GAMiq: zawiesić i ustawić wyświetlacz oraz znaleźć pomoc, gdy coś nie działa.",
     "title": "Instrukcja",
     "head": "Instrukcja GAMiq",
-    "lead": "Tutaj znajdują się nowości i instrukcja do każdej wersji GAMiq: jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
+    "lead": "Tutaj znajdują się instrukcja i nowości do każdej wersji GAMiq: jak ustawić i skonfigurować GAMiq oraz co zrobić, gdy coś nie działa. Samouczek w telefonie pokazuje obsługę podczas gry.",
     "short": {
       "what-you-need": "Potrzebne",
       "mounting": "Wieszanie",
       "first-start": "Instalacja",
-      "every-start": "Przed grą",
+      "game-day": "Start gry", "every-start": "Przed grą", "sound-setup": "Dźwięk", "two-courts": "Dwa boiska",
       "update": "Aktualizacja",
       "troubleshooting": "Problemy",
       "faq": "Pytania"

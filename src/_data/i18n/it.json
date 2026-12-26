@@ -970,12 +970,12 @@
     "desc": "Novità e manuale di ogni versione di GAMiq: installare e configurare il pannello e trovare aiuto quando qualcosa non va.",
     "title": "Manuale",
     "head": "Manuale GAMiq",
-    "lead": "Qui si trovano le novità e il manuale di ogni versione di GAMiq: come installare e configurare GAMiq, e cosa fare quando qualcosa non va. Il Tutorial sul telefono mostra i comandi durante la gara.",
+    "lead": "Qui si trovano il manuale e le novità di ogni versione di GAMiq: come installare e configurare GAMiq, e cosa fare quando qualcosa non va. Il Tutorial sul telefono mostra i comandi durante la gara.",
     "short": {
       "what-you-need": "Occorrente",
       "mounting": "Appendere",
       "first-start": "Installare",
-      "every-start": "Prima di giocare",
+      "game-day": "Avvio", "every-start": "Prima di giocare", "sound-setup": "Suono", "two-courts": "Due campi",
       "update": "Aggiornare",
       "troubleshooting": "Problemi",
       "faq": "Domande"

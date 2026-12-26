@@ -970,12 +970,12 @@
     "desc": "Novedades y manual de cada versión de GAMiq: colocar y ajustar la pantalla y encontrar ayuda cuando algo no funciona.",
     "title": "Manual",
     "head": "Manual de GAMiq",
-    "lead": "Aquí encuentra, para cada versión de GAMiq, las novedades y el manual: cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
+    "lead": "Aquí encuentra, para cada versión de GAMiq, el manual y las novedades: cómo colocar y ajustar GAMiq, y qué hacer cuando algo no funciona. El Tutorial de su teléfono muestra el manejo durante el partido.",
     "short": {
       "what-you-need": "Material",
       "mounting": "Colgar",
       "first-start": "Instalar",
-      "every-start": "Antes de jugar",
+      "game-day": "Inicio", "every-start": "Antes de jugar", "sound-setup": "Sonido", "two-courts": "Dos pistas",
       "update": "Actualizar",
       "troubleshooting": "Problemas",
       "faq": "Preguntas"

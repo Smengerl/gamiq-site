@@ -970,12 +970,12 @@
     "desc": "Nieuw en handleiding bij elke versie van GAMiq: het display ophangen en instellen en hulp vinden als iets niet werkt.",
     "title": "Handleiding",
     "head": "GAMiq-handleiding",
-    "lead": "Hier vindt u bij elke versie van GAMiq wat er nieuw is en de handleiding: hoe u GAMiq opstelt en instelt, en wat u doet als iets niet werkt. De Tutorial op uw telefoon toont de bediening tijdens de wedstrijd.",
+    "lead": "Hier vindt u bij elke versie van GAMiq de handleiding en wat er nieuw is: hoe u GAMiq opstelt en instelt, en wat u doet als iets niet werkt. De Tutorial op uw telefoon toont de bediening tijdens de wedstrijd.",
     "short": {
       "what-you-need": "Nodig",
       "mounting": "Ophangen",
       "first-start": "Installeren",
-      "every-start": "Voor het spelen",
+      "game-day": "Start", "every-start": "Voor het spelen", "sound-setup": "Geluid", "two-courts": "Twee velden",
       "update": "Updaten",
       "troubleshooting": "Problemen",
       "faq": "Vragen"
