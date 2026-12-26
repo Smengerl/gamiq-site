@@ -970,12 +970,12 @@
     "desc": "What is new and the manual for every version of GAMiq: put up and set up the display, and find help when something does not work.",
     "title": "Manual",
     "head": "GAMiq manual",
-    "lead": "For every version of GAMiq you find what is new and the manual here: how to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
+    "lead": "For every version of GAMiq you find the manual and what is new here: how to put up and set up GAMiq, and what to do when something does not work. The Tutorial on your phone shows how to operate during a game.",
     "short": {
       "what-you-need": "You need",
       "mounting": "Hanging",
       "first-start": "Set-up",
-      "every-start": "Before play",
+      "game-day": "Game start", "every-start": "Before play", "sound-setup": "Sound", "two-courts": "Two courts",
       "update": "Update",
       "troubleshooting": "Problems",
       "faq": "Questions"

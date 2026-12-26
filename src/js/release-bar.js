@@ -20,7 +20,7 @@ window.gamiqVersionBar = function (c) {
     top.replaceChildren(back, key(index.versions[at + 1], "‹", ui.prev), el("b", "rb-v", "v" + version), key(index.versions[at - 1], "›", ui.next));
     top.setAttribute("role", "navigation");
     top.setAttribute("aria-label", ui.releases);
-    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), n = 0;   // every pill has a number, the notes are 1, the chapters go on from 2: the pills that shrink to their number keep their meaning
+    var short = JSON.parse(toc.getAttribute("data-short") || "{}"), n = 0;   // every pill has a number and its word; a row wider than the window scrolls
     toc.replaceChildren.apply(toc, c.items.map(function (it) {
       var a = el("a", it.notes ? "nw" : "", [el("i", "", ++n), el("span", "", it.notes ? ui.tab_notes : short[it.id] || it.title)]);
       a.href = "#" + it.id;
@@ -31,7 +31,7 @@ window.gamiqVersionBar = function (c) {
     box.hidden = false;
     return toc;
   }
-  // a pill scrolls to its part, the pill of the part in view is marked; when the pills do not fit in one row the inactive ones show only their number.
+  // a pill scrolls to its part, the pill of the part in view is marked and kept inside the row, which scrolls sideways when the pills do not fit.
   // On a phone the keys row slides away under the title bar when scrolling down and comes back when scrolling up; the pills stay.
   function scrollPills(toc, secs) {
     var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style;
@@ -50,14 +50,15 @@ window.gamiqVersionBar = function (c) {
         scrollTo({ top: secs[i].getBoundingClientRect().top + scrollY - bar() + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
     });
-    var fit = gamiq.fit(toc), shown = -1;   // fit: the row is measured when its width changes and when the marked pill changes, not on every scroll event
+    var shown = -1;
     function mark() {
       var cur = 0;
       secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 8) cur = i; });
       if (cur !== shown) {
         shown = cur;
         pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-        fit();
+        var p = pills[cur];   // the row only, never the page: scrollIntoView would move both
+        if (p) toc.scrollTo({ left: p.offsetLeft - toc.offsetLeft - (toc.clientWidth - p.offsetWidth) / 2 });
       }
       layout();
       dock();

@@ -18,8 +18,8 @@
     var qs = q.toString();
     return path + (qs ? "?" + qs : "");
   }
-  // the notes of a version are the first part of its manual page: an old address updates/?v=X leads there
-  if (view === "updates" && query.get("v")) { location.replace("../manual/?" + location.search.slice(1) + location.hash); return; }
+  // the notes of a version are the last part of its manual page, so that the manual starts with use: an old address updates/?v=X leads to them
+  if (view === "updates" && query.get("v")) { location.replace("../manual/?" + location.search.slice(1) + (location.hash || "#notes")); return; }
   var SCHEMA = 1;
 
   function el(tag, cls, kids) {
@@ -134,15 +134,15 @@
     return Promise.all([localized(version, "notes"), localized(version, "manual")]).then(function (res) {
       var nr = res[0], mr = res[1], secs = [], items = [], out = [];
       if (!nr && !mr) return say(ui.failed, "rd-state rd-err");
-      if (nr) {
-        var nb = notesBlock(index, version, nr, !!(mr && mr.fallback));
-        secs.push(nb); items.push({ id: "notes", notes: true }); out.push(nb);
-      }
       if (mr) {
         var m = mr.d, chapters = m.chapters.map(function (c) { return chapter(c, version); });
         m.chapters.forEach(function (c) { items.push({ id: c.id, title: c.title }); });
-        secs = secs.concat(chapters);
+        secs = chapters;
         out.push(notice(mr.fallback), el("div", "rd-chapters", chapters));
+      }
+      if (nr) {
+        var nb = notesBlock(index, version, nr, !!(mr && mr.fallback));
+        secs = secs.concat(nb); items.push({ id: "notes", notes: true }); out.push(nb);
       }
       show.apply(null, out);
       window.gamiqVersionBar({ index: index, version: version, items: items, noManual: !mr, secs: secs, ui: ui, el: el, href: href });
@@ -158,7 +158,7 @@
       var small = el("small", "", ""), a = el("a", "rd-row " + kind(v.version) + (i === 0 ? " now" : ""), [
         el("span", "rd-tx", [el("b", "", ["v" + v.version, kind(v.version) === "major" ? el("span", "rd-chip", ui.major) : null, el("span", "rd-date", v.date)]), small]),
         el("span", "rd-open", "›")]);
-      a.href = href("../manual/", v.version);
+      a.href = href("../manual/", v.version) + "#notes";
       localized(v.version, "notes").then(function (r) { if (r) small.textContent = textOf(r.d.summary); });   // the summaries fill in as they arrive
       return a;
     });
@@ -168,7 +168,7 @@
     offer.append(o);
     show(el("div", "rd-bub", el("div", "rd-tlx", rows)), major, offer);
   }
-  // the notes of a version: the first part of its manual page
+  // the notes of a version: the last part of its manual page
   function notesBlock(index, version, r, quiet) {   // quiet: the manual below says already that the page is in English
     var n = r.d, intro = n.intro.map(function (p) { return p.slice(); });
     if (intro[0] && typeof intro[0][0] === "string") intro[0][0] = intro[0][0].replace(/^[^]*?\.\s+/, "");   // the first sentence is the headline
@@ -181,7 +181,7 @@
     var same = index.versions.filter(function (v) { return v.version.split(".")[0] === version.split(".")[0]; });
     var tl = el("ul", "rd-vtl", same.map(function (v) {
       var a = el("a", "", el("b", "", "v" + v.version));
-      a.href = href("", v.version);
+      a.href = href("", v.version) + "#notes";
       if (v.version === version) a.setAttribute("aria-current", "page");
       return el("li", kind(v.version) + (v.version === index.latest ? " now" : "") + (v.version === version ? " cur" : ""), a);
     }));

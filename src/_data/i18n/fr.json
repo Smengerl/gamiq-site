@@ -970,12 +970,12 @@
     "desc": "Nouveautés et manuel de chaque version de GAMiq : poser et configurer l’affichage et trouver de l’aide quand quelque chose ne marche pas.",
     "title": "Manuel",
     "head": "Manuel GAMiq",
-    "lead": "Vous trouvez ici, pour chaque version de GAMiq, les nouveautés et le manuel : comment installer et configurer GAMiq, et que faire quand quelque chose ne marche pas. Le Tutoriel sur votre téléphone montre la commande pendant un match.",
+    "lead": "Vous trouvez ici, pour chaque version de GAMiq, le manuel et les nouveautés : comment installer et configurer GAMiq, et que faire quand quelque chose ne marche pas. Le Tutoriel sur votre téléphone montre la commande pendant un match.",
     "short": {
       "what-you-need": "Matériel",
       "mounting": "Suspendre",
       "first-start": "Installation",
-      "every-start": "Avant le match",
+      "game-day": "Début", "every-start": "Avant le match", "sound-setup": "Son", "two-courts": "Deux terrains",
       "update": "Mise à jour",
       "troubleshooting": "Problèmes",
       "faq": "Questions"

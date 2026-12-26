@@ -970,12 +970,12 @@
     "desc": "Neuerungen und Handbuch zu jeder Version von GAMiq: aufbauen, die Anzeige einrichten und Hilfe finden, wenn etwas nicht klappt.",
     "title": "Handbuch",
     "head": "GAMiq Handbuch",
-    "lead": "Hier finden Sie zu jeder Version von GAMiq die Neuerungen und das Handbuch: aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy.",
+    "lead": "Hier finden Sie zu jeder Version von GAMiq das Handbuch und die Neuerungen: aufbauen, einrichten und was zu tun ist, wenn etwas nicht klappt. Wie Sie während des Spiels bedienen, zeigt Ihnen das Tutorial auf Ihrem Handy.",
     "short": {
       "what-you-need": "Bedarf",
       "mounting": "Aufhängen",
       "first-start": "Einrichten",
-      "every-start": "Vor dem Spiel",
+      "game-day": "Spielstart", "every-start": "Vor dem Spiel", "sound-setup": "Ton", "two-courts": "Zwei Felder",
       "update": "Update",
       "troubleshooting": "Probleme",
       "faq": "Fragen"

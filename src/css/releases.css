@@ -78,14 +78,14 @@
 .rbar.rb-stuck::before { display: block; }
 html.rb-docked nav { border-bottom-color: var(--line); box-shadow: none; }   /* one strong line: the one under the bar */
 .rbar[hidden] { display: none; }
-.rbar .rtabs { margin: 0; }
+.rbar .rtabs { margin: 0; overflow-x: auto; scrollbar-width: none; }
 .rtop { display: flex; align-items: center; gap: var(--sp-2); }
 .rb-back, .rb-k { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); min-width: var(--touch); padding: 0 var(--sp-3); border: var(--stroke) solid var(--accent); border-radius: var(--radius); color: var(--accent); font-size: var(--fs-16); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .rb-back { margin-right: auto; border-color: transparent; padding-left: 0; justify-content: flex-start; }
 .rb-k.rb-off { border-color: var(--line); color: var(--muted); opacity: .5; cursor: default; pointer-events: none; }
 .rb-v { min-width: 4.5em; text-align: center; font: 800 var(--fs-18) var(--font-num); color: var(--accent); }
 .rb-back:hover, .rb-k:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
-.rd-cols + .rd-fallback { margin-top: var(--sp-6); }
+.rd-chapters + .rd-cols { margin-top: var(--sp-6); }
 .rb-none { flex: 0 1 auto; min-width: 0; align-self: center; margin-left: var(--sp-2); color: var(--muted); font-size: var(--fs-13); line-height: 1.25; }
 /* a phone: the row of keys slides away under the title bar when scrolling down (the sticky offset moves, the layout does not) and comes back when scrolling up */
 @media(max-width: 640px) {
