@@ -293,7 +293,7 @@ nav .lang-dd .dd-t {
   min-width: var(--touch);
   min-height: 40px;
   padding: 0 var(--sp-2);
-  border: var(--stroke) solid var(--line);
+  border: var(--stroke) solid var(--key-line);
   border-radius: var(--radius);
   color: var(--muted);
   font-size: var(--fs-14);
@@ -511,7 +511,7 @@ nav .btn {
   width: var(--touch);
   height: var(--touch);
   padding: 0;
-  border: var(--stroke) solid var(--line);
+  border: var(--stroke) solid var(--key-line);
   border-radius: 50%;
   background: var(--bg);
   color: var(--muted);
@@ -1576,7 +1576,7 @@ html.stepped .build .sub {
   text-decoration: none;
   cursor: pointer;
   padding: var(--sp-1) var(--sp-3);
-  border: var(--stroke) solid var(--line);
+  border: var(--stroke) solid var(--key-line);
   border-radius: 99px;
   font-size: var(--fs-14);
   color: var(--muted);
