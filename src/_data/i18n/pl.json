@@ -878,6 +878,14 @@
         ]
       },
       {
+        "t": "Co wyświetlacze pobierają z internetu",
+        "p": [
+          "Do gry wyświetlacze nie potrzebują internetu. W sieci WiFi z internetem pobierają godzinę z pool.ntp.org i time.google.com: dzięki niej przy pobieraniu nowej wersji sprawdzają, że połączenie jest prawdziwe.",
+          "Nowych wersji szukają w serwisie GitHub (smengerl.github.io): gdy wyszukasz je lub uruchomisz aktualizację w obsłudze oraz przy włączaniu, jeśli masz włączoną automatyczną aktualizację.",
+          "Jak przy każdym zapytaniu usługi te widzą adres IP twojego łącza. Jeśli z twojej sieci WiFi nie można się z nimi połączyć, system i tak działa; nie da się tylko pobrać nowych wersji. GAMiq jest przeznaczony do sieci WiFi bez gości."
+        ]
+      },
+      {
         "t": "Kontakt e-mailem",
         "p": [
           "Przycisk w części kontaktowej otwiera tylko Wasz program pocztowy z przygotowaną wiadomością. Witryna niczego nie wysyła ani nie zapisuje. Jeśli do mnie napiszecie, przetwarzam dane, aby odpowiedzieć (art. 6 ust. 1 lit. b lub f RODO), i usuwam je po załatwieniu sprawy, o ile nie ma obowiązku przechowywania."

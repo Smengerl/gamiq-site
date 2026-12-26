@@ -878,6 +878,14 @@
         ]
       },
       {
+        "t": "Was die Anzeigen im Internet abrufen",
+        "p": [
+          "Zum Spielen brauchen die Anzeigen kein Internet. Hängen sie in einem WLAN mit Internet, holen sie sich die Uhrzeit von pool.ntp.org und time.google.com: Damit prüfen sie beim Laden einer neuen Version, dass die Verbindung echt ist.",
+          "Nach neuen Versionen schauen sie bei GitHub (smengerl.github.io): wenn Sie in der Bedienung danach suchen oder ein Update starten, und beim Einschalten, wenn Sie das automatische Update eingeschaltet haben.",
+          "Diese Dienste sehen dabei wie bei jedem Aufruf die IP-Adresse Ihres Anschlusses. Sind sie aus Ihrem WLAN nicht erreichbar, funktioniert das System trotzdem; nur neue Versionen lassen sich dann nicht laden. GAMiq ist für ein WLAN ohne Gäste gedacht."
+        ]
+      },
+      {
         "t": "Kontakt per E-Mail",
         "p": [
           "Die Schaltfläche im Kontaktblock öffnet nur Ihr eigenes Mailprogramm mit einer vorbereiteten Nachricht. Die Seite sendet und speichert nichts. Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Angaben, um die Anfrage zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO), und lösche sie, wenn die Sache erledigt ist und keine Aufbewahrungspflicht besteht."

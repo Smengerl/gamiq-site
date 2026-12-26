@@ -878,6 +878,14 @@
         ]
       },
       {
+        "t": "Che cosa scaricano i display da internet",
+        "p": [
+          "Per giocare i display non hanno bisogno di internet. In un WiFi con internet prendono l'ora da pool.ntp.org e time.google.com: serve per controllare, quando caricano una nuova versione, che la connessione sia autentica.",
+          "Cercano le nuove versioni su GitHub (smengerl.github.io): quando le cercate o avviate un aggiornamento dai comandi, e all'accensione se avete attivato l'aggiornamento automatico.",
+          "Come per ogni richiesta, questi servizi vedono l'indirizzo IP della vostra connessione. Se dal vostro WiFi non sono raggiungibili, il sistema funziona lo stesso; solo le nuove versioni non si possono caricare. GAMiq è pensato per un WiFi senza ospiti."
+        ]
+      },
+      {
         "t": "Contatto per e-mail",
         "p": [
           "Il pulsante nel riquadro contatti apre solo il vostro programma di posta con un messaggio pronto. Il sito non invia e non salva nulla. Se mi scrivete per e-mail, tratto i vostri dati per rispondere alla richiesta (art. 6, par. 1, lett. b o f GDPR) e li cancello quando la questione è chiusa e non c’è obbligo di conservazione."
