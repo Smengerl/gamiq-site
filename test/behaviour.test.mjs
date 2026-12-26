@@ -286,3 +286,16 @@ test("the explanation at a federation's name opens by click and by hovering, and
   await tip.waitFor({ state: "detached" });
   await t.close();
 });
+
+test("a game page: the first Tab skips the title bar, pictures that open large have a name, narrow buttons keep their words", async () => {
+  const t = await open("de/basketball/", { viewport: { width: 320, height: 700 } });
+  await t.page.keyboard.press("Tab");
+  assert.equal(await t.page.evaluate(() => document.activeElement.textContent), "Zum Inhalt");
+  await t.page.keyboard.press("Enter");
+  assert.equal(await t.page.evaluate(() => location.hash + document.activeElement.id), "#mainmain");
+  const names = await t.page.locator('[role="button"][tabindex="0"]').evaluateAll((a) => a.map((x) => x.getAttribute("aria-label")));
+  assert.ok(names.length && names.every((n) => /^Vergrößern: ./.test(n)), names.join(" | "));
+  const bare = await t.page.locator(".rtabs a span").evaluateAll((a) => a.filter((x) => getComputedStyle(x).display === "none").length);
+  assert.equal(bare, 0);
+  await t.close();
+});

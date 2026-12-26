@@ -112,7 +112,7 @@
   // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
   var foot = document.querySelector("footer");
   function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); tile(); onScroll(); }
-  [].forEach.call(document.querySelectorAll(".build .rtabs"), gamiq.fit);   // the bar of the build stage
+  [].forEach.call(document.querySelectorAll(".build .rtabs"), function (b) { gamiq.keep(b)(); });   // the bar of the build stage
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);

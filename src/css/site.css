@@ -1293,7 +1293,7 @@ html.snap {
 }
 
 /* the last chapter and the footer fill the window together: scrolled to the end, only that chapter shows, not the rest of the one before (--fh: footer height, chapters.js) */
-.snap > body > section:last-of-type {
+.snap > body > main > section:last-of-type {
   min-height: calc(100svh - var(--navh) - var(--fh, 0px));
 }
 
@@ -1552,26 +1552,24 @@ html.stepped .build .sub {
 
 .rtabs {
   display: flex;
-  flex-wrap: nowrap;   /* the button bar is always one row: opaque buttons (the 3D view runs behind them), the active title is cut off when it still does not fit */
+  flex-wrap: nowrap;   /* one row of opaque buttons (the 3D view runs behind them) that scrolls sideways; a wide window wraps it (below) */
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;   /* room for the focus ring, which a scrolling row would cut off */
   align-items: center;
   gap: var(--sp-2) var(--sp-3);
-  margin-bottom: var(--sp-4);
+  margin: -4px -4px calc(var(--sp-4) - 4px);
   min-width: 0;
-  max-width: 100%;
+}
+
+@media(min-width: 641px) {
+  .rtabs { flex-wrap: wrap; }
 }
 
 .rtabs a i {
   font-style: normal;
   font-weight: 800;
   margin-right: var(--sp-2);
-}
-
-.rtabs.short a:not(.on) i {
-  margin: 0;
-}
-
-.rtabs.short a:not(.on) span {
-  display: none;
 }
 
 .rtabs a {
@@ -2084,40 +2082,17 @@ dialog.zoom .dev {
   }
 }
 
-.rtabs.short {
-  gap: var(--sp-1);
-}
-
-.rtabs.short a:not(.on) {
-  padding-inline: var(--sp-2);
-  min-width: 28px;
-  text-align: center;
-}
-
 /* a role that is faded out takes no tap and no focus */
 html.stepped .rstack .v:not(.on) {
   visibility: hidden;
-}
-
-.rtabs.short a.on {
-  flex: 0 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media(max-width: 420px) {
-  .rtabs.short {
-    gap: 3px;
-  }
-
-  .rtabs.short a:not(.on) {
-    min-width: 26px;
-    padding-inline: var(--sp-1);
-  }
 }
 
 /* A term with an explanation, shown on hover or tap (js/note.js): the rules of a federation, not accredited by it */
 .note-t { font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: help; padding: var(--sp-2) 0; margin: calc(-1 * var(--sp-2)) 0; text-decoration: underline dotted; text-underline-offset: 4px; }
 .note-t i { font-style: normal; color: var(--accent); }
 .note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); color: var(--muted); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
+
+/* the first Tab offers the way past the title bar (#927) */
+.skip { position: fixed; left: var(--sp-2); top: -100px; z-index: 100; padding: var(--sp-2) var(--sp-4); border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.skip:focus { top: var(--sp-2); }
+main:focus { outline: none; }
