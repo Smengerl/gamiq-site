@@ -169,7 +169,7 @@
     show(el("div", "rd-bub", el("div", "rd-tlx", rows)), major, offer);
   }
   // the notes of a version: the last part of its manual page
-  function notesBlock(index, version, r, quiet) {   // quiet: the manual below says already that the page is in English
+  function notesBlock(index, version, r, quiet) {   // quiet: the manual above says already that the page is in English
     var n = r.d, intro = n.intro.map(function (p) { return p.slice(); });
     if (intro[0] && typeof intro[0][0] === "string") intro[0][0] = intro[0][0].replace(/^[^]*?\.\s+/, "");   // the first sentence is the headline
     if (intro[0] && intro[0][0] === "") intro.shift();

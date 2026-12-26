@@ -78,7 +78,8 @@
 .rbar.rb-stuck::before { display: block; }
 html.rb-docked nav { border-bottom-color: var(--line); box-shadow: none; }   /* one strong line: the one under the bar */
 .rbar[hidden] { display: none; }
-.rbar .rtabs { margin: 0; overflow-x: auto; scrollbar-width: none; }
+.rbar .rtabs { margin: -4px; padding: 4px; overflow-x: auto; scrollbar-width: none; }   /* room for the focus ring, which a scrolling row would cut off */
+@media(min-width: 641px) { .rbar .rtabs { flex-wrap: wrap; } }   /* a wide window has no sideways scrolling: every pill in sight */
 .rtop { display: flex; align-items: center; gap: var(--sp-2); }
 .rb-back, .rb-k { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); min-width: var(--touch); padding: 0 var(--sp-3); border: var(--stroke) solid var(--accent); border-radius: var(--radius); color: var(--accent); font-size: var(--fs-16); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .rb-back { margin-right: auto; border-color: transparent; padding-left: 0; justify-content: flex-start; }

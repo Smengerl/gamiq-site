@@ -12,6 +12,7 @@ window.gamiqVersionBar = function (c) {
       if (!v) { var off = el("span", "rb-k rb-off", sign); off.setAttribute("aria-hidden", "true"); return off; }   // no version there: the key stays, greyed out, so the layout does not change
       var a = el("a", "rb-k", sign);
       a.href = href("", v.version);
+      a.addEventListener("click", function () { if (document.querySelector('.rbar .rtabs a.on[href="#notes"]')) a.href = href("", v.version) + "#notes"; });   // stepping through the notes stays in them
       a.setAttribute("aria-label", label + " v" + v.version);
       return a;
     }
@@ -31,7 +32,7 @@ window.gamiqVersionBar = function (c) {
     box.hidden = false;
     return toc;
   }
-  // a pill scrolls to its part, the pill of the part in view is marked and kept inside the row, which scrolls sideways when the pills do not fit.
+  // a pill scrolls to its part, the pill of the part in view is marked and kept inside the row: on a phone it scrolls sideways, a wide window wraps it.
   // On a phone the keys row slides away under the title bar when scrolling down and comes back when scrolling up; the pills stay.
   function scrollPills(toc, secs) {
     var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style;
@@ -53,7 +54,7 @@ window.gamiqVersionBar = function (c) {
     var shown = -1;
     function mark() {
       var cur = 0;
-      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 8) cur = i; });
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 16) cur = i; });
       if (cur !== shown) {
         shown = cur;
         pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
