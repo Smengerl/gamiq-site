@@ -2093,6 +2093,6 @@ html.stepped .rstack .v:not(.on) {
 .note-tip { position: absolute; inset: auto; margin: 0; max-width: min(20em, calc(100vw - 16px)); padding: var(--sp-3) var(--sp-4); color: var(--muted); font-size: var(--fs-15); font-weight: 400; line-height: 1.4; }
 
 /* the first Tab offers the way past the title bar (#927) */
-.skip { position: fixed; left: var(--sp-2); top: -100px; z-index: 100; padding: var(--sp-2) var(--sp-4); border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.skip { position: fixed; left: var(--sp-2); top: -100px; z-index: 100; padding: var(--sp-2) var(--sp-4); border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .skip:focus { top: var(--sp-2); }
 main:focus { outline: none; }

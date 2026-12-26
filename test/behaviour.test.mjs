@@ -299,3 +299,16 @@ test("a game page: the first Tab skips the title bar, pictures that open large h
   assert.equal(bare, 0);
   await t.close();
 });
+
+test("on a phone the hardware chapter keeps its marked button inside the row", async () => {
+  const t = await open("de/hardware/", { viewport: { width: 390, height: 844 } });
+  const inside = () => t.page.waitForFunction(() => [...document.querySelectorAll(".build .rtabs")].every((b) => {
+    const a = b.querySelector("a.on").getBoundingClientRect(), r = b.getBoundingClientRect();
+    return a.left >= r.left - 1 && a.right <= r.right + 1;
+  }), null, { timeout: 3000 });
+  await inside();
+  const last = t.page.locator(".build .rtabs").first().locator("a").last();
+  await last.click();
+  await inside();
+  await t.close();
+});
