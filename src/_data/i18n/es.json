@@ -878,6 +878,14 @@
         ]
       },
       {
+        "t": "Qué descargan los marcadores de internet",
+        "p": [
+          "Para jugar, los marcadores no necesitan internet. En una red WiFi con internet obtienen periódicamente la hora de pool.ntp.org y time.google.com: con ella comprueban, al descargar una versión nueva, que la conexión es auténtica.",
+          "Buscan versiones nuevas en GitHub (smengerl.github.io): cada vez que abre los ajustes en el manejo, cuando usted las busca o inicia una actualización desde el manejo, y al encender si ha activado la actualización automática.",
+          "Como en cualquier consulta, estos servicios ven la dirección IP de su conexión. Si desde su red WiFi no se llega a ellos, el sistema funciona igual; solo no se pueden descargar versiones nuevas. GAMiq está pensado para una red WiFi sin invitados."
+        ]
+      },
+      {
         "t": "Contacto por correo electrónico",
         "p": [
           "El botón del bloque de contacto solo abre su propio programa de correo con un mensaje preparado. El sitio no envía ni guarda nada. Si me escribe por correo, trato sus datos para responder a la consulta (art. 6.1.b o f del RGPD) y los borro cuando el asunto está resuelto y no hay obligación de conservarlos."
