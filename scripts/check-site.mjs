@@ -33,7 +33,7 @@ for (const p of pages) {
     let t = u === "" ? resolve(p) : u.startsWith("/gamiq-site/") ? resolve(root, u.slice("/gamiq-site/".length)) : resolve(dirname(p), u);
     if (existsSync(t) && statSync(t).isDirectory()) t = join(t, "index.html");
     const target = html.get(t);
-    const known = target?.includes('data-rd="manual"') ? EMBEDDED.includes(name) : target?.includes(`id="${name}"`);
+    const known = target?.includes(`id="${name}"`) || (target?.includes('data-rd="manual"') && EMBEDDED.includes(name));
     if (target !== undefined && !known) err(`${p}: no target for ${u}#${name}`);
   }
   // headings go down one level at a time, and every page of a language says what it is (search results, shared links)

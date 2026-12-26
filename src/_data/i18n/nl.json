@@ -992,7 +992,9 @@
   },
   "ui": {
     "close": "Sluiten",
-    "chapters": "Hoofdstukken"
+    "chapters": "Hoofdstukken",
+    "zoom": "Vergroten",
+    "skip": "Naar de inhoud"
   },
   "rd": {
     "major": "MAJOR",

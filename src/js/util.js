@@ -7,12 +7,14 @@ window.gamiq = {
   has: function (e, n) { return (" " + e.getAttribute("data-step") + " ").indexOf(" " + n + " ") >= 0; },
   // the height of the title bar (--navh, site.css), in px
   navh: function () { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--navh"), 10) || 0; },
-  // A row of buttons (.rtabs) that does not fit in one row shows numbers only, and the title of the active button (class short). Its width follows the layout of
-  // its chapter (the scroll stage sets in after the first paint), so it is watched; call the returned function when the buttons change (the active one).
-  fit: function (bar) {
-    function fit() { bar.classList.remove("short"); if (bar.scrollWidth > bar.clientWidth) bar.classList.add("short"); }
-    if (window.ResizeObserver) new ResizeObserver(fit).observe(bar);
-    fit();
-    return fit;
+  // A row of buttons (.rtabs) keeps its words; where it does not fit it scrolls sideways (a wide window wraps it). Call the returned
+  // function when the active button changes: it is brought into the row, without moving the page.
+  keep: function (bar) {
+    return function () {
+      var on = bar.querySelector("a.on");
+      if (!on) return;
+      var a = on.getBoundingClientRect(), r = bar.getBoundingClientRect();
+      if (a.left < r.left || a.right > r.right) bar.scrollLeft += a.left - r.left - (r.width - a.width) / 2;
+    };
   }
 };

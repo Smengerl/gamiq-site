@@ -26,6 +26,7 @@
   function makeStage(stage) {
     var anchors = [].slice.call(stage.querySelectorAll(".anchors i"));
     var step = -1;
+    var bar = stage.querySelector(".rtabs"), keep = bar && gamiq.keep(bar);
 
     // data-step is one step or, in the technical drawing, a list of steps ("2 3 4 5")
     function mark(sel, n) { [].forEach.call(stage.querySelectorAll(sel), function (e) { e.classList.toggle("on", gamiq.has(e, n)); }); }
@@ -34,10 +35,11 @@
     var dtc = stage.classList.contains("dt") && window.gamiqDrawing ? window.gamiqDrawing(stage, rm) : null;
 
     function setStep(n) {
-      if (dtc) { step = n; mark(".rtabs a", n); dtc.go(n); return; }
+      if (dtc) { var moved = n !== step; step = n; mark(".rtabs a", n); if (moved && keep) keep(); dtc.go(n); return; }   // every frame comes here: only a new step moves the row
       if (n === step) return;
       step = n;
       mark(".rstack .v, .rtabs [data-step], .dt [data-step]", n);
+      if (keep) keep();
     }
 
     // the tabs of the stage scroll to the step (the anchor of the step, or the target itself when the page is not stepped)
@@ -112,7 +114,6 @@
   // the last chapter and the footer fill the window together (site.css, --fh), so its end shows no rest of the chapter before
   var foot = document.querySelector("footer");
   function onResize() { if (foot) de.style.setProperty("--fh", foot.offsetHeight + "px"); tile(); onScroll(); }
-  [].forEach.call(document.querySelectorAll(".build .rtabs"), gamiq.fit);   // the bar of the build stage
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onResize);
   addEventListener("load", onResize);

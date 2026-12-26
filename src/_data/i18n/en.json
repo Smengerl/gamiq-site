@@ -992,7 +992,9 @@
   },
   "ui": {
     "close": "Close",
-    "chapters": "Chapters"
+    "chapters": "Chapters",
+    "zoom": "Enlarge",
+    "skip": "Skip to content"
   },
   "rd": {
     "major": "MAJOR",

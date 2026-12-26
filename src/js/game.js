@@ -10,11 +10,11 @@
 
   // Set-ups and roles (.tb, .rs): the buttons switch in place, the page does not scroll.
   [].forEach.call(document.querySelectorAll(".tb, .rs"), function (tb) {
-    var fit = gamiq.fit(tb.querySelector(".rtabs"));
+    var keep = gamiq.keep(tb.querySelector(".rtabs"));
     function show(n) {
       [].forEach.call(tb.querySelectorAll(".slot"), function (e) { e.classList.toggle("in", n >= +e.getAttribute("data-first")); });
       [].forEach.call(tb.querySelectorAll(".stk .v, .sinfo .v, .rstack .v, .rtabs a"), function (e) { e.classList.toggle("on", +e.getAttribute("data-step") === n); });
-      fit();
+      keep();
     }
     [].forEach.call(tb.querySelectorAll(".rtabs a"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); show(+a.getAttribute("data-step")); });
@@ -33,9 +33,14 @@
     zoomable.forEach(function (el) {
       el.tabIndex = 0;
       el.setAttribute("role", "button");
+      // most pictures carry no alt: the caption under them, or the title of their role, says what they show
+      var fig = el.closest("figure"), cap = fig && fig.querySelector("figcaption"), role = el.closest(".rstack .v"), pic = el.querySelector("img");
+      var tab = role && role.closest(".rs").querySelector('.rtabs a[data-step="' + role.getAttribute("data-step") + '"] span');
+      var what = (cap || tab || {}).textContent || pic && pic.alt;
+      el.setAttribute("aria-label", document.body.dataset.zoom + (what ? ": " + what : ""));
       function open() {
         var c = el.cloneNode(true), b = document.createElement("button");
-        c.removeAttribute("tabindex"); c.removeAttribute("role");
+        c.removeAttribute("tabindex"); c.removeAttribute("role"); c.removeAttribute("aria-label");
         b.textContent = "×"; b.autofocus = true; b.setAttribute("aria-label", document.body.dataset.close);
         box.replaceChildren(b, c);
         box.showModal();
