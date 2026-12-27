@@ -37,7 +37,9 @@ window.gamiqVersionBar = function (c) {
   function scrollPills(toc, secs) {
     var box = toc.closest(".rbar"), pills = [].slice.call(toc.querySelectorAll("a")), narrow = matchMedia("(max-width: 640px)"), rootStyle = document.documentElement.style;
     function hide() { return narrow.matches ? toc.offsetTop - 8 : 0; }   // what the bar hides above the pills when it has slid away
-    function bar() { return gamiq.navh() + box.offsetHeight - hide(); }
+    var GAP = 20;   // the room between the bar and the heading a jump ends at (scroll-margin-top, releases.css)
+    // the lower edge of the docked bar, with the keys row slid away or not
+    function bar(away) { return gamiq.navh() + box.offsetHeight - (away ? hide() : 0); }
     function dock() {   // docked under the title bar the box turns into a bar of the whole width (CSS)
       var on = scrollY > 0 && box.getBoundingClientRect().top <= (parseFloat(getComputedStyle(box).top) || 0) + 1;
       box.classList.toggle("rb-stuck", on);
@@ -48,13 +50,16 @@ window.gamiqVersionBar = function (c) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
         history.replaceState(null, "", "#" + secs[i].id);
-        scrollTo({ top: secs[i].getBoundingClientRect().top + scrollY - bar() + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        // the keys row is as slide() will leave it at the target: a jump down slides it away, a jump up brings it back
+        var top = secs[i].getBoundingClientRect().top + scrollY - GAP, y = scrollY, was = box.classList.contains("rb-away");
+        var to = top - bar(false), away = narrow.matches && to > 120 && (to > y ? was || to - y >= 24 : was && y - to < 80);
+        scrollTo({ top: top - bar(away) + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
     });
     var shown = -1;
     function mark() {
       var cur = 0;
-      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar() + 16) cur = i; });
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= bar(box.classList.contains("rb-away")) + GAP + 16) cur = i; });
       if (cur !== shown) {
         shown = cur;
         pills.forEach(function (a, i) { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
@@ -78,7 +83,7 @@ window.gamiqVersionBar = function (c) {
       }
     }
     box.addEventListener("focusin", function () { box.classList.remove("rb-away"); });
-    addEventListener("scroll", function () { mark(); slide(); }, { passive: true });
+    addEventListener("scroll", function () { slide(); mark(); }, { passive: true });
     addEventListener("resize", function () { mark(); box.classList.remove("rb-away"); });
     mark();
   }
